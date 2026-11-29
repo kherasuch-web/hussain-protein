@@ -1,11 +1,11 @@
 {
- "ver": "1.26.53",
+ "ver": "1.26.54",
  "note": "Widgets: auto refresh from server (APK v1.30), medicine names big, feed widget shows today In/Out Feed",
  "noteUr": "ویجٹ: ایپ کھولے بغیر اپڈیٹ، میڈیسن کے نام بڑے، فیڈ ویجٹ میں آج کی ان/آؤٹ فیڈ",
  "android": {
-  "zip": "android-1.26.53.zip",
+  "zip": "android-1.26.54.zip",
   "minBuild": 27,
-  "sha256": "c1950ab1814cad966106a14cbeac5e5bccafe12b46c7ebdab34d10a3803bb58e"
+  "sha256": "38e60dea3fc256881e227e3755c54b8d05a4acc339b8ce06f5e59f50c606a139"
  },
  "windows": {
   "files": [
