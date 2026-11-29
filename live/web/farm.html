@@ -307,7 +307,7 @@ tr.tot td,table.fdt tr.tot td,#spTable tr.tot td{background:var(--accent-soft);f
 .fcalc{background:var(--accent-soft);border:2px solid var(--accent);border-radius:10px;padding:10px 12px;font-family:"IBM Plex Sans","Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.7;direction:ltr;color:var(--fg)}
 .fcalc b{font-size:17px}
 .pdfbtn{background:var(--head);color:#fff}
-.lefttag{display:inline;color:var(--bad);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}#saTable td:first-child{white-space:nowrap}
+.lefttag{display:inline;color:#8a96a3;cursor:pointer;white-space:nowrap}#saTable tr.left td{background:transparent}
 table.fdt tr.left td{background:var(--feed-soft)}
 .salebox{border:2px solid var(--accent);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--accent-soft)}
 .sline{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--surface);border-radius:8px;padding:6px 10px;font-size:15px}
@@ -621,7 +621,7 @@ body.supview #hpLogoBtn{display:none}
       </div>
       <div class="toast" id="wToast" role="status"></div>
       <div class="tablewrap"><table id="fcrTable"></table></div>
-      <div class="legend">کل وزن (کلو) = ایوریج وزن × بقایا برڈ ÷ 1000<br>FCR = کل وزن (کلو) ÷ Total Feed (بیگ)<span id="bagShow" hidden></span></div>
+      <div class="legend">کل وزن (کلو) = ایوریج وزن × بقایا برڈ ÷ 1000 + بکا ہوا وزن<br>FCR = کل وزن (کلو) ÷ Total Feed (بیگ)<span id="bagShow" hidden></span></div>
       <div class="chk2"><label class="chk" for="fcrWk"><input type="checkbox" id="fcrWk" checked> ویکلی ایف سی آر</label>
       <label class="chk" for="fcrFin"><input type="checkbox" id="fcrFin"> فائنل ایف سی آر</label></div>
       <button class="save pdfbtn" id="fcrPdf" type="button">⬇ FCR PDF</button>
@@ -1367,9 +1367,10 @@ function weekRows(hist){
     const last=inW[inW.length-1];
     const wFeed=r2(inW.reduce((a,r)=>a+r.f24,0)), autoM=inW.reduce((a,r)=>a+r.m24,0);
     const mMan=weeks[w]&&weeks[w].mortManual!=null?weeks[w].mortManual:null, wMort=mMan??autoM;adj+=wMort-autoM;
-    const tMort=last.mTot+adj, rem=(flock.placed||0)-tMort; // v1.17: sold birds are NOT taken out (their feed is in Total Feed)
+    const soldB=hist.filter(r=>r.day<=last.day).reduce((a,r)=>a+(r.sold||0),0), sKgW=soldKgTo(last.date.split("-").reverse().join("-"));
+    const tMort=last.mTot+adj, rem=(flock.placed||0)-tMort-soldB; // v1.29: alive birds x weight + sold weight
     const wt=weeks[w]?weeks[w].weight:null;
-    const rawW=wt?wt*rem/1000:null, totW=rawW==null?null:Math.round(rawW);
+    const rawW=wt?wt*Math.max(0,rem)/1000+sKgW:null, totW=rawW==null?null:Math.round(rawW);
     const man=weeks[w]&&weeks[w].feedManual?weeks[w].feedManual:null;
     const tFeed=man??last.fTot;
     const fcr=rawW&&tFeed?(rawW/tFeed):null;
@@ -1709,7 +1710,7 @@ async function fcrPdf(toast){
   const T=id=>{const t=$(id);return t?`<table class="${t.className}">${t.innerHTML}</table>`:""}, X=fin?finalFcr():null;
   const inner=`<div class="rh"><span class="rlogo"><img src="img/logo-1024.png" alt=""><b>HUSSAIN PROTEIN</b></span><div><div class="u">${esc(shedNm)}</div><small>FCR Report · Flock start ${dateFor(1)} · ${dmy(todayISO()).replace(/\//g,"-")}</small></div></div>
     ${wk?`<h3 class="ur">FCR (ہفتہ وار)</h3><div class="rtl">${T("fcrTable")}</div>
-    <p style="font-size:13px">Total Weight (kg) = Average Weight (g) × Remaining Bird ÷ 1000 · FCR = Total Weight (kg) ÷ Total Feed (bags)</p>`:""}
+    <p style="font-size:13px">Total Weight (kg) = Average Weight (g) × Remaining Bird ÷ 1000 + Sold Weight (Vehicle + Kanda) · FCR = Total Weight (kg) ÷ Total Feed (bags)</p>`:""}
     ${fin?`<h3>Final FCR (Complete Flock)</h3>${T("ffTable")}<p style="font-size:13px">FCR = Total Weight ÷ Total Feed${X.fcr?" = "+F(X.kg)+" ÷ "+F(X.feed)+" = <b>"+X.fcr.toFixed(2)+"</b>":""}</p>`:""}
     <div class="rfoot">Hussain Protein · FCR report made on ${dmy(todayISO())}</div>`;
   return rptPdf(inner,(fin&&wk?"FCR Report with Final - ":fin?"Final FCR Report - ":"FCR Report - ")+dmy(todayISO()).replace(/\//g,"-"),dl,toast);
@@ -1775,7 +1776,7 @@ async function flockCmpData(prog){
       if(flockId!==f.id)openFlock(f.id);
       for(let k=0;k<60&&!(flock&&flockId===f.id&&(days.length||k>25));k++)await wait(100);
       await wait(900);renderMain();
-      const h=compute(days),last=h[h.length-1]||null,placed=flock.placed||0,mort=last?last.mTot:0,wk=weekRows(h).filter(r=>r.fcr!=null).pop(),M=window.__mn||{},C=costKg(M.fb||0,M.grand||0);
+      const h=compute(days),last=h[h.length-1]||null,placed=flock.placed||0,mort=last?last.mTot:0,wk=weekRows(h).filter(r=>r.fcr!=null).pop(),M=window.__mn||{},C=costKg(M.alive||0,M.grand||0);
       res.push({no:f.no||(i+1),live:f.id===liveFlock,start:f.start,end:last?dateFor(last.day):"",day:last?last.day:0,placed,mort,mp:placed?mort/placed*100:0,
         sold:days.reduce((a,d)=>a+(d.sold||0),0),eat:last?r2(last.fTot):0,wt:C.g||null,fcr:wk?wk.fcr:null,kg:num(val("mnSale",/^Weight Sold/)),sale:M.sRs||0,grand:M.grand||0,ck:C.cost||null,co:f.company||"",br:f.breed||"",gr:f.grade||"",dow:f.dow??null});
     }
@@ -2054,7 +2055,7 @@ function renderMain(){
   $("mnGrand").textContent=rs(grand);window.__mn={grand,feedC,sRs,alive,fb:Math.max(0,(flock.placed||0)-(mort||0)),fdW:!!fdW};
   const pl=Math.round(sRs-grand);
   $("mnRes").innerHTML="<tbody>"+row("Total Sale",F(sRs))+row("Grand Total Expenses","− "+F(grand))+(showPL?row(pl>=0?"Profit":"Loss",F(Math.abs(pl)),{c:"tot big",neg:pl<0}):row("Profit / Loss",dot,{c:"tot big"}))+
-    (()=>{const fb=window.__mn.fb,C=costKg(fb,grand);return row("Average Weight"+(C.src?" ("+C.src+")":""),C.g?F(C.g)+" g":dot)+row("Birds (chicks − mortality)",F(fb))+row("Total Weight"+(C.g?" ("+(C.g/1000).toFixed(3)+" × "+F(fb)+")":""),C.kg?F(C.kg)+" kg":dot)+row("Cost per kg",C.cost?F(C.cost):dot,{c:"tot"})})()+
+    (()=>{const al=window.__mn.alive,C=costKg(al,grand);const ts=(l,v)=>`<tr class="twsub"><td>${l}</td><td class="num amt">${v}</td></tr>`;return `<tr class="twrow"><td><span class="ckhd">Total Weight</span><span class="twar"> ${window.twOpen?"▾":"▸"}</span></td><td class="num amt">${C.kg?F(C.kg)+" kg":dot}</td></tr>`+ts("Average Weight"+(C.src?" ("+C.src+")":""),C.g?F(C.g)+" g":dot)+ts("Alive Birds"+(C.g?" ("+(C.g/1000).toFixed(3)+" × "+F(al)+")":""),C.aKg?F(Math.round(C.aKg))+" kg":dot)+ts("Sold (Vehicle + Kanda)",C.sKg?F(Math.round(C.sKg))+" kg":dot)+row("Cost per kg",C.cost?F(C.cost):dot,{c:"tot"})})()+
     row("Cost per Bird",window.__mn.fb>0?F(r2(grand/window.__mn.fb)):dot)+row("Cost per kg Sold",showPL&&sKg?F(r2(grand/sKg)):dot)+"</tbody>"+
     (showPL?"":`<tbody><tr><td colspan="2" style="color:var(--muted);font-size:11px">Press "Calculate Profit" to count Profit / Loss.</td></tr></tbody>`);
   if(document.activeElement!==$("mnAvgW"))$("mnAvgW").value=wExtra.costAvgW||"";$("mnAvgSave").disabled=!canWrite;
@@ -2069,10 +2070,12 @@ function estW(){const W=Object.values(weeks).filter(x=>x.weight>0&&x.week).sort(
   const a=W[W.length-2],b=W[W.length-1],gain=(b.weight-a.weight)/((b.week-a.week)*7);if(!(gain>0))return null;
   const day=todayDay();if(day<=28)return null;const ahead=Math.max(0,Math.min(14,day-b.week*7));
   return {g:Math.round(b.weight+gain*ahead),gain:Math.round(gain),day,from:b.week}}
+function soldKgTo(D){return r2(svehs.filter(x=>!D||!x.date||x.date<=D).reduce((a,x)=>a+slSaafi(x),0)+kvehs.filter(x=>!D||!x.date||x.date<=D).reduce((a,x)=>a+kdTot(x),0))}
 function costKg(alive,grand){
+  if(wExtra&&wExtra.finalEnd)alive=0; // v1.29: flock ended -> leftover birds count 0, only sold weight
   const typed=wExtra.costAvgW>0?wExtra.costAvgW:null, wk=Object.values(weeks).filter(x=>x.weight>0).sort((a,b)=>b.week-a.week)[0]||null;
   const g=typed||(wk?wk.weight:null), src=typed?"written":wk?"week "+wk.week:"";
-  const kg=g&&alive>0?Math.round(g*alive/1000):0;return {g,src,kg,cost:kg?r2(grand/kg):0};
+  const aKg=g&&alive>0?r2(g*alive/1000):0,sKg=soldKgTo(),kg=g||sKg?Math.round(aKg+sKg):0;return {g,src,aKg,sKg,kg,cost:kg?r2(grand/kg):0};
 }
 const slSaafi=x=>x.load!=null&&x.empty!=null?r2(x.load-x.empty):0;
 const slRecv=(dl,date)=>{const r=srates.find(x=>x.dealer===dl&&x.date===date);return r&&r.recv?r.recv:0};
@@ -2370,7 +2373,7 @@ const saPayDate=()=>saX().payDate||"";
 // v1.29: leaving day is NOT counted; the salary date (or To date) IS counted
 const saDaysR=(x,from,to)=>{if(!x.join||!to)return null;const st=from&&from>x.join?from:x.join;const dd=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);if(x.leave&&x.leave<=to)return x.leave>st?dd(st,x.leave):0;return to>=st?dd(st,to)+1:0};
 const saDays=(x,pay=saPayDate()||todayISO())=>{const d=saDaysR(x,null,pay);return d==null?null:(d===0&&!(x.leave&&x.leave<=pay)?null:d)};
-const saLeftTag=x=>x.leave?` <span class="lefttag" role="button" tabindex="0" data-id="${esc(x.id)}" data-d="${dmy(x.leave).slice(0,5)}">${saLeftOpen.has(x.id)?"(Left "+dmy(x.leave).slice(0,5)+")":"(Left)"}</span>`:"";const saLeftOpen=new Set();
+const saLeftTag=x=>x.leave?`<span class="lefttag" role="button" tabindex="0" data-id="${esc(x.id)}" data-n="${esc(x.name)}" data-d="${dmy(x.leave).slice(0,5)}">${esc(x.name)}${saLeftOpen.has(x.id)?" (Left "+dmy(x.leave).slice(0,5)+")":""}</span>`:"";const saLeftOpen=new Set();
 const saTotal=(x,pay)=>{const d=saDays(x,pay);return (d==null?0:Math.round((x.salary||0)/30*d))+Math.round(x.extra||0)};
 const saEx=x=>x.extra?F(Math.round(x.extra)):"";
 let saDay=todayISO();setInterval(()=>{if(todayISO()!==saDay){saDay=todayISO();try{renderSal();if(view==="main")renderMain()}catch(e){}}},60000);
@@ -2396,7 +2399,7 @@ function renderSal(){
   let h=`<thead><tr><th>Name &amp; Work</th><th>Joining Date</th><th class="amt">Salary</th><th class="amt d1">1 Day</th><th class="amt">Days</th><th class="amt">Extra</th><th class="amt">Total Salary</th></tr></thead><tbody>`;
   const d1=x=>x.salary?Math.round(x.salary/30):0,d1T=people.filter(x=>!x.leave).reduce((a,x)=>a+d1(x),0);
   const till=saPayDate()||todayISO();h=h.replace("<th class=\"amt\">Days</th>","<th class=\"amt\">Days<br><small style=\"font-weight:400\">till "+dmy(till).slice(0,5)+"</small></th>");
-  h+=people.map(x=>`<tr data-sa="${esc(x.id)}"${x.leave?' class="left"':""}><td class="w"><div>${esc(x.name)}${saLeftTag(x)}</div></td><td class="num">${x.join?dmy(x.join).slice(0,5):"..."}</td><td class="num amt">${F(x.salary)}</td><td class="num amt d1">${d1(x)?F(d1(x)):"..."}</td><td class="num amt">${saDays(x)==null?"...":F(saDays(x))}</td><td class="num amt">${saEx(x)}</td><td class="num amt">${saDays(x)==null&&!x.extra?"...":F(saTotal(x))}</td></tr>`).join("");
+  h+=people.map(x=>`<tr data-sa="${esc(x.id)}"${x.leave?' class="left"':""}><td class="w"><div>${x.leave?saLeftTag(x):esc(x.name)}</div></td><td class="num">${x.join?dmy(x.join).slice(0,5):"..."}</td><td class="num amt">${F(x.salary)}</td><td class="num amt d1">${d1(x)?F(d1(x)):"..."}</td><td class="num amt">${saDays(x)==null?"...":F(saDays(x))}</td><td class="num amt">${saEx(x)}</td><td class="num amt">${saDays(x)==null&&!x.extra?"...":F(saTotal(x))}</td></tr>`).join("");
   h+=people.length?`<tr class="tot"><td colspan="3">Total Salaries (Rs)</td><td class="num amt d1" title="All working staff, one day">${F(d1T)}</td><td colspan="2"></td><td class="num amt">${F(tSal)}</td></tr>`:`<tr><td colspan="7" class="empty">No salaries yet. Add the first person above.</td></tr>`;
   const sqf=saQ();$("saTable").innerHTML=sqf?saQHtml(sqf):h+"</tbody>";$("sqPdf").hidden=!sqf;
   const row=(l,v,c)=>`<tr${c?` class="${c}"`:""}><td>${l}</td><td class="num amt">${v}</td></tr>`;
@@ -2755,7 +2758,7 @@ $("shedSave").addEventListener("click",async()=>{
 $("navDaily").addEventListener("click",()=>setView("daily"));
 $("navMain").addEventListener("click",()=>setView("main"));
 $("spQ").addEventListener("input",()=>renderSpend());
-$("suQ").addEventListener("input",()=>renderSup());$("sqQ").addEventListener("input",()=>renderSal());document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".lefttag");if(!t)return;e.stopPropagation();const id=t.dataset.id;saLeftOpen.has(id)?saLeftOpen.delete(id):saLeftOpen.add(id);document.querySelectorAll(".lefttag").forEach(g=>{if(g.dataset.id===id)g.textContent=saLeftOpen.has(id)?"(Left "+g.dataset.d+")":"(Left)"})},true);document.addEventListener("dblclick",e=>{if(e.target.closest&&e.target.closest(".lefttag"))e.stopPropagation()},true);["sqD1","sqD2"].forEach(i=>$(i).addEventListener("change",()=>renderSal()));$("sqPdf").addEventListener("click",()=>saQPdf());$("suQPdf").addEventListener("click",suSearchPdf);
+$("suQ").addEventListener("input",()=>renderSup());$("sqQ").addEventListener("input",()=>renderSal());document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".lefttag");if(!t)return;e.stopPropagation();const id=t.dataset.id;saLeftOpen.has(id)?saLeftOpen.delete(id):saLeftOpen.add(id);document.querySelectorAll(".lefttag").forEach(g=>{if(g.dataset.id===id)g.textContent=g.dataset.n+(saLeftOpen.has(id)?" (Left "+g.dataset.d+")":"")})},true);document.addEventListener("dblclick",e=>{if(e.target.closest&&e.target.closest(".lefttag"))e.stopPropagation()},true);["sqD1","sqD2"].forEach(i=>$(i).addEventListener("change",()=>renderSal()));$("sqPdf").addEventListener("click",()=>saQPdf());$("suQPdf").addEventListener("click",suSearchPdf);
 $("suCal").addEventListener("click",()=>{suDateOn=!suDateOn;const b=$("suCal");b.setAttribute("aria-pressed",suDateOn);b.classList.toggle("on",suDateOn);$("suQ").hidden=suDateOn;$("suDR").hidden=!suDateOn;
   if(suDateOn&&!$("suD1").value&&!$("suD2").value){const t=todayISO();$("suD1").value=t.slice(0,8)+"01";$("suD2").value=t}renderSup()});
 ["suD1","suD2"].forEach(i=>$(i).addEventListener("change",()=>renderSup()));
@@ -3588,14 +3591,14 @@ function setup(){for(const [f,h] of forms()){if(f.dataset.hpf)continue;f.dataset
  const bx=document.createElement("button");bx.type="button";bx.className="hpbotx";bx.textContent="▲ اینٹری بند کریں";bx.onclick=()=>{fold(f,true);const h=(heads(f)[0]||[])[0]||f.previousElementSibling;if(h)setTimeout(()=>{const r=h.getBoundingClientRect();if(r.top<0||r.top>innerHeight)h.scrollIntoView({behavior:"smooth",block:"center"})},60)};f.appendChild(bx);
  const x=document.createElement("button");x.type="button";x.className="hpfoldx";x.textContent="چھپائیں ⇥";x.onclick=()=>fold(f,true);
  const hd=f.querySelector(":scope>.dayhead");if(hd)hd.appendChild(x);else{const r=document.createElement("div");r.className="hpfxrow";r.appendChild(x);f.prepend(r)}
- fold(f,(mq.matches||f.id!=="entryCard")&&!supOn(f));
+ fold(f,!supOn(f));
  heads(f).forEach(([hd,pre])=>{if(hd.dataset.hphb)return;hd.dataset.hphb=1;hd.classList.add("hphb");hd.setAttribute("role","button");hd.tabIndex=0;
   const ch=document.createElement("span");ch.className="hpch";hd.prepend(ch);
   const go=()=>{const open=f.classList.contains("hpfolded")||(pre&&!pre());if(pre)pre(true);fold(f,!open);if(open){const i=f.querySelector("input:not([type=date]),textarea");if(i)i.focus({preventScroll:true})}sync()};
   hd.addEventListener("click",go);hd.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
  // tapping a record row to edit opens the form again
  new MutationObserver(()=>{if([...f.querySelectorAll("[id$=Cancel],[data-act=cancel],.slsec [data-act=del]")].some(b=>!b.closest("[hidden]"))||supOn(f)||/ترمیم/.test((f.querySelector("h2")||{}).textContent||""))fold(f,false)}).observe(f,{subtree:true,attributes:true,attributeFilter:["hidden"],childList:true,characterData:true})}}
-mq.addEventListener("change",()=>forms().forEach(([f])=>fold(f,mq.matches||f.id!=="entryCard")));
+mq.addEventListener("change",()=>forms().forEach(([f])=>fold(f,true)));
 new MutationObserver(setup).observe(document.documentElement,{childList:true,subtree:true});
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setup);else setup()})();</script>
 
@@ -4764,6 +4767,7 @@ setInterval(()=>{try{autoRates();lkBar()}catch(e){}},5000);
 const $=i=>document.getElementById(i);
 /* ---------- 1. cost check: newest average weight (sale day or FCR week) ---------- */
 costKg=function(alive,grand){
+  if(wExtra&&wExtra.finalEnd)alive=0; // v1.29: flock ended -> leftover birds count 0, only sold weight
   const typed=wExtra.costAvgW>0?wExtra.costAvgW:null;
   const wk=Object.values(weeks).filter(x=>x.weight>0).sort((a,b)=>b.week-a.week)[0]||null;
   let sl=null;try{const h=compute(days).filter(r=>r.avgW>0);sl=h.length?h[h.length-1]:null}catch(e){}
@@ -4771,7 +4775,7 @@ costKg=function(alive,grand){
   if(typed){g=typed;src="written"}
   else if(sl&&(!wk||sl.day>=wk.week*7)){g=Math.round(sl.avgW*1000);src="sale · day "+sl.day}
   else if(wk){g=wk.weight;src="week "+wk.week}
-  const kg=g&&alive>0?Math.round(g*alive/1000):0;return {g,src,kg,cost:kg?r2(grand/kg):0}};
+  const aKg=g&&alive>0?r2(g*alive/1000):0,sKg=soldKgTo(),kg=g||sKg?Math.round(aKg+sKg):0;return {g,src,aKg,sKg,kg,cost:kg?r2(grand/kg):0}};
 /* ---------- 2. entries open for edit only on double tap ---------- */
 const DT='tr[data-day],tr[data-dv],tr[data-fd],tr[data-kv],tr[data-mb],tr[data-mo],tr[data-sa],tr[data-sp],tr[data-su],tr[data-sv],tr[data-wv],tr[data-gs]';
 let last=null,lt=0,ht=0;
@@ -5397,6 +5401,8 @@ body.ckneed #smNav{display:none!important}
 })();
 </script>
 <style>.tzChip{display:flex;justify-content:flex-end;margin:0 0 4px}.tzChip[hidden]{display:none!important}.tzChip button{border:0;border-radius:999px;background:#173f66;color:#fff;font:700 13px "Segoe UI",Roboto,Arial,sans-serif;padding:4px 12px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}</style>
+<script>document.addEventListener("click",e=>{const r=e.target.closest("#mnRes tr.twrow");if(!r)return;window.twOpen=!window.twOpen;document.getElementById("mnRes").classList.toggle("twopen",window.twOpen);const a=r.querySelector(".twar");if(a)a.textContent=" "+(window.twOpen?"▾":"▸")});</script>
+<style>#mnRes tr.twrow{cursor:pointer}#mnRes tr.twrow .ckhd{color:#1c5d93;font-weight:700}#mnRes tr.twsub{display:none}#mnRes.twopen tr.twsub{display:table-row}#mnRes tr.twsub td:first-child{padding-left:22px!important;color:#4a5d70}.twar{color:#1c5d93}</style>
 
 </body>
 </html>

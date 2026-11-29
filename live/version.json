@@ -1,11 +1,11 @@
 {
- "ver": "1.26.47",
- "note": "Pinch zoom on every table (100% resets); salary (Left) stays on the name line",
- "noteUr": "ہر ٹیبل میں انگلیوں سے زوم، سیلری میں (Left) نام کے ساتھ",
+ "ver": "1.26.48",
+ "note": "Total Weight = alive birds x average + sold weight (Main + weekly FCR); end date: leftover birds 0; Total Weight one tap row; phone Daily entry closed; left workers grey name",
+ "noteUr": "ٹوٹل وزن کا نیا حساب (زندہ + بکا ہوا)، Total Weight ایک لائن، فون پر روزانہ انٹری بند، چھوڑے ورکر کا نام گرے",
  "android": {
-  "zip": "android-1.26.47.zip",
+  "zip": "android-1.26.48.zip",
   "minBuild": 27,
-  "sha256": "f97e67fde0303e83574b647827ad15b754ea69d42166ca447617877c96213630"
+  "sha256": "675a02c476425d3f730119652ffd0c39085622a7fb94578b7834405ca15040d0"
  },
  "windows": {
   "files": [
