@@ -1,11 +1,11 @@
 {
- "ver": "1.26.52",
- "note": "Medicine widget: weighing-scale dial with estimated average weight, supervisor In/Out and last 3 entries",
- "noteUr": "میڈیسن ویجٹ: ترازو میں اندازاً اوسط وزن، سپروائزر کی آخری اینٹریاں",
+ "ver": "1.26.53",
+ "note": "Widgets: auto refresh from server (APK v1.30), medicine names big, feed widget shows today In/Out Feed",
+ "noteUr": "ویجٹ: ایپ کھولے بغیر اپڈیٹ، میڈیسن کے نام بڑے، فیڈ ویجٹ میں آج کی ان/آؤٹ فیڈ",
  "android": {
-  "zip": "android-1.26.52.zip",
+  "zip": "android-1.26.53.zip",
   "minBuild": 27,
-  "sha256": "cb34413efe746b112fa03d529ae8e986ad6d470c6b842a074bfbd7f9afada340"
+  "sha256": "c1950ab1814cad966106a14cbeac5e5bccafe12b46c7ebdab34d10a3803bb58e"
  },
  "windows": {
   "files": [
