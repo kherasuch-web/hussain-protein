@@ -2081,7 +2081,7 @@ function renderMain(){
     row("Grand Total (Rs)",F(grand),{c:"tot big"})+"</tbody>";
   $("mnGrand").textContent=rs(grand);window.__mn={grand,feedC,sRs,alive,soldB:sold,fb:Math.max(0,(flock.placed||0)-(mort||0)),fdW:!!fdW};
   const pl=Math.round(sRs-grand);
-  $("mnRes").innerHTML="<tbody>"+row("Total Sale",F(sRs))+row("Grand Total Expenses","− "+F(grand))+(showPL?row(pl>=0?"Profit":"Loss",F(Math.abs(pl)),{c:"tot big",neg:pl<0}):row("Profit / Loss",dot,{c:"tot big"}))+
+  window.hpGrandExp=grand;try{window.hpExpCat={feed:feedC,gen,med,lab,perKg:costKg(alive,grand).cost||0}}catch(e){}$("mnRes").innerHTML="<tbody>"+row("Total Sale",F(sRs))+row("Grand Total Expenses","− "+F(grand))+(showPL?row(pl>=0?"Profit":"Loss",F(Math.abs(pl)),{c:"tot big",neg:pl<0}):row("Profit / Loss",dot,{c:"tot big"}))+
     (()=>{const al=window.__mn.alive,C=costKg(al,grand);const ts=(l,v)=>`<tr class="twsub"><td>${l}</td><td class="num amt">${v}</td></tr>`;const oN=(wExtra&&wExtra.finalEnd?0:al)+(window.__mn.soldB||0),oG=C.kg&&oN>0?Math.round(C.kg*1000/oN):0;return `<tr class="twrow"><td><span class="ckhd">Total Weight</span><span class="twar"> ${window.twOpen?"▾":"▸"}</span></td><td class="num amt">${C.kg?F(C.kg)+" kg":dot}</td></tr>`+ts("Overall Average (all birds)",oG?F(oG)+" g":dot)+ts("Average Weight"+(C.src?" ("+C.src+")":""),C.g?F(C.g)+" g":dot)+ts("Alive Birds"+(C.g?" ("+(C.g/1000).toFixed(3)+" × "+F(al)+")":""),C.aKg?F(Math.round(C.aKg))+" kg":dot)+ts("Sold (Vehicle + Kanda)",C.sKg?F(Math.round(C.sKg))+" kg":dot)+row("Cost per kg",C.cost?F(C.cost):dot,{c:"tot"})})()+
     row("Cost per Bird",window.__mn.fb>0?F(r2(grand/window.__mn.fb)):dot)+row("Cost per kg Sold",showPL&&sKg?F(r2(grand/sKg)):dot)+"</tbody>"+
     (showPL?"":`<tbody><tr><td colspan="2" style="color:var(--muted);font-size:11px">Press "Calculate Profit" to count Profit / Loss.</td></tr></tbody>`);
@@ -4005,6 +4005,124 @@ function plan(){try{
   if(y>=1&&!done(y))out.push({at,day:y})}
  hpRemindSet(out.slice(0,2))}catch(e){}}
 setInterval(plan,30000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")plan()});setTimeout(plan,6000);window.hpRemindPlan=plan;
+})();</script>
+<script>/* v1.29: widget pictures drawn here (Jameel Noori), so widget design can change by live update */
+window.hpWidgetDraw=function(kind,d,wdp,hdp){
+ const K=3,W=Math.round(wdp*K),H=Math.round(hdp*K),cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
+ const small=wdp<130||hdp<95,s=Math.min(W/177,H/140),ox=(W-177*s)/2,oy=(H-140*s)/2,X=x=>ox+x*s,Y=y=>oy+y*s,m=Math.min(W,H);
+ const UR='"Jameel Noori","Noto Nastaliq Urdu",serif',NUM='"Roboto","Liberation Sans",Arial,sans-serif';
+ const F=v=>Math.round(+v||0).toLocaleString("en-US");
+ const INK="#1e2a38",SKY="#dcebf2",OCH="#c98b2b",RED="#b23a2b",LEAF="#3e7c59";
+ const rr=(x,y,w,h,q)=>{g.beginPath();g.roundRect(x,y,w,h,q)};
+ const T=(t,x,y,sz,col,bold,al)=>{g.font=(bold?"700 ":"500 ")+sz+"px "+NUM;g.fillStyle=col;g.textAlign=al||"left";g.direction="ltr";g.fillText(t,x,y);return g.measureText(t).width};
+ const U=(t,x,y,sz,col,al)=>{g.font="400 "+sz+"px "+UR;g.fillStyle=col;g.textAlign=al||"right";g.direction="rtl";g.fillText(t,x,y);return g.measureText(t).width};
+ const fit=(t,sz,max,bold)=>{g.font=(bold?"700 ":"500 ")+sz+"px "+NUM;const w=g.measureText(t).width;return w>max?sz*max/w:sz};
+ const R0=m*.13;const shape=()=>rr(0,0,W,H,R0);
+ const today=(()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")})();
+ const stamp=c=>{if(small||!d||!d.ts)return;const a=new Date(d.ts),n=new Date(),p=v=>String(v).padStart(2,"0");T((a.toDateString()===n.toDateString()?"":p(a.getDate())+"/"+p(a.getMonth()+1)+" ")+p(a.getHours())+":"+p(a.getMinutes()),X(10),Y(134),8*s,c)};
+ const title={bird:"برڈ",feed:"فیڈ",exp:"اخراجات",med:"میڈیسن"}[kind];
+ const done=()=>cv.toDataURL("image/png");
+ // ---------- BIRD: dawn sky, sun rises with the flock day ----------
+ if(kind==="bird"){
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#f6e7c8");bg.addColorStop(1,SKY);g.fillStyle=bg;shape();g.fill();
+  if(!d){U("ایپ کھولیں",W/2,H*.58,m*.16,INK,"center");return done()}
+  let day=d.day;try{if(!d.end&&d.start)day=Math.floor((new Date(new Date().toDateString()+" 12:00")-new Date(d.start+"T12:00:00"))/864e5)+1}catch(e){}
+  const mx=Math.max(40,day),f=Math.max(0,Math.min(1,day/mx));
+  if(small){U("موٹیلٹی",W-m*.1,m*.24,m*.15,INK);T(F(d.mort),W/2,H*.68,fit(F(d.mort),m*.4,W*.8,true),INK,true,"center");U("دن "+day,W/2,H*.9,m*.13,"#5b6b7a","center");return done()}
+  // horizon + sun (rises as flock grows)
+  const hz=Y(88),cx=X(42),sr=22*s,sy=hz-6*s-f*34*s;
+  g.save();rr(0,0,W,hz,0);g.clip();const sg=g.createRadialGradient(cx,sy,2,cx,sy,sr);sg.addColorStop(0,"#ffd36b");sg.addColorStop(1,"#f29a3a");g.fillStyle=sg;g.beginPath();g.arc(cx,sy,sr,0,7);g.fill();g.restore();
+  g.save();shape();g.clip();g.fillStyle="#9fbfa1";g.beginPath();g.moveTo(0,hz);g.quadraticCurveTo(W*.3,hz-8*s,W*.6,hz-2*s);g.quadraticCurveTo(W*.85,hz+3*s,W,hz-4*s);g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.fill();g.restore();
+  T(String(day),cx,sy+5*s,fit(String(day),20*s,34*s,true),INK,true,"center");
+  U("دن",cx,sy+16*s,9*s,"#5a3a10","center");
+  const dl=d.lday?"دن "+d.lday:"";U(dl,X(168),Y(16),11*s,"#3b4b5a");
+  U("موٹیلٹی",X(168),Y(36),13*s,INK);
+  const bw=T(F(d.mort),X(112),Y(37),fit(F(d.mort),22*s,44*s,true),INK,true,"right");
+  if(d.prev>=0&&d.prev!==d.mort){const dn=d.mort<d.prev;T((dn?"▼":"▲")+Math.abs(d.mort-d.prev),X(112)-bw-4*s,Y(37),10*s,dn?LEAF:RED,true,"right")}
+  U("فیڈ کھائی",X(168),Y(58),13*s,INK);U("بیگ",X(168),Y(72),10*s,"#3b4b5a");
+  const fe=d.eat!=null?(Math.round(d.eat*10)/10).toLocaleString("en-US"):"…";const ew=T(fe,X(112),Y(63),fit(fe,22*s,44*s,true),INK,true,"right");
+  // yesterday entry: two flags on the grass
+  const fresh=d.date===today;const flag=(x,lab,ok)=>{const col=!fresh||ok==null?"#8a9aa8":ok?"#2f6d48":RED;g.strokeStyle=INK;g.lineWidth=1.4*s;g.beginPath();g.moveTo(x,Y(112));g.lineTo(x,Y(92));g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x,Y(92));g.lineTo(x+15*s,Y(97));g.lineTo(x,Y(102));g.fill();U(lab,x+2*s,Y(124),10*s,"#1f3324","center")};
+  U("کل کی اینٹری",X(168),Y(112),11*s,"#1f3324");flag(X(98),"فارم",d.farmOk);if(d.supOk!=null)flag(X(68),"سپروائزر",d.supOk);
+  stamp("#2f4a35");return done()}
+ // ---------- FEED: a burlap sack that empties ----------
+ if(kind==="feed"){
+  g.fillStyle="#3a2a17";shape();g.fill();
+  g.save();shape();g.clip();g.globalAlpha=.08;g.strokeStyle="#fff";g.lineWidth=1;for(let i=-H;i<W;i+=6*s){g.beginPath();g.moveTo(i,0);g.lineTo(i+H,H);g.stroke()}g.restore();g.globalAlpha=1;
+  if(!d){U("ایپ کھولیں",W/2,H*.58,m*.16,"#f3e3c3","center");return done()}
+  const left=d.per>0?Math.floor(d.bags/d.per):-1,low=left>=0&&left<=3;
+  if(small){U("فیڈ باقی",W-m*.1,m*.24,m*.15,"#f3e3c3");T(left>=0?String(left):F(d.bags),W/2,H*.7,m*.42,low?"#ffcf7a":"#fff",true,"center");U(left>=0?"دن":"بیگ",W/2,H*.9,m*.13,"#e6cfa3","center");return done()}
+  // sack
+  const sx=X(14),sw=62*s,top=Y(16),bot=Y(118);
+  const sack=()=>{g.beginPath();g.moveTo(sx+10*s,top+10*s);g.quadraticCurveTo(sx+sw/2,top,sx+sw-10*s,top+10*s);g.lineTo(sx+sw,bot-8*s);g.quadraticCurveTo(sx+sw/2,bot+4*s,sx,bot-8*s);g.closePath()};
+  g.fillStyle="#e8d3a6";sack();g.fill();
+  const lev=left>=0?Math.max(.05,Math.min(1,left/10)):.5,ly=bot-(bot-top-14*s)*lev;
+  g.save();sack();g.clip();g.fillStyle=low?"#e0a33a":OCH;g.fillRect(sx,ly,sw,bot);g.restore();
+  g.strokeStyle="#6b4a1f";g.lineWidth=2*s;sack();g.stroke();
+  g.beginPath();g.moveTo(sx+18*s,top+6*s);g.lineTo(sx+sw-18*s,top+6*s);g.stroke();
+  T(left>=0?String(left):"–",sx+sw/2,Y(78),30*s,"#3a2a17",true,"center");U("دن",sx+sw/2,Y(96),12*s,"#3a2a17","center");
+  U("فیڈ باقی",X(168),Y(22),15*s,"#f3e3c3");
+  T(F(d.bags),X(168),Y(56),26*s,"#fff",true,"right");U("بیگ گودام میں",X(168),Y(72),11*s,"#e6cfa3");
+  if(d.per>0){const pw=T(F(d.per),X(168),Y(92),12*s,"#fff",true,"right");U("روزانہ",X(168)-pw-4*s,Y(92),11*s,"#e6cfa3")}
+  if(low){const y0=Y(104),h=20*s;g.save();rr(X(88),y0,80*s,h,4*s);g.clip();g.fillStyle="#ffcf3a";g.fillRect(X(88),y0,80*s,h);g.fillStyle="#2a1f10";for(let i=0;i<14;i++){g.beginPath();g.moveTo(X(88)+i*12*s,y0+h);g.lineTo(X(88)+i*12*s+6*s,y0+h);g.lineTo(X(88)+i*12*s+14*s,y0);g.lineTo(X(88)+i*12*s+8*s,y0);g.fill()}g.restore();
+   g.fillStyle="#ffcf3a";rr(X(94),y0+3*s,68*s,h-6*s,3*s);g.fill();U("فیڈ منگوائیں",X(128),y0+14*s,11*s,"#2a1f10","center")}
+  stamp("#c9b28a");return done()}
+ // ---------- EXPENSES: where the money went (ring) + cost per kg ----------
+ if(kind==="exp"){
+  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#2b2233");bg.addColorStop(1,"#191520");g.fillStyle=bg;shape();g.fill();
+  if(!d){U("ایپ کھولیں",W/2,H*.58,m*.16,"#efe6d8","center");return done()}
+  const fresh=d.date===today,t=fresh?d.today:0,c=d.cat||{};
+  if(small){U("آج کا خرچ",W-m*.1,m*.24,m*.15,"#efe6d8");T(F(t),W/2,H*.66,fit(F(t),m*.32,W*.86,true),"#fff",true,"center");return done()}
+  const P=[["فیڈ",c.feed,"#e0a33a"],["چوزہ و عام",c.gen,"#8fb3d9"],["دوائی",c.med,"#6fbf8e"],["لیبر",c.lab,"#d9736a"]].filter(x=>x[1]>0),tot=P.reduce((a,x)=>a+x[1],0)||1;
+  const cx=X(44),cy=Y(64),R=34*s;let a0=-Math.PI/2;g.lineWidth=11*s;g.lineCap="butt";
+  if(!P.length){g.strokeStyle="rgba(255,255,255,.15)";g.beginPath();g.arc(cx,cy,R,0,7);g.stroke()}
+  P.forEach(x=>{const a1=a0+2*Math.PI*x[1]/tot;g.strokeStyle=x[2];g.beginPath();g.arc(cx,cy,R,a0+.02,a1-.02);g.stroke();a0=a1});
+  const pb=d.cat&&d.cat.perKg?(Math.round(d.cat.perKg*100)/100).toLocaleString("en-US",{minimumFractionDigits:2}):"…";
+  T(pb,cx,cy+3*s,fit(pb,15*s,46*s,true),"#fff",true,"center");U("فی کلو",cx,cy+16*s,9*s,"#cbbfae","center");
+  U("فلاک کا خرچ",X(168),Y(18),13*s,"#efe6d8");T(F(d.total),X(168),Y(36),fit(F(d.total),16*s,80*s,true),"#fff",true,"right");
+  P.forEach((x,i)=>{const y=Y(54+i*15);g.fillStyle=x[2];g.beginPath();g.arc(X(165),y-3*s,3*s,0,7);g.fill();const lw=U(x[0],X(159),y,10*s,"#e3d8c8");T(Math.round(x[1]/tot*100)+"%",X(96),y,10*s,"#fff",true,"left")});
+  g.fillStyle="rgba(255,255,255,.08)";rr(X(90),Y(112),78*s,20*s,10*s);g.fill();
+  const tw=T(F(t),X(160),Y(126),11*s,"#ffcf7a",true,"right");U("آج",X(160)-tw-4*s,Y(126),10*s,"#ffcf7a");
+  stamp("rgba(255,255,255,.45)");return done()}
+ // ---------- MEDICINE: blister pack ----------
+ g.fillStyle="#f4f7f5";shape();g.fill();g.save();shape();g.clip();g.fillStyle=LEAF;g.fillRect(0,0,W,Y(30));g.restore();
+ if(!d){U("ایپ کھولیں",W/2,H*.62,m*.16,INK,"center");return done()}
+ if(small){U("میڈیسن",W-m*.1,m*.2,m*.13,"#fff");T(d.in+" / "+d.out,W/2,H*.7,fit(d.in+" / "+d.out,m*.34,W*.85,true),INK,true,"center");return done()}
+ U("میڈیسن · سپروائزر",X(168),Y(20),13*s,"#fff");
+ if(d.newN>0){g.save();g.translate(X(22),Y(16));g.rotate(-.18);g.strokeStyle="#fff";g.fillStyle=RED;g.lineWidth=1.5*s;g.beginPath();g.arc(0,0,12*s,0,7);g.fill();g.stroke();T(d.newN+" نئی".replace(" نئی",""),0,4*s,11*s,"#fff",true,"center");g.restore();U("نئی",X(42),Y(20),11*s,"#fff","left")}
+ const cap=(cx,n,lab,col)=>{const w=60*s,h=30*s,x=cx-w/2,y=Y(44);g.fillStyle="#dfe7e2";rr(x-4*s,y-4*s,w+8*s,h+8*s,10*s);g.fill();g.save();rr(x,y,w,h,h/2);g.clip();g.fillStyle=col;g.fillRect(x,y,w/2,h);g.fillStyle="#fff";g.fillRect(x+w/2,y,w/2,h);g.restore();g.strokeStyle="#9fb3a8";g.lineWidth=1*s;rr(x,y,w,h,h/2);g.stroke();
+  T(String(n),x+w*.75,y+h*.72,18*s,INK,true,"center");U(lab,x+w*.25,y+h*.7,11*s,"#fff","center")};
+ cap(X(130),d.in,"آئی",LEAF);cap(X(50),d.out,"گئی",OCH);
+ if(d.last){const lw=U("آخری:",X(168),Y(96),11*s,"#3b4b5a");T(d.last,X(168)-lw-4*s,Y(95),fit(d.last,10*s,150*s-lw),INK,false,"right")}
+ if(d.est&&d.est.g){g.fillStyle="#e3ece6";rr(X(10),Y(104),158*s,22*s,11*s);g.fill();
+  const gw=T(F(d.est.g)+" g",X(160),Y(119),12*s,INK,true,"right");const lw=U("اندازاً اوسط وزن",X(160)-gw-5*s,Y(119),10*s,"#2f5a40");
+  if(d.est.gain)T("+"+F(d.est.gain)+" g/day",X(16),Y(119),fit("+"+F(d.est.gain)+" g/day",9*s,Math.max(10*s,X(160)-gw-lw-12*s-X(16)),false),LEAF,false,"left")}
+ if(!(d.est&&d.est.g))stamp("#8a9aa8");return done()};
+</script>
+<script>/* v1.28: home-screen widgets. Numbers go to the phone widget (new APK only; older apps ignore it). */(function(){
+let last="";
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function plan(){try{
+ if(!window.hpWidgetSet||typeof flock==="undefined"||!flock||!flock.start||(typeof oldView!=="undefined"&&oldView))return;
+ const out={},ts=Date.now(),today=todayISO();
+ if(HPMODE!=="sup"){
+  const hist=compute(days),L=hist[hist.length-1],P=hist[hist.length-2];
+  if(L){const y=todayDay()-1,fd=days.find(x=>x.day===y);let supOk=null;
+   try{if(supInfo&&supInfo.uid){const sd=supd[flockId+"_"+pad(y)];supOk=!!sd&&!supMiss(sd).length}}catch(e){}
+   out.bird={start:flock.start,end:!!flock.end,day:L.day,mort:L.m24,prev:P?P.m24:-1,alive:L.bRem,farmOk:!!fd&&dayDone(fd),supOk,date:today,ts};
+   const f=hist.filter(r=>r.f24>0).slice(-3),per=f.length?f.reduce((a,r)=>a+r.f24,0)/f.length:0;
+   out.feed={bags:L.fRem,per:Math.round(per*10)/10,date:today,ts}}
+  const all=spends.concat(sups).filter(x=>x.type!=="break"),onD=k=>Math.round(all.filter(x=>x.date===k).reduce((a,x)=>a+(+x.amount||0),0));
+  const wk=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);wk.push(onD(iso(d)))}
+  out.exp={date:today,today:wk[6],week:wk,total:Math.round(window.hpGrandExp!=null?window.hpGrandExp:all.reduce((a,x)=>a+(+x.amount||0),0)),cat:window.hpExpCat||null,ts}}
+ if(HPMODE==="farm"||HPMODE==="sup"){
+  const L=supmeds.filter(x=>(x.kind==="in"||x.kind==="out")&&(!x.flock||x.flock===flockId));
+  let seen=0;try{seen=+(localStorage.getItem("hp-smseen")||0)}catch(e){}
+  const z=L.slice().sort((a,b)=>Date.parse(b.createdAt||0)-Date.parse(a.createdAt||0))[0];
+  out.med={in:L.filter(x=>x.kind==="in").length,out:L.filter(x=>x.kind==="out").length,newN:HPMODE==="farm"?L.filter(x=>Date.parse(x.createdAt||0)>seen).length:0,
+   last:z?(z.kind==="in"?"In · ":"Out · ")+[z.name,z.qty].filter(Boolean).join(" · "):"",est:(()=>{try{const e=estW();return e?{g:e.g,gain:e.gain}:null}catch(x){return null}})(),date:today,ts}}
+ window.hpWidgetSet(out)}catch(e){}}
+setInterval(plan,30000);document.addEventListener("visibilitychange",()=>plan());setTimeout(plan,4000);window.hpWidgetPlan=plan;
 })();</script>
 <style>/* v1.26: Main daily chart (mortality + feed eaten) and low-feed warning. Phone + Windows. */
 #hpChart{font-family:"Jameel Noori","Segoe UI",sans-serif;background:#fff;border-radius:18px;padding:14px 14px 10px;box-shadow:0 2px 10px rgba(23,63,102,.08);margin:12px 0;direction:rtl}
