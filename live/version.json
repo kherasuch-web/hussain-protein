@@ -1,11 +1,11 @@
 {
- "ver": "1.26.49",
- "note": "New design D2 (day + night), CP sale with Status chip + CP average (g) + CP birds, International FCR, wrong dealer blocked in Waiting, Cash inside Load Weight, tile labels one line, night In Sale pill",
- "noteUr": "نیا ڈیزائن (دن اور رات)، سی پی سیل اور سٹیٹس بٹن، انٹرنیشنل ایف سی آر، غلط ڈیلر پر روک، کیش لوڈ ویٹ میں",
+ "ver": "1.26.50",
+ "note": "Table headings same everywhere (no capitals), empty vehicle tables hidden, no help lines in empty tables, Overall Average in Total Weight, driver note inline on Windows, swipe between tabs, tabs full width, Feed selected record first, soft status pills",
+ "noteUr": "سب ٹیبل ہیڈنگز ایک جیسی، خالی ٹیبل چھپ گئے، اوورآل ایوریج، ڈرائیور نوٹ ٹھیک، انگلی سے ٹیب بدلیں",
  "android": {
-  "zip": "android-1.26.49.zip",
+  "zip": "android-1.26.50.zip",
   "minBuild": 27,
-  "sha256": "b8da6a6b2b8587e3661e13038700db9146c2d7f7235bed2c5d279ab4945539c1"
+  "sha256": "08f50e43481c8fe3a819ed149c3902f8a93fee9f788b868b23bc2d7709eb9477"
  },
  "windows": {
   "files": [

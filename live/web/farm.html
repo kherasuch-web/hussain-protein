@@ -872,7 +872,7 @@ body.supview #hpLogoBtn{display:none}
       </section>
       <div id="slDealers" style="display:flex;flex-direction:column;gap:10px"></div>
       <section class="card" id="slFirst" aria-label="Add dealer">
-        <div class="legend" id="slFirstNote">No dealer yet. Add the first dealer to start.</div>
+        <div class="legend" id="slFirstNote">No dealer yet.</div>
         <button class="save" type="button" data-addsdealer="1">+ Add New Dealer</button>
       </section>
       <section class="card" id="slNewBox" aria-label="New dealer" hidden>
@@ -927,7 +927,7 @@ body.supview #hpLogoBtn{display:none}
       <section class="card" id="kdUndoBar" hidden style="border:2px solid #f5a623"><div class="legend" id="kdUndoTxt"></div><div class="row"><button class="save" type="button" id="kdUndo">↶ Undo (bring it back)</button><button class="ghost" type="button" id="kdUndoX">Close</button></div></section>
       <h2 class="en" id="kdRecH">Kanda Sale Record</h2>
       <div id="kdDealers" style="display:flex;flex-direction:column;gap:10px"></div>
-      <div class="legend" id="kdEmpty">No Kanda sale yet. Write the first vehicle above.</div>
+      <div class="legend" id="kdEmpty">No Kanda sale yet.</div>
       </div>
       <div id="slPartG" style="display:none">
       <section class="sumrow" aria-label="General sale summary">
@@ -1034,7 +1034,7 @@ body.supview #hpLogoBtn{display:none}
       </div>
       <div id="mbDealers" style="display:flex;flex-direction:column;gap:10px"></div>
       <section class="card" id="mbFirst" aria-label="Add first dealer" hidden>
-        <div class="legend" id="mbFirstNote">No dealer yet. Add the first dealer to start.</div>
+        <div class="legend" id="mbFirstNote">No dealer yet.</div>
         <button class="save" type="button" data-adddealer="1">+ Add New Dealer</button>
       </section>
       <section class="card" id="mbNewBox" aria-label="New dealer" hidden>
@@ -1251,7 +1251,7 @@ function render(){
       hist.map(r=>`<tr data-day="${r.day}"><td class="num">${r.date}</td><td class="num">${r.day}</td><td class="num calc">${F(r.bStore)}</td><td class="num">${F(r.md)}</td><td class="num">${F(r.mn)}</td><td class="num calc">${F(r.m24)}</td><td class="num calc">${F(r.mTot)}</td><td class="num calc${r.bRem<0?" neg":""}">${F(r.bRem)}${r.sold?`<span class="sale">سیل −${F(r.sold)}</span>`:""}</td></tr>`).join("");
   }
   if(!hist.length&&supView)h+=`<tr><td colspan="10" class="empty">سپروائزر نے ابھی کوئی ڈیٹا نہیں بھیجا۔</td></tr>`;
-  else if(!hist.length)h+=`<tr><td colspan="10" class="empty">ابھی کوئی دن درج نہیں ہوا۔ اوپر پہلے دن کا اندراج کر کے "محفوظ کریں" دبائیں۔</td></tr>`;
+  else if(!hist.length)h+=`<tr><td colspan="10" class="empty">ابھی کوئی دن درج نہیں ہوا۔</td></tr>`;
   $("hist").innerHTML=h+"</tbody>";
   hpHistCut();
   if(!supView)renderFCR(hist);
@@ -1394,7 +1394,7 @@ function fcrHtml(rows,supSet){
   const B=breedOf(),sd=r=>B?B.w[Math.min(r.full?r.w*7:r.to,B.w.length-1)]:null;
   let h=`<thead><tr><th>ہفتہ</th><th>Total Bird</th><th>Weekly Feed</th><th>Total Feed</th><th>Weekly Mortality</th><th>Total Mortality</th><th>Remaining Bird</th><th>Weekly Weight (گرام)</th>${B?`<th>${B.n} (گرام)</th><th>فرق</th>`:""}<th>Total Weight (کلو)</th><th>FCR<br><small>(کلو فی بوری)</small></th><th>FCR<br><small>(انٹرنیشنل)</small></th></tr></thead><tbody>`;
   h+=rows.map(r=>`<tr data-week="${r.w}" class="${r.full?"":"part"}"><td class="num">${r.w}${r.full?"":"*"}</td><td class="num">${F(r.placed)}</td><td class="num calc">${F(r.wFeed)}</td><td class="num calc">${F(r.tFeed)}${r.man?`<span class="sale" style="color:var(--feed)">خود لکھی</span>`:""}</td><td class="num calc">${F(r.wMort)}${r.mMan?`<span class="sale" style="color:var(--feed)">خود لکھی</span>`:""}</td><td class="num calc">${F(r.tMort)}</td><td class="num calc">${F(r.rem)}</td><td class="num">${d(r.wt)}${supSet&&supSet.has(r.w)?`<span class="sale" style="color:var(--feed)">سپروائزر</span>`:""}</td>${B?(()=>{const st=sd(r),df=r.wt&&st?Math.round((r.wt-st)/st*100):null;return `<td class="num calc">${F(st)}</td><td class="num calc" style="font-weight:700;color:${df==null?"inherit":df<0?"#c0392b":"#1f7a4d"}">${df==null?"—":(df>0?"+":"")+df+"%"}</td>`})():""}<td class="num calc">${d(r.totW)}</td><td class="num calc fcrv">${r.fcr==null?"—":r.fcr.toFixed(2)}</td><td class="num calc ifcv" style="font-weight:800">${r.tFeed&&r.totW?(r.tFeed*(flock.bagKg||50)/r.totW).toFixed(2):"—"}</td></tr>`).join("");
-  if(!rows.length)h+=`<tr><td colspan="${B?13:11}" class="empty">روز کا اندراج شروع ہوتے ہی یہاں ہفتے بنتے جائیں گے۔</td></tr>`;
+  if(!rows.length)h+=`<tr><td colspan="${B?13:11}" class="empty">ابھی کوئی ہفتہ نہیں۔</td></tr>`;
   else if(rows.some(r=>!r.full))h+=`<tr><td colspan="${B?13:11}" class="empty" style="text-align:right">* یہ ہفتہ ابھی پورا نہیں ہوا، نمبر اب تک کے ہیں۔ فیڈ کالم بیگ میں ہیں۔</td></tr>`;
   return h+"</tbody>";
 }
@@ -1869,7 +1869,7 @@ function renderGen(){
   $("gsAll").textContent=rs(tot);$("gsMonth").textContent=rs(r2(list.filter(x=>(x.date||"").slice(0,7)===mk).reduce((a,x)=>a+(x.price||0),0)));$("gsCount").textContent=F(list.length);
   let h=`<thead><tr><th>Date</th><th>Material</th><th>Quantity</th><th class="amt">Rate</th><th class="amt">Total Price</th></tr></thead><tbody>`;
   h+=list.map(x=>`<tr data-gs="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="w"><div>${dot(x.mat)}</div></td><td class="w"><div>${dot(x.qty)}</div></td><td class="num amt">${x.rate?F(x.rate):"..."}</td><td class="num amt">${x.price?F(x.price):"..."}</td></tr>`).join("");
-  h+=list.length?`<tr class="tot"><td colspan="4">Total (Rs)</td><td class="num amt">${F(tot)}</td></tr>`:`<tr><td colspan="5" class="empty">No general sale yet. Write the first one above.</td></tr>`;
+  h+=list.length?`<tr class="tot"><td colspan="4">Total (Rs)</td><td class="num amt">${F(tot)}</td></tr>`:`<tr><td colspan="5" class="empty">No general sale yet.</td></tr>`;
   $("gsTable").innerHTML=h+"</tbody>";
   sugData.gsMat=[...new Set(list.map(x=>x.mat).filter(Boolean))].sort();
   $("gsTitle").textContent=gsEdit?"Edit General Sale":"General Sale";$("gsCancel").hidden=$("gsDel").hidden=!gsEdit;$("gsSave").disabled=!canWrite;
@@ -2004,7 +2004,7 @@ function renderSpend(){
     `<tr data-sp="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="dsc"><div>${esc(x.desc)}</div></td><td>${esc(dot(x.qty))}</td><td class="cpc">${esc(dot(x.cp))}</td><td class="num amt">${x.amount?F(x.amount):"..."}</td></tr>`).join("");
   {const tp=tpInfo(list);if(tp)h+=`<tr class="brk tp"><td class="pbl">${tpN(tp.n)}</td><td colspan="3" class="pbt">Total: ${F(r2(tp.t))}</td><td class="num amt">${F(r2(run))}</td></tr>`;}
   if(items.length)h+=`<tr class="tot"><td colspan="4">Total (Rs)</td><td class="num amt">${F(tot)}</td></tr>`;
-  else h+=`<tr><td colspan="5" class="empty">No spendings yet. Add the first one above.</td></tr>`;
+  else h+=`<tr><td colspan="5" class="empty">No spendings yet.</td></tr>`;
   $("spTable").innerHTML=h+"</tbody>";
   }
   const uniq=k=>[...new Set(items.map(x=>x[k]).filter(Boolean))].sort();
@@ -2079,10 +2079,10 @@ function renderMain(){
     row("Advance (paid)",F(adv),{c:"sub",go:"spend:sup"})+
     row("Net Salary (to pay)",F(net),{c:"sub",go:"spend:sal",neg:net<0})+
     row("Grand Total (Rs)",F(grand),{c:"tot big"})+"</tbody>";
-  $("mnGrand").textContent=rs(grand);window.__mn={grand,feedC,sRs,alive,fb:Math.max(0,(flock.placed||0)-(mort||0)),fdW:!!fdW};
+  $("mnGrand").textContent=rs(grand);window.__mn={grand,feedC,sRs,alive,soldB:sold,fb:Math.max(0,(flock.placed||0)-(mort||0)),fdW:!!fdW};
   const pl=Math.round(sRs-grand);
   $("mnRes").innerHTML="<tbody>"+row("Total Sale",F(sRs))+row("Grand Total Expenses","− "+F(grand))+(showPL?row(pl>=0?"Profit":"Loss",F(Math.abs(pl)),{c:"tot big",neg:pl<0}):row("Profit / Loss",dot,{c:"tot big"}))+
-    (()=>{const al=window.__mn.alive,C=costKg(al,grand);const ts=(l,v)=>`<tr class="twsub"><td>${l}</td><td class="num amt">${v}</td></tr>`;return `<tr class="twrow"><td><span class="ckhd">Total Weight</span><span class="twar"> ${window.twOpen?"▾":"▸"}</span></td><td class="num amt">${C.kg?F(C.kg)+" kg":dot}</td></tr>`+ts("Average Weight"+(C.src?" ("+C.src+")":""),C.g?F(C.g)+" g":dot)+ts("Alive Birds"+(C.g?" ("+(C.g/1000).toFixed(3)+" × "+F(al)+")":""),C.aKg?F(Math.round(C.aKg))+" kg":dot)+ts("Sold (Vehicle + Kanda)",C.sKg?F(Math.round(C.sKg))+" kg":dot)+row("Cost per kg",C.cost?F(C.cost):dot,{c:"tot"})})()+
+    (()=>{const al=window.__mn.alive,C=costKg(al,grand);const ts=(l,v)=>`<tr class="twsub"><td>${l}</td><td class="num amt">${v}</td></tr>`;const oN=(wExtra&&wExtra.finalEnd?0:al)+(window.__mn.soldB||0),oG=C.kg&&oN>0?Math.round(C.kg*1000/oN):0;return `<tr class="twrow"><td><span class="ckhd">Total Weight</span><span class="twar"> ${window.twOpen?"▾":"▸"}</span></td><td class="num amt">${C.kg?F(C.kg)+" kg":dot}</td></tr>`+ts("Overall Average (all birds)",oG?F(oG)+" g":dot)+ts("Average Weight"+(C.src?" ("+C.src+")":""),C.g?F(C.g)+" g":dot)+ts("Alive Birds"+(C.g?" ("+(C.g/1000).toFixed(3)+" × "+F(al)+")":""),C.aKg?F(Math.round(C.aKg))+" kg":dot)+ts("Sold (Vehicle + Kanda)",C.sKg?F(Math.round(C.sKg))+" kg":dot)+row("Cost per kg",C.cost?F(C.cost):dot,{c:"tot"})})()+
     row("Cost per Bird",window.__mn.fb>0?F(r2(grand/window.__mn.fb)):dot)+row("Cost per kg Sold",showPL&&sKg?F(r2(grand/sKg)):dot)+"</tbody>"+
     (showPL?"":`<tbody><tr><td colspan="2" style="color:var(--muted);font-size:11px">Press "Calculate Profit" to count Profit / Loss.</td></tr></tbody>`);
   if(document.activeElement!==$("mnAvgW"))$("mnAvgW").value=wExtra.costAvgW||"";$("mnAvgSave").disabled=!canWrite;
@@ -2269,7 +2269,7 @@ function renderSale(){
       h+=g.v.map(x=>`<tr data-sv="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="w"><div>${x.veh?esc(x.veh):"..."}${slCpTag(x)}</div></td><td class="w drvc"><div>${x.drv?esc(x.drv):"..."}${x.mob?`<br><small class="num">${esc(x.mob)}</small>`:""}</div></td><td class="num amt">${F(x.empty)}</td><td class="num amt">${F(x.load)}</td><td class="num amt">${F(slSaafi(x))}</td><td></td><td></td>${C?`<td class="num amt vcash">${x.cash?"💵 "+F(x.cash):""}</td><td></td>`:""}</tr>`).join("");
       h+=slDayRows(d,g,C);
     });
-    h+=T.n?`<tr class="tot"><td colspan="5" class="dcs">Total · ${esc(d.name)}</td><td class="num amt">${F(T.kg)}</td><td class="num amt"></td><td class="num amt">${F(T.price)}</td>${C?`<td class="num amt">${F(T.recv)}</td><td class="num amt">${F(T.rem)}</td>`:""}</tr>`:`<tr><td colspan="${cols}" class="empty">No sale to this dealer yet. Add the first vehicle above.</td></tr>`;
+    h+=T.n?`<tr class="tot"><td colspan="5" class="dcs">Total · ${esc(d.name)}</td><td class="num amt">${F(T.kg)}</td><td class="num amt"></td><td class="num amt">${F(T.price)}</td>${C?`<td class="num amt">${F(T.recv)}</td><td class="num amt">${F(T.rem)}</td>`:""}</tr>`:`<tr><td colspan="${cols}" class="empty">No sale to this dealer yet.</td></tr>`;
     el.querySelector(".sltab").innerHTML=h+"</tbody>";
     const ps=el.querySelector('[data-f="pdfday"]'),pv=ps.value,pds=T.groups.map(g=>g.date).reverse(),po=pds.map(x=>`<option value="${x}">${dmy(x)}</option>`).join("")||'<option value="">No sale yet</option>';
     if(ps.dataset.o!==po){ps.innerHTML=po;ps.dataset.o=po;if(pds.includes(pv))ps.value=pv}
@@ -2289,13 +2289,14 @@ function renderFeed(){
   $("fdInV").textContent=rs(val(ins));$("fdOutV").textContent=rs(val(outs));$("fdCount").textContent=F(all.length);
   const isIn=fdKind==="in", list=isIn?ins:outs, dot=v=>v?esc(v):"...";
   $("fdTabIn").setAttribute("aria-selected",isIn);$("fdTabOut").setAttribute("aria-selected",!isIn);
+  {const wI=$("fdTable").parentElement,wO=$("fdTableOut").parentElement,hI=wI.previousElementSibling,hO=wO.previousElementSibling,sc=wI.parentElement;if(sc&&hI&&hO&&(isIn?sc.firstElementChild!==hI:sc.firstElementChild!==hO)){if(isIn){sc.prepend(hI,wI);wI.after(hO,wO)}else{sc.prepend(hO,wO);wO.after(hI,wI)}const a=isIn?hI:hO,c=isIn?hO:hI;a.style.marginTop="0";c.style.marginTop="8px"}}
   $("lfBags").textContent=isIn?"In Feed (bags)":"Out Feed (bags)";$("lfName").textContent=isIn?"C/S Name":"Name";$("lfLoc").textContent=isIn?"C/S Location":"Location";
   $("fdName").placeholder=isIn?"Company or source name":"Which feed / sent to whom";$("fdLoc").placeholder=isIn?"Place it came from":"Place it went to";
   $("fdTitle").textContent=(fdEdit?"Edit ":"")+(isIn?"In Feed":"Out Feed");
   const recTable=(isIn,list)=>{
   let h=`<thead><tr><th>Date</th><th class="amt">${isIn?"In Feed":"Out Feed"}</th><th>Type</th><th>${isIn?"C/S Name":"Name"}</th><th>${isIn?"C/S Location":"Location"}</th><th class="amt">Rate</th><th class="amt">TPrice</th></tr></thead><tbody>`;
   h+=list.map(x=>`<tr data-fd="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="num amt">${F(x.bags)}</td><td class="w"><div>${dot(x.type)}</div></td><td class="w"><div>${dot(x.name)}</div></td><td class="w"><div>${dot(x.loc)}</div></td><td class="num amt">${x.rate?F(x.rate):"..."}</td><td class="num amt">${x.price?F(x.price):"..."}${x.priceManual?'<br><small class="mn">manual</small>':""}</td></tr>`).join("");
-  h+=list.length?`<tr class="tot"><td>Total</td><td class="num amt">${F(sum(list))}</td><td colspan="4">bags</td><td class="num amt">${F(val(list))}</td></tr>`:`<tr><td colspan="7" class="empty">No ${isIn?"In":"Out"} Feed entries yet. Add the first one above.</td></tr>`;
+  h+=list.length?`<tr class="tot"><td>Total</td><td class="num amt">${F(sum(list))}</td><td colspan="4">bags</td><td class="num amt">${F(val(list))}</td></tr>`:`<tr><td colspan="7" class="empty">No ${isIn?"In":"Out"} Feed entries yet.</td></tr>`;
   return h+"</tbody>"};
   $("fdTable").innerHTML=recTable(true,ins);$("fdTableOut").innerHTML=recTable(false,outs);
   const types=[...new Set(all.map(x=>x.type||""))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b));
@@ -2405,7 +2406,7 @@ function renderSup(){
   let pcS=0;h+=list.map(x=>{if(x.type==="break"){const t=run-pgS,c=pcS;pgS=run;pcS=0;return `<tr class="brk" data-su="${esc(x.id)}"><td class="pbl">${pbN(c)}</td><td colspan="2" class="pbt">Total: ${F(r2(t))}</td><td class="num amt">${F(r2(run))}</td></tr>`}
     run+=x.amount||0;pcS++;return `<tr data-su="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="num amt">${x.amount?F(x.amount):"..."}</td><td class="w"><div>${dot(x.cp)}</div></td><td class="w"><div>${dot(x.via)}</div></td></tr>`}).join("");
   {const tp=tpInfo(list);if(tp)h+=`<tr class="brk tp"><td class="pbl">${tpN(tp.n)}</td><td colspan="2" class="pbt">Total: ${F(r2(tp.t))}</td><td class="num amt">${F(r2(run))}</td></tr>`;}
-  h+=items.length?`<tr class="tot"><td>Total (Rs)</td><td class="num amt">${F(tot)}</td><td colspan="2"></td></tr>`:`<tr><td colspan="4" class="empty">No supervisor payments yet. Add the first one above.</td></tr>`;}
+  h+=items.length?`<tr class="tot"><td>Total (Rs)</td><td class="num amt">${F(tot)}</td><td colspan="2"></td></tr>`:`<tr><td colspan="4" class="empty">No supervisor payments yet.</td></tr>`;}
   $("suTable").innerHTML=h+"</tbody>";
   const uniq=k=>[...new Set(items.map(x=>x[k]).filter(Boolean))].sort();
   sugData.suCp=uniq("cp");sugData.suVia=uniq("via");
@@ -2462,7 +2463,7 @@ function renderSal(){
   const d1=x=>x.salary?Math.round(x.salary/30):0,d1T=people.filter(x=>!x.leave).reduce((a,x)=>a+d1(x),0);
   const till=saPayDate()||todayISO();h=h.replace("<th class=\"amt\">Days</th>","<th class=\"amt\">Days<br><small style=\"font-weight:400\">till "+dmy(till).slice(0,5)+"</small></th>");
   h+=people.map(x=>`<tr data-sa="${esc(x.id)}"${x.leave?' class="left"':""}><td class="w"><div>${x.leave?saLeftTag(x):esc(x.name)}</div></td><td class="num">${x.join?dmy(x.join).slice(0,5):"..."}</td><td class="num amt">${F(x.salary)}</td><td class="num amt d1">${d1(x)?F(d1(x)):"..."}</td><td class="num amt">${saDays(x)==null?"...":F(saDays(x))}</td><td class="num amt">${saEx(x)}</td><td class="num amt">${saDays(x)==null&&!x.extra?"...":F(saTotal(x))}</td></tr>`).join("");
-  h+=people.length?`<tr class="tot"><td colspan="3">Total Salaries (Rs)</td><td class="num amt d1" title="All working staff, one day">${F(d1T)}</td><td colspan="2"></td><td class="num amt">${F(tSal)}</td></tr>`:`<tr><td colspan="7" class="empty">No salaries yet. Add the first person above.</td></tr>`;
+  h+=people.length?`<tr class="tot"><td colspan="3">Total Salaries (Rs)</td><td class="num amt d1" title="All working staff, one day">${F(d1T)}</td><td colspan="2"></td><td class="num amt">${F(tSal)}</td></tr>`:`<tr><td colspan="7" class="empty">No salaries yet.</td></tr>`;
   const sqf=saQ();$("saTable").innerHTML=sqf?saQHtml(sqf):h+"</tbody>";$("sqPdf").hidden=!sqf;
   const row=(l,v,c)=>`<tr${c?` class="${c}"`:""}><td>${l}</td><td class="num amt">${v}</td></tr>`;
   $("saFinal").innerHTML=`<thead><tr><th>Item</th><th class="amt">Rs</th></tr></thead><tbody>`+row("Total Salaries",F(tSal))+row("Caching",F(cach))+row("Feed",F(feed))+row("Bird Fee",F(bird))+row("Total",F(gross),"tot")+row("Less: Advance (Supervisor)","− "+F(adv))+row("Net Salary",F(net),"tot")+"</tbody>";
@@ -2712,7 +2713,7 @@ function renderMed(){
     const sr=el.querySelector("[data-srcrow]");if(sr){if(isSt)sr.remove();else{const sb=sr.querySelector(".srctog");sb.textContent="Source column: "+(sf?"On ✓":"Off");sb.classList.toggle("on",sf);sb.disabled=!canWrite;const nb=sr.querySelector('[data-act="nmtog"]');if(nb){const on=!!d.nomed;nb.textContent="⚡ Electrician: "+(on?"On ✓":"Off");nb.classList.toggle("on",on);nb.disabled=!canWrite}}}
     let h=`<thead><tr><th>Date</th><th>Medicine Name</th>${nt?"":"<th>Traditional Name</th>"}${sf?"<th>Source</th>":""}<th>Quantity</th>${isM?"":`<th class="amt">Rate</th><th class="amt">Total Price</th>`}${mvOk?"<th></th>":""}</tr></thead><tbody>`;
     h+=list.map(x=>`<tr data-mb="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="w"><div>${esc(x.name)}</div></td>${nt?"":`<td class="w"><div>${dot(x.trad)}</div></td>`}${sf?`<td class="w"><div>${dot(x.src)}</div></td>`:""}<td class="w"><div>${dot(x.qty)}</div></td>${isM?"":`<td class="num amt">${x.rate?F(x.rate):"..."}</td><td class="num amt">${x.price?F(x.price):"..."}</td>`}${mvOk?`<td><button type="button" class="wfnmv" data-mv="${esc(x.id)}">↪ Move</button></td>`:""}</tr>`).join("");
-    h+=(list.length||(isSt&&tot))?`<tr class="tot"><td colspan="${(isM?3:5)+(sf?1:0)-(nt?1:0)}">Total (Rs) · ${esc(d.name)}</td><td class="num amt">${isSt&&!tot?"...":F(tot)}</td>${mvOk?"<td></td>":""}</tr>`:`<tr><td colspan="${(isM?4:6)+(sf?1:0)-(nt?1:0)+(mvOk?1:0)}" class="empty">${isW?"Nothing waiting. Write medicine here when its dealer is not known yet.":d.id===MB_STORE.id?"No previous store medicine yet. Add the first one above.":"No medicine from this dealer yet. Add the first one above."}</td></tr>`;
+    h+=(list.length||(isSt&&tot))?`<tr class="tot"><td colspan="${(isM?3:5)+(sf?1:0)-(nt?1:0)}">Total (Rs) · ${esc(d.name)}</td><td class="num amt">${isSt&&!tot?"...":F(tot)}</td>${mvOk?"<td></td>":""}</tr>`:`<tr><td colspan="${(isM?4:6)+(sf?1:0)-(nt?1:0)+(mvOk?1:0)}" class="empty">${isW?"Nothing waiting.":d.id===MB_STORE.id?"No store medicine yet.":"No medicine from this dealer yet."}</td></tr>`;
     if(EL){h=`<thead><tr><th>Date</th><th>Description</th><th>Qty</th><th class="amt">Amount (Rs)</th></tr></thead><tbody>`+esl.map(x=>`<tr><td class="num">${dmy(x.date)}</td><td class="w dsc"><div>${dot(x.desc)}</div></td><td class="w"><div>${dot(x.qty)}</div></td><td class="num amt">${x.amount?F(x.amount):"..."}</td></tr>`).join("")+(esl.length?`<tr class="tot"><td colspan="3">Total (Rs) · ${esc(d.name)}</td><td class="num amt">${F(tot)}</td></tr>`:`<tr><td colspan="4" class="empty">No General Spendings entry with Counterpart "${esc(d.name)}" yet.</td></tr>`)}
     el.querySelector(".mbtab").innerHTML=h+"</tbody>";
     const ed=!!mbEdit[d.id];el.querySelector('[data-act="cancel"]').hidden=el.querySelector('[data-act="del"]').hidden=!ed;el.querySelector('[data-act="save"]').disabled=!canWrite;
@@ -4292,10 +4293,10 @@ function render(){
   const ord={p:0,n:1,s:2};let L=dvL().map(x=>({...x,_s:st(x)})).sort((a,b)=>(b.date>a.date?1:b.date<a.date?-1:0)||ord[a._s]-ord[b._s]);
   const lab={p:'<span class="stp lp">⚖ Load pending</span>',n:'<span class="stp wait">⏳ Not arrived</span>',s:'<span class="stp ok">✓ In Sale</span>'};
   const dvLast=L.filter(x=>x._s==="s").reduce((m,x)=>x.date>m?x.date:m,""),dvOld=L.filter(x=>x._s==="s"&&x.date!==dvLast).length;const L0=L;L=dvAll?L0:L0.filter(x=>x._s!=="s"||x.date===dvLast);
-  $("dvTable").innerHTML='<thead><tr><th>Date</th><th>Vehicle No</th><th>Dealer</th><th>Status</th></tr></thead><tbody>'+(L.length?L.map((x,i)=>(i&&L[i-1].date!==x.date?'<tr class="hpgap"><td colspan="4"></td></tr>':'')+`<tr data-dv="${esc(x.id)}" class="${x._s==="s"?"dim":""}"><td class="num">${sd(x.date)}</td><td>${esc(x.veh)}</td><td>${esc(dn(x.dealer))}</td><td class="st ${x._s}">${lab[x._s]}</td></tr>`).join(""):'<tr><td colspan="4" class="empty">No vehicle numbers yet. Add the numbers the dealers send.</td></tr>')+(dvOld?`<tr class="dvmore"><td colspan="4"><button type="button" class="ghost" id="dvAllB">${dvAll?"▲ Hide old vehicles":"▼ Show old vehicles ("+dvOld+")"}</button></td></tr>`:"")+"</tbody>";
-  const nOpen=L.filter(x=>x._s!=="s").length;$("dvCnt").textContent=nOpen+" waiting";$("dvCnt").hidden=!nOpen;
+  $("dvTable").innerHTML='<thead><tr><th>Date</th><th>Vehicle No</th><th>Dealer</th><th>Status</th></tr></thead><tbody>'+(L.length?L.map((x,i)=>(i&&L[i-1].date!==x.date?'<tr class="hpgap"><td colspan="4"></td></tr>':'')+`<tr data-dv="${esc(x.id)}" class="${x._s==="s"?"dim":""}"><td class="num">${sd(x.date)}</td><td>${esc(x.veh)}</td><td>${esc(dn(x.dealer))}</td><td class="st ${x._s}">${lab[x._s]}</td></tr>`).join(""):'')+(dvOld?`<tr class="dvmore"><td colspan="4"><button type="button" class="ghost" id="dvAllB">${dvAll?"▲ Hide old vehicles":"▼ Show old vehicles ("+dvOld+")"}</button></td></tr>`:"")+"</tbody>";
+  $("dvTable").parentElement.hidden=!L.length;const nOpen=L.filter(x=>x._s!=="s").length;$("dvCnt").textContent=nOpen+" waiting";$("dvCnt").hidden=!nOpen;
   const W=wvL().slice().sort((a,b)=>(a.createdAt||"")<(b.createdAt||"")?-1:1);
-  $("wvTable").innerHTML='<thead><tr><th>Date</th><th>Vehicle No</th><th>Dealer</th><th class="amt">Empty (kg)</th><th class="amt">Load</th></tr></thead><tbody>'+(W.length?W.map(x=>`<tr data-wv="${esc(x.id)}" class="${wvSel===x.id?"sel":""}"><td class="num">${sd(x.date)}</td><td>${esc(x.veh)}</td><td>${esc(dn(x.dealer))}</td><td class="num amt">${F(x.empty)}</td><td class="lp">${wvSel===x.id?"writing...":canWrite&&!document.documentElement.classList.contains("hpro")?"tap to add":"pending"}</td></tr>`).join(""):'<tr><td colspan="5" class="empty">No vehicle waiting. Write the empty weight when a vehicle comes.</td></tr>')+"</tbody>";
+  $("wvTable").innerHTML='<thead><tr><th>Date</th><th>Vehicle No</th><th>Dealer</th><th class="amt">Empty (kg)</th><th class="amt">Load</th></tr></thead><tbody>'+(W.length?W.map(x=>`<tr data-wv="${esc(x.id)}" class="${wvSel===x.id?"sel":""}"><td class="num">${sd(x.date)}</td><td>${esc(x.veh)}</td><td>${esc(dn(x.dealer))}</td><td class="num amt">${F(x.empty)}</td><td class="lp">${wvSel===x.id?"writing...":canWrite&&!document.documentElement.classList.contains("hpro")?"tap to add":"pending"}</td></tr>`).join(""):'')+"</tbody>";$("wvTable").parentElement.hidden=!W.length;
   $("wvCnt").textContent=W.length;$("wvCnt").hidden=!W.length;
   sugData.dvVeh=[...new Set(L.filter(x=>x._s==="n").map(x=>x.veh))];
 }
@@ -4401,7 +4402,7 @@ function check(){const c=$("kdChk");sure="";if(kdEdit){c.hidden=true;return}cons
   $("kdCalc").textContent="Calculate Weight"}
 function render(){if(!$("kvTable"))return;let A=L().map(x=>({...x,_s:st(x)})).sort((a,b)=>(b.date>a.date?1:b.date<a.date?-1:0)||(a._s==="s")-(b._s==="s"));
   const kvLast=A.filter(x=>x._s==="s").reduce((m,x)=>x.date>m?x.date:m,""),kvOld=A.filter(x=>x._s==="s"&&x.date!==kvLast).length,nW=A.filter(x=>x._s==="n").length;if(!kvAll)A=A.filter(x=>x._s!=="s"||x.date===kvLast);
-  $("kvTable").innerHTML='<thead><tr><th>Date</th><th>Vehicle No</th><th>Dealer</th><th>Status</th></tr></thead><tbody>'+(A.length?A.map((x,i)=>(i&&A[i-1].date!==x.date?'<tr class="hpgap"><td colspan="4"></td></tr>':'')+`<tr data-kv="${esc(x.id)}" class="${x._s==="s"?"dim":""}"><td class="num">${sd(x.date)}</td><td>${esc(x.veh)}</td><td>${esc(x.dealer)}</td><td class="st ${x._s==="s"?"ok":"wait"}" >${x._s==="s"?'<span class="stp ok">✓ In Sale</span>':'<span class="stp wait">⏳ Not arrived</span>'}</td></tr>`).join(""):'<tr><td colspan="4" class="empty">No vehicle numbers yet. Add the numbers the Kanda dealers send.</td></tr>')+"</tbody>";
+  $("kvTable").innerHTML='<thead><tr><th>Date</th><th>Vehicle No</th><th>Dealer</th><th>Status</th></tr></thead><tbody>'+(A.length?A.map((x,i)=>(i&&A[i-1].date!==x.date?'<tr class="hpgap"><td colspan="4"></td></tr>':'')+`<tr data-kv="${esc(x.id)}" class="${x._s==="s"?"dim":""}"><td class="num">${sd(x.date)}</td><td>${esc(x.veh)}</td><td>${esc(x.dealer)}</td><td class="st ${x._s==="s"?"ok":"wait"}" >${x._s==="s"?'<span class="stp ok">✓ In Sale</span>':'<span class="stp wait">⏳ Not arrived</span>'}</td></tr>`).join(""):'')+"</tbody>";$("kvTable").parentElement.hidden=!A.length;
   if(kvOld){const tb=$("kvTable").tBodies[0];if(tb)tb.insertAdjacentHTML("beforeend",`<tr class="dvmore"><td colspan="4"><button type="button" class="ghost" id="kvAllB">${kvAll?"▲ Hide old vehicles":"▼ Show old vehicles ("+kvOld+")"}</button></td></tr>`)}
   const n=nW;$("kvCnt").textContent=n+" waiting";$("kvCnt").hidden=!n}
 window.kvRender=render;
@@ -5676,6 +5677,32 @@ html.d2k body table td.num.calc{background:transparent!important;border-radius:0
 html.d2 body table td.num.calc{background:transparent!important;border-radius:0!important;font-weight:800!important}
 html.d2 body table tbody tr:nth-child(even) td.num.calc{background:#fafbfc!important}
 html.d2k body table tbody tr:nth-child(even) td.num.calc{background:#1b2636!important}</style>
+<style>/* v1.29.1 D2 fixes */
+html.d2 body .tabs:not(.topnav),html.d2k body .tabs:not(.topnav){gap:0!important}
+html.d2 body .tabs:not(.topnav) button,html.d2k body .tabs:not(.topnav) button{flex:1 1 0!important;text-align:center!important;justify-content:center!important}
+html.d2 .stp{display:inline-block;padding:3px 10px;border-radius:999px;font:800 13px "Segoe UI",Roboto,Arial,sans-serif;line-height:1.4}
+html.d2 .stp.ok{background:#dff3e7!important;color:#14663e!important}html.d2 .stp.wait{background:#fde7c7!important;color:#8a4b00!important}html.d2 .stp.lp{background:#dce9f5!important;color:#17324d!important}
+html.d2 tr.dim td{opacity:.75!important}html.d2 tr.dim td.st,html.d2 tr.dim td:has(.stp){opacity:1!important}</style>
+<style>/* v1.30 heads */
+html.d2 body table thead th{text-transform:none!important;letter-spacing:0!important;color:#17324d!important;font-size:12.5px!important;font-weight:600!important}
+html.d2k body table thead th{text-transform:none!important;letter-spacing:0!important;color:#c9d6e3!important;font-size:12.5px!important;font-weight:600!important}
+.tablewrap[hidden]{display:none!important}
+html body button.hpdn,html body button.hpnb{border:0!important;background:none!important;box-shadow:none!important;min-height:0!important;min-width:0!important;height:auto!important;width:auto!important;padding:0 2px!important;margin:0!important;line-height:1!important;font-size:14px!important;border-radius:0!important}
+html body button.hpdn{display:inline!important;margin-left:4px!important;vertical-align:baseline!important}
+.sltab td.drvc>div:first-child{white-space:nowrap}</style>
+<script>/* v1.30 swipe: finger swipe left/right moves to the next/previous tab of the nearest tab strip */
+(function(){let x0=0,y0=0,t0=0,el=null;
+const vis=e=>e&&e.offsetParent!==null;
+const strip=t=>{for(let a=t;a&&a!==document.body;a=a.parentElement){const s=[...a.querySelectorAll(".tabs:not(.topnav)")].filter(vis);if(s.length)return s.sort((p,q)=>Math.abs(p.getBoundingClientRect().top-t.getBoundingClientRect().top)-Math.abs(q.getBoundingClientRect().top-t.getBoundingClientRect().top))[0]}return null};
+const canScroll=(t,dx)=>{for(let a=t;a&&a!==document.body;a=a.parentElement){if(a.scrollWidth>a.clientWidth+2){const st=getComputedStyle(a).overflowX;if(st==="auto"||st==="scroll"){const L=Math.abs(a.scrollLeft),M=a.scrollWidth-a.clientWidth;if(M>0)return true}}}return false};
+document.addEventListener("touchstart",e=>{if(e.touches.length!==1){el=null;return}const t=e.target;if(t.closest("input,textarea,select,.topnav,#hpChart,canvas,[role=dialog]")){el=null;return}el=t;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+document.addEventListener("touchend",e=>{if(!el)return;const t=el;el=null;const c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;
+  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2||Date.now()-t0>700)return;
+  if(canScroll(t,dx))return;
+  const s=strip(t);if(!s)return;const B=[...s.querySelectorAll("button,[role=tab]")].filter(vis);if(B.length<2)return;
+  const cur=B.find(b=>b.getAttribute("aria-selected")==="true"||b.classList.contains("on")||b.classList.contains("active"));if(!cur)return;
+  const X=b=>b.getBoundingClientRect().left;B.sort((a,b)=>X(a)-X(b));const i=B.indexOf(cur),n=dx<0?B[i+1]:B[i-1];if(n){n.click();try{s.scrollIntoView({block:"nearest"})}catch(_){}}},{passive:true});
+})();</script>
 
 </body>
 </html>
