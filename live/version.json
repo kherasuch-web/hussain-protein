@@ -1,11 +1,11 @@
 {
- "ver": "1.26.51",
- "note": "Home-screen widgets new look: bird (mortality + feed eaten), feed sack, expenses ring with cost per kg, medicine with estimated average weight",
- "noteUr": "ویجٹ کا نیا ڈیزائن: برڈ میں موٹیلٹی اور کھائی فیڈ، اخراجات میں فی کلو خرچ، میڈیسن میں اندازاً اوسط وزن",
+ "ver": "1.26.52",
+ "note": "Medicine widget: weighing-scale dial with estimated average weight, supervisor In/Out and last 3 entries",
+ "noteUr": "میڈیسن ویجٹ: ترازو میں اندازاً اوسط وزن، سپروائزر کی آخری اینٹریاں",
  "android": {
-  "zip": "android-1.26.51.zip",
+  "zip": "android-1.26.52.zip",
   "minBuild": 27,
-  "sha256": "a7a76e5ce2864c813aa7949eb64b3b6864f5c2529a5b585ca23d009045db77c9"
+  "sha256": "cb34413efe746b112fa03d529ae8e986ad6d470c6b842a074bfbd7f9afada340"
  },
  "windows": {
   "files": [
