@@ -109,6 +109,13 @@ h1{font-size:22px} h2{font-size:17px}
 .mbsec.open .mbhead .chev,.slsec.open .mbhead .chev,.kdsec.open .mbhead .chev{transform:rotate(90deg)}
 .slcalc{font-size:13px;color:var(--muted)}.slcalc b{color:var(--fg)}
 table.fdt tr.sld td{background:var(--bg);font-weight:600}
+table.fdt tr.slcp td{background:#fff6e0;color:#7a4a00}table.fdt tr.sltot td{background:#dfe9f5;font-weight:700}
+.cptag{display:inline-block;background:#fff0cc;color:#a45a00;border-radius:6px;padding:0 5px;font:700 11.5px "Segoe UI",Roboto,sans-serif;margin-inline-start:4px;white-space:nowrap}
+.slcpk{display:flex;gap:6px}.slcpk[hidden]{display:none}.slcpk button{flex:none;min-width:74px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 4px;font:600 13px "Segoe UI",Roboto,sans-serif;color:#33506d}
+.slcpk button.on{background:#1c5d93;border-color:#1c5d93;color:#fff}label.cpwl{background:#fff6e0;border-radius:10px}.cpv{color:#a45a00}
+.bcp td{background:#fff6e0!important}
+#main label.cpwl,label.cpwl{background:#fff6e0!important;border-color:#f1c46a!important}
+#kdW .kdcp{min-width:44px;padding:0 8px;font:700 12px "Segoe UI",Roboto,sans-serif}#kdW .kdcp[hidden]{display:none}#kdW .kdcp.on{background:#e8a317;border-color:#e8a317;color:#fff}#kdW tr.kdcpr td{background:#fff6e0}
 .mbhead:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
 .mbbody{display:flex;flex-direction:column;gap:inherit}
 .hpform,.hprec{display:contents}
@@ -846,14 +853,15 @@ body.supview #hpLogoBtn{display:none}
         <div id="wvForm" class="dvform">
           <div class="wvsel" id="wvSel" hidden></div>
           <label data-wv="e">Date<input class="txt" type="date" id="wvDate"></label>
-          <label data-wv="e">Vehicle No<span class="sugw"><input class="txt" id="wvVeh" maxlength="40" autocomplete="off" placeholder="Vehicle number" data-sk="dvVeh"><span class="sug" role="listbox" hidden></span></span></label>
+          <label data-wv="e" class="vstl">Vehicle No<span class="sugw"><input class="txt" id="wvVeh" maxlength="40" autocomplete="off" placeholder="Vehicle number" data-sk="dvVeh"><span class="sug" role="listbox" hidden></span></span><button type="button" class="stchip" data-st="" id="wvSt">Normal ▾</button></label>
           <div class="wvchk" id="wvChk" hidden></div>
           <label data-wv="e">Dealer<select class="txt" id="wvDl"></select></label>
           <label data-wv="e">Driver Name<span class="sugw"><input class="txt" id="wvDrv" maxlength="40" autocomplete="off" placeholder="Name of the driver" data-sk="slDrv"><span class="sug" role="listbox" hidden></span></span></label>
           <label data-wv="e">Driver Mobile No<span class="sugw"><input class="txt" id="wvMob" maxlength="20" inputmode="tel" autocomplete="off" placeholder="e.g. 0300-1234567" data-sk="slMob"><span class="sug" role="listbox" hidden></span></span></label>
           <label data-wv="e">Empty Weight (kg)<input class="txt" id="wvEmpty" inputmode="decimal" placeholder="Empty vehicle weight"></label>
-          <label data-wv="l" hidden>Load Weight (kg)<input class="txt" id="wvLoad" inputmode="decimal" placeholder="After loading"></label>
-          <div data-wv="l" hidden class="wvcash"><button type="button" class="ghost" id="wvCashB">💵 Cash</button></div>
+          <label id="wvCpaL" class="cpwl" hidden>CP Average (g)<input class="txt" id="wvCpa" inputmode="numeric" placeholder="e.g. 1200"></label>
+          <label id="wvCpwL" class="cpwl" hidden>Weight after CP load (kg)<input class="txt" id="wvCpw" inputmode="decimal" placeholder="After CP birds loaded"></label>
+          <label data-wv="l" hidden class="wvload">Load Weight (kg)<input class="txt" id="wvLoad" inputmode="decimal" placeholder="After loading"><button type="button" class="ghost" id="wvCashB">💵 Cash</button></label>
           <label id="wvRateL" hidden>Rate (Rs / kg) · this date<input class="txt" id="wvRate" inputmode="decimal" placeholder="Rate"></label>
           <label id="wvRecvL" hidden>Received from this vehicle (Rs)<input class="txt" id="wvRecv" inputmode="decimal" placeholder="Cash received"></label>
           <div class="slcalc" id="wvCalc" hidden></div>
@@ -898,12 +906,14 @@ body.supview #hpLogoBtn{display:none}
         <div class="dayhead"><h2 class="en" id="kdTitle">Kanda Sale · New Vehicle</h2></div>
         <label>Date<input class="txt" type="date" id="kdDate"></label>
         <label>Dealer Name<span class="sugw"><input id="kdDl" class="txt" maxlength="80" autocomplete="off" placeholder="Dealer name" data-sk="kdDl"><span class="sug" role="listbox" hidden></span></span></label>
-        <label>Vehicle No<span class="sugw"><input id="kdV" class="txt" maxlength="40" autocomplete="off" placeholder="Vehicle number" data-sk="slVeh"><span class="sug" role="listbox" hidden></span></span></label>
+        <label class="vstl">Vehicle No<span class="sugw"><input id="kdV" class="txt" maxlength="40" autocomplete="off" placeholder="Vehicle number" data-sk="slVeh"><span class="sug" role="listbox" hidden></span></span><button type="button" class="stchip" data-st="" id="kdSt">Normal ▾</button></label>
         <div class="wvchk" id="kdChk" hidden></div>
         <label>Driver Name<span class="sugw"><input id="kdD" class="txt" maxlength="40" autocomplete="off" placeholder="Name of the driver" data-sk="slDrv"><span class="sug" role="listbox" hidden></span></span></label>
         <label>Driver Mobile No<span class="sugw"><input id="kdM" class="txt" maxlength="20" autocomplete="off" inputmode="tel" placeholder="e.g. 0300-1234567" data-sk="slMob"><span class="sug" role="listbox" hidden></span></span></label>
         <label>Rate (Rs per kg) · for this dealer and date<input id="kdRate" class="txt" inputmode="decimal" placeholder="Rate of this dealer on this date"></label>
         <h2 class="en" style="margin-top:6px">Weights of this vehicle (Kanda)</h2>
+        <div class="slcpk" id="kdCpk" data-v="" hidden><button type="button" class="cpbtn" aria-pressed="false">CP</button></div>
+        <label id="kdCpaL" class="cpwl" hidden>CP Average (g)<input class="txt" id="kdCpa" inputmode="numeric" placeholder="e.g. 1200"></label>
         <div class="tablewrap"><table class="fdt"><thead><tr><th>Weight No</th><th class="amt">Weight (kg)</th></tr></thead><tbody id="kdW"></tbody></table></div>
         <div class="slcalc" id="kdSum"></div>
         <div class="row"><button class="ghost" type="button" id="kdAdd">+ Add Weight</button><button class="save" type="button" id="kdCalc">Calculate Weight</button></div>
@@ -1382,10 +1392,10 @@ function weekRows(hist){
 function fcrHtml(rows,supSet){
   const d=x=>x==null?"—":F(x);
   const B=breedOf(),sd=r=>B?B.w[Math.min(r.full?r.w*7:r.to,B.w.length-1)]:null;
-  let h=`<thead><tr><th>ہفتہ</th><th>Total Bird</th><th>Weekly Feed</th><th>Total Feed</th><th>Weekly Mortality</th><th>Total Mortality</th><th>Remaining Bird</th><th>Weekly Weight (گرام)</th>${B?`<th>${B.n} (گرام)</th><th>فرق</th>`:""}<th>Total Weight (کلو)</th><th>FCR</th></tr></thead><tbody>`;
-  h+=rows.map(r=>`<tr data-week="${r.w}" class="${r.full?"":"part"}"><td class="num">${r.w}${r.full?"":"*"}</td><td class="num">${F(r.placed)}</td><td class="num calc">${F(r.wFeed)}</td><td class="num calc">${F(r.tFeed)}${r.man?`<span class="sale" style="color:var(--feed)">خود لکھی</span>`:""}</td><td class="num calc">${F(r.wMort)}${r.mMan?`<span class="sale" style="color:var(--feed)">خود لکھی</span>`:""}</td><td class="num calc">${F(r.tMort)}</td><td class="num calc">${F(r.rem)}</td><td class="num">${d(r.wt)}${supSet&&supSet.has(r.w)?`<span class="sale" style="color:var(--feed)">سپروائزر</span>`:""}</td>${B?(()=>{const st=sd(r),df=r.wt&&st?Math.round((r.wt-st)/st*100):null;return `<td class="num calc">${F(st)}</td><td class="num calc" style="font-weight:700;color:${df==null?"inherit":df<0?"#c0392b":"#1f7a4d"}">${df==null?"—":(df>0?"+":"")+df+"%"}</td>`})():""}<td class="num calc">${d(r.totW)}</td><td class="num calc fcrv">${r.fcr==null?"—":r.fcr.toFixed(2)}</td></tr>`).join("");
-  if(!rows.length)h+=`<tr><td colspan="${B?12:10}" class="empty">روز کا اندراج شروع ہوتے ہی یہاں ہفتے بنتے جائیں گے۔</td></tr>`;
-  else if(rows.some(r=>!r.full))h+=`<tr><td colspan="${B?12:10}" class="empty" style="text-align:right">* یہ ہفتہ ابھی پورا نہیں ہوا، نمبر اب تک کے ہیں۔ فیڈ کالم بیگ میں ہیں۔</td></tr>`;
+  let h=`<thead><tr><th>ہفتہ</th><th>Total Bird</th><th>Weekly Feed</th><th>Total Feed</th><th>Weekly Mortality</th><th>Total Mortality</th><th>Remaining Bird</th><th>Weekly Weight (گرام)</th>${B?`<th>${B.n} (گرام)</th><th>فرق</th>`:""}<th>Total Weight (کلو)</th><th>FCR<br><small>(کلو فی بوری)</small></th><th>FCR<br><small>(انٹرنیشنل)</small></th></tr></thead><tbody>`;
+  h+=rows.map(r=>`<tr data-week="${r.w}" class="${r.full?"":"part"}"><td class="num">${r.w}${r.full?"":"*"}</td><td class="num">${F(r.placed)}</td><td class="num calc">${F(r.wFeed)}</td><td class="num calc">${F(r.tFeed)}${r.man?`<span class="sale" style="color:var(--feed)">خود لکھی</span>`:""}</td><td class="num calc">${F(r.wMort)}${r.mMan?`<span class="sale" style="color:var(--feed)">خود لکھی</span>`:""}</td><td class="num calc">${F(r.tMort)}</td><td class="num calc">${F(r.rem)}</td><td class="num">${d(r.wt)}${supSet&&supSet.has(r.w)?`<span class="sale" style="color:var(--feed)">سپروائزر</span>`:""}</td>${B?(()=>{const st=sd(r),df=r.wt&&st?Math.round((r.wt-st)/st*100):null;return `<td class="num calc">${F(st)}</td><td class="num calc" style="font-weight:700;color:${df==null?"inherit":df<0?"#c0392b":"#1f7a4d"}">${df==null?"—":(df>0?"+":"")+df+"%"}</td>`})():""}<td class="num calc">${d(r.totW)}</td><td class="num calc fcrv">${r.fcr==null?"—":r.fcr.toFixed(2)}</td><td class="num calc ifcv" style="font-weight:800">${r.tFeed&&r.totW?(r.tFeed*(flock.bagKg||50)/r.totW).toFixed(2):"—"}</td></tr>`).join("");
+  if(!rows.length)h+=`<tr><td colspan="${B?13:11}" class="empty">روز کا اندراج شروع ہوتے ہی یہاں ہفتے بنتے جائیں گے۔</td></tr>`;
+  else if(rows.some(r=>!r.full))h+=`<tr><td colspan="${B?13:11}" class="empty" style="text-align:right">* یہ ہفتہ ابھی پورا نہیں ہوا، نمبر اب تک کے ہیں۔ فیڈ کالم بیگ میں ہیں۔</td></tr>`;
   return h+"</tbody>";
 }
 const supWk=w=>supw[flockId+"_w"+String(w).padStart(2,"0")]||null;
@@ -1479,12 +1489,12 @@ function saleBill(d,date,toast,withRate){
   if(!gs.length){toast("No sale to this dealer"+(date?" on "+dmy(date):"")+" yet.",true);return}
   const dot=v=>v?F(v):"...";let n=0;
   let h=`<thead><tr><th>Sr</th><th>Date</th><th>Vehicle No</th><th class="r">Empty (kg)</th><th class="r">Load (kg)</th><th class="r">Saafi (kg)</th>${M?'<th class="r">Rate</th><th class="r">Total Price</th>':""}${C?'<th class="r">Received</th><th class="r">Remaining</th>':""}</tr></thead><tbody>`;
-  gs.forEach(g=>{h+=g.v.map(x=>`<tr><td>${++n}</td><td>${dmy(x.date)}</td><td>${x.veh?esc(x.veh):"..."}</td><td class="r">${F(x.empty)}</td><td class="r">${F(x.load)}</td><td class="r">${F(slSaafi(x))}</td>${M?"<td></td><td></td>":""}${C?`<td class="r">${x.cash?F(x.cash):""}</td><td></td>`:""}</tr>`).join("");
-    h+=`<tr class="bd"><td colspan="5">${dmy(g.date)} · Total (${F(g.v.length)} vehicle${g.v.length>1?"s":""})</td><td class="r">${F(g.kg)}</td>${M?`<td class="r">${dot(g.rate)}</td><td class="r">${g.rate?F(g.price):"..."}</td>`:""}${C?`<td class="r">${dot(g.recv)}</td><td class="r">${g.rate?F(g.rem):"..."}</td>`:""}</tr>`});
-  const kg=r2(gs.reduce((a,g)=>a+g.kg,0)),rkg=r2(gs.filter(g=>g.rate).reduce((a,g)=>a+g.kg,0)),price=r2(gs.reduce((a,g)=>a+g.price,0)),recv=r2(gs.reduce((a,g)=>a+g.recv,0)),nv=gs.reduce((a,g)=>a+g.v.length,0);
+  gs.forEach(g=>{h+=g.v.map(x=>`<tr><td>${++n}</td><td>${dmy(x.date)}</td><td>${x.veh?esc(x.veh):"..."}${x.cpk==="c"?" (CP only)":slCpKg(x)>0?" (CP "+F(slCpKg(x))+")":""}</td><td class="r">${F(x.empty)}</td><td class="r">${F(x.load)}</td><td class="r">${F(slSaafi(x))}</td>${M?"<td></td><td></td>":""}${C?`<td class="r">${x.cash?F(x.cash):""}</td><td></td>`:""}</tr>`).join("");
+    h+=slDayRows(d,g,C,1,M?undefined:false)});
+  const kg=r2(gs.reduce((a,g)=>a+g.kg,0)),rkg=r2(gs.reduce((a,g)=>a+g.rkg,0)),ckg=r2(gs.reduce((a,g)=>a+g.ckg,0)),price=r2(gs.reduce((a,g)=>a+g.price,0)),recv=r2(gs.reduce((a,g)=>a+g.recv,0)),nv=gs.reduce((a,g)=>a+g.v.length,0);
   if(!date)h+=`<tr class="bt"><td colspan="5">Grand Total · ${esc(d.name)}</td><td class="r">${F(kg)}</td>${M?`<td class="r">${rkg&&price?F(r2(price/rkg)):""}</td><td class="r">${F(price)}</td>`:""}${C?`<td class="r">${F(recv)}</td><td class="r">${F(r2(price-recv))}</td>`:""}</tr>`;
-  const sum=[["Vehicles",F(nv)],["Saafi Weight",F(kg)+" kg"]];
-  if(M){if(date)sum.push(["Rate (per kg)",gs[0].rate?"Rs "+F(gs[0].rate):"..."]);else sum.push(["Average Rate (per kg)",rkg&&price?"Rs "+F(r2(price/rkg)):"..."]);
+  const sum=[["Vehicles",F(nv)],["Saafi Weight",F(kg)+" kg"]];if(ckg)sum.push(["Normal Weight",F(r2(kg-ckg))+" kg"],["CP Weight",F(ckg)+" kg"]);
+  if(M){if(date){if(gs[0].ckg){if(gs[0].nkg>0)sum.push(["Normal Rate (per kg)",gs[0].rate?"Rs "+F(gs[0].rate):"..."]);sum.push(["CP Rate (per kg)",gs[0].crate?"Rs "+F(gs[0].crate):"..."])}else sum.push(["Rate (per kg)",gs[0].rate?"Rs "+F(gs[0].rate):"..."])}else sum.push(["Average Rate (per kg)",rkg&&price?"Rs "+F(r2(price/rkg)):"..."]);
     sum.push(["Total Price","Rs "+F(Math.round(price))]);if(C)sum.push(["Received","Rs "+F(Math.round(recv))],["Remaining","Rs "+F(Math.round(price-recv))])}
   return billPdf({title:d.name,info:[["Bill",date?"Sale of "+dmy(date)+" (one day)":"Complete sale ("+dmy(gs[0].date)+" to "+dmy(gs[gs.length-1].date)+")"],["Bill Date",dmy(todayISO())]],
     table:h+"</tbody>",sum,file:"Sale Bill - "+d.name+" - "+(date?dmy(date).replace(/\//g,"-"):"Complete")},toast);
@@ -1497,9 +1507,9 @@ function allBill(date,toast){
   const V=sdealers.slice().sort((a,b)=>(a.seq||0)-(b.seq||0)).map(d=>({d,gs:pick(slTotals(d.id)),C:M&&slCash(d.id)})).filter(x=>x.gs.length);
   const K=kdDealerList().map(d=>({d,gs:pick(kdTotals(d.dk))})).filter(x=>x.gs.length);
   if(!V.length&&!K.length){toast("No sale"+(date?" on "+dmy(date):"")+" yet.",true);return}
-  const tot=gs=>({kg:r2(gs.reduce((a,g)=>a+g.kg,0)),rkg:r2(gs.filter(g=>g.rate).reduce((a,g)=>a+g.kg,0)),price:r2(gs.reduce((a,g)=>a+g.price,0)),recv:r2(gs.reduce((a,g)=>a+(g.recv||0),0)),n:gs.reduce((a,g)=>a+g.v.length,0)});
+  const tot=gs=>({kg:r2(gs.reduce((a,g)=>a+g.kg,0)),rkg:r2(gs.reduce((a,g)=>a+g.rkg,0)),price:r2(gs.reduce((a,g)=>a+g.price,0)),recv:r2(gs.reduce((a,g)=>a+(g.recv||0),0)),n:gs.reduce((a,g)=>a+g.v.length,0)});
   const anyC=V.some(x=>x.C);let sr=0;const G={kg:0,price:0,recv:0,n:0,rem:0};
-  const rateTxt=(t,gs)=>date?dot(gs[0].rate):(t.rkg&&t.price?F(r2(t.price/t.rkg)):"...");
+  const rateTxt=(t,gs)=>date&&!gs[0].ckg?dot(gs[0].rate):(t.rkg&&t.price?F(r2(t.price/t.rkg)):"...");
   const row=(x,type)=>{const t=tot(x.gs);G.kg+=t.kg;G.price+=t.price;G.n+=t.n;if(x.C){G.recv+=t.recv;G.rem+=t.price-t.recv}
     return `<tr><td>${++sr}</td><td>${esc(x.d.name)}</td><td>${type}</td><td class="r">${F(t.n)}</td><td class="r">${F(t.kg)}</td>${M?`<td class="r">${rateTxt(t,x.gs)}</td><td class="r">${t.price?F(t.price):"..."}</td>`:""}${anyC?(x.C?`<td class="r">${F(t.recv)}</td><td class="r">${F(r2(t.price-t.recv))}</td>`:"<td></td><td></td>"):""}</tr>`};
   let h=`<thead><tr><th>Sr</th><th>Dealer</th><th>Sale</th><th class="r">Vehicles</th><th class="r">Weight (kg)</th>${M?`<th class="r">${date?"Rate":"Avg Rate"}</th><th class="r">Total Price</th>`:""}${anyC?'<th class="r">Received</th><th class="r">Remaining</th>':""}</tr></thead><tbody>`;
@@ -1507,13 +1517,13 @@ function allBill(date,toast){
   h+=`<tr class="bt"><td colspan="3">Total · All Dealers</td><td class="r">${F(G.n)}</td><td class="r">${F(r2(G.kg))}</td>${M?`<td></td><td class="r">${F(r2(G.price))}</td>`:""}${anyC?`<td class="r">${F(r2(G.recv))}</td><td class="r">${F(r2(G.rem))}</td>`:""}</tr></tbody>`;
   const more=[];
   V.forEach(({d,gs,C})=>{let n=0,t=tot(gs);let b=`<thead><tr><th>Sr</th><th>Date</th><th>Vehicle No</th><th class="r">Empty (kg)</th><th class="r">Load (kg)</th><th class="r">Saafi (kg)</th>${M?'<th class="r">Rate</th><th class="r">Total Price</th>':""}${C?'<th class="r">Received</th><th class="r">Remaining</th>':""}</tr></thead><tbody>`;
-    gs.forEach(g=>{b+=g.v.map(x=>`<tr><td>${++n}</td><td>${dmy(x.date)}</td><td>${x.veh?esc(x.veh):"..."}</td><td class="r">${F(x.empty)}</td><td class="r">${F(x.load)}</td><td class="r">${F(slSaafi(x))}</td>${M?"<td></td><td></td>":""}${C?`<td class="r">${x.cash?F(x.cash):""}</td><td></td>`:""}</tr>`).join("");
-      b+=`<tr class="bd"><td colspan="5">${dmy(g.date)} · Total (${F(g.v.length)} vehicle${g.v.length>1?"s":""})</td><td class="r">${F(g.kg)}</td>${M?`<td class="r">${dot(g.rate)}</td><td class="r">${g.rate?F(g.price):"..."}</td>`:""}${C?`<td class="r">${dot(g.recv)}</td><td class="r">${g.rate?F(g.rem):"..."}</td>`:""}</tr>`});
+    gs.forEach(g=>{b+=g.v.map(x=>`<tr><td>${++n}</td><td>${dmy(x.date)}</td><td>${x.veh?esc(x.veh):"..."}${x.cpk==="c"?" (CP only)":slCpKg(x)>0?" (CP "+F(slCpKg(x))+")":""}</td><td class="r">${F(x.empty)}</td><td class="r">${F(x.load)}</td><td class="r">${F(slSaafi(x))}</td>${M?"<td></td><td></td>":""}${C?`<td class="r">${x.cash?F(x.cash):""}</td><td></td>`:""}</tr>`).join("");
+      b+=slDayRows(d,g,C,1,M?undefined:false)});
     if(gs.length>1)b+=`<tr class="bt"><td colspan="5">Grand Total · ${esc(d.name)}</td><td class="r">${F(t.kg)}</td>${M?`<td class="r">${t.rkg&&t.price?F(r2(t.price/t.rkg)):""}</td><td class="r">${F(t.price)}</td>`:""}${C?`<td class="r">${F(t.recv)}</td><td class="r">${F(r2(t.price-t.recv))}</td>`:""}</tr>`;
     more.push({h:d.name+" · Vehicle Sale",table:b+"</tbody>"})});
   K.forEach(({d,gs})=>{let n=0,t=tot(gs);let b=`<thead><tr><th>Sr</th><th>Date</th><th>Vehicle No</th><th class="r">Total Weight (kg)</th>${M?'<th class="r">Rate</th><th class="r">Total Price</th>':""}</tr></thead><tbody>`;
-    gs.forEach(g=>{b+=g.v.map(x=>`<tr><td>${++n}</td><td>${dmy(x.date)}</td><td>${x.veh?esc(x.veh):"..."}</td><td class="r">${F(kdTot(x))}</td>${M?"<td></td><td></td>":""}</tr>`).join("");
-      b+=`<tr class="bd"><td colspan="3">${dmy(g.date)} · Total (${F(g.v.length)} vehicle${g.v.length>1?"s":""})</td><td class="r">${F(g.kg)}</td>${M?`<td class="r">${dot(g.rate)}</td><td class="r">${g.rate?F(g.price):"..."}</td>`:""}</tr>`});
+    gs.forEach(g=>{b+=g.v.map(x=>`<tr><td>${++n}</td><td>${dmy(x.date)}</td><td>${x.veh?esc(x.veh):"..."}${kdCpKg(x)>0?" (CP "+F(kdCpKg(x))+")":""}</td><td class="r">${F(kdTot(x))}</td>${M?"<td></td><td></td>":""}</tr>`).join("");
+      b+=kdDayRows(d,g,1,M?undefined:false)});
     if(gs.length>1)b+=`<tr class="bt"><td colspan="3">Grand Total · ${esc(d.name)}</td><td class="r">${F(t.kg)}</td>${M?`<td class="r">${t.rkg&&t.price?F(r2(t.price/t.rkg)):""}</td><td class="r">${F(t.price)}</td>`:""}</tr>`;
     more.push({h:d.name+" · Kanda Sale",table:b+"</tbody>"})});
   const ds=[...V,...K].flatMap(x=>x.gs.map(g=>g.date)).sort();
@@ -1534,19 +1544,25 @@ const wNum=v=>{const t=String(v==null?"":v).replace(/[,\s]/g,"").replace(/[−�
 const wTxt=v=>v<0?"− "+F(-v):F(v);
 const kdTot=x=>r2((x.w||[]).reduce((a,v)=>a+v,0));
 const kdRateOf=(dk,date)=>{const r=krates.find(x=>x.dk===dk&&x.date===date);return r&&r.rate?r.rate:0};
+/* v1.26.26: Kanda CP - a vehicle with CP on marks its CP weights (wc[i]=1); CP has its own rate (kandarate.cprate) */
+const kdCpRateOf=(dk,date)=>{const r=krates.find(x=>x.dk===dk&&x.date===date);return r&&r.cprate?r.cprate:0};
+const kdCpKg=x=>x.wc&&x.w?r2(x.w.reduce((a,v,i)=>a+(x.wc[i]?v:0),0)):0;
 function kdDealerList(){const m=new Map();kvehs.forEach(x=>{const k=x.dk||kdKey(x.dealer);if(k&&!m.has(k))m.set(k,x.dealer)});return [...m].map(([dk,name])=>({dk,name})).sort((a,b)=>a.name.localeCompare(b.name))}
 function kdTotals(dk){
   const list=kvehs.filter(x=>(x.dk||kdKey(x.dealer))===dk).sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.seq||0)-(b.seq||0)||(a.createdAt||"").localeCompare(b.createdAt||""));
   const by={};list.forEach(x=>(by[x.date]=by[x.date]||[]).push(x));
-  const groups=Object.keys(by).sort().map(date=>{const v=by[date],kg=r2(v.reduce((a,x)=>a+kdTot(x),0)),rate=kdRateOf(dk,date);return {date,v,kg,rate,price:rate?Math.round(kg*rate):0}});
-  return {groups,kg:r2(groups.reduce((a,g)=>a+g.kg,0)),rkg:r2(groups.filter(g=>g.rate).reduce((a,g)=>a+g.kg,0)),price:r2(groups.reduce((a,g)=>a+g.price,0)),n:list.length};
+  const groups=Object.keys(by).sort().map(date=>{const v=by[date],kg=r2(v.reduce((a,x)=>a+kdTot(x),0)),ckg=r2(v.reduce((a,x)=>a+kdCpKg(x),0)),nkg=r2(kg-ckg),rate=kdRateOf(dk,date),crate=kdCpRateOf(dk,date),nprice=rate?Math.round(nkg*rate):0,cprice=crate?Math.round(ckg*crate):0;return {date,v,kg,ckg,nkg,rate,crate,nprice,cprice,price:nprice+cprice,ok:kg>0&&(nkg<=0||rate>0)&&(ckg<=0||crate>0),rkg:r2((rate?nkg:0)+(crate?ckg:0))}});
+  return {groups,kg:r2(groups.reduce((a,g)=>a+g.kg,0)),rkg:r2(groups.reduce((a,g)=>a+g.rkg,0)),price:r2(groups.reduce((a,g)=>a+g.price,0)),n:list.length};
 }
 const kdAllTot=()=>{const L=kdDealerList().map(d=>kdTotals(d.dk));return {kg:r2(L.reduce((a,x)=>a+x.kg,0)),price:r2(L.reduce((a,x)=>a+x.price,0)),rkg:r2(L.reduce((a,x)=>a+(x.rkg||0),0)),n:L.reduce((a,x)=>a+x.n,0)}};
 let kdUndoDocs=null;
 function kdKeepUndo(txt,docs){kdUndoDocs=docs;$("kdUndoTxt").textContent=txt;$("kdUndoBar").hidden=false}
 function kdT(m,e){const b=$("kdToast");b.textContent=m;b.classList.toggle("err",!!e)}
-function kdWRows(vals){
-  $("kdW").innerHTML=vals.map((v,i)=>`<tr><td class="num">Weight ${i+1}</td><td><div style="display:flex;gap:6px"><input class="txt kdw" inputmode="decimal" placeholder="Write weight ${i+1}" value="${v==null?"":esc(String(v))}"><button type="button" class="ghost kdneg" title="Make minus" style="min-width:44px;padding:0 8px">−</button></div></td></tr>`).join("");
+const kdSt=()=>$("kdSt").dataset.st||"";
+function kdFlags(){return [...document.querySelectorAll("#kdW .kdcp")].map(b=>kdSt()==="c"||b.classList.contains("on"))}
+function kdCpSet(v){const w=$("kdCpk"),b=w.querySelector("button");w.dataset.v=v;b.classList.toggle("on",!!v);b.textContent=v?"CP ✓":"CP";b.setAttribute("aria-pressed",!!v);document.querySelectorAll("#kdW .kdcp").forEach(x=>{x.hidden=!v;if(!v){x.classList.remove("on");x.closest("tr").classList.remove("kdcpr")}})}
+function kdWRows(vals,fl){fl=fl||kdFlags();const on=!!$("kdCpk").dataset.v;
+  $("kdW").innerHTML=vals.map((v,i)=>`<tr${on&&fl[i]?' class="kdcpr"':""}><td class="num">Weight ${i+1}</td><td><div style="display:flex;gap:6px"><input class="txt kdw" inputmode="decimal" placeholder="Write weight ${i+1}" value="${v==null?"":esc(String(v))}"><button type="button" class="ghost kdcp${on&&fl[i]?" on":""}"${on?"":" hidden"}>CP</button><button type="button" class="ghost kdneg" title="Make minus" style="min-width:44px;padding:0 8px">−</button></div></td></tr>`).join("");
   kdSum();
 }
 function kdVals(){return [...document.querySelectorAll("#kdW .kdw")].map(i=>i.value)}
@@ -1554,13 +1570,14 @@ function kdSum(){
   const ws=kdVals().map(wNum).filter(v=>v!=null), tot=r2(ws.reduce((a,v)=>a+v,0)), neg=ws.filter(v=>v<0).length;
   document.querySelectorAll("#kdW .kdw").forEach(i=>{const v=wNum(i.value);i.style.color=v!=null&&v<0?"#b42318":"";i.style.fontWeight=v!=null&&v<0?"700":""});
   const r=mNum($("kdRate").value);
-  $("kdSum").textContent=ws.length?"Total: "+F(tot)+" kg · "+F(ws.length)+" weight"+(ws.length>1?"s":"")+(neg?" ("+neg+" minus)":"")+(r?" · Rs "+F(Math.round(tot*r)):""):"Write the first weight.";
+  const fl=kdFlags(),cp=kdSt()?r2(kdVals().reduce((a,v,i)=>{const n=wNum(v);return a+(n!=null&&fl[i]?n:0)},0)):0;
+  $("kdSum").textContent=ws.length?"Total: "+F(tot)+" kg · "+F(ws.length)+" weight"+(ws.length>1?"s":"")+(neg?" ("+neg+" minus)":"")+(kdSt()?" · Normal "+F(r2(tot-cp))+" kg · CP "+F(cp)+" kg"+(cp>0&&mNum($("kdCpa").value)?" · CP Birds "+F(Math.round(cp*1000/mNum($("kdCpa").value))):""):r?" · Rs "+F(Math.round(tot*r)):""):"Write the first weight.";
 }
 function kdAutoRate(force){const dk=kdKey($("kdDl").value),r=kdRateOf(dk,$("kdDate").value);if(force||!$("kdRate").value||$("kdRate").dataset.auto==="1"){$("kdRate").value=r||"";$("kdRate").dataset.auto="1"}}
 function kdFill(x,keep){
   if(!keep){$("kdDate").value=x?x.date:todayISO();$("kdDl").value=x?x.dealer||"":""}
   $("kdV").value=x&&x.veh||"";$("kdD").value=x&&x.drv||"";$("kdM").value=x&&x.mob||"";
-  kdWRows(x&&x.w&&x.w.length?x.w:[""]);kdAutoRate(true);
+  {const st=x&&x.cpk?x.cpk:x&&x.wc&&x.wc.some(Boolean)?"nc":"";stSet($("kdSt"),st);$("kdCpaL").hidden=!st;$("kdCpa").value=x&&x.cpa?x.cpa:"";kdCpSet(st==="nc"?"on":"")}kdWRows(x&&x.w&&x.w.length?x.w:[""],x&&x.wc?x.wc.map(Boolean):[]);kdAutoRate(true);
   $("kdTitle").textContent=x?"Kanda Sale · Edit Vehicle":"Kanda Sale · New Vehicle";
   $("kdEditRow").hidden=!x;$("kdCancel").hidden=false;$("kdDelBox").hidden=true;$("kdAfter").hidden=!x;$("kdVToast").textContent="";
 }
@@ -1604,8 +1621,8 @@ function renderKanda(){
     const T=kdTotals(d.dk);el.querySelector(".mbdname").textContent=d.name;el.querySelector(".mbdtot").textContent=rs(T.price);
     let h=`<thead><tr><th>Date</th><th>Vehicle No</th><th class="drvc">Driver</th><th class="amt">Weight (kg)</th><th class="amt">Rate</th><th class="amt">Total Price</th></tr></thead><tbody>`;
     T.groups.forEach(g=>{
-      h+=g.v.map(x=>`<tr data-kv="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="w"><div>${x.veh?esc(x.veh):"..."}</div></td><td class="w drvc"><div>${x.drv?esc(x.drv):"..."}${x.mob?`<br><small class="num">${esc(x.mob)}</small>`:""}</div></td><td class="num amt">${F(kdTot(x))}</td><td></td><td></td></tr>`).join("");
-      h+=`<tr class="sld"><td colspan="3" class="dcs">${dmy(g.date)} · Total (${F(g.v.length)} vehicle${g.v.length>1?"s":""})</td><td class="num amt">${F(g.kg)}</td><td class="num amt hprt" data-rt="k|${esc(d.dk)}|${g.date}">${g.rate?F(g.rate):"..."}</td><td class="num amt">${g.rate?F(g.price):"..."}</td></tr>`;
+      h+=g.v.map(x=>`<tr data-kv="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="w"><div>${x.veh?esc(x.veh):"..."}${kdCpKg(x)>0?' <span class="cptag">CP '+F(kdCpKg(x))+'</span>':""}</div></td><td class="w drvc"><div>${x.drv?esc(x.drv):"..."}${x.mob?`<br><small class="num">${esc(x.mob)}</small>`:""}</div></td><td class="num amt">${F(kdTot(x))}</td><td></td><td></td></tr>`).join("");
+      h+=kdDayRows(d,g);
     });
     h+=`<tr class="tot"><td colspan="3" class="dcs">Total · ${esc(d.name)}</td><td class="num amt">${F(T.kg)}</td><td class="num amt"></td><td class="num amt">${F(T.price)}</td></tr>`;
     el.querySelector(".sltab").innerHTML=h+"</tbody>";
@@ -1620,17 +1637,27 @@ function renderKanda(){
   sugData.slDrv=[...new Set([...sugData.slDrv,...kvehs.map(x=>x.drv)].filter(Boolean))].sort();
   sugData.slMob=[...new Set([...sugData.slMob,...kvehs.map(x=>x.mob)].filter(Boolean))].sort();
 }
+function kdDayRows(d,g,bill,M){
+  const pl=n=>F(n)+" vehicle"+(n>1?"s":""),cv=g.v.filter(x=>kdCpKg(x)>0).length,nv=g.v.filter(x=>kdTot(x)-kdCpKg(x)>0).length,cs=bill?"":' class="dcs"',nm=bill?"r":"num amt",dot=v=>v?F(v):"...";
+  const rt=(t,v)=>bill?`<td class="r">${dot(v)}</td>`:`<td class="num amt hprt" data-rt="${t}|${esc(d.dk)}|${g.date}">${dot(v)}</td>`;
+  const money=(t,r,p)=>M===false?"":rt(t,r)+`<td class="${nm}">${r?F(p):"..."}</td>`;
+  if(!g.ckg)return `<tr class="${bill?"bd":"sld"}"><td colspan="3"${cs}>${dmy(g.date)} · Total (${pl(g.v.length)})</td><td class="${nm}">${F(g.kg)}</td>${money("k",g.rate,g.price)}</tr>`;
+  let h="";
+  if(g.nkg>0)h+=`<tr class="${bill?"bd":"sld"}"><td colspan="3"${cs}>${dmy(g.date)} · Normal (${pl(nv)})</td><td class="${nm}">${F(g.nkg)}</td>${money("k",g.rate,g.nprice)}</tr>`;
+  h+=`<tr class="${bill?"bd bcp":"sld slcp"}"><td colspan="3"${cs}>${dmy(g.date)} · CP (${pl(cv)})</td><td class="${nm}">${F(g.ckg)}</td>${money("kc",g.crate,g.cprice)}</tr>`;
+  h+=`<tr class="${bill?"bd":"sld sltot"}"><td colspan="3"${cs}>${dmy(g.date)} · Total (${pl(g.v.length)})</td><td class="${nm}">${F(g.kg)}</td>${M===false?"":`<td class="${nm}"></td><td class="${nm}">${g.ok?F(g.price):"..."}</td>`}</tr>`;
+  return h}
 function kdDealerBill(d,date,toast,withRate){
   const T=kdTotals(d.dk), M=!!withRate, gs=date?T.groups.filter(g=>g.date===date):T.groups;
   if(!gs.length){toast("No Kanda sale to this dealer"+(date?" on "+dmy(date):"")+" yet.",true);return}
   const dot=v=>v?F(v):"...";let n=0;
   let h=`<thead><tr><th>Sr</th><th>Date</th><th>Vehicle No</th><th class="r">Total Weight (kg)</th>${M?'<th class="r">Rate</th><th class="r">Total Price</th>':""}</tr></thead><tbody>`;
-  gs.forEach(g=>{h+=g.v.map(x=>`<tr><td>${++n}</td><td>${dmy(x.date)}</td><td>${x.veh?esc(x.veh):"..."}</td><td class="r">${F(kdTot(x))}</td>${M?"<td></td><td></td>":""}</tr>`).join("");
-    h+=`<tr class="bd"><td colspan="3">${dmy(g.date)} · Total (${F(g.v.length)} vehicle${g.v.length>1?"s":""})</td><td class="r">${F(g.kg)}</td>${M?`<td class="r">${dot(g.rate)}</td><td class="r">${g.rate?F(g.price):"..."}</td>`:""}</tr>`});
-  const kg=r2(gs.reduce((a,g)=>a+g.kg,0)),rkg=r2(gs.filter(g=>g.rate).reduce((a,g)=>a+g.kg,0)),price=r2(gs.reduce((a,g)=>a+g.price,0)),nv=gs.reduce((a,g)=>a+g.v.length,0);
+  gs.forEach(g=>{h+=g.v.map(x=>`<tr><td>${++n}</td><td>${dmy(x.date)}</td><td>${x.veh?esc(x.veh):"..."}${kdCpKg(x)>0?" (CP "+F(kdCpKg(x))+")":""}</td><td class="r">${F(kdTot(x))}</td>${M?"<td></td><td></td>":""}</tr>`).join("");
+    h+=kdDayRows(d,g,1,M?undefined:false)});
+  const kg=r2(gs.reduce((a,g)=>a+g.kg,0)),rkg=r2(gs.reduce((a,g)=>a+g.rkg,0)),ckg=r2(gs.reduce((a,g)=>a+g.ckg,0)),price=r2(gs.reduce((a,g)=>a+g.price,0)),nv=gs.reduce((a,g)=>a+g.v.length,0);
   if(!date)h+=`<tr class="bt"><td colspan="3">Grand Total · ${esc(d.name)}</td><td class="r">${F(kg)}</td>${M?`<td class="r">${rkg&&price?F(r2(price/rkg)):""}</td><td class="r">${F(price)}</td>`:""}</tr>`;
-  const sum=[["Vehicles",F(nv)],["Total Weight",F(kg)+" kg"]];
-  if(M){if(date)sum.push(["Rate (per kg)",gs[0].rate?"Rs "+F(gs[0].rate):"..."]);else sum.push(["Average Rate (per kg)",rkg&&price?"Rs "+F(r2(price/rkg)):"..."]);sum.push(["Total Price","Rs "+F(Math.round(price))])}
+  const sum=[["Vehicles",F(nv)],["Total Weight",F(kg)+" kg"]];if(ckg)sum.push(["Normal Weight",F(r2(kg-ckg))+" kg"],["CP Weight",F(ckg)+" kg"]);
+  if(M){if(date){if(gs[0].ckg){if(gs[0].nkg>0)sum.push(["Normal Rate (per kg)",gs[0].rate?"Rs "+F(gs[0].rate):"..."]);sum.push(["CP Rate (per kg)",gs[0].crate?"Rs "+F(gs[0].crate):"..."])}else sum.push(["Rate (per kg)",gs[0].rate?"Rs "+F(gs[0].rate):"..."])}else sum.push(["Average Rate (per kg)",rkg&&price?"Rs "+F(r2(price/rkg)):"..."]);sum.push(["Total Price","Rs "+F(Math.round(price))])}
   return billPdf({title:d.name,info:[["Bill",date?"Kanda sale of "+dmy(date)+" (one day)":"Complete Kanda sale ("+dmy(gs[0].date)+" to "+dmy(gs[gs.length-1].date)+")"],["Bill Date",dmy(todayISO())]],
     table:h+"</tbody>",sum,file:"Kanda Bill - "+d.name+" - "+(date?dmy(date).replace(/\//g,"-"):"Complete")},toast);
 }
@@ -1778,13 +1805,13 @@ async function flockCmpData(prog){
       await wait(900);renderMain();
       const h=compute(days),last=h[h.length-1]||null,placed=flock.placed||0,mort=last?last.mTot:0,wk=weekRows(h).filter(r=>r.fcr!=null).pop(),M=window.__mn||{},C=costKg(M.alive||0,M.grand||0);
       res.push({no:f.no||(i+1),live:f.id===liveFlock,start:f.start,end:last?dateFor(last.day):"",day:last?last.day:0,placed,mort,mp:placed?mort/placed*100:0,
-        sold:days.reduce((a,d)=>a+(d.sold||0),0),eat:last?r2(last.fTot):0,wt:C.g||null,fcr:wk?wk.fcr:null,kg:num(val("mnSale",/^Weight Sold/)),sale:M.sRs||0,grand:M.grand||0,ck:C.cost||null,co:f.company||"",br:f.breed||"",gr:f.grade||"",dow:f.dow??null});
+        sold:days.reduce((a,d)=>a+(d.sold||0),0),eat:last?r2(last.fTot):0,wt:C.g||null,fcr:wk?wk.fcr:null,ifc:wk&&wk.totW?wk.tFeed*(f.bagKg||50)/wk.totW:null,kg:num(val("mnSale",/^Weight Sold/)),sale:M.sRs||0,grand:M.grand||0,ck:C.cost||null,co:f.company||"",br:f.breed||"",gr:f.grade||"",dow:f.dow??null});
     }
   }finally{if(flockId!==back)openFlock(back);await wait(400);try{renderMain()}catch(e){}}
   return res}
 function flockCmpHtml(res,cw){const money=moneyOK();
   const cols=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o};
-  const rowsDef=[["Flock Start",r=>dmy(r.start).replace(/\//g,"-")],["Last Day",r=>r.end?r.end+" · Day "+r.day:"..."],["Chicks Placed",r=>F(r.placed)],["Chick Company",r=>r.co?esc(r.co):"..."],["Breed",r=>BREEDS[r.br]?BREEDS[r.br].n:"..."],["Chick Type",r=>CKGR[r.gr]||"..."],["Day-old Weight (g)",r=>r.dow!=null?F(r.dow):"..."],["Total Mortality",r=>F(r.mort)],["Mortality %",r=>r.mp.toFixed(2)+"%"],["Birds Sold",r=>F(r.sold)],["Feed Eaten (bags)",r=>F(r.eat)],["Average Weight (g)",r=>r.wt?F(r.wt):"..."],["FCR",r=>r.fcr==null?"...":r.fcr.toFixed(2)]]
+  const rowsDef=[["Flock Start",r=>dmy(r.start).replace(/\//g,"-")],["Last Day",r=>r.end?r.end+" · Day "+r.day:"..."],["Chicks Placed",r=>F(r.placed)],["Chick Company",r=>r.co?esc(r.co):"..."],["Breed",r=>BREEDS[r.br]?BREEDS[r.br].n:"..."],["Chick Type",r=>CKGR[r.gr]||"..."],["Day-old Weight (g)",r=>r.dow!=null?F(r.dow):"..."],["Total Mortality",r=>F(r.mort)],["Mortality %",r=>r.mp.toFixed(2)+"%"],["Birds Sold",r=>F(r.sold)],["Feed Eaten (bags)",r=>F(r.eat)],["Average Weight (g)",r=>r.wt?F(r.wt):"..."],["FCR",r=>r.fcr==null?"...":r.fcr.toFixed(2)],["FCR International",r=>r.ifc==null?"...":r.ifc.toFixed(2)]]
     .concat(money?[["Weight Sold (kg)",r=>r.kg?F(r.kg):"..."],["Total Sale (Rs)",r=>F(r.sale)],["Total Expenses (Rs)",r=>F(r.grand)],["Cost per kg",r=>r.ck?F(r.ck):"..."],["Profit / Loss (Rs)",r=>{const p=Math.round(r.sale-r.grand);return (p<0?"− ":"")+F(Math.abs(p))},1]]:[["Total Expenses (Rs)",r=>F(r.grand)],["Cost per kg",r=>r.ck?F(r.ck):"..."]]);
   const tbl=g=>`<table class="fdt"><thead><tr><th></th>${g.map(r=>`<th class="num">Flock ${esc(String(r.no))}${r.live?" (running)":""}</th>`).join("")}</tr></thead><tbody>${rowsDef.map(([l,fn,t])=>`<tr${t?' class="tot"':""}><td>${l}</td>${g.map(r=>`<td class="num">${fn(r)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   const L=r=>"Flock "+r.no;
@@ -1881,8 +1908,8 @@ function finalFcr(){
 }
 function finalFcrTable(X){const d="...";if(X.going)X={...X,kg:0,avg:null,fcr:null};return `<thead><tr><th>Item</th><th class="amt">Value</th></tr></thead><tbody>`+
   [["End Date",X.end?dmy(X.end):d],["Total Bird Placed",F(X.placed)],["Total Mortality",F(X.mort)+(X.placed?" ("+(X.mort/X.placed*100).toFixed(2)+"%)":"")],["Remaining Bird",F(X.rem)],
-   ["Total Weight (kg sold)",X.kg?F(X.kg):d],["Total Feed (bags eaten)",F(X.feed)],["Average Weight",X.avg?X.avg.toFixed(3)+" kg":d]].map(([a,b])=>`<tr><td>${a}</td><td class="num amt">${b}</td></tr>`).join("")+
-  `<tr class="tot"><td>FCR</td><td class="num amt">${X.fcr?X.fcr.toFixed(2):d}</td></tr></tbody>`}
+   ["Total Weight (kg sold)",X.kg?F(X.kg):d],...(()=>{const c=cpAll();return c.kg?[["CP Weight (kg)",F(c.kg)],["CP Birds",c.b?F(c.b)+(X.placed?" ("+(c.b/X.placed*100).toFixed(2)+"%)":"")+(c.miss?" + "+c.miss+" vehicle without CP Average":""):d]]:[]})(),["Total Feed (bags eaten)",F(X.feed)],["Average Weight",X.avg?X.avg.toFixed(3)+" kg":d]].map(([a,b])=>`<tr><td>${a}</td><td class="num amt">${b}</td></tr>`).join("")+
+  `<tr class="tot"><td>FCR (kg per bag)</td><td class="num amt">${X.fcr?X.fcr.toFixed(2):d}</td></tr><tr class="tot"><td>FCR (International)</td><td class="num amt">${X.fcr?(X.feed*(flock.bagKg||50)/X.kg).toFixed(2):d}</td></tr></tbody>`}
 function renderFinal(){
   if(!flock)return;const X=finalFcr();
   $("ffTable").innerHTML=finalFcrTable(X);
@@ -2031,7 +2058,7 @@ function renderMain(){
   const wk=weekRows(hist).filter(r=>r.fcr!=null).pop();
   $("mnFlock").innerHTML="<tbody>"+row("Shed",'<span class="urf">'+esc($("shedName").textContent)+"</span>")+row("Flock Start",dateFor(1))+row("Day",last?F(last.day):dot)+row("Chicks Placed",F(flock.placed))+ckRows()+
     row("Total Mortality",F(mort)+(flock.placed?" ("+(mort/flock.placed*100).toFixed(2)+"%)":""))+row("Birds Sold",F(sold))+row("Birds Alive",F(alive),{c:"tot"})+(()=>{if(!(alive>0)||(wExtra&&wExtra.finalEnd)||todayDay()<=28)return "";const w=costKg(alive,0);const e=typeof oldView!=="undefined"&&oldView?null:estW();return row("Live Weight",w.kg?F(w.kg)+" kg"+`<div class="lwsub">avg ${F(w.g)} g · ${esc(w.src)}</div>`:"...")+(e?row("Today Weight (estimate)",F(Math.round(e.g*alive/1000))+" kg"+`<div class="lwsub">avg ${F(e.g)} g · day ${e.day} · +${F(e.gain)} g/day</div>`,{c:"tot"}):"")})()+
-    row("FCR"+(wk?" (week "+wk.w+")":""),wk?wk.fcr.toFixed(2):dot)+"</tbody>";
+    row("FCR"+(wk?" (week "+wk.w+")":""),wk?wk.fcr.toFixed(2):dot)+row("FCR International",wk&&wk.totW?(wk.tFeed*(flock.bagKg||50)/wk.totW).toFixed(2):dot)+"</tbody>";
   const fIn=r2(flock.openFeed+days.reduce((a,d)=>a+(d.in||0),0)), fOut=r2(days.reduce((a,d)=>a+(d.out||0),0));
   $("mnFeed").innerHTML="<tbody>"+row("Feed In (with opening store)",F(fIn),{go:"daily"})+row("Feed Eaten",F(last?last.fTot:0),{go:"daily"})+row("Feed Out",F(fOut),{go:"daily"})+row("Feed In Store",F(last?last.fRem:flock.openFeed),{c:"tot",go:"daily",neg:last&&last.fRem<0})+"</tbody>";
   const SL=sdealers.map(d=>slTotals(d.id)), sRcv=Math.round(sdealers.reduce((a,d,i)=>a+(d.cash?SL[i].recv:0),0)), sCashRs=Math.round(sdealers.reduce((a,d,i)=>a+(d.cash?SL[i].price:0),0)), vKg=r2(SL.reduce((a,x)=>a+x.kg,0)), vRs=Math.round(SL.reduce((a,x)=>a+x.price,0)), KD=kdAllTot(), sKg=r2(vKg+KD.kg), GS=gsTotal(), bRs=Math.round(vRs+KD.price), sRs=Math.round(bRs+GS), sN=SL.reduce((a,x)=>a+x.n,0)+KD.n, rKg=r2(SL.reduce((a,x)=>a+(x.rkg||0),0)+(KD.rkg||0));
@@ -2081,22 +2108,52 @@ const slSaafi=x=>x.load!=null&&x.empty!=null?r2(x.load-x.empty):0;
 const slRecv=(dl,date)=>{const r=srates.find(x=>x.dealer===dl&&x.date===date);return r&&r.recv?r.recv:0};
 const slCash=dl=>{const d=sdealers.find(x=>x.id===dl);return !!(d&&d.cash)};
 const slRate=(dl,date)=>{const r=srates.find(x=>x.dealer===dl&&x.date===date);return r&&r.rate?r.rate:0};
+/* v1.26.26: CP birds. A vehicle is Normal, Normal + CP (CP loaded first: cpw = weight after CP load) or CP only; CP has its own rate per dealer+date (salerate.cprate) */
+const slCpRate=(dl,date)=>{const r=srates.find(x=>x.dealer===dl&&x.date===date);return r&&r.cprate?r.cprate:0};
+const slCpKg=x=>{const s=slSaafi(x);if(x.cpk==="c")return s;if(x.cpk==="nc"&&x.cpw!=null&&x.empty!=null)return Math.max(0,Math.min(s,r2(x.cpw-x.empty)));return 0};
+/* CP birds = CP kg x 1000 / CP average (g) */
+const slCpB=x=>{const k=slCpKg(x);return k>0&&x.cpa?Math.round(k*1000/x.cpa):0};
+const cpAll=()=>{let kg=0,b=0,miss=0;svehs.forEach(x=>{const k=slCpKg(x);if(k>0){kg+=k;if(x.cpa)b+=slCpB(x);else miss++}});kvehs.forEach(x=>{const k=kdCpKg(x);if(k>0){kg+=k;if(x.cpa)b+=Math.round(k*1000/x.cpa);else miss++}});return {kg:r2(kg),b,miss}};
+const ST={"":"Normal",c:"CP",nc:"Normal + CP"};
+function stSet(ch,v){ch.dataset.st=v||"";ch.textContent=ST[v||""]+" ▾";ch.classList.toggle("on",!!v)}
+document.addEventListener("click",e=>{const m=document.querySelector(".stmenu");const o=e.target.closest(".stmenu button");
+  if(o&&m){const ch=m._ch;m.remove();stSet(ch,o.dataset.v);ch.dispatchEvent(new Event("stchange",{bubbles:true}));return}
+  if(m){m.remove();if(e.target.closest(".stchip")===m._ch)return}
+  const ch=e.target.closest(".stchip");if(!ch||ch.disabled)return;e.preventDefault();
+  const mm=document.createElement("div");mm.className="stmenu";mm._ch=ch;mm.innerHTML=Object.keys(ST).map(k=>`<button type="button" data-v="${k}">${ch.dataset.st===k?"✓ ":""}${ST[k]}</button>`).join("");
+  document.body.appendChild(mm);const r=ch.getBoundingClientRect();mm.style.top=(r.bottom+scrollY+4)+"px";mm.style.left=Math.max(8,r.right+scrollX-mm.offsetWidth)+"px"});
+const slCpTag=x=>x.cpk==="c"?' <span class="cptag">CP only</span>':slCpKg(x)>0?' <span class="cptag">CP '+F(slCpKg(x))+'</span>':"";
 function slTotals(dl){
   const list=svehs.filter(x=>x.dealer===dl), dates=[...new Set(list.map(x=>x.date))].sort();
-  const groups=dates.map(date=>{const v=list.filter(x=>x.date===date).sort((a,b)=>(a.seq||0)-(b.seq||0)),kg=r2(v.reduce((a,x)=>a+slSaafi(x),0)),rate=slRate(dl,date),recv=slRecv(dl,date),price=Math.round(kg*rate);return {date,v,kg,rate,price,recv,rem:r2(price-recv)}});
+  const groups=dates.map(date=>{const v=list.filter(x=>x.date===date).sort((a,b)=>(a.seq||0)-(b.seq||0)),kg=r2(v.reduce((a,x)=>a+slSaafi(x),0)),ckg=r2(v.reduce((a,x)=>a+slCpKg(x),0)),nkg=r2(kg-ckg),rate=slRate(dl,date),crate=slCpRate(dl,date),recv=slRecv(dl,date),nprice=Math.round(nkg*rate),cprice=Math.round(ckg*crate),price=nprice+cprice,ok=kg>0&&(nkg<=0||rate>0)&&(ckg<=0||crate>0),rkg=r2((rate?nkg:0)+(crate?ckg:0));return {date,v,kg,ckg,nkg,rate,crate,nprice,cprice,price,ok,rkg,recv,rem:r2(price-recv)}});
   const price=r2(groups.reduce((a,g)=>a+g.price,0)),recv=r2(groups.reduce((a,g)=>a+g.recv,0));
-  return {groups,kg:r2(groups.reduce((a,g)=>a+g.kg,0)),rkg:r2(groups.filter(g=>g.rate).reduce((a,g)=>a+g.kg,0)),price,recv,rem:r2(price-recv),n:list.length};
+  return {groups,kg:r2(groups.reduce((a,g)=>a+g.kg,0)),rkg:r2(groups.reduce((a,g)=>a+g.rkg,0)),ckg:r2(groups.reduce((a,g)=>a+g.ckg,0)),price,recv,rem:r2(price-recv),n:list.length};
+}
+/* one date of a dealer: Total line, or Normal + CP + Total lines when the date has CP */
+function slDayRows(d,g,C,bill,M){
+  const pl=n=>F(n)+" vehicle"+(n>1?"s":""),nv=g.v.filter(x=>slSaafi(x)-slCpKg(x)>0).length,cv=g.v.filter(x=>slCpKg(x)>0).length,cs=bill?"":' class="dcs"',nm=bill?"r":"num amt",dot=v=>v?F(v):"...";
+  const rt=(t,v)=>bill?`<td class="r">${dot(v)}</td>`:`<td class="num amt hprt" data-rt="${t}|${esc(d.id)}|${g.date}">${dot(v)}</td>`;
+  const cash=C?(bill?`<td class="r">${dot(g.recv)}</td><td class="r">${g.ok?F(g.rem):"..."}</td>`:`<td class="num amt hprt" data-rt="r|${esc(d.id)}|${g.date}">${g.recv?F(g.recv):"..."}</td><td class="num amt${g.rem<0?" neg":""}">${g.ok?F(g.rem):"..."}</td>`):"",ex=C?"<td></td><td></td>":"",tr=c=>bill?`<tr class="${c}">`:`<tr class="${c}">`;
+  const money=(r,p)=>M===false?"":rt(r[0],r[1])+`<td class="${nm}">${r[1]?F(p):"..."}</td>`;
+  if(!g.ckg)return `${tr(bill?"bd":"sld")}<td colspan="5"${cs}>${dmy(g.date)} · Total (${pl(g.v.length)})</td><td class="${nm}">${F(g.kg)}</td>${money(["v",g.rate],g.price)}${cash}</tr>`;
+  let h="";
+  if(g.nkg>0)h+=`${tr(bill?"bd":"sld")}<td colspan="5"${cs}>${dmy(g.date)} · Normal (${pl(nv)})</td><td class="${nm}">${F(g.nkg)}</td>${money(["v",g.rate],g.nprice)}${M===false?"":ex}</tr>`;
+  h+=`${tr(bill?"bd bcp":"sld slcp")}<td colspan="5"${cs}>${dmy(g.date)} · CP (${pl(cv)})</td><td class="${nm}">${F(g.ckg)}</td>${money(["c",g.crate],g.cprice)}${M===false?"":ex}</tr>`;
+  h+=`${tr(bill?"bd":"sld sltot")}<td colspan="5"${cs}>${dmy(g.date)} · Total (${pl(g.v.length)})</td><td class="${nm}">${F(g.kg)}</td>${M===false?"":`<td${bill?' class="r"':' class="num amt"'}></td><td class="${nm}">${g.ok?F(g.price):"..."}</td>`}${cash}</tr>`;
+  return h;
 }
 function slApplyOpen(){document.querySelectorAll(".slsec").forEach(el=>{const o=el.dataset.sd===slOpen;el.classList.toggle("open",o);el.querySelector(".mbbody").hidden=!o;el.querySelector(".mbhead").setAttribute("aria-expanded",o)})}
 function saleSection(d){
   const k=d.id, el=document.createElement("section");el.className="card slsec";el.dataset.sd=k;
   el.innerHTML=`<button type="button" class="mbhead" aria-expanded="false"><h2 class="en"><span class="chev" aria-hidden="true">▶</span><span class="mbdname"></span></h2><span class="daybadge num mbdtot"></span></button><div class="mbbody" hidden>
     <div class="slpair"><label>Date<input class="txt" type="date" data-f="date"></label>
-    <label>Vehicle No${sugIn("slV_"+k,"Vehicle number",40,"slVeh")}</label></div>
+    <label class="vstl">Vehicle No${sugIn("slV_"+k,"Vehicle number",40,"slVeh")}<button type="button" class="stchip" data-st="" data-f="cpk">Normal ▾</button></label></div>
     <div class="slpair"><label>Driver Name${sugIn("slD_"+k,"Name of the driver",40,"slDrv")}</label>
     <label>Driver Mobile No${sugIn("slM_"+k,"e.g. 0300-1234567",20,"slMob")}</label></div>
     <div class="grid"><label>Empty Weight (kg)<input class="txt" inputmode="decimal" data-f="empty" placeholder="Before loading"></label>
-    <label>Load Weight (kg)<input class="txt" inputmode="decimal" data-f="load" placeholder="After loading"></label></div>
+    <label data-cpw hidden class="cpwl">Weight after CP load (kg)<input class="txt" inputmode="decimal" data-f="cpw" placeholder="After CP birds loaded"></label>
+    <label>Load Weight (kg)<input class="txt" inputmode="decimal" data-f="load" placeholder="After loading"></label>
+    <label data-cpa hidden class="cpwl">CP Average (g)<input class="txt" inputmode="numeric" data-f="cpa" placeholder="e.g. 1200"></label></div>
     <div class="slcalc" data-f="calc"></div>
     <label>Rate (Rs per kg) · for this date<input class="txt" inputmode="decimal" data-f="rate" placeholder="Rate of this dealer on this date"></label>
     <label data-cashonly hidden>Received (Rs) · for this date<input class="txt" inputmode="decimal" data-f="recv" placeholder="Cash received on this date"></label>
@@ -2122,14 +2179,17 @@ function saleSection(d){
   const drvMob=()=>{const nm=f("drv").value.trim().toLowerCase();if(!nm||f("mob").value.trim())return;const o=svehs.slice().reverse().find(x=>(x.drv||"").toLowerCase()===nm&&x.mob);if(o)f("mob").value=o.mob};
   f("drv").addEventListener("change",drvMob);f("drv").addEventListener("blur",()=>setTimeout(drvMob,200));
   const t=(m,e)=>{const b=q(".toast");b.textContent=m;b.classList.toggle("err",!!e)};
-  const calc=()=>{const e=mNum(f("empty").value),l=mNum(f("load").value),r=mNum(f("rate").value);f("calc").innerHTML=e&&l?`Saafi Weight: <b>${F(r2(l-e))} kg</b>`+(r?` · at Rs ${F(r)} = <b>Rs ${F(Math.round((l-e)*r))}</b>`:""):"Saafi Weight is made from Load − Empty."};
+  const cpK=()=>f("cpk").dataset.st||"",setK=v=>{stSet(f("cpk"),v);q("[data-cpw]").hidden=v!=="nc";q("[data-cpa]").hidden=!v};
+  const calc=()=>{const e=mNum(f("empty").value),l=mNum(f("load").value),r=mNum(f("rate").value),k=cpK(),c=mNum(f("cpw").value),a=mNum(f("cpa").value);
+    if(k&&e&&l){const ck=k==="c"?r2(l-e):c?r2(c-e):0;f("calc").innerHTML=(k==="nc"?(c?`CP: ${F(c)} − ${F(e)} = <b class="cpv">${F(ck)} kg</b> · Normal: ${F(l)} − ${F(c)} = <b>${F(r2(l-c))} kg</b>`:"Write the weight after CP load."):`CP: <b class="cpv">${F(ck)} kg</b>`)+(ck>0&&a?` · CP Birds <b class="cpv">${F(Math.round(ck*1000/a))}</b>`:"");return}
+    f("calc").innerHTML=e&&l?`Saafi Weight: <b>${F(r2(l-e))} kg</b>`+(r?` · at Rs ${F(r)} = <b>Rs ${F(Math.round((l-e)*r))}</b>`:""):"Saafi Weight is made from Load − Empty."};
   const rateFor=force=>{const dt=f("date").value;if(force||(!f("rate").value&&document.activeElement!==f("rate"))){const r=slRate(k,dt);f("rate").value=r?F(r):""}if(force||(!f("recv").value&&document.activeElement!==f("recv"))){const v=slRecv(k,dt);f("recv").value=v?F(v):""}remCalc()};
   const remCalc=()=>{const dt=f("date").value,tp=slTotals(k).groups.find(g=>g.date===dt),r=mNum(f("rate").value),kg=tp?tp.kg:0,price=Math.round(kg*r),rv=mNum(f("recv").value);f("rem").innerHTML=kg&&r?`This date: Total Price <b>Rs ${F(price)}</b> · Received <b>Rs ${F(rv)}</b> · Remaining <b>Rs ${F(r2(price-rv))}</b>`:"Remaining = Total Price of the date − Received."};
-  const fill=(x,keepDate)=>{if(!keepDate)f("date").value=x?x.date:todayISO();f("veh").value=x&&x.veh||"";f("drv").value=x&&x.drv||"";f("mob").value=x&&x.mob||"";f("empty").value=x&&x.empty!=null?x.empty:"";f("load").value=x&&x.load!=null?x.load:"";q('[data-box="del"]').hidden=true;if(!keepDate)rateFor(true);calc()};
+  const fill=(x,keepDate)=>{if(!keepDate)f("date").value=x?x.date:todayISO();f("veh").value=x&&x.veh||"";f("drv").value=x&&x.drv||"";f("mob").value=x&&x.mob||"";f("empty").value=x&&x.empty!=null?x.empty:"";f("load").value=x&&x.load!=null?x.load:"";setK(x&&x.cpk||"");f("cpw").value=x&&x.cpw!=null?x.cpw:"";f("cpa").value=x&&x.cpa?x.cpa:"";q('[data-box="del"]').hidden=true;if(!keepDate)rateFor(true);calc()};
   el._fill=fill;el._rate=rateFor;fill(null);
-  ["empty","load","rate"].forEach(n=>f(n).addEventListener("input",calc));["rate","recv"].forEach(n=>f(n).addEventListener("input",remCalc));f("date").addEventListener("change",()=>{rateFor(true);calc()});
+  ["empty","load","rate","cpw","cpa"].forEach(n=>f(n).addEventListener("input",calc));f("cpk").addEventListener("stchange",()=>{setK(cpK());calc()});["rate","recv"].forEach(n=>f(n).addEventListener("input",remCalc));f("date").addEventListener("change",()=>{rateFor(true);calc()});
   const saveRate=async(date,r,rv)=>{if(r===slRate(k,date)&&rv===slRecv(k,date))return true;
-    return write(db.doc("salerate/"+k+"_"+date),{dealer:k,date,rate:r||null,recv:rv||null,shed:"s1",flock:flockId,updatedAt:new Date().toISOString()})};
+    const o0=srates.find(x=>x.dealer===k&&x.date===date);return write(db.doc("salerate/"+(o0?o0.id:k+"_"+date)),{...noId(o0),dealer:k,date,rate:r||null,recv:rv||null,shed:"s1",flock:o0&&o0.flock?o0.flock:flockId,updatedAt:new Date().toISOString()})};
   el.addEventListener("click",async ev=>{
     if(ev.target.closest(".mbhead")){slOpen=slOpen===k?null:k;slApplyOpen();if(slOpen)el.scrollIntoView({behavior:"smooth",block:"start"});return}
     const b=ev.target.closest("[data-act]"), tr=ev.target.closest("tr[data-sv]");
@@ -2153,10 +2213,12 @@ function saleSection(d){
       if(!date){t("Please choose the date.",true);return}
       if(!e||!l){t("Write Empty Weight and Load Weight.",true);return}
       if(l<=e){t("Load Weight must be more than Empty Weight.",true);return}
+      const ck=cpK(),cw=mNum(f("cpw").value),ca=mNum(f("cpa").value);if(ck==="nc"&&!(cw>e&&cw<l)){t("Weight after CP load must be more than Empty and less than Load.",true);return}
+      if(ck&&!ca){t("Write the CP Average (g).",true);return}
       if(!db)return;
       const id=slEdit[k]||("sv"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)), old=slEdit[k]?svehs.find(x=>x.id===slEdit[k]):null;
       b.disabled=true;
-      let ok=await write(db.doc("salev/"+id),{dealer:k,date,veh:f("veh").value.trim(),drv:f("drv").value.trim(),mob:f("mob").value.trim(),empty:e,load:l,seq:old&&old.seq?old.seq:svehs.reduce((m,x)=>Math.max(m,x.seq||0),0)+1,shed:"s1",flock:flockId,createdAt:old&&old.createdAt?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
+      let ok=await write(db.doc("salev/"+id),{dealer:k,date,veh:f("veh").value.trim(),drv:f("drv").value.trim(),mob:f("mob").value.trim(),empty:e,load:l,cpk:ck||null,cpw:ck==="nc"?cw:null,cpa:ck?ca:null,seq:old&&old.seq?old.seq:svehs.reduce((m,x)=>Math.max(m,x.seq||0),0)+1,shed:"s1",flock:flockId,createdAt:old&&old.createdAt?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
       if(ok)ok=await saveRate(date,r,mNum(f("recv").value));
       b.disabled=false;
       if(ok){t((slEdit[k]?"Updated. ":"Saved: "+F(r2(l-e))+" kg. ")+"Write the next vehicle, or press + Next Vehicle.");slEdit[k]=null;fill(null,true)}else t("Could not save. Please try again.",true);
@@ -2168,16 +2230,16 @@ function saleSection(d){
 // v1.18: Main (view only) with the "Set sale rates" right sets rates for vehicle sale, kanda sale and general sale
 function renderRates(){
   const card=$("rtCard"),on=HPMODE==="ro"&&!!window.hpRates&&!oldView&&!!flockId;card.hidden=!on;if(!on)return;
-  {let miss=0;sdealers.forEach(d=>slTotals(d.id).groups.forEach(g=>{if(!g.rate)miss++}));kdDealerList().forEach(d=>kdTotals(d.dk).groups.forEach(g=>{if(!g.rate)miss++}));gsales.forEach(x=>{if(!x.price)miss++});
+  {let miss=0;sdealers.forEach(d=>slTotals(d.id).groups.forEach(g=>{if(g.nkg>0&&!g.rate)miss++;if(g.ckg>0&&!g.crate)miss++}));kdDealerList().forEach(d=>kdTotals(d.dk).groups.forEach(g=>{if(g.nkg>0&&!g.rate)miss++;if(g.ckg>0&&!g.crate)miss++}));gsales.forEach(x=>{if(!x.price)miss++});
    $("rtBad").hidden=!miss;$("rtBad").textContent=miss+" without rate";$("rtOpen").hidden=!$("rtBox").hidden}
   if(card.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;
   const row=(key,title,sub,rate,extra)=>`<div class="rtrow${key[0]==="g"?" g":""}" data-rt="${esc(key)}"><div class="rti">${title}<small>${sub}</small></div><input class="num" inputmode="decimal" placeholder="Rate" aria-label="Rate" value="${rate?rate:""}" data-rf="rate">${extra||""}<button type="button" class="save" data-rf="ok">Save</button></div>`;
   const noR='<span class="no">No rate yet</span>';
   let h="";
   const vs=[];sdealers.forEach(d=>slTotals(d.id).groups.forEach(g=>vs.push({d,g})));vs.sort((a,b)=>b.g.date.localeCompare(a.g.date));
-  if(vs.length)h+='<div class="rth">Vehicle Sale</div>'+vs.map(({d,g})=>row("v|"+d.id+"|"+g.date,esc(d.name)+" · "+dmy(g.date),F(g.kg)+" kg · "+(g.rate?rs(g.price):noR),g.rate)).join("");
+  if(vs.length)h+='<div class="rth">Vehicle Sale</div>'+vs.map(({d,g})=>(g.nkg>0?row("v|"+d.id+"|"+g.date,esc(d.name)+" · "+dmy(g.date)+(g.ckg?" · Normal":""),F(g.nkg)+" kg · "+(g.rate?rs(g.nprice):noR),g.rate):"")+(g.ckg>0?row("c|"+d.id+"|"+g.date,esc(d.name)+" · "+dmy(g.date)+" · CP",F(g.ckg)+" kg · "+(g.crate?rs(g.cprice):noR),g.crate):"")).join("");
   const ks=[];kdDealerList().forEach(d=>kdTotals(d.dk).groups.forEach(g=>ks.push({d,g})));ks.sort((a,b)=>b.g.date.localeCompare(a.g.date));
-  if(ks.length)h+='<div class="rth">Kanda Sale</div>'+ks.map(({d,g})=>row("k|"+d.dk+"|"+g.date,esc(d.name)+" · "+dmy(g.date),F(g.kg)+" kg · "+(g.rate?rs(g.price):noR),g.rate)).join("");
+  if(ks.length)h+='<div class="rth">Kanda Sale</div>'+ks.map(({d,g})=>(g.nkg>0?row("k|"+d.dk+"|"+g.date,esc(d.name)+" · "+dmy(g.date)+(g.ckg?" · Normal":""),F(g.nkg)+" kg · "+(g.rate?rs(g.nprice):noR),g.rate):"")+(g.ckg>0?row("kc|"+d.dk+"|"+g.date,esc(d.name)+" · "+dmy(g.date)+" · CP",F(g.ckg)+" kg · "+(g.crate?rs(g.cprice):noR),g.crate):"")).join("");
   const gs=gsales.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   if(gs.length)h+='<div class="rth">General Sale</div>'+gs.map(x=>row("g|"+x.id,esc(x.mat||"")+" · "+dmy(x.date),esc(x.qty||"")+" · "+(x.price?rs(x.price):noR),x.rate,`<input class="num rtp" inputmode="decimal" placeholder="Price" aria-label="Total price" value="${x.price||""}" data-rf="price">`)).join("");
   $("rtList").innerHTML=h||'<p class="en rtnote">No sale entered yet.</p>';
@@ -2186,8 +2248,8 @@ const noId=o=>{const {id,...r}=o||{};return r};
 async function saveRateRow(el){
   const [t,a,b]=el.dataset.rt.split("|"),r=mNum(el.querySelector('[data-rf="rate"]').value),now=new Date().toISOString(),btn=el.querySelector('[data-rf="ok"]');
   let ok=false;btn.disabled=true;
-  if(t==="v"){if(!r){btn.disabled=false;return toast("rtToast","Please write the rate.",true)}const old=srates.find(x=>x.dealer===a&&x.date===b);ok=await write(db.doc("salerate/"+(old?old.id:a+"_"+b)),{...noId(old),dealer:a,date:b,rate:r,recv:old&&old.recv?old.recv:null,shed:"s1",flock:old&&old.flock?old.flock:flockId,updatedAt:now})}
-  else if(t==="k"){if(!r){btn.disabled=false;return toast("rtToast","Please write the rate.",true)}const old=krates.find(x=>x.dk===a&&x.date===b),nm=(kdDealerList().find(d=>d.dk===a)||{}).name||a;ok=await write(db.doc("kandarate/"+(old?old.id:encodeURIComponent(a).replace(/[.%]/g,"_")+"_"+b)),{...noId(old),dk:a,dealer:old&&old.dealer?old.dealer:nm,date:b,rate:r,shed:"s1",flock:old&&old.flock?old.flock:flockId,updatedAt:now})}
+  if(t==="v"||t==="c"){if(!r){btn.disabled=false;return toast("rtToast","Please write the rate.",true)}const old=srates.find(x=>x.dealer===a&&x.date===b);ok=await write(db.doc("salerate/"+(old?old.id:a+"_"+b)),{...noId(old),dealer:a,date:b,...(t==="c"?{cprate:r,rate:old&&old.rate||null}:{rate:r}),recv:old&&old.recv?old.recv:null,shed:"s1",flock:old&&old.flock?old.flock:flockId,updatedAt:now})}
+  else if(t==="k"||t==="kc"){if(!r){btn.disabled=false;return toast("rtToast","Please write the rate.",true)}const old=krates.find(x=>x.dk===a&&x.date===b),nm=(kdDealerList().find(d=>d.dk===a)||{}).name||a;ok=await write(db.doc("kandarate/"+(old?old.id:encodeURIComponent(a).replace(/[.%]/g,"_")+"_"+b)),{...noId(old),dk:a,dealer:old&&old.dealer?old.dealer:nm,date:b,...(t==="kc"?{cprate:r,rate:old&&old.rate||null}:{rate:r}),shed:"s1",flock:old&&old.flock?old.flock:flockId,updatedAt:now})}
   else{const x=gsales.find(y=>y.id===a),pr=Math.round(mNum(el.querySelector('[data-rf="price"]').value));if(!x){btn.disabled=false;return}if(!pr){btn.disabled=false;return toast("rtToast","Please write the total price.",true)}ok=await write(db.doc("gensale/"+a),{...noId(x),rate:r||null,price:pr,updatedAt:now})}
   btn.disabled=false;
   if(ok){document.activeElement&&document.activeElement.blur&&document.activeElement.blur();toast("rtToast","Rate saved ✓");renderSale()}else toast("rtToast","Could not save. Please try again.",true);
@@ -2204,8 +2266,8 @@ function renderSale(){
     el.querySelectorAll("[data-cashonly]").forEach(x=>x.hidden=!C);const cb=el.querySelector('[data-act="cash"]');cb.textContent=C?"Cash: On":"Cash: Off";cb.setAttribute("aria-pressed",C);cb.className=C?"save":"ghost";const sr=el.querySelector('[data-act="srate"]');if(sr)sr.textContent=C?"Save Rate / Received only":"Save Rate only";
     let h=`<thead><tr><th>Date</th><th>Vehicle No</th><th class="drvc">Driver</th><th class="amt">Empty (kg)</th><th class="amt">Load (kg)</th><th class="amt">Saafi (kg)</th><th class="amt">Rate</th><th class="amt">Total Price</th>${C?'<th class="amt">Received</th><th class="amt">Remaining</th>':""}</tr></thead><tbody>`;
     T.groups.forEach(g=>{
-      h+=g.v.map(x=>`<tr data-sv="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="w"><div>${x.veh?esc(x.veh):"..."}</div></td><td class="w drvc"><div>${x.drv?esc(x.drv):"..."}${x.mob?`<br><small class="num">${esc(x.mob)}</small>`:""}</div></td><td class="num amt">${F(x.empty)}</td><td class="num amt">${F(x.load)}</td><td class="num amt">${F(slSaafi(x))}</td><td></td><td></td>${C?`<td class="num amt vcash">${x.cash?"💵 "+F(x.cash):""}</td><td></td>`:""}</tr>`).join("");
-      h+=`<tr class="sld"><td colspan="5" class="dcs">${dmy(g.date)} · Total (${F(g.v.length)} vehicle${g.v.length>1?"s":""})</td><td class="num amt">${F(g.kg)}</td><td class="num amt hprt" data-rt="v|${esc(d.id)}|${g.date}">${g.rate?F(g.rate):"..."}</td><td class="num amt">${g.rate?F(g.price):"..."}</td>${C?`<td class="num amt hprt" data-rt="r|${esc(d.id)}|${g.date}">${g.recv?F(g.recv):"..."}</td><td class="num amt${g.rem<0?" neg":""}">${g.rate?F(g.rem):"..."}</td>`:""}</tr>`;
+      h+=g.v.map(x=>`<tr data-sv="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="w"><div>${x.veh?esc(x.veh):"..."}${slCpTag(x)}</div></td><td class="w drvc"><div>${x.drv?esc(x.drv):"..."}${x.mob?`<br><small class="num">${esc(x.mob)}</small>`:""}</div></td><td class="num amt">${F(x.empty)}</td><td class="num amt">${F(x.load)}</td><td class="num amt">${F(slSaafi(x))}</td><td></td><td></td>${C?`<td class="num amt vcash">${x.cash?"💵 "+F(x.cash):""}</td><td></td>`:""}</tr>`).join("");
+      h+=slDayRows(d,g,C);
     });
     h+=T.n?`<tr class="tot"><td colspan="5" class="dcs">Total · ${esc(d.name)}</td><td class="num amt">${F(T.kg)}</td><td class="num amt"></td><td class="num amt">${F(T.price)}</td>${C?`<td class="num amt">${F(T.recv)}</td><td class="num amt">${F(T.rem)}</td>`:""}</tr>`:`<tr><td colspan="${cols}" class="empty">No sale to this dealer yet. Add the first vehicle above.</td></tr>`;
     el.querySelector(".sltab").innerHTML=h+"</tbody>";
@@ -3049,6 +3111,10 @@ window.hpBack=function(){
 document.querySelectorAll("#kdForm input[data-sk]").forEach(inp=>attachSug(inp,inp.nextElementSibling,inp.dataset.sk));
 kdFill(null);
 $("kdW").addEventListener("input",kdSum);
+$("kdSt").addEventListener("stchange",()=>{const st=kdSt();$("kdCpaL").hidden=!st;kdCpSet(st==="nc"?"on":"");if(st==="nc"){const b=document.querySelector("#kdW .kdcp");if(b&&![...document.querySelectorAll("#kdW .kdcp.on")].length){b.classList.add("on");b.closest("tr").classList.add("kdcpr")}}kdSum()});
+$("kdCpa").addEventListener("input",()=>kdSum());
+$("kdCpk").addEventListener("click",e=>{if(!e.target.closest("button"))return;const on=!$("kdCpk").dataset.v;kdCpSet(on?"on":"");if(on){const b=document.querySelector("#kdW .kdcp");if(b&&!kdFlags().some(Boolean)){b.classList.add("on");b.closest("tr").classList.add("kdcpr")}}kdSum()});
+$("kdW").addEventListener("click",e=>{const c=e.target.closest(".kdcp");if(c){c.classList.toggle("on");c.closest("tr").classList.toggle("kdcpr",c.classList.contains("on"));kdSum();return}});
 $("kdW").addEventListener("click",e=>{const b=e.target.closest(".kdneg");if(!b)return;const i=b.parentNode.querySelector(".kdw");const v=i.value.trim().replace(/^[−–—]/,"-");i.value=v.startsWith("-")?v.slice(1):"-"+v;kdSum();i.focus()});
 $("kdW").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("kdw")){e.preventDefault();$("kdAdd").click()}});
 $("kdRate").addEventListener("input",()=>{$("kdRate").dataset.auto="";kdSum()});
@@ -3056,20 +3122,22 @@ $("kdRate").addEventListener("input",()=>{$("kdRate").dataset.auto="";kdSum()});
 $("kdDl").addEventListener("blur",()=>setTimeout(()=>{kdAutoRate();kdSum()},200));
 $("kdD").addEventListener("blur",()=>setTimeout(()=>{const nm=$("kdD").value.trim().toLowerCase();if(!nm||$("kdM").value.trim())return;const o=[...svehs,...kvehs].reverse().find(x=>(x.drv||"").toLowerCase()===nm&&x.mob);if(o)$("kdM").value=o.mob},200));
 $("kdAdd").addEventListener("click",()=>{const v=kdVals();if(v.length&&wNum(v[v.length-1])==null){kdT("Write Weight "+v.length+" first.",true);document.querySelectorAll("#kdW .kdw")[v.length-1].focus();return}
-  v.push("");kdWRows(v);kdT("");const ins=document.querySelectorAll("#kdW .kdw");ins[ins.length-1].focus()});
+  const fl=kdFlags();fl.push(fl.length?fl[fl.length-1]:false);v.push("");kdWRows(v,fl);kdT("");const ins=document.querySelectorAll("#kdW .kdw");ins[ins.length-1].focus()});
 $("kdCalc").addEventListener("click",async()=>{
-  const date=$("kdDate").value, dealer=$("kdDl").value.trim(), w=kdVals().map(wNum).filter(v=>v!=null);
+  const date=$("kdDate").value, dealer=$("kdDl").value.trim(), fl0=kdFlags(), pr=kdVals().map((v,i)=>[wNum(v),!!fl0[i]]).filter(p=>p[0]!=null), w=pr.map(p=>p[0]), cpOn=!!kdSt(), wc=cpOn?pr.map(p=>p[1]?1:0):null;
+  if(cpOn&&!wc.some(Boolean)&&w.length){kdT("Normal + CP: tap CP on the CP weights.",true);return}
+  if(cpOn&&!mNum($("kdCpa").value)){kdT("Write the CP Average (g).",true);return}
   if(!date||!dealer){kdT("Date and Dealer Name are required.",true);return}
   if(!w.length){kdT("Write at least one weight.",true);return}
   if(r2(w.reduce((a,v)=>a+v,0))<=0){kdT("Total weight must be more than zero.",true);return}
   if(!db)return;
   const dk=kdKey(dealer), id=kdEdit||("kv"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)), old=kdEdit?kvehs.find(x=>x.id===kdEdit):null;
-  const data={date,dealer,dk,veh:$("kdV").value.trim(),drv:$("kdD").value.trim(),mob:$("kdM").value.trim(),w,
+  const data={date,dealer,dk,veh:$("kdV").value.trim(),drv:$("kdD").value.trim(),mob:$("kdM").value.trim(),w,wc:cpOn?wc:null,cpk:kdSt()||null,cpa:cpOn?mNum($("kdCpa").value):null,
     seq:old&&old.seq?old.seq:kvehs.reduce((m,x)=>Math.max(m,x.seq||0),0)+1,shed:"s1",flock:flockId,createdAt:old&&old.createdAt?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   $("kdCalc").disabled=true;
   let ok=await write(db.doc("kandav/"+id),data);
   const r=mNum($("kdRate").value);
-  if(ok&&r&&r!==kdRateOf(dk,date))ok=await write(db.doc("kandarate/"+encodeURIComponent(dk).replace(/[.%]/g,"_")+"_"+date),{dk,dealer,date,rate:r,shed:"s1",flock:flockId,updatedAt:new Date().toISOString()});
+  if(ok&&r&&r!==kdRateOf(dk,date)){const o0=krates.find(x=>x.dk===dk&&x.date===date);ok=await write(db.doc("kandarate/"+(o0?o0.id:encodeURIComponent(dk).replace(/[.%]/g,"_")+"_"+date)),{...noId(o0),dk,dealer,date,rate:r,shed:"s1",flock:o0&&o0.flock?o0.flock:flockId,updatedAt:new Date().toISOString()})}
   $("kdCalc").disabled=false;
   if(!ok){kdT("Could not save. Please try again.",true);return}
   const tot=r2(w.reduce((a,v)=>a+v,0));kdLast=id;
@@ -4212,7 +4280,7 @@ function opts(sel,keep){const v=keep!=null?keep:sel.value;sel.innerHTML='<option
 // which dealer list line matches this number (not yet in sale)
 function look(veh){const n=nv(veh);if(!n)return null;const L=dvL().filter(x=>nv(x.veh)===n);return L.find(x=>st(x)==="n")||L.find(x=>st(x)!=="s")||null}
 function check(){const c=$("wvChk");wvSure="";$("wvSave").textContent=wvSel?(mNum($("wvLoad").value)?"Save Load & Move to Sale":"Save Change"):"Save Empty Weight";
-  if(wvSel){c.hidden=true;return}
+  if(wvSel){const v=$("wvVeh").value.trim(),m=v&&look(v),dl=$("wvDl").value;if(m&&dl&&dl!==m.dealer){c.className="wvchk bad";c.textContent="🔴 "+v+" belongs to "+dn(m.dealer)+", not "+dn(dl)+".";c.hidden=false}else c.hidden=true;return}
   const v=$("wvVeh").value.trim();if(!v){c.hidden=true;return}
   const m=look(v),dl=$("wvDl").value;
   if(m&&(!dl||dl===m.dealer)){c.className="wvchk ok";c.textContent="✅ This vehicle is from "+dn(m.dealer);c.hidden=false}
@@ -4222,7 +4290,7 @@ function render(){
   if(!$("dvTable"))return;
   opts($("dvDl"));opts($("wvDl"));
   const ord={p:0,n:1,s:2};let L=dvL().map(x=>({...x,_s:st(x)})).sort((a,b)=>(b.date>a.date?1:b.date<a.date?-1:0)||ord[a._s]-ord[b._s]);
-  const lab={p:"⚖ Load pending",n:"⏳ Not arrived",s:"✅ In Sale"};
+  const lab={p:'<span class="stp lp">⚖ Load pending</span>',n:'<span class="stp wait">⏳ Not arrived</span>',s:'<span class="stp ok">✓ In Sale</span>'};
   const dvLast=L.filter(x=>x._s==="s").reduce((m,x)=>x.date>m?x.date:m,""),dvOld=L.filter(x=>x._s==="s"&&x.date!==dvLast).length;const L0=L;L=dvAll?L0:L0.filter(x=>x._s!=="s"||x.date===dvLast);
   $("dvTable").innerHTML='<thead><tr><th>Date</th><th>Vehicle No</th><th>Dealer</th><th>Status</th></tr></thead><tbody>'+(L.length?L.map((x,i)=>(i&&L[i-1].date!==x.date?'<tr class="hpgap"><td colspan="4"></td></tr>':'')+`<tr data-dv="${esc(x.id)}" class="${x._s==="s"?"dim":""}"><td class="num">${sd(x.date)}</td><td>${esc(x.veh)}</td><td>${esc(dn(x.dealer))}</td><td class="st ${x._s}">${lab[x._s]}</td></tr>`).join(""):'<tr><td colspan="4" class="empty">No vehicle numbers yet. Add the numbers the dealers send.</td></tr>')+(dvOld?`<tr class="dvmore"><td colspan="4"><button type="button" class="ghost" id="dvAllB">${dvAll?"▲ Hide old vehicles":"▼ Show old vehicles ("+dvOld+")"}</button></td></tr>`:"")+"</tbody>";
   const nOpen=L.filter(x=>x._s!=="s").length;$("dvCnt").textContent=nOpen+" waiting";$("dvCnt").hidden=!nOpen;
@@ -4250,32 +4318,36 @@ $("dvDel").addEventListener("click",async()=>{if(!dvEd||!db)return;const b=$("dv
   try{await db.doc("saledv/"+dvEd).delete();DV=DV.filter(x=>x.id!==dvEd);tt("dvToast","Deleted.")}catch(e){tt("dvToast","Could not delete.",1)}dvFill(null);render()});
 $("dvTable").addEventListener("click",e=>{if(e.target.closest("#dvAllB")){dvAll=!dvAll;render();return}const tr=e.target.closest("tr[data-dv]");if(!tr||!canWrite||document.documentElement.classList.contains("hpro"))return;const x=DV.find(y=>y.id===tr.dataset.dv);if(!x)return;dvFill(x);tt("dvToast","Editing "+x.veh+": change and Save, or Delete.")});
 // waiting vehicles
-function wvMode(x){const was=wvSel;wvSel=x?x.id:null;if(x){$("wvDate").value=x.date||"";$("wvVeh").value=x.veh||"";$("wvDl").value=x.dealer||"";$("wvDrv").value=x.drv||"";$("wvMob").value=x.mob||"";$("wvEmpty").value=x.empty||""}else if(was)wvClear();document.querySelectorAll('#wvForm [data-wv="l"]').forEach(l=>l.hidden=!x);
+function wvMode(x){const was=wvSel;wvSel=x?x.id:null;if(x){$("wvDate").value=x.date||"";$("wvVeh").value=x.veh||"";$("wvDl").value=x.dealer||"";$("wvDrv").value=x.drv||"";$("wvMob").value=x.mob||"";$("wvEmpty").value=x.empty||"";stSet($("wvSt"),x.cpk||"");$("wvCpa").value=x.cpa||""}else if(was)wvClear();$("wvCpw").value="";wvK();document.querySelectorAll('#wvForm [data-wv="l"]').forEach(l=>l.hidden=!x);
   $("wvSel").hidden=!x;if(x)$("wvSel").textContent=x.veh+" · "+dn(x.dealer)+" · Empty "+F(x.empty)+" kg"+(x.drv?" · "+x.drv:"");
   wvCash(false);$("wvLoad").value="";$("wvCalc").hidden=true;$("wvCancel").hidden=$("wvDel").hidden=!x;$("wvDel").textContent="Delete";check();render()}
 function wvCash(on){const x=WV.find(y=>y.id===wvSel);$("wvRateL").hidden=$("wvRecvL").hidden=!on;$("wvCashB").classList.toggle("on",!!on);$("wvCashB").dataset.on=on?"1":"";if(on&&x){const r=slRate(x.dealer,$("wvDate").value||x.date);$("wvRate").value=r?F(r):"";$("wvRecv").value="";setTimeout(()=>$("wvRecv").focus(),30)}else{$("wvRate").value="";$("wvRecv").value=""}try{wvCalcUp()}catch(e){}}
 $("wvCashB").addEventListener("click",()=>wvCash(!$("wvCashB").dataset.on));
-function wvClear(){$("wvVeh").value="";$("wvDrv").value="";$("wvMob").value="";$("wvEmpty").value="";$("wvDl").value="";if(!$("wvDate").value)$("wvDate").value=todayISO()}
+function wvK(){const v=$("wvSt").dataset.st;$("wvCpwL").hidden=!(wvSel&&v==="nc");$("wvCpaL").hidden=!v}
+$("wvSt").addEventListener("stchange",()=>{wvK();wvCalcUp();check()});
+function wvClear(){stSet($("wvSt"),"");$("wvCpa").value="";wvK();$("wvVeh").value="";$("wvDrv").value="";$("wvMob").value="";$("wvEmpty").value="";$("wvDl").value="";if(!$("wvDate").value)$("wvDate").value=todayISO()}
 $("wvVeh").addEventListener("input",()=>{const m=look($("wvVeh").value);if(m){$("wvDl").value=m.dealer;if(!wvSel&&m.date)$("wvDate").value=m.date}check()});
 $("wvVeh").addEventListener("change",()=>{const m=look($("wvVeh").value);if(m){$("wvDl").value=m.dealer;if(!wvSel&&m.date)$("wvDate").value=m.date}check()});
 $("wvDl").addEventListener("change",check);
 const drvMob=()=>{const nm=$("wvDrv").value.trim().toLowerCase();if(!nm||$("wvMob").value.trim())return;const o=svehs.concat(WV).slice().reverse().find(x=>(x.drv||"").toLowerCase()===nm&&x.mob);if(o)$("wvMob").value=o.mob};
 $("wvDrv").addEventListener("change",drvMob);$("wvDrv").addEventListener("blur",()=>setTimeout(drvMob,200));
-const wvCalcUp=()=>{const x=WV.find(y=>y.id===wvSel),l=mNum($("wvLoad").value),em=mNum($("wvEmpty").value);$("wvCalc").hidden=!(x&&l&&em);if(x&&l&&em){const kg=r2(l-em),on=$("wvCashB").dataset.on,r=mNum($("wvRate").value),rv=mNum($("wvRecv").value),tp=Math.round(kg*r);$("wvCalc").innerHTML=`Saafi Weight = ${F(l)} − ${F(em)} = <b>${F(kg)} kg</b>`+(on&&r?`<br>Total Price = ${F(kg)} × ${F(r)} = <b>Rs ${F(tp)}</b>`+(rv?`<br>Received <b>Rs ${F(rv)}</b> · Remaining <b>Rs ${F(tp-rv)}</b>`:""):"")}};
-["wvRate","wvRecv"].forEach(i=>$(i).addEventListener("input",()=>wvCalcUp()));
+const wvCalcUp=()=>{const x=WV.find(y=>y.id===wvSel),l=mNum($("wvLoad").value),em=mNum($("wvEmpty").value);$("wvCalc").hidden=!(x&&l&&em);if(x&&l&&em){const kg=r2(l-em),on=$("wvCashB").dataset.on,r=mNum($("wvRate").value),rv=mNum($("wvRecv").value),tp=Math.round(kg*r);const st=$("wvSt").dataset.st,c=mNum($("wvCpw").value),a=mNum($("wvCpa").value),ck=st==="c"?kg:st==="nc"&&c?r2(c-em):0;$("wvCalc").innerHTML=`Saafi Weight = ${F(l)} − ${F(em)} = <b>${F(kg)} kg</b>`+(st==="nc"&&c?` · CP <b class="cpv">${F(ck)} kg</b> · Normal <b>${F(r2(l-c))} kg</b>`:st==="c"?' · <b class="cpv">all CP</b>':"")+(ck>0&&a?` · CP Birds <b class="cpv">${F(Math.round(ck*1000/a))}</b>`:"")+(on&&r?`<br>Total Price = ${F(kg)} × ${F(r)} = <b>Rs ${F(tp)}</b>`+(rv?`<br>Received <b>Rs ${F(rv)}</b> · Remaining <b>Rs ${F(tp-rv)}</b>`:""):"")}};
+["wvRate","wvRecv","wvCpw","wvCpa"].forEach(i=>$(i).addEventListener("input",()=>wvCalcUp()));
 $("wvLoad").addEventListener("input",()=>{wvCalcUp();check()});$("wvEmpty").addEventListener("input",wvCalcUp);
 $("wvSave").addEventListener("click",async()=>{if(!db||!canWrite)return;const b=$("wvSave");
-  if(wvSel){const x0=WV.find(y=>y.id===wvSel);if(!x0)return;const l=mNum($("wvLoad").value);
-    const x={...x0,date:$("wvDate").value||x0.date,veh:$("wvVeh").value.trim()||x0.veh,dealer:$("wvDl").value||x0.dealer,drv:$("wvDrv").value.trim(),mob:$("wvMob").value.trim(),empty:mNum($("wvEmpty").value)||x0.empty};
-    if(!l){const ch=["date","veh","dealer","drv","mob","empty"].some(k=>(x[k]||"")!==(x0[k]||""));
+  if(wvSel){const x0=WV.find(y=>y.id===wvSel);if(!x0)return;{const v=$("wvVeh").value.trim()||x0.veh,d=$("wvDl").value||x0.dealer,m=look(v),k="e|"+nv(v)+"|"+d;if(m&&m.dealer!==d){tt("wvToast","This vehicle belongs to "+dn(m.dealer)+". Choose "+dn(m.dealer)+", or change its dealer in Dealer Vehicles first.",1);return}}const l=mNum($("wvLoad").value);
+    const x={...x0,date:$("wvDate").value||x0.date,veh:$("wvVeh").value.trim()||x0.veh,dealer:$("wvDl").value||x0.dealer,drv:$("wvDrv").value.trim(),mob:$("wvMob").value.trim(),empty:mNum($("wvEmpty").value)||x0.empty,cpk:$("wvSt").dataset.st||null,cpa:$("wvSt").dataset.st?mNum($("wvCpa").value)||null:null};
+    if(!l){const ch=["date","veh","dealer","drv","mob","empty","cpk","cpa"].some(k=>(x[k]||"")!==(x0[k]||""));
       if(!ch){tt("wvToast","Write the Load Weight.",1);return}
       b.disabled=true;const {id,...dd}=x;const ok=await write(db.doc("salewait/"+x0.id),{...dd,updatedAt:nowI()});b.disabled=false;
       if(!ok){tt("wvToast","Could not save. Please try again.",1);return}
       const i=WV.findIndex(y=>y.id===x0.id);if(i>=0)WV[i]={...x};tt("wvToast","Changed: "+x.veh+" · Empty "+F(x.empty)+" kg. Write the Load Weight when it is loaded.");wvMode(null);render();return}
     if(l<=x.empty){tt("wvToast","Load Weight must be more than Empty Weight.",1);return}
+    const ck=x.cpk||"",cw=mNum($("wvCpw").value);if(ck==="nc"&&!(cw>x.empty&&cw<l)){tt("wvToast","Weight after CP load must be more than Empty and less than Load.",1);return}
+    if(ck&&!x.cpa){tt("wvToast","Write the CP Average (g).",1);return}
     if(!sdealers.some(d=>d.id===x.dealer)){tt("wvToast","This dealer is not in Sale any more.",1);return}
     b.disabled=true;const sid="sv"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-    let ok=await write(db.doc("salev/"+sid),{dealer:x.dealer,date:x.date,veh:x.veh,drv:x.drv||"",mob:x.mob||"",empty:x.empty,load:l,seq:svehs.reduce((m,y)=>Math.max(m,y.seq||0),0)+1,shed:"s1",flock:x.flock||flockId,createdAt:nowI(),updatedAt:nowI(),fromWait:1,cash:($("wvCashB").dataset.on&&mNum($("wvRecv").value))||null});
+    let ok=await write(db.doc("salev/"+sid),{dealer:x.dealer,date:x.date,veh:x.veh,drv:x.drv||"",mob:x.mob||"",empty:x.empty,load:l,cpk:ck||null,cpw:ck==="nc"?cw:null,cpa:ck?x.cpa:null,seq:svehs.reduce((m,y)=>Math.max(m,y.seq||0),0)+1,shed:"s1",flock:x.flock||flockId,createdAt:nowI(),updatedAt:nowI(),fromWait:1,cash:($("wvCashB").dataset.on&&mNum($("wvRecv").value))||null});
     let cashMsg="";if(ok&&$("wvCashB").dataset.on){const r=mNum($("wvRate").value),rv=mNum($("wvRecv").value);if(r||rv){const old=srates.find(y=>y.dealer===x.dealer&&y.date===x.date),{id:_o,...od}=old||{};
       const ok2=await write(db.doc("salerate/"+(old?old.id:x.dealer+"_"+x.date)),{...od,dealer:x.dealer,date:x.date,rate:r||(old&&old.rate)||null,recv:r2(((old&&old.recv)||0)+(rv||0))||null,shed:"s1",flock:x.flock||flockId,updatedAt:nowI()});
       if(ok2&&!slCash(x.dealer)){const dd=sdealers.find(y=>y.id===x.dealer);if(dd){const {id:_d,...d2}=dd;await write(db.doc("saledealers/"+x.dealer),{...d2,cash:true})}}
@@ -4289,9 +4361,10 @@ $("wvSave").addEventListener("click",async()=>{if(!db||!canWrite)return;const b=
   if(wvL().some(x=>nv(x.veh)===nv(veh))){tt("wvToast","This vehicle is already waiting.",1);return}
   const m=look(veh),key=nv(veh)+"|"+dl;
   if(!m){tt("wvToast","This number is not in Dealer Vehicles. Add it there first, then write the weight.",1);return}
-  if(m.dealer!==dl&&wvSure!==key){wvSure=key;b.textContent="Save anyway? (Are you sure?)";tt("wvToast",m?"This vehicle belongs to "+dn(m.dealer)+". Check the dealer.":"This number was not sent by any dealer. Check it.",1);return}
+  if(m.dealer!==dl){tt("wvToast","This vehicle belongs to "+dn(m.dealer)+". Choose "+dn(m.dealer)+", or change its dealer in Dealer Vehicles first.",1);return}
   b.disabled=true;const id="wv"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  const ok=await write(db.doc("salewait/"+id),{date,dealer:dl,veh,drv:$("wvDrv").value.trim(),mob:$("wvMob").value.trim(),empty:e,listed:!!(m&&m.dealer===dl),shed:"s1",flock:flockId,createdAt:nowI()});
+  const st0=$("wvSt").dataset.st,ca0=mNum($("wvCpa").value);
+  const ok=await write(db.doc("salewait/"+id),{date,dealer:dl,veh,cpk:st0||null,cpa:st0&&ca0?ca0:null,drv:$("wvDrv").value.trim(),mob:$("wvMob").value.trim(),empty:e,listed:!!(m&&m.dealer===dl),shed:"s1",flock:flockId,createdAt:nowI()});
   b.disabled=false;if(!ok){tt("wvToast","Could not save. Please try again.",1);return}
   tt("wvToast","Saved: "+veh+" · Empty "+F(e)+" kg. Write the next vehicle.");wvClear();check();render();setTimeout(()=>$("wvVeh").focus(),50)});
 $("wvCancel").addEventListener("click",()=>{tt("wvToast","");wvMode(null)});
@@ -4328,7 +4401,7 @@ function check(){const c=$("kdChk");sure="";if(kdEdit){c.hidden=true;return}cons
   $("kdCalc").textContent="Calculate Weight"}
 function render(){if(!$("kvTable"))return;let A=L().map(x=>({...x,_s:st(x)})).sort((a,b)=>(b.date>a.date?1:b.date<a.date?-1:0)||(a._s==="s")-(b._s==="s"));
   const kvLast=A.filter(x=>x._s==="s").reduce((m,x)=>x.date>m?x.date:m,""),kvOld=A.filter(x=>x._s==="s"&&x.date!==kvLast).length,nW=A.filter(x=>x._s==="n").length;if(!kvAll)A=A.filter(x=>x._s!=="s"||x.date===kvLast);
-  $("kvTable").innerHTML='<thead><tr><th>Date</th><th>Vehicle No</th><th>Dealer</th><th>Status</th></tr></thead><tbody>'+(A.length?A.map((x,i)=>(i&&A[i-1].date!==x.date?'<tr class="hpgap"><td colspan="4"></td></tr>':'')+`<tr data-kv="${esc(x.id)}" class="${x._s==="s"?"dim":""}"><td class="num">${sd(x.date)}</td><td>${esc(x.veh)}</td><td>${esc(x.dealer)}</td><td class="st ${x._s==="s"?"ok":"wait"}" style="color:${x._s==="s"?"#1f7a4d":"#b5520b"}">${x._s==="s"?"✅ In Sale":"⏳ Not arrived"}</td></tr>`).join(""):'<tr><td colspan="4" class="empty">No vehicle numbers yet. Add the numbers the Kanda dealers send.</td></tr>')+"</tbody>";
+  $("kvTable").innerHTML='<thead><tr><th>Date</th><th>Vehicle No</th><th>Dealer</th><th>Status</th></tr></thead><tbody>'+(A.length?A.map((x,i)=>(i&&A[i-1].date!==x.date?'<tr class="hpgap"><td colspan="4"></td></tr>':'')+`<tr data-kv="${esc(x.id)}" class="${x._s==="s"?"dim":""}"><td class="num">${sd(x.date)}</td><td>${esc(x.veh)}</td><td>${esc(x.dealer)}</td><td class="st ${x._s==="s"?"ok":"wait"}" >${x._s==="s"?'<span class="stp ok">✓ In Sale</span>':'<span class="stp wait">⏳ Not arrived</span>'}</td></tr>`).join(""):'<tr><td colspan="4" class="empty">No vehicle numbers yet. Add the numbers the Kanda dealers send.</td></tr>')+"</tbody>";
   if(kvOld){const tb=$("kvTable").tBodies[0];if(tb)tb.insertAdjacentHTML("beforeend",`<tr class="dvmore"><td colspan="4"><button type="button" class="ghost" id="kvAllB">${kvAll?"▲ Hide old vehicles":"▼ Show old vehicles ("+kvOld+")"}</button></td></tr>`)}
   const n=nW;$("kvCnt").textContent=n+" waiting";$("kvCnt").hidden=!n}
 window.kvRender=render;
@@ -4948,7 +5021,7 @@ let busy=false,pend=false;
 const _rs=renderSale;renderSale=function(){if(busy){pend=true;return}return _rs.apply(this,arguments)};
 const _rk=renderKanda;renderKanda=function(){if(busy){pend=true;return}return _rk.apply(this,arguments)};
 const rer=()=>{busy=false;pend=false;try{renderSale()}catch(e){}try{if(view==="main")renderMain()}catch(e){}};
-const cur=(t,a,b)=>t==="v"?slRate(a,b):t==="r"?slRecv(a,b):kdRateOf(a,b);
+const cur=(t,a,b)=>t==="v"?slRate(a,b):t==="c"?slCpRate(a,b):t==="r"?slRecv(a,b):t==="kc"?kdCpRateOf(a,b):kdRateOf(a,b);
 let lk="",lt=0;
 document.addEventListener("click",e=>{if(busy&&!e.target.closest("td.hprted")){rer();return}const td=e.target.closest("td.hprt");if(!td||td.classList.contains("hprted"))return;
   const now=Date.now(),k=td.dataset.rt;if(lk===k&&now-lt<550){lk="";openRt(td)}else{lk=k;lt=now}});
@@ -4959,10 +5032,10 @@ function openRt(td){
   const i=td.querySelector("input");setTimeout(()=>{i.focus();i.select()},30);
   const go=async()=>{const r=mNum(i.value)||null;if((r||0)===(v||0)){rer();return}
     td.querySelector(".ok").disabled=true;let ok=false;
-    try{if(t==="v"||t==="r"){const old=srates.find(x=>x.dealer===a&&x.date===b);
-        ok=await write(db.doc("salerate/"+(old?old.id:a+"_"+b)),{...noId(old),dealer:a,date:b,rate:t==="v"?r:(old&&old.rate||null),recv:t==="r"?r:(old&&old.recv||null),shed:"s1",flock:old&&old.flock?old.flock:flockId,updatedAt:nowI()})}
+    try{if(t==="v"||t==="r"||t==="c"){const old=srates.find(x=>x.dealer===a&&x.date===b);
+        ok=await write(db.doc("salerate/"+(old?old.id:a+"_"+b)),{...noId(old),dealer:a,date:b,rate:t==="v"?r:(old&&old.rate||null),recv:t==="r"?r:(old&&old.recv||null),...(t==="c"?{cprate:r}:{}),shed:"s1",flock:old&&old.flock?old.flock:flockId,updatedAt:nowI()})}
       else{const old=krates.find(x=>x.dk===a&&x.date===b),nm=(kdDealerList().find(d=>d.dk===a)||{}).name||a;
-        ok=await write(db.doc("kandarate/"+(old?old.id:encodeURIComponent(a).replace(/[.%]/g,"_")+"_"+b)),{...noId(old),dk:a,dealer:old&&old.dealer?old.dealer:nm,date:b,rate:r,shed:"s1",flock:old&&old.flock?old.flock:flockId,updatedAt:nowI()})}}catch(e){ok=false}
+        ok=await write(db.doc("kandarate/"+(old?old.id:encodeURIComponent(a).replace(/[.%]/g,"_")+"_"+b)),{...noId(old),dk:a,dealer:old&&old.dealer?old.dealer:nm,date:b,...(t==="kc"?{cprate:r,rate:old&&old.rate||null}:{rate:r}),shed:"s1",flock:old&&old.flock?old.flock:flockId,updatedAt:nowI()})}}catch(e){ok=false}
     rer();say(ok?(t==="r"?"Received":"Rate")+(r?" saved ✓ ":" removed · ")+dmy(b):"Could not save. Please try again.",!ok)};
   td.querySelector(".ok").addEventListener("click",ev=>{ev.stopPropagation();go()});
   td.querySelector(".x").addEventListener("click",ev=>{ev.stopPropagation();rer()});
@@ -5403,6 +5476,206 @@ body.ckneed #smNav{display:none!important}
 <style>.tzChip{display:flex;justify-content:flex-end;margin:0 0 4px}.tzChip[hidden]{display:none!important}.tzChip button{border:0;border-radius:999px;background:#173f66;color:#fff;font:700 13px "Segoe UI",Roboto,Arial,sans-serif;padding:4px 12px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}</style>
 <script>document.addEventListener("click",e=>{const r=e.target.closest("#mnRes tr.twrow");if(!r)return;window.twOpen=!window.twOpen;document.getElementById("mnRes").classList.toggle("twopen",window.twOpen);const a=r.querySelector(".twar");if(a)a.textContent=" "+(window.twOpen?"▾":"▸")});</script>
 <style>#mnRes tr.twrow{cursor:pointer}#mnRes tr.twrow .ckhd{color:#1c5d93;font-weight:700}#mnRes tr.twsub{display:none}#mnRes.twopen tr.twsub{display:table-row}#mnRes tr.twsub td:first-child{padding-left:22px!important;color:#4a5d70}.twar{color:#1c5d93}</style>
+<style>label.wvload{position:relative}label.wvload #wvLoad{padding-right:96px}label.wvload #wvCashB{position:absolute;right:8px;bottom:6px;margin:0!important;min-height:0!important;height:34px;padding:0 12px!important;border-radius:999px!important;font-size:14px!important;width:auto!important}</style>
+<style>html body .sumrow small{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px}@media (max-width:480px){html body .sumrow small{font-size:12px!important}}</style>
+<style>label.vstl{position:relative}label.vstl input.txt{padding-right:132px}label.vstl .stchip{position:absolute;right:8px;bottom:7px;z-index:2;height:32px;padding:0 12px;border:1px solid #c9d6e3;border-radius:999px;background:#fff;color:#17324d;font:700 13.5px "Segoe UI",Roboto,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+label.vstl .stchip.on{background:#fff4d6;border-color:#e8b04a;color:#8a5200}
+.stmenu{position:absolute;z-index:9999;background:#fff;border:1px solid #d3dde8;border-radius:12px;box-shadow:0 8px 24px rgba(16,24,40,.18);overflow:hidden;min-width:150px}
+.stmenu button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eef2f6;background:#fff;padding:11px 16px;font:600 15px "Segoe UI",Roboto,Arial,sans-serif;color:#1c5d93;cursor:pointer}.stmenu button:last-child{border-bottom:0}
+html.hpro label.vstl .stchip{pointer-events:none}</style>
+<style id="themeD2">
+html.d2{--bg:#f4f5f7;--ink:#101828;--mut:#667085;--line:#e4e7ec;--c:#17324d;--t:#eef1f5}
+html.d2 body{background:var(--bg)!important;color:var(--ink);font-family:"Segoe UI",Roboto,"Jameel Noori",system-ui,sans-serif}
+/* cards = white, soft, no borders */
+html.d2 body .card,html.d2 body #histSec,html.d2 body .mbsec,html.d2 body .slsec,html.d2 body .kdsec,html.d2 body #hpChart{background:#fff!important;border:0!important;border-radius:20px!important;box-shadow:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.04)!important}
+/* section headings: small caps label style, icon square */
+html.d2 body h2{font-weight:800!important;color:var(--ink)!important;font-size:17px!important}
+html.d2 body .card>h2:not(.hphb)::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-inline-end:8px;vertical-align:middle;opacity:.85}
+html.d2 body h3{color:var(--mut)!important;font-weight:700!important}
+/* entry chip on headings */
+html.d2 body .hphb .hpch,html.d2 body .hpch{background:var(--t)!important;color:var(--c)!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-weight:700!important}
+/* summary tiles: number first, label under, white cards; first tile = hero */
+/* tabs: underline style */
+html.d2 body .tabs:not(.topnav){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:18px!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}
+html.d2 body .tabs:not(.topnav) button{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--mut)!important;font-weight:700!important;padding:10px 2px!important;border-bottom:3px solid transparent!important;flex:0 0 auto!important}
+html.d2 body .tabs:not(.topnav) button[aria-selected="true"]{color:var(--ink)!important;border-bottom-color:var(--c)!important}
+/* tables: no grid, airy rows */
+html.d2 body .tablewrap{border:0!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important}
+html.d2 body table{border-collapse:collapse!important}
+html.d2 body table thead th{background:#fff!important;color:var(--mut)!important;font-size:11px!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.3px;border:0!important;border-bottom:1px solid var(--line)!important}
+html.d2 body table td{border:0!important;border-bottom:1px solid #f2f4f7!important;background:#fff!important}
+html.d2 body table.mntab td:last-child{font-weight:800!important;text-align:end}
+html.d2 body table.mntab td:first-child{color:#475467!important}
+html.d2 body tr.tot td{background:var(--t)!important;color:var(--ink)!important;font-weight:800!important;border:0!important}
+html.d2 body tr.tot td:first-child{border-radius:12px 0 0 12px}html.d2 body tr.tot td:last-child{border-radius:0 12px 12px 0}
+/* inputs: tall, soft */
+html.d2 body input.txt,html.d2 body .txt,html.d2 body select,html.d2 body textarea,html.d2 body input[type=date]{background:#f9fafb!important;border:1px solid #d0d5dd!important;border-radius:12px!important;min-height:46px;box-shadow:0 1px 2px rgba(16,24,40,.04)!important;font-size:16px!important}
+html.d2 body input:focus,html.d2 body textarea:focus{border-color:var(--c)!important;box-shadow:0 0 0 4px var(--t)!important;outline:0!important}
+html.d2 body label{color:#344054!important;font-weight:600!important}
+/* buttons */
+html.d2 body button.save,html.d2 body .save{background:var(--c)!important;color:#fff!important;border:0!important;border-radius:14px!important;min-height:50px;font-weight:800!important;box-shadow:0 1px 2px rgba(16,24,40,.08)!important}
+html.d2 body button.ghost{background:#fff!important;border:1px solid #d0d5dd!important;color:#344054!important;border-radius:12px!important;font-weight:700!important}
+html.d2 body .daybadge{background:var(--t)!important;color:var(--c)!important;border-radius:999px!important;font-weight:800!important}
+/* daily entry boxes */
+html.d2 body .sec{background:#fff!important;border:0!important;border-radius:18px!important}
+html.d2 body .auto div,html.d2 body .num.calc{background:var(--t)!important;border:0!important;border-radius:12px!important;color:var(--ink)!important;font-weight:800!important}
+/* dealer accordions -> list rows */
+html.d2 body .mbsec,html.d2 body .slsec{margin-bottom:8px!important;padding:4px 6px!important}
+html.d2 body .mbsec>h2,html.d2 body .slsec>h2{font-size:16px!important}
+html.d2 body .mbdtot,html.d2 body .mbhead .daybadge{background:var(--t)!important;color:var(--c)!important;border-radius:10px!important;font-weight:800!important;font-family:inherit!important}
+@media (max-width:999px){
+html.d2 body #flRow{background:transparent!important;box-shadow:none!important;border:0!important;margin:0 0 6px!important;padding:4px 4px 0!important;flex-wrap:wrap!important;align-items:center!important}
+html.d2 body #flRow #hpLogoBtn img{width:40px!important;height:40px!important;border-radius:12px}
+html.d2 body #flRow .flbtn{background:#fff!important;border:1px solid var(--line)!important;border-radius:999px!important;box-shadow:none!important;color:var(--ink)!important}
+html.d2 .dsT{order:9;flex:1 0 100%;font:800 28px/1.15 "Segoe UI",Roboto,"Jameel Noori",sans-serif;color:var(--ink);padding:10px 2px 2px;letter-spacing:-.4px}
+html.d2 .dsT small{display:block;font:500 14px "Segoe UI",Roboto,"Jameel Noori",sans-serif;color:var(--mut);letter-spacing:0;margin-top:2px}
+html.d2 .dsT i{display:none}
+html.d2 body .hpbar{background:#fff!important;border-radius:0 0 22px 22px!important;box-shadow:0 1px 2px rgba(16,24,40,.06)!important}
+html.d2 body .hpbar *{color:var(--ink)!important}
+html.d2 body .topnav{background:#fff!important;border:0!important;border-top:1px solid var(--line)!important;box-shadow:0 -4px 16px rgba(16,24,40,.06)!important}
+html.d2 body .topnav button svg{background:transparent!important;color:#98a2b3!important;border-radius:999px!important}
+html.d2 body .topnav button .tl{color:#98a2b3!important;font-weight:600}
+html.d2 body .topnav button[aria-selected="true"] svg{background:var(--t)!important;color:var(--c)!important;padding-inline:14px!important;width:auto!important}
+html.d2 body .topnav button[aria-selected="true"] .tl{color:var(--ink)!important;font-weight:800}
+}
+@media (max-width:999px){
+html.d2 body #flRow{flex-wrap:nowrap!important;direction:ltr!important;gap:12px!important}
+html.d2 body #flRow #hpLogoBtn{order:0;box-shadow:none!important;background:transparent!important;width:auto!important;height:auto!important;padding:0!important}
+html.d2 .dsT{order:1;flex:1 1 auto;padding:0;text-align:left;direction:ltr;font-size:24px}
+}
+/* ===== theme D additions (C improved) ===== */
+/* Main tiles: one sober colour, white cards, icon in soft circle */
+html.d2 body .mtiles{gap:10px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html.d2 body .mtiles .mt{--c:#17324d!important;background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.04)!important;padding:12px!important}
+html.d2 body .mtiles .mt .mi{background:#eef1f5!important;color:#17324d!important;border-radius:12px!important}
+html.d2 body .mtiles .mt small{color:#667085!important;font-weight:600!important}
+html.d2 body .mtiles .mt b{color:#101828!important;font-weight:800!important;letter-spacing:-.3px}
+html.d2 body .mtiles .mt b em{color:#667085!important;font-style:normal;font-weight:600}
+html.d2 .dsTr{display:inline-flex;align-items:center;gap:3px;margin-top:4px;font:700 11.5px "Segoe UI",Roboto,sans-serif;padding:2px 8px;border-radius:999px;width:max-content}
+html.d2 .dsTr.g{background:#ecfdf3;color:#067647}.dsTr.r{background:#fef3f2;color:#b42318}
+/* uniform buttons */
+html.d2 body .card button:not(.save):not(.mt):not([role=tab]):not(.hpch):not(.flbtn):not(.tzChip button){border-radius:12px!important;min-height:40px;font-weight:700!important;border:1px solid #d0d5dd!important;background:#fff!important;color:#344054!important;box-shadow:0 1px 2px rgba(16,24,40,.05)!important}
+/* tables: thin lines, very light zebra, soft sticky header */
+html.d2 body table tbody tr:nth-child(even) td{background:#fafbfc!important}
+html.d2 body table td,html.d2 body table th{border-bottom:1px solid #eef0f3!important}
+html.d2 body table thead th{background:#f8f9fb!important}
+html.d2 body .tablewrap{box-shadow:inset 0 0 0 1px #eef0f3!important}
+html.d2 body .mtiles .mt{border-top:0!important}html.d2 body .mtiles .mt::before{display:none!important}
+html.d2 body .mtiles .mt small::before{display:none!important}
+html.d2 .dsI{display:inline-flex;vertical-align:middle;width:18px;height:18px;color:#17324d}.dsI svg{width:18px;height:18px}
+/* lighter hero + thinner tab line (her 'بلو لائن کافی ہیوی ہے') */
+html.d2 body .tabs:not(.topnav) button[aria-selected="true"]{border-bottom-width:2px!important;border-bottom-color:#5b7a99!important}
+/* comma fix: proportional digits + normal font for big numbers */
+
+html.d2 body .sumrow>div{background:linear-gradient(180deg,#eaf1f8,#f5f8fb)!important;border:1px solid #d3e0ec!important;border-top:3px solid #2f5f8a!important;border-radius:10px!important}
+html.d2 body .sumrow small{color:#4a6782!important}
+html.d2 body .sumrow b{color:#17324d!important}
+html.d2 body .sumrow>div::before,html.d2 body .sumrow small::before{display:none!important}
+
+</style>
+<style id="themeD2k">
+
+html.d2k{--bg:#0f1722;--ink:#eef3f9;--mut:#9fb0c3;--line:#2e3d50;--c:#7fb2e5;--t:#1e3652}
+html.d2k body{background:var(--bg)!important;color:var(--ink);font-family:"Segoe UI",Roboto,"Jameel Noori",system-ui,sans-serif}
+/* cards = white, soft, no borders */
+html.d2k body .card,html.d2k body #histSec,html.d2k body .mbsec,html.d2k body .slsec,html.d2k body .kdsec,html.d2k body #hpChart{background:#182230!important;border:0!important;border-radius:20px!important;box-shadow:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.04)!important}
+/* section headings: small caps label style, icon square */
+html.d2k body h2{font-weight:800!important;color:var(--ink)!important;font-size:17px!important}
+html.d2k body .card>h2:not(.hphb)::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-inline-end:8px;vertical-align:middle;opacity:.85}
+html.d2k body h3{color:var(--mut)!important;font-weight:700!important}
+/* entry chip on headings */
+html.d2k body .hphb .hpch,html.d2k body .hpch{background:var(--t)!important;color:var(--c)!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-weight:700!important}
+/* summary tiles: number first, label under, white cards; first tile = hero */
+/* tabs: underline style */
+html.d2k body .tabs:not(.topnav){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:18px!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}
+html.d2k body .tabs:not(.topnav) button{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--mut)!important;font-weight:700!important;padding:10px 2px!important;border-bottom:3px solid transparent!important;flex:0 0 auto!important}
+html.d2k body .tabs:not(.topnav) button[aria-selected="true"]{color:var(--ink)!important;border-bottom-color:var(--c)!important}
+/* tables: no grid, airy rows */
+html.d2k body .tablewrap{border:0!important;border-radius:14px!important;background:#182230!important;box-shadow:none!important}
+html.d2k body table{border-collapse:collapse!important}
+html.d2k body table thead th{background:#182230!important;color:var(--mut)!important;font-size:11px!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.3px;border:0!important;border-bottom:1px solid var(--line)!important}
+html.d2k body table td{border:0!important;border-bottom:1px solid #253244!important;background:#182230!important}
+html.d2k body table.mntab td:last-child{font-weight:800!important;text-align:end}
+html.d2k body table.mntab td:first-child{color:#b4c2d1!important}
+html.d2k body tr.tot td{background:var(--t)!important;color:var(--ink)!important;font-weight:800!important;border:0!important}
+html.d2k body tr.tot td:first-child{border-radius:12px 0 0 12px}html.d2k body tr.tot td:last-child{border-radius:0 12px 12px 0}
+/* inputs: tall, soft */
+html.d2k body input.txt,html.d2k body .txt,html.d2k body select,html.d2k body textarea,html.d2k body input[type=date]{background:#121c28!important;border:1px solid #34465b!important;border-radius:12px!important;min-height:46px;box-shadow:0 1px 2px rgba(16,24,40,.04)!important;font-size:16px!important}
+html.d2k body input:focus,html.d2k body textarea:focus{border-color:var(--c)!important;box-shadow:0 0 0 4px var(--t)!important;outline:0!important}
+html.d2k body label{color:#c9d6e3!important;font-weight:600!important}
+/* buttons */
+html.d2k body button.save,html.d2k body .save{background:var(--c)!important;color:#fff!important;border:0!important;border-radius:14px!important;min-height:50px;font-weight:800!important;box-shadow:0 1px 2px rgba(16,24,40,.08)!important}
+html.d2k body button.ghost{background:#182230!important;border:1px solid #34465b!important;color:#c9d6e3!important;border-radius:12px!important;font-weight:700!important}
+html.d2k body .daybadge{background:var(--t)!important;color:var(--c)!important;border-radius:999px!important;font-weight:800!important}
+/* daily entry boxes */
+html.d2k body .sec{background:#182230!important;border:0!important;border-radius:18px!important}
+html.d2k body .auto div,html.d2k body .num.calc{background:var(--t)!important;border:0!important;border-radius:12px!important;color:var(--ink)!important;font-weight:800!important}
+/* dealer accordions -> list rows */
+html.d2k body .mbsec,html.d2k body .slsec{margin-bottom:8px!important;padding:4px 6px!important}
+html.d2k body .mbsec>h2,html.d2k body .slsec>h2{font-size:16px!important}
+html.d2k body .mbdtot,html.d2k body .mbhead .daybadge{background:var(--t)!important;color:var(--c)!important;border-radius:10px!important;font-weight:800!important;font-family:inherit!important}
+@media (max-width:999px){
+html.d2k body #flRow{background:transparent!important;box-shadow:none!important;border:0!important;margin:0 0 6px!important;padding:4px 4px 0!important;flex-wrap:wrap!important;align-items:center!important}
+html.d2k body #flRow #hpLogoBtn img{width:40px!important;height:40px!important;border-radius:12px}
+html.d2k body #flRow .flbtn{background:#182230!important;border:1px solid var(--line)!important;border-radius:999px!important;box-shadow:none!important;color:var(--ink)!important}
+html.d2k .dsT{order:9;flex:1 0 100%;font:800 28px/1.15 "Segoe UI",Roboto,"Jameel Noori",sans-serif;color:var(--ink);padding:10px 2px 2px;letter-spacing:-.4px}
+html.d2k .dsT small{display:block;font:500 14px "Segoe UI",Roboto,"Jameel Noori",sans-serif;color:var(--mut);letter-spacing:0;margin-top:2px}
+html.d2k .dsT i{display:none}
+html.d2k body .hpbar{background:#182230!important;border-radius:0 0 22px 22px!important;box-shadow:0 1px 2px rgba(16,24,40,.06)!important}
+html.d2k body .hpbar *{color:var(--ink)!important}
+html.d2k body .topnav{background:#182230!important;border:0!important;border-top:1px solid var(--line)!important;box-shadow:0 -4px 16px rgba(16,24,40,.06)!important}
+html.d2k body .topnav button svg{background:transparent!important;color:#7d8ea3!important;border-radius:999px!important}
+html.d2k body .topnav button .tl{color:#7d8ea3!important;font-weight:600}
+html.d2k body .topnav button[aria-selected="true"] svg{background:var(--t)!important;color:var(--c)!important;padding-inline:14px!important;width:auto!important}
+html.d2k body .topnav button[aria-selected="true"] .tl{color:var(--ink)!important;font-weight:800}
+}
+@media (max-width:999px){
+html.d2k body #flRow{flex-wrap:nowrap!important;direction:ltr!important;gap:12px!important}
+html.d2k body #flRow #hpLogoBtn{order:0;box-shadow:none!important;background:transparent!important;width:auto!important;height:auto!important;padding:0!important}
+html.d2k .dsT{order:1;flex:1 1 auto;padding:0;text-align:left;direction:ltr;font-size:24px}
+}
+/* ===== theme D additions (C improved) ===== */
+/* Main tiles: one sober colour, white cards, icon in soft circle */
+html.d2k body .mtiles{gap:10px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html.d2k body .mtiles .mt{--c:#7fb2e5!important;background:#182230!important;border:0!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(16,24,40,.05),0 4px 12px rgba(16,24,40,.04)!important;padding:12px!important}
+html.d2k body .mtiles .mt .mi{background:#1e3652!important;color:#7fb2e5!important;border-radius:12px!important}
+html.d2k body .mtiles .mt small{color:#9fb0c3!important;font-weight:600!important}
+html.d2k body .mtiles .mt b{color:#eef3f9!important;font-weight:800!important;letter-spacing:-.3px}
+html.d2k body .mtiles .mt b em{color:#9fb0c3!important;font-style:normal;font-weight:600}
+html.d2k .dsTr{display:inline-flex;align-items:center;gap:3px;margin-top:4px;font:700 11.5px "Segoe UI",Roboto,sans-serif;padding:2px 8px;border-radius:999px;width:max-content}
+html.d2k .dsTr.g{background:#ecfdf3;color:#067647}.dsTr.r{background:#fef3f2;color:#b42318}
+/* uniform buttons */
+html.d2k body .card button:not(.save):not(.mt):not([role=tab]):not(.hpch):not(.flbtn):not(.tzChip button){border-radius:12px!important;min-height:40px;font-weight:700!important;border:1px solid #34465b!important;background:#182230!important;color:#c9d6e3!important;box-shadow:0 1px 2px rgba(16,24,40,.05)!important}
+/* tables: thin lines, very light zebra, soft sticky header */
+html.d2k body table tbody tr:nth-child(even) td{background:#1b2636!important}
+html.d2k body table td,html.d2k body table th{border-bottom:1px solid #253244!important}
+html.d2k body table thead th{background:#1b2636!important}
+html.d2k body .tablewrap{box-shadow:inset 0 0 0 1px #253244!important}
+html.d2k body .mtiles .mt{border-top:0!important}html.d2k body .mtiles .mt::before{display:none!important}
+html.d2k body .mtiles .mt small::before{display:none!important}
+html.d2k .dsI{display:inline-flex;vertical-align:middle;width:18px;height:18px;color:#7fb2e5}.dsI svg{width:18px;height:18px}
+/* lighter hero + thinner tab line (her 'بلو لائن کافی ہیوی ہے') */
+html.d2k body .tabs:not(.topnav) button[aria-selected="true"]{border-bottom-width:2px!important;border-bottom-color:#7fa3c6!important}
+/* comma fix: proportional digits + normal font for big numbers */
+
+html.d2k body .sumrow>div{background:linear-gradient(180deg,#1c2d42,#18263a)!important;border:1px solid #2e4560!important;border-top:3px solid #5b8ab8!important;border-radius:10px!important}
+html.d2k body .sumrow small{color:#9fb6cc!important}
+html.d2k body .sumrow b{color:#7fb2e5!important}
+html.d2k body .sumrow>div::before,html.d2k body .sumrow small::before{display:none!important}
+
+
+html.d2k body .save,html.d2k body button.save{background:#2f6aa3!important;color:#fff!important}
+
+</style>
+<script>/* v1.29 design D2: day = d2, night = d2k */(function(){const h=document.documentElement,m=matchMedia("(prefers-color-scheme:dark)"),u=()=>{const l=h.dataset.theme==="light"||!m.matches;h.classList.toggle("d2",l);h.classList.toggle("d2k",!l)};u();try{m.addEventListener("change",u)}catch(e){}})();</script>
+<style>.stp{font-weight:700;white-space:nowrap}.stp.ok{color:#1f7a4d}.stp.wait{color:#b5520b}.stp.lp{color:#1c5d93}
+html.d2k .stp{display:inline-block;padding:3px 10px;border-radius:999px;font:800 13px "Segoe UI",Roboto,Arial,sans-serif;line-height:1.4}
+html.d2k .stp.ok{background:#1f7a4d!important;color:#fff!important}html.d2k .stp.wait{background:#fde7c7!important;color:#8a4b00!important}html.d2k .stp.lp{background:#dce9f5!important;color:#17324d!important}
+html.d2k tr.dim td.st,html.d2k tr.dim td:has(.stp){opacity:1!important}
+html.d2k body table td.num.calc{background:transparent!important;border-radius:0!important;font-weight:800!important}
+html.d2 body table td.num.calc{background:transparent!important;border-radius:0!important;font-weight:800!important}
+html.d2 body table tbody tr:nth-child(even) td.num.calc{background:#fafbfc!important}
+html.d2k body table tbody tr:nth-child(even) td.num.calc{background:#1b2636!important}</style>
 
 </body>
 </html>

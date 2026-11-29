@@ -1,11 +1,11 @@
 {
- "ver": "1.26.48",
- "note": "Total Weight = alive birds x average + sold weight (Main + weekly FCR); end date: leftover birds 0; Total Weight one tap row; phone Daily entry closed; left workers grey name",
- "noteUr": "ٹوٹل وزن کا نیا حساب (زندہ + بکا ہوا)، Total Weight ایک لائن، فون پر روزانہ انٹری بند، چھوڑے ورکر کا نام گرے",
+ "ver": "1.26.49",
+ "note": "New design D2 (day + night), CP sale with Status chip + CP average (g) + CP birds, International FCR, wrong dealer blocked in Waiting, Cash inside Load Weight, tile labels one line, night In Sale pill",
+ "noteUr": "نیا ڈیزائن (دن اور رات)، سی پی سیل اور سٹیٹس بٹن، انٹرنیشنل ایف سی آر، غلط ڈیلر پر روک، کیش لوڈ ویٹ میں",
  "android": {
-  "zip": "android-1.26.48.zip",
+  "zip": "android-1.26.49.zip",
   "minBuild": 27,
-  "sha256": "675a02c476425d3f730119652ffd0c39085622a7fb94578b7834405ca15040d0"
+  "sha256": "b8da6a6b2b8587e3661e13038700db9146c2d7f7235bed2c5d279ab4945539c1"
  },
  "windows": {
   "files": [
