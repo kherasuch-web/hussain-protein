@@ -18,6 +18,7 @@
  },
  "to": [
   "farm",
-  "main"
+  "main",
+  "sup"
  ]
 }
