@@ -2488,7 +2488,7 @@ const MB_STORE={id:"prevstore",name:"Previous Store Medicine",seq:0};
 // v1.27: "Waiting For Note" = medicine whose dealer is not known yet; later each entry is moved to its dealer
 const MB_WFN={id:"wfn",name:"Waiting For Note",seq:-1};
 const mbElec=d=>!!(d&&d.nomed);
-const mbCounted=x=>x.dealer===MB_WFN.id||dealers.some(d=>d.id===x.dealer&&!d.nomed);
+const mbCounted=x=>!x.mat&&x.dealer===MB_WFN.id||!x.mat&&x.dealer!==MB_WFN.id&&dealers.some(d=>d.id===x.dealer&&!d.nomed);const mbCounted0=x=>x.dealer===MB_WFN.id||dealers.some(d=>d.id===x.dealer&&!d.nomed);
 // v1.26.42: electrician dealer = General Spendings entries whose Counterpart is his name (counted only in Spendings)
 const elSp0=d=>{const q=String(d&&d.name||"").toLowerCase().replace(/\s+/g," ").trim();if(!q)return[];return (typeof spends!=="undefined"?spends:[]).filter(x=>x.type!=="break"&&String(x.cp||"").split(",").some(p=>p.toLowerCase().replace(/\s+/g," ").trim()===q)).sort(byDate)};
 const elSp=d=>{const t=d&&d.nomedAt||"";const a=medbuys.filter(x=>x.dealer===d.id).map(x=>({id:x.id,date:x.date,desc:x.name,qty:x.qty,amount:x.price,old:true}));const b=elSp0(d).filter(x=>!t||(x.createdAt&&String(x.createdAt)>=t));return a.concat(b).sort(byDate)};
@@ -2498,7 +2498,7 @@ function hpSplit(bd){const kids=[...bd.children],i=kids.findIndex(c=>c.tagName==
 function mbApplyOpen(){document.querySelectorAll(".mbsec").forEach(el=>{const o=el.dataset.dealer===mbOpen;el.classList.toggle("open",o);el.querySelector(".mbbody").hidden=!o;el.querySelector(".mbhead").setAttribute("aria-expanded",o)})}
 /* v1.26.14 store manual: On = one written total (old way); Off = each line's Rate + Total, total = sum */
 const stMan=()=>!!mbStore&&(mbStore.manual!=null?!!mbStore.manual:!!mbStore.total);
-const storeTot=()=>stMan()?(mbStore&&mbStore.total||0):r2(medbuys.filter(x=>x.dealer===MB_STORE.id).reduce((a,x)=>a+(x.price||0),0));
+const storeTot=()=>stMan()?(mbStore&&mbStore.total||0):r2(medbuys.filter(x=>x.dealer===MB_STORE.id&&!x.mat).reduce((a,x)=>a+(x.price||0),0));
 function dealerSection(d){
   const k=d.id, el=document.createElement("section");el.className="card mbsec";el.dataset.dealer=k;
   el.innerHTML=`<button type="button" class="mbhead" aria-expanded="false"><h2 class="en"><span class="chev" aria-hidden="true">▶</span><span class="mbdname"></span></h2><span class="daybadge num mbdtot"></span></button><div class="mbbody" hidden>
@@ -2509,6 +2509,7 @@ function dealerSection(d){
     <label class="mbf" data-srcl>Source (from which farm)${sugIn("mbS_"+k,"e.g. Kunjah Farm",80,"mbSrc")}</label>
     <label class="mbf">Rate (Rs)<input class="txt" inputmode="decimal" data-f="rate" placeholder="Rate per unit"></label>
     <label class="mbf">Total Price (Rs)<input class="txt" inputmode="decimal" data-f="price" placeholder="Fills itself from Rate × Quantity"></label>
+    <label class="mbf mbmatl"><input type="checkbox" data-f="mat"> Material (not medicine)</label>
     <div class="row mbf"><button class="save" type="button" data-act="save">Save</button><button class="ghost" type="button" data-act="cancel" hidden>Cancel edit</button><button class="ghost" type="button" data-act="del" hidden>Delete</button></div>
     <label class="elf">Date<input class="txt" type="date" data-f="edate"></label>
     <label class="elf">Description<input class="txt" maxlength="300" data-f="edesc" placeholder="Work / item"></label>
@@ -2537,7 +2538,7 @@ function dealerSection(d){
   el.querySelectorAll("input[data-sk]").forEach(inp=>attachSug(inp,inp.nextElementSibling,inp.dataset.sk));
   const q=sel=>el.querySelector(sel), fld=f=>({date:q('[data-f="date"]'),name:q("#mbN_"+k),trad:q("#mbT_"+k),qty:q("#mbQ_"+k),src:q("#mbS_"+k),rate:q('[data-f="rate"]'),price:q('[data-f="price"]')})[f];
   const t=(m,e)=>{const b=q(".toast");b.textContent=m;b.classList.toggle("err",!!e)};
-  const fill=x=>{fld("date").value=x?x.date:todayISO();["name","trad","qty","src"].forEach(f=>{if(fld(f))fld(f).value=x&&x[f]||""});if(fld("rate"))fld("rate").value=x&&x.rate?x.rate:"";if(fld("price"))fld("price").value=x&&x.price?x.price:"";q('[data-box="del"]').hidden=true};
+  const fill=x=>{fld("date").value=x?x.date:todayISO();["name","trad","qty","src"].forEach(f=>{if(fld(f))fld(f).value=x&&x[f]||""});if(fld("rate"))fld("rate").value=x&&x.rate?x.rate:"";if(fld("price"))fld("price").value=x&&x.price?x.price:"";q('[data-box="del"]').hidden=true;{const m=q('[data-f="mat"]');if(m)m.checked=!!(x&&x.mat)}};
   el._fill=fill;fill(null);
   // rate x quantity -> total price (quantity like "5 Ltr": first number is used)
   const autoTot=()=>{if(!fld("rate")||!fld("price"))return;const m=fld("qty").value.replace(/,/g,"").match(/\d+(\.\d+)?/),r=mNum(fld("rate").value);
@@ -2573,7 +2574,7 @@ function dealerSection(d){
       if(!date||!name){t("Date and Medicine Name are required.",true);return}
       if(!db)return;
       const id=mbEdit[k]||("mb"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)), old=mbEdit[k]?medbuys.find(x=>x.id===mbEdit[k]):null;
-      const data={dealer:k,date,name,trad:mbNoTrad(dealers.find(x=>x.id===k))||!fld("trad")?(old&&old.trad||""):fld("trad").value.trim(),qty:fld("qty").value.trim(),src:mbSelf(dealers.find(x=>x.id===k))?(fld("src").value.trim()||null):(old&&old.src||null),rate:fld("rate")?mNum(fld("rate").value)||null:null,price:price||null,
+      const data={dealer:k,date,name,trad:mbNoTrad(dealers.find(x=>x.id===k))||!fld("trad")?(old&&old.trad||""):fld("trad").value.trim(),qty:fld("qty").value.trim(),src:mbSelf(dealers.find(x=>x.id===k))?(fld("src").value.trim()||null):(old&&old.src||null),rate:fld("rate")?mNum(fld("rate").value)||null:null,price:price||null,mat:(q('[data-f="mat"]')&&q('[data-f="mat"]').checked)||null,
         seq:old&&old.seq?old.seq:medbuys.reduce((m,x)=>Math.max(m,x.seq||0),0)+1,shed:"s1",flock:flockId,createdAt:old&&old.createdAt?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
       b.disabled=true;const ok=await write(db.doc("medbuy/"+id),data);b.disabled=false;
       if(ok){t(mbEdit[k]?"Updated.":"Saved: "+name+(price?" · "+rs(price):""));mbEdit[k]=null;fill(null)}else t("Could not save. Please try again.",true);
@@ -2714,7 +2715,7 @@ function renderMed(){
     const sf=!isW&&mbSelf(d),nt=mbNoTrad(d),sl=el.querySelector("[data-srcl]"),tl=el.querySelector("[data-tradl]");if(sl){if(sf)sl.style.removeProperty("display");else sl.style.setProperty("display","none","important")}if(tl){if(nt)tl.style.setProperty("display","none","important");else tl.style.removeProperty("display")}
     const sr=el.querySelector("[data-srcrow]");if(sr){if(isSt)sr.remove();else{const sb=sr.querySelector(".srctog");sb.textContent="Source column: "+(sf?"On ✓":"Off");sb.classList.toggle("on",sf);sb.disabled=!canWrite;const nb=sr.querySelector('[data-act="nmtog"]');if(nb){const on=!!d.nomed;nb.textContent="⚡ Electrician: "+(on?"On ✓":"Off");nb.classList.toggle("on",on);nb.disabled=!canWrite}}}
     let h=`<thead><tr><th>Date</th><th>Medicine Name</th>${nt?"":"<th>Traditional Name</th>"}${sf?"<th>Source</th>":""}<th>Quantity</th>${isM?"":`<th class="amt">Rate</th><th class="amt">Total Price</th>`}${mvOk?"<th></th>":""}</tr></thead><tbody>`;
-    h+=list.map(x=>`<tr data-mb="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="w"><div>${esc(x.name)}</div></td>${nt?"":`<td class="w"><div>${dot(x.trad)}</div></td>`}${sf?`<td class="w"><div>${dot(x.src)}</div></td>`:""}<td class="w"><div>${dot(x.qty)}</div></td>${isM?"":`<td class="num amt">${x.rate?F(x.rate):"..."}</td><td class="num amt">${x.price?F(x.price):"..."}</td>`}${mvOk?`<td><button type="button" class="wfnmv" data-mv="${esc(x.id)}">↪ Move</button></td>`:""}</tr>`).join("");
+    h+=list.map(x=>`<tr data-mb="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="w"><div>${esc(x.name)}${x.mat?' <span class="mattag">Material</span>':""}</div></td>${nt?"":`<td class="w"><div>${dot(x.trad)}</div></td>`}${sf?`<td class="w"><div>${dot(x.src)}</div></td>`:""}<td class="w"><div>${dot(x.qty)}</div></td>${isM?"":`<td class="num amt">${x.rate?F(x.rate):"..."}</td><td class="num amt">${x.price?F(x.price):"..."}</td>`}${mvOk?`<td><button type="button" class="wfnmv" data-mv="${esc(x.id)}">↪ Move</button></td>`:""}</tr>`).join("");
     h+=(list.length||(isSt&&tot))?`<tr class="tot"><td colspan="${(isM?3:5)+(sf?1:0)-(nt?1:0)}">Total (Rs) · ${esc(d.name)}</td><td class="num amt">${isSt&&!tot?"...":F(tot)}</td>${mvOk?"<td></td>":""}</tr>`:`<tr><td colspan="${(isM?4:6)+(sf?1:0)-(nt?1:0)+(mvOk?1:0)}" class="empty">${isW?"Nothing waiting.":d.id===MB_STORE.id?"No store medicine yet.":"No medicine from this dealer yet."}</td></tr>`;
     if(EL){h=`<thead><tr><th>Date</th><th>Description</th><th>Qty</th><th class="amt">Amount (Rs)</th></tr></thead><tbody>`+esl.map(x=>`<tr><td class="num">${dmy(x.date)}</td><td class="w dsc"><div>${dot(x.desc)}</div></td><td class="w"><div>${dot(x.qty)}</div></td><td class="num amt">${x.amount?F(x.amount):"..."}</td></tr>`).join("")+(esl.length?`<tr class="tot"><td colspan="3">Total (Rs) · ${esc(d.name)}</td><td class="num amt">${F(tot)}</td></tr>`:`<tr><td colspan="4" class="empty">No General Spendings entry with Counterpart "${esc(d.name)}" yet.</td></tr>`)}
     el.querySelector(".mbtab").innerHTML=h+"</tbody>";
@@ -3325,7 +3326,7 @@ $("spDelYes").addEventListener("click",async()=>{
 });
 $("spTable").addEventListener("click",ev=>{
   const tr=ev.target.closest("tr[data-sp]");if(!tr)return;
-  const x=spends.find(y=>y.id===tr.dataset.sp);if(!x)return;
+  const x=spends.find(y=>y.id===tr.dataset.sp);if(!x)return;if(x.virt){toast("spToast","یہ Material ہے۔ اسے میڈیسن میں ڈیلر کی انٹری سے بدلیں۔",true);return}
   spEdit=x.id;spFill(x.type==="break"?null:x);toast("spToast",x.type==="break"?"Delete this page break?":"Editing: change and Save, or Delete.");renderSpend();
   $("vSpend").scrollIntoView({behavior:"smooth"});
 });
@@ -3385,7 +3386,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
   {const _doc=db.doc.bind(db);db.doc=p=>{const r=_doc(p),c=String(p).split("/")[0];if(FLOCKED.has(c)&&r.set){const st=r.set.bind(r);r.set=d=>st(d&&typeof d==="object"&&d.flock===undefined&&flockId?{...d,flock:flockId}:d)}return r}}
   try{const u=await window.claude.use("user");const w=u?await u.can("data.write"):null;if(w===false){canWrite=baseWrite=false;setStatus("آپ یہ ریکارڈ دیکھ سکتے ہیں مگر بدل نہیں سکتے۔",true)}}catch(e){}
   db.collection("spendings").onSnapshot(s=>{
-    RAW.spendings=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");spends=RAW.spendings.filter(inF);
+    RAW.spendings=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");spends=RAW.spendings.filter(inF);window.matMerge&&matMerge();
     if(view==="spend")renderSpend();if(view==="main")renderMain();if(view==="med")try{renderMed()}catch(e){}
   },e=>{});
   db.collection("dealers").onSnapshot(s=>{
@@ -3393,7 +3394,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
     if(view==="med")renderMed();if(view==="main")renderMain();
   },e=>{});
   db.collection("medbuy").onSnapshot(s=>{
-    RAW.medbuy=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");medbuys=RAW.medbuy.filter(inF);mbSrcMove();
+    RAW.medbuy=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");medbuys=RAW.medbuy.filter(inF);mbSrcMove();if(window.matMerge){matMerge();try{renderSpend()}catch(e){}}
     if(view==="med")renderMed();if(view==="main")renderMain();
   },e=>{});
   db.collection("medout").onSnapshot(s=>{
@@ -3445,7 +3446,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
 function derive(){
   const g=k=>(RAW[k]||[]).filter(inF);
   spends=g("spendings");medbuys=g("medbuy");medouts=g("medout");sals=g("salary");sups=g("supervisor");sdealers=g("saledealers");svehs=g("salev");
-  kvehs=g("kandav");krates=g("kandarate");gsales=g("gensale");srates=g("salerate");feeds=g("feedlog");
+  kvehs=g("kandav");krates=g("kandarate");gsales=g("gensale");srates=g("salerate");feeds=g("feedlog");window.matMerge&&matMerge();
   const all=RAW.dealers||[];mbStore=all.find(x=>x.id===storeId())||null;dealers=all.filter(x=>x.shed==="s1"&&!/^prevstore/.test(x.id)&&inF(x));
 }
 const flName=f=>"فلاک "+(f.no||(allFlocks.indexOf(f)+1));
@@ -3965,11 +3966,11 @@ function draw(){
  if(mo.length)h+=`<div class="ln go" data-go="medout" style="animation-delay:${k++*60}ms"><i class="m">💊</i><div><small>میڈیسن گئی${wk?` <span class="cnt">${mo.length} آئٹم</span>`:""}</small><ul>${mo.map(x=>`<li><span>${wk?`<small class="dd">${E(x.date.slice(8))}/${E(x.date.slice(5,7))}</small> `:""}${E(x.name||"—")}</span><span>${E(x.qty||"")}${x.to?" → "+E(x.to):""}</span></li>`).join("")}</ul></div><em class="ar">›</em></div>`;
  $("hpDayL").innerHTML=h||`<div class="none">${wk?"اس ہفتے":"اس دن"} کا کوئی ریکارڈ نہیں۔</div>`;
 }
-window.hpDayOpen=function(d,w){if(typeof flock==="undefined"||!flock||!flock.start)return;wk=!!w;const day=Math.max(1,Math.min(+d||maxDay(),maxDay()));cur=wk?Math.ceil(day/7):day;draw();$("hpDay").hidden=false};
+window.hpDayOpen=function(d,w){{const m=document.getElementById("hpDayM");if(m)m.style.display=""}if(typeof flock==="undefined"||!flock||!flock.start)return;wk=!!w;const day=Math.max(1,Math.min(+d||maxDay(),maxDay()));cur=wk?Math.ceil(day/7):day;draw();$("hpDay").hidden=false};
 const close=()=>{$("hpDay").hidden=true};window.hpDayClose=()=>{if($("hpDay").hidden)return false;close();return true};
 $("hpDayM").addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;const w=x.dataset.m==="w";if(w===wk)return;const first=wk?Math.min(cur*7,maxDay()):cur;wk=w;cur=wk?Math.ceil(first/7):first;draw()});
 $("hpDay").addEventListener("click",e=>{if(e.target.dataset.x){close();return}
- const li=e.target.closest("li.go"),ln=e.target.closest(".ln.go");if(!li&&!ln)return;const ds=dset();close();
+ const li=e.target.closest("li.go"),ln=e.target.closest(".ln.go");if(!li&&!ln)return;const ds=dset();/* v1.31 spday */if(ln&&ln.dataset.go==="spend"&&window.spDayShow){spDayShow(ds,($("hpDayT").textContent||"")+" · "+($("hpDayD").textContent||""),draw);return}close();
  const flash=rows=>{rows=rows.filter(Boolean);if(!rows.length)return;rows[0].scrollIntoView({behavior:"smooth",block:"center"});rows.forEach(r=>{r.classList.remove("hpflash");void r.offsetWidth;r.classList.add("hpflash")});setTimeout(()=>rows.forEach(r=>r.classList.remove("hpflash")),3000)};
  const sel=(root,attr,ids)=>ids.map(id=>root&&root.querySelector(`tr[${attr}="${CSS.escape(id)}"]`));
  if(li){const dl=li.dataset.dl;const nav=$("navMed");if(nav)nav.click();
@@ -5874,8 +5875,8 @@ document.addEventListener("touchend",e=>{if(!el)return;const t=el;el=null;const 
 #maPart{display:none;flex-direction:column;gap:12px}
 #maPart .rmbad td{background:#fdecec!important;color:#a12020}
 #maPart .rmsub{display:block;font-size:11.5px;color:#6b8196}
-#maTable .masub{display:none}
-@media(max-width:999px){#maTable .maw{display:none}#maTable .masub{display:block}#maPart .tablewrap.hpwide{overflow-x:visible}#maTable{font-size:13px}#maTable td:nth-child(2){white-space:normal}#maTable td,#maTable th{padding-left:5px;padding-right:5px}}
+#maTable .masub{display:none}#maTable .masrc{font:inherit;color:#17324d;background:#eef3f8;border:1px solid #d5e0ea;border-radius:6px;padding:0 6px;margin:0;cursor:pointer}
+@media(max-width:999px){#maTable .maw{display:none}#maTable .masub{display:block}#maPart .tablewrap.hpwide{overflow-x:visible}#maTable{font-size:13px}#maTable td:nth-child(2){white-space:normal;overflow-wrap:anywhere;word-break:break-word}#maTable td,#maTable th{padding-left:5px;padding-right:5px}}
 #vSupRem{display:none;flex-direction:column;gap:10px;padding:10px 12px 96px}
 #vSupRem .rmtiles{display:flex;gap:8px}#vSupRem .rmtiles div{flex:1;background:linear-gradient(#f4f8fc,#e9f1f9);border-top:3px solid #17324d;border-radius:10px;padding:8px 10px}
 #vSupRem .rmtiles small{display:block;font-size:11px;color:#4a6782}#vSupRem .rmtiles b{font-size:19px;color:#17324d}
@@ -5908,7 +5909,7 @@ const dName=id=>id===MB_STORE.id?"Previous Store Medicine":(typeof MB_WFN!=="und
 const dm=d=>d?dmy(d).slice(0,5):"";
 /* lines: same Medicine Name + unit + rate + dealer = one line; Out Medicine (not بقایا) is taken off */
 function rmGroups(){const by={};
-  medbuys.filter(x=>x.name&&String(x.name).trim()).slice().sort(byDate).forEach(x=>{const k=nk(x.name)+"|"+U(x.qty)+"|"+(x.rate||0)+"|"+x.dealer;(by[k]=by[k]||[]).push(x)});
+  medbuys.filter(x=>x.name&&String(x.name).trim()&&rmIsMed(x)).slice().sort(byDate).forEach(x=>{const k=nk(x.name)+"|"+U(x.qty)+"|"+(x.rate||0)+"|"+x.dealer;(by[k]=by[k]||[]).push(x)});
   const G=Object.values(by).map(L=>{const f=L[0],last=L[L.length-1],ids=L.map(x=>x.id);const q=L.reduce((a,x)=>a+qn2(x.qty),0);
     return {k:hash(ids.slice().sort().join(",")),ids,name:String(f.name).trim(),trad:(L.find(x=>x.trad)||{}).trad||"",q,hasN:L.some(x=>qn2(x.qty)),u:U(last.qty),ut:UT(last.qty),txt:L.length===1?(f.qty||""):"",rate:f.rate||0,dealer:f.dealer,src:dName(f.dealer),dates:[...new Set(L.map(x=>dm(x.date)).filter(Boolean))].join(", "),last:last.id,ld:last.date||""}});
   medouts.filter(x=>!x.baq&&x.name).forEach(o=>{let n=qn2(o.qty);const ou=U(o.qty);if(!n)return;
@@ -5932,17 +5933,20 @@ function rmRows(){const G=rmGroups();return rmEntries().map(e=>{const g=G.find(x
 window.rmSupRows=function(){return rmRows().filter(r=>r.n>0).map(r=>({name:r.e.name,trad:r.e.trad||"",qty:r.qty,rate:r.bad?0:r.rate,price:r.bad?0:r.val,src:r.bad||!r.g?null:r.g.last,dealer:r.g?r.g.dealer:"",rateAuto:!r.bad&&!!r.g}))};
 /* ---------- All Medicine tab ---------- */
 function maPart(){let p=$("maPart");if(!p){p=document.createElement("section");p.id="maPart";p.setAttribute("aria-label","All Medicine");$("moPart").after(p)}return p}
+function rmIsMed(x){return !x.mat&&!(typeof dealers!=="undefined"&&dealers.some(d=>d.id===x.dealer&&d.nomed))}
+function maSrcB(n){n=String(n||"");const f=n.trim().split(/\s+/)[0]||"";return f&&f!==n.trim()?`<button type="button" class="masrc" data-full="${esc(n)}">${esc(f)}…</button>`:esc(n)}
 function maRP(x){const hid=x.dealer===MB_STORE&&typeof stMan==='function'&&stMan(),r=hid?0:+x.rate||0,pr=hid?0:+x.price||0;return {r,pr}}
-function maRender(){const p=maPart(),dot=v=>v?esc(v):"...",L=medbuys.filter(x=>x.name).slice().sort(byDate);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#maTable .masrc");if(!b)return;e.stopPropagation();const o=b.dataset.open==="1";if(!b.dataset.short)b.dataset.short=b.textContent;b.textContent=o?b.dataset.short:b.dataset.full;b.dataset.open=o?"0":"1"},true);
+function maRender(){const p=maPart(),dot=v=>v?esc(v):"...",L=medbuys.filter(x=>x.name&&rmIsMed(x)).slice().sort(byDate);
   let h="",ha=`<h2 class="en">All Medicine</h2><div class="tablewrap hpwide"><table class="fdt" id="maTable"><thead><tr><th class="maw">Date</th><th>Medicine Name</th><th class="maw">Traditional Name</th><th>Quantity</th><th class="amt">Rate</th><th class="amt">Total Price</th><th class="maw">Source</th></tr></thead><tbody>`+
-    (L.map(x=>{const q=maRP(x);return `<tr><td class="num maw">${dmy(x.date)}</td><td>${esc(x.name)}<span class="rmsub masub">${dmy(x.date)} · ${x.trad?esc(x.trad)+" · ":""}${esc(dName(x.dealer))}</span></td><td class="maw">${dot(x.trad)}</td><td>${dot(x.qty)}</td><td class="num amt">${q.r?F(q.r):"..."}</td><td class="num amt">${q.pr?F(q.pr):"..."}</td><td class="maw">${esc(dName(x.dealer))}</td></tr>`}).join("")||'<tr><td colspan="7" class="empty">No medicine yet.</td></tr>')+
+    (L.map(x=>{const q=maRP(x);return `<tr><td class="num maw">${dmy(x.date)}</td><td>${esc(x.name).replace(/,(?=\S)/g,",\u200B")}<span class="rmsub masub">${dmy(x.date).replace(/\/20(\d\d)$/,"/$1")} · ${x.trad&&x.trad.trim().toLowerCase()!==String(x.name).trim().toLowerCase()?esc(x.trad)+" · ":""}${maSrcB(dName(x.dealer))}</span></td><td class="maw">${dot(x.trad)}</td><td>${dot(x.qty)}</td><td class="num amt">${q.r?F(q.r):"..."}</td><td class="num amt">${q.pr?F(q.pr):"..."}</td><td class="maw">${esc(dName(x.dealer))}</td></tr>`}).join("")||'<tr><td colspan="7" class="empty">No medicine yet.</td></tr>')+
     (L.length?`<tr class="tot"><td class="maw"></td><td colspan="2">Total (Rs) · ${F(L.length)} entr${L.length>1?"ies":"y"}</td><td class="maw"></td><td></td><td class="num amt">${F(L.reduce((a,x)=>a+maRP(x).pr,0))}</td><td class="maw"></td></tr>`:"")+`</tbody></table></div>`;
   if(rlDoc()){const R=rmRows(),N=(rlDoc().items||[]).length,tot=R.reduce((a,r)=>a+(r.val||0),0);
     h+=`<h2 class="en">Remaining Medicine <span style="font-size:13px;color:#4a6782">· Supervisor · ${F(R.length)} / ${F(N)}</span></h2><div class="tablewrap hpwide"><table class="fdt" id="rmTable"><thead><tr><th>Medicine</th><th class="amt">Remaining</th><th class="amt">Rate</th><th class="amt">Value</th></tr></thead><tbody>`+
       (R.map(r=>`<tr${r.bad?' class="rmbad"':""}><td>${esc(r.e.name)}<span class="rmsub">${esc(r.g?r.g.src:(r.e.src||""))}${r.g?" · "+esc(r.g.qd):""}</span></td><td class="num amt">${esc(r.e.qty||"...")}</td><td class="num amt">${r.bad?"...":r.rate?F(r.rate):"..."}</td><td class="num amt">${r.bad?"⚠ unit":r.val?F(r.val):"..."}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">Nothing yet.</td></tr>')+
       (R.length?`<tr class="tot"><td colspan="3">Total Remaining Value (Rs)</td><td class="num amt">${F(tot)}</td></tr>`:"")+`</tbody></table></div>`}
   p.innerHTML=h+ha}
-window.maPdf=function(tt){const t=typeof tt==="function"?tt:(m,e)=>toast("mqToast",m,e),L=medbuys.filter(x=>x.name).slice().sort(byDate);if(!L.length){t("No medicine yet.",true);return}
+window.maPdf=function(tt){const t=typeof tt==="function"?tt:(m,e)=>toast("mqToast",m,e),L=medbuys.filter(x=>x.name&&rmIsMed(x)).slice().sort(byDate);if(!L.length){t("No medicine yet.",true);return}
   const dot=v=>v?esc(v):"...",ds=L.map(x=>x.date).filter(Boolean).sort();
   const h=`<thead><tr><th>Sr</th><th>Date</th><th>Medicine Name</th><th>Traditional Name</th><th>Quantity</th><th>Rate</th><th>Total Price</th><th>Source</th></tr></thead><tbody>`+L.map((x,i)=>{const q=maRP(x);return `<tr><td>${i+1}</td><td>${dmy(x.date)}</td><td>${esc(x.name)}</td><td>${dot(x.trad)}</td><td>${dot(x.qty)}</td><td>${q.r?F(q.r):"..."}</td><td>${q.pr?F(q.pr):"..."}</td><td>${esc(dName(x.dealer))}</td></tr>`}).join("")+"</tbody>";
   return billPdf({title:"All Medicine",info:[["Dates",ds.length?dmy(ds[0])+" to "+dmy(ds[ds.length-1]):"..."],["Report Date",dmy(todayISO())]],table:h,sum:[["Entries",F(L.length)],["Total (Rs)",F(L.reduce((a,x)=>a+maRP(x).pr,0))]],file:"All Medicine - "+dmy(todayISO()).replace(/\//g,"-")},t)};
@@ -6011,6 +6015,51 @@ function sync(){try{if(typeof HPMODE==="undefined"||HPMODE!=="farm"||(typeof can
   days.forEach(d=>{if(!(d.avgW>0))return;const v=soldOf(d);if(v===(d.sold||0))return;const k=flockId+"_"+d.day+"_"+v;if(done[k])return;done[k]=1;
     db.doc("flocks/"+flockId+"/days/"+String(d.day).padStart(3,"0")).set({sold:v},{merge:true}).catch(e=>console.log("supsold",e.message))})}catch(e){console.log("supsold",e.message)}}
 if(typeof render==="function"){const _r=render;render=function(){const x=_r.apply(this,arguments);setTimeout(sync,300);return x}}
+})();
+</script>
+<script>
+/* v1.31 Material: medicine entries marked Material are General Spendings (auto rows, read-only there). */
+(function(){
+const st=document.createElement("style");st.textContent=`.mattag{display:inline-block;font-size:10.5px;font-weight:600;color:#8a5a12;background:#fbf1dc;border:1px solid #ecd6a6;border-radius:6px;padding:0 5px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.mbmatl{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-weight:600}.mbmatl input{width:20px;height:20px;margin:0}
+#spTable tr.matrow td{color:#6a4a10}`;document.head.appendChild(st);
+window.matMerge=function(){try{const nmd=id=>(dealers||[]).some(d=>d.id===id&&d.nomed),dn=id=>{const d=(dealers||[]).find(x=>x.id===id);return d?d.name:(id===MB_STORE.id?"Store":"")};
+  spends=spends.filter(x=>!x.virt).concat(medbuys.filter(x=>x.name&&x.mat&&!nmd(x.dealer)).map(x=>({id:"mat_"+x.id,virt:true,mb:x.id,date:x.date,desc:x.name,qty:x.qty||"",cp:(dn(x.dealer)||"Medicine")+" · Material",amount:x.price||0,seq:100000+(x.seq||0),shed:"s1",flock:x.flock,createdAt:x.createdAt})))}catch(e){console.log("matMerge",e.message)}};
+if(typeof renderSpend==="function"){const _r=renderSpend;renderSpend=function(){const x=_r.apply(this,arguments);try{document.querySelectorAll('#spTable tr[data-sp^="mat_"]').forEach(r=>r.classList.add("matrow"))}catch(e){}return x}}
+})();
+</script>
+<style>/* v1.31 highlight fix */
+@keyframes hpFlash2{0%,60%{box-shadow:inset 0 0 0 999px #fff3c4}100%{box-shadow:inset 0 0 0 999px rgba(255,243,196,0)}}
+html body table tr.hpflash td{animation:hpFlash2 2.6s ease}
+html body table tbody tr.hpkeep.hpkeep:nth-child(n) td,html.d2 body table tbody tr.hpkeep.hpkeep:nth-child(n) td,html.d2k body table tbody tr.hpkeep.hpkeep:nth-child(n) td{background:#fff3c4!important;color:#1b2a38!important}
+</style>
+<script>
+/* v1.31 spday: all spendings of the chosen day/week in one table inside the day-summary sheet */
+(function(){
+const st=document.createElement("style");st.textContent=`#spDayBox{direction:ltr}#spDayBox h3{font:20px "Jameel Noori","Segoe UI",serif;direction:rtl;text-align:right;margin:2px 0 8px;color:#17324d}
+#spDayBox .tablewrap{max-height:none!important;overflow:visible}#spDayT{width:100%!important;min-width:0!important;table-layout:fixed;font-size:12.5px;border-collapse:collapse}#spDayT td,#spDayT th{text-align:left!important;white-space:normal!important;overflow-wrap:anywhere}#spDayT .cd{width:44px}#spDayT .cs{width:66px}#spDayT .ca{width:66px}#spDayBox .dts{direction:ltr;text-align:right;font-size:13px;color:#4a6782;margin:-4px 0 8px}#spDayT th{font-size:11.5px;text-align:left;color:#4a6782;padding:4px 5px;border-bottom:1px solid #d5e0ea}
+#spDayT td{padding:6px 5px;border-bottom:1px solid #eef2f6;vertical-align:top}#spDayT td.amt,#spDayT th.amt{text-align:right!important;white-space:nowrap;font-weight:700}#spDayT tr[data-k]{cursor:pointer}
+#spDayT .sec{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:0 5px;white-space:nowrap}#spDayT .sec.g{background:#e7eef6;color:#17324d}#spDayT .sec.m{background:#fbf1dc;color:#8a5a12}#spDayT .sec.s{background:#e6f3ea;color:#1d5b34}
+#spDayT .sub{display:block;font-size:11px;color:#6b8196}#spDayT tr.tot td{font-weight:700;background:#eef3f8;border-top:1.5px solid #17324d}
+#spDayBox .row2{display:flex;gap:8px;margin-top:10px}#spDayBox .row2 button{flex:1}`;document.head.appendChild(st);
+const dm=d=>{const p=String(d||"").split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0].slice(2):d};
+function rows(ds){const g=(typeof spends!=="undefined"?spends:[]).filter(x=>x.type!=="break"&&ds.has(x.date)).map(x=>({k:"sp:"+x.id,id:x.id,a:"sp",date:x.date,sec:x.virt?"m":"g",d:x.desc||"",sub:x.virt?String(x.cp||"").replace(/ · Material$/,""):[x.qty,x.cp].filter(v=>v&&v!=="...").join(" · "),amt:+x.amount||0,seq:x.seq||0}));
+  const u=(typeof sups!=="undefined"?sups:[]).filter(x=>x.type!=="break"&&ds.has(x.date)).map(x=>({k:"su:"+x.id,id:x.id,a:"su",date:x.date,sec:"s",d:x.cp||"Supervisor",sub:x.via||"",amt:+x.amount||0,seq:x.seq||0}));
+  return g.concat(u).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.sec<b.sec?-1:a.sec>b.sec?1:a.seq-b.seq)}
+const SN={g:"General",m:"Material",s:"Advance"},SNP={g:"General",m:"Material",s:"Supervisor Advance"};
+window.spDayShow=function(ds,label,back){const L=$("hpDayL"),M=$("hpDayM");if(!L)return;const R=rows(ds),tot=R.reduce((a,x)=>a+x.amt,0),one=ds.size===1;
+  if(M)M.style.display="none";
+  L.innerHTML=`<div id="spDayBox"><h3>💵 خرچ</h3><div class="dts">${(()=>{const dd=[...ds].sort();return one?dm(dd[0]):dm(dd[0])+" – "+dm(dd[dd.length-1])})()}</div><div class="tablewrap"><table id="spDayT"><colgroup>${one?"":'<col class="cd">'}<col class="cs"><col><col class="ca"></colgroup><thead><tr>${one?"":"<th>Date</th>"}<th>Section</th><th>Description</th><th class="amt">Rs</th></tr></thead><tbody>`+
+   (R.map(x=>`<tr data-k="${esc(x.k)}">${one?"":`<td>${dm(x.date).slice(0,5)}</td>`}<td><span class="sec ${x.sec}">${SN[x.sec]}</span></td><td>${esc(x.d)}${x.sub?`<span class="sub">${esc(x.sub)}</span>`:""}</td><td class="amt">${x.amt?F(x.amt):"..."}</td></tr>`).join("")||`<tr><td colspan="4">No spendings.</td></tr>`)+
+   (R.length?`<tr class="tot"><td colspan="${one?2:3}">Total (Rs) · ${F(R.length)} entr${R.length>1?"ies":"y"}</td><td class="amt">${F(tot)}</td></tr>`:"")+`</tbody></table></div>
+   <div class="row2"><button type="button" class="ghost" id="spDayBack">‹ خلاصہ</button><button type="button" class="save" id="spDayPdf">⬇ Download PDF</button></div></div>`;
+  $("spDayBack").onclick=e=>{e.stopPropagation();if(M)M.style.display="";back()};
+  $("spDayPdf").onclick=e=>{e.stopPropagation();const h=`<thead><tr><th>Sr</th><th>Date</th><th>Section</th><th>Description</th><th>Rs</th></tr></thead><tbody>`+R.map((x,i)=>`<tr><td>${i+1}</td><td>${dmy(x.date)}</td><td>${SNP[x.sec]}</td><td>${esc(x.d)}${x.sub?" · "+esc(x.sub):""}</td><td>${x.amt?F(x.amt):"..."}</td></tr>`).join("")+"</tbody>";
+    const dd=[...ds].sort();billPdf({title:"Spendings · "+(one?dmy(dd[0]):dmy(dd[0])+" to "+dmy(dd[dd.length-1])),info:[["Dates",one?dmy(dd[0]):dmy(dd[0])+" to "+dmy(dd[dd.length-1])],["Report Date",dmy(todayISO())]],table:h,sum:[["Entries",F(R.length)],["Total (Rs)",F(tot)]],file:"Spendings - "+dmy(dd[0]).replace(/\//g,"-")},(m,er)=>{try{toast("spToast",m,er)}catch(_){}})};
+  L.querySelectorAll("#spDayT tr[data-k]").forEach(tr=>tr.onclick=e=>{e.stopPropagation();const x=R.find(y=>y.k===tr.dataset.k);if(!x)return;$("hpDay").hidden=true;if(M)M.style.display="";
+    try{spPart=x.a==="su"?"sup":"gen"}catch(_){}const nav=$("navSpend");if(nav)nav.click();
+    setTimeout(()=>{try{renderSpend()}catch(_){}hpKeepSet([x.k]);const r=document.querySelector(`tr[data-${x.a}="${CSS.escape(x.id)}"]`);if(r){r.scrollIntoView({behavior:"smooth",block:"center"});r.classList.remove("hpflash");void r.offsetWidth;r.classList.add("hpflash")}},300)});
+};
 })();
 </script>
 

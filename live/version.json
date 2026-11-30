@@ -1,11 +1,11 @@
 {
- "ver": "1.26.55",
- "note": "Remaining medicine (supervisor list, All Medicine with rate/total, close box auto), table heading stays on phone, Feed tabs own record, supervisor bird sales fix, widget feed eaten fix",
- "noteUr": "بقایا میڈیسن، All Medicine میں ریٹ اور قیمت، فون پر ہیڈنگ اوپر رہے، فیڈ ٹیب، سپروائزر برڈ سیل، ویجٹ فیڈ کھائی",
+ "ver": "1.26.56",
+ "note": "Material switch in medicine (goes to General Spendings), All Medicine wraps long names + short date + source button, day/week summary spendings table, yellow highlight fix",
+ "noteUr": "میڈیسن میں Material بٹن، All Medicine میں لمبے نام اور چھوٹی تاریخ، خلاصے میں خرچ کا ٹیبل، پیلی ہائیلائٹ ٹھیک",
  "android": {
-  "zip": "android-1.26.55.zip",
+  "zip": "android-1.26.56.zip",
   "minBuild": 27,
-  "sha256": "7d919a2f924f8bfef98e6a0ebf6c735bd6a881c29f98a4921f4387f081a979f6"
+  "sha256": "121c6425861e71fb9ecf3ad6d0afa3368184e907aa5c886d6cba9e0cd7235f94"
  },
  "windows": {
   "files": [
