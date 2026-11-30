@@ -999,6 +999,7 @@ body.supview #hpLogoBtn{display:none}
       <nav class="tabs" role="tablist" aria-label="Medicine parts">
         <button type="button" role="tab" id="mbTabIn" aria-selected="true" class="en">In Medicine</button>
         <button type="button" role="tab" id="mbTabOut" aria-selected="false" class="en">Out Medicine</button>
+        <button type="button" role="tab" id="mbTabAll" aria-selected="false" class="en">All Medicine</button>
       </nav>
       <div class="row spbar mqbar" style="gap:6px;align-items:center"><input id="mqQ" class="txt" type="search" autocomplete="off" placeholder="Search medicine (e.g. Amoxy, Vitamin)" style="flex:1"><span id="mqDR" hidden><small>From</small><input id="mqD1" type="date"><small>To</small><input id="mqD2" type="date"></span><button class="spcal" id="mqCal" type="button" aria-pressed="false" title="Search by dates" aria-label="Search by dates">📅</button></div>
       <section id="mqRes" style="display:none;flex-direction:column;gap:8px" aria-label="Medicine search result">
@@ -1237,7 +1238,7 @@ function render(){
   $("msgCopy").disabled=$("msgWa").disabled=!days.length;
   let hist=compute(days);let h;
   $("svOpen").hidden=!(HPMODE==="farm"&&supInfo&&supInfo.uid);
-  if(supView){const m=new Map(days.map(d=>[d.day,d])),own=new Set();Object.values(supd).forEach(d=>{if(d.flock===flockId&&d.day){m.set(d.day,d);own.add(d.day)}});
+  if(supView){const m=new Map(days.map(d=>[d.day,d])),own=new Set(),fsd=new Map(days.map(d=>[d.day,soldOf(d)]));/* v1.31 sup sold */Object.values(supd).forEach(d=>{if(d.flock===flockId&&d.day){const fs=fsd.get(d.day)||0;m.set(d.day,fs>0?{...d,sold:fs,avgW:null}:d);own.add(d.day)}});
     const full=compute([...m.values()].sort((a,b)=>a.day-b.day));renderSvFcr(full);hist=full.filter(r=>own.has(r.day))}else $("svFcr").hidden=true;
   $("histH").textContent=supView?"سپروائزر کا ریکارڈ":"پچھلا ریکارڈ";
   if(tab==="feed"){
@@ -2081,7 +2082,7 @@ function renderMain(){
     row("Grand Total (Rs)",F(grand),{c:"tot big"})+"</tbody>";
   $("mnGrand").textContent=rs(grand);window.__mn={grand,feedC,sRs,alive,soldB:sold,fb:Math.max(0,(flock.placed||0)-(mort||0)),fdW:!!fdW};
   const pl=Math.round(sRs-grand);
-  window.hpGrandExp=grand;try{window.hpExpCat={feed:feedC,gen,med,lab,perKg:costKg(alive,grand).cost||0}}catch(e){}$("mnRes").innerHTML="<tbody>"+row("Total Sale",F(sRs))+row("Grand Total Expenses","− "+F(grand))+(showPL?row(pl>=0?"Profit":"Loss",F(Math.abs(pl)),{c:"tot big",neg:pl<0}):row("Profit / Loss",dot,{c:"tot big"}))+
+  window.hpGrandExp=grand;{let pk=0;try{pk=costKg(alive,grand).cost||0}catch(e){}window.hpExpCat={feed:feedC,gen,med,lab,perKg:pk}}$("mnRes").innerHTML="<tbody>"+row("Total Sale",F(sRs))+row("Grand Total Expenses","− "+F(grand))+(showPL?row(pl>=0?"Profit":"Loss",F(Math.abs(pl)),{c:"tot big",neg:pl<0}):row("Profit / Loss",dot,{c:"tot big"}))+
     (()=>{const al=window.__mn.alive,C=costKg(al,grand);const ts=(l,v)=>`<tr class="twsub"><td>${l}</td><td class="num amt">${v}</td></tr>`;const oN=(wExtra&&wExtra.finalEnd?0:al)+(window.__mn.soldB||0),oG=C.kg&&oN>0?Math.round(C.kg*1000/oN):0;return `<tr class="twrow"><td><span class="ckhd">Total Weight</span><span class="twar"> ${window.twOpen?"▾":"▸"}</span></td><td class="num amt">${C.kg?F(C.kg)+" kg":dot}</td></tr>`+ts("Overall Average (all birds)",oG?F(oG)+" g":dot)+ts("Average Weight"+(C.src?" ("+C.src+")":""),C.g?F(C.g)+" g":dot)+ts("Alive Birds"+(C.g?" ("+(C.g/1000).toFixed(3)+" × "+F(al)+")":""),C.aKg?F(Math.round(C.aKg))+" kg":dot)+ts("Sold (Vehicle + Kanda)",C.sKg?F(Math.round(C.sKg))+" kg":dot)+row("Cost per kg",C.cost?F(C.cost):dot,{c:"tot"})})()+
     row("Cost per Bird",window.__mn.fb>0?F(r2(grand/window.__mn.fb)):dot)+row("Cost per kg Sold",showPL&&sKg?F(r2(grand/sKg)):dot)+"</tbody>"+
     (showPL?"":`<tbody><tr><td colspan="2" style="color:var(--muted);font-size:11px">Press "Calculate Profit" to count Profit / Loss.</td></tr></tbody>`);
@@ -2100,7 +2101,7 @@ function estW(){const W=Object.values(weeks).filter(x=>x.weight>0&&x.week).sort(
 function soldKgTo(D){return r2(svehs.filter(x=>!D||!x.date||x.date<=D).reduce((a,x)=>a+slSaafi(x),0)+kvehs.filter(x=>!D||!x.date||x.date<=D).reduce((a,x)=>a+kdTot(x),0))}
 function costKg(alive,grand){
   if(wExtra&&wExtra.finalEnd)alive=0; // v1.29: flock ended -> leftover birds count 0, only sold weight
-  const typed=wExtra.costAvgW>0?wExtra.costAvgW:null, wk=Object.values(weeks).filter(x=>x.weight>0).sort((a,b)=>b.week-a.week)[0]||null;
+  const typed=wExtra&&wExtra.costAvgW>0?wExtra.costAvgW:null, wk=Object.values(weeks).filter(x=>x.weight>0).sort((a,b)=>b.week-a.week)[0]||null;
   const g=typed||(wk?wk.weight:null), src=typed?"written":wk?"week "+wk.week:"";
   const aKg=g&&alive>0?r2(g*alive/1000):0,sKg=soldKgTo(),kg=g||sKg?Math.round(aKg+sKg):0;return {g,src,aKg,sKg,kg,cost:kg?r2(grand/kg):0};
 }
@@ -2527,7 +2528,7 @@ function dealerSection(d){
   if(k===MB_WFN.id){el.classList.add("wfn");el.querySelector("[data-adddealer]").remove();el.querySelector("[data-srcrow]").remove();/* v1.26.3: Traditional Name kept here too (her ask) */el.querySelector(".legend").textContent="Double-tap a row to edit. Tap ↪ Move when you know the dealer.";el.querySelector('[data-f="price"]').placeholder="Optional (write if known)"}
   hpSplit(el.querySelector(".mbbody"));
   if(k===MB_STORE.id){el.querySelector("[data-adddealer]").remove();el.querySelectorAll('[data-f="rate"],[data-f="price"]').forEach(i=>i.closest("label").classList.add("stRP"));
-    el.querySelector(".mbbody").insertAdjacentHTML("afterbegin",`<div class="stmrow"><button type="button" class="srctog" data-act="stman">Manual: Off</button><span class="stmnote"></span></div>`);
+    el.querySelector(".mbbody").insertAdjacentHTML("afterbegin",`<div class="stmrow"><button type="button" class="srctog" data-act="stman">Manual: Off</button><button type="button" class="srctog strpb" data-act="strp" hidden>ریٹ دیکھیں</button><span class="stmnote"></span></div>`);
     el.querySelector(".mbbody").insertAdjacentHTML("beforeend",`<div class="mbstot" style="border-top:1px solid var(--line,#ddd);padding-top:12px;display:flex;flex-direction:column;gap:10px">
       <label>Store Total (Rs) · written by user<input class="txt" inputmode="decimal" data-f="stot" placeholder="Total amount of store medicine"></label>
       <div class="legend mbsum"></div>
@@ -2549,6 +2550,7 @@ function dealerSection(d){
     if(tr){const x=medbuys.find(y=>y.id===tr.dataset.mb);if(!x)return;mbEdit[k]=x.id;fill(x);t("Editing: change and Save, or Delete.");renderMed();el.scrollIntoView({behavior:"smooth"});return}
     if(!b)return;const a=b.dataset.act;
     if(a==="cancel"){mbEdit[k]=null;fill(null);t("");renderMed()}
+    if(a==="strp"){window.stShowRP=!window.stShowRP;renderMed();return}
     if(a==="pdf"){const pt=(m,e)=>{const x=q(".pdftoast");x.textContent=m;x.classList.toggle("err",!!e)},d=k===MB_STORE.id?MB_STORE:dealers.find(x=>x.id===k);if(!d)return;b.disabled=true;await medBill(d,pt);b.disabled=false;return}
 
     if((a==="stsave"||a==="stclear")&&db){const tb=q(".mbsttoast"),v=a==="stsave"?mNum(q('[data-f="stot"]').value):null;
@@ -2704,7 +2706,7 @@ function renderMed(){
   ds.forEach(d=>{
     const el=wrap.querySelector(`.mbsec[data-dealer="${d.id}"]`), list=all.filter(x=>x.dealer===d.id), isSt=d.id===MB_STORE.id, EL=mbElec(d), esl=EL?elSp(d):[], tot=isSt?storeTot():EL?r2(esl.reduce((a,x)=>a+(x.amount||0),0)):sum(list);
     el.classList.toggle("elec",EL);if(EL){const ed=el.querySelector('[data-f="edate"]');if(ed&&!ed.value)ed.value=todayISO()}el.querySelectorAll(".legend").forEach(g=>{if(/Double-tap/.test(g.textContent))g.style.display=EL?"none":""});
-    const isM=isSt&&stMan();if(isSt){el.classList.toggle("stman",isM);const sb=el.querySelector('[data-act="stman"]');if(sb){sb.textContent="Manual: "+(isM?"On ✓":"Off");sb.classList.toggle("on",isM);sb.disabled=!canWrite}el.querySelector(".stmnote").textContent=isM?"One total written by you. Rate / Total of lines hidden (kept).":"Each line has Rate and Total. Section total = sum of lines.";}
+    const isM0=isSt&&stMan(),isM=isM0&&!window.stShowRP;if(isSt){const rb=el.querySelector(".strpb");if(rb){rb.hidden=!isM0;rb.textContent=window.stShowRP?"ریٹ چھپائیں":"ریٹ دیکھیں";rb.classList.toggle("on",!!window.stShowRP)}el.classList.toggle("stman",isM0);const sb=el.querySelector('[data-act="stman"]');if(sb){sb.textContent="Manual: "+(isM0?"On ✓":"Off");sb.classList.toggle("on",isM0);sb.disabled=!canWrite}el.querySelector(".stmnote").textContent=isM0?"One total written by you. Rate / Total of lines hidden (kept).":"Each line has Rate and Total. Section total = sum of lines.";}
     if(isSt){const inp=el.querySelector('[data-f="stot"]');if(document.activeElement!==inp)inp.value=mbStore&&mbStore.total?F(mbStore.total):"";
       el.querySelector(".mbsum").textContent=mbStore&&mbStore.total?"":"No Store Total written yet.";el.querySelector(".mbsum").hidden=!!(mbStore&&mbStore.total);}
     el.querySelector(".mbdname").textContent=(mbEdit[d.id]?"Edit · ":"")+d.name+(EL?" (Electrician)":"");el.querySelector(".mbdtot").textContent=rs(tot);
@@ -2955,6 +2957,7 @@ function pdfItems(){
     const mf=mqFilter(),mq=mf?(mf.q||mf.lab):"";if(mq)it("q","#0f6b73","Medicine · "+mq,mf.q?"تلاش والی میڈیسن کی PDF (اِن + آؤٹ)":"ان تاریخوں کی میڈیسن کی PDF (اِن + آؤٹ)",mqPdf);
     it("m","#b3412e","Medicine Report ⭐","سب ڈیلرز کا ایک مشترکہ بل",null,{star:1,opt:"days",days:()=>fdDays(medbuys),run2:(d,m)=>medReport(m,d)});
     if(medouts.length)it("o","#8a5a12","Out Medicine","باہر دی گئی میڈیسن کی لسٹ",moPdf);
+    if(medbuys.length)it("a","#17324d","All Medicine","سب میڈیسن کی لسٹ، ریٹ اور قیمت کے ساتھ",(t)=>window.maPdf(t));
     const ds=[...document.querySelectorAll("#mbDealers .mbsec")].filter(e=>{const t=txt(e,".mbdtot");return e.querySelector(".mbtab tr[data-mb]")||(t&&t!=="Rs 0")});
     if(ds.length)L.push({g:"ڈیلر بل"});
     ds.forEach(e=>it("","#1c5d93",txt(e,".mbdname").replace(/^Edit · /,""),txt(e,".mbdtot"),viaBtn(e.querySelector('[data-act="pdf"]'),e.querySelector(".pdftoast")),{av:1}));
@@ -3780,7 +3783,7 @@ html body .hpfoldx,html body .hpfxrow{display:none!important}
 @media (min-width:1000px){.slpair{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
 /* v1.26.3: daily record last 7 days on Windows */
 #hist:not(.hpall) tr.hpold{display:none}
-#histMore[hidden]{display:none!important}#histMore{display:block;margin:10px auto 0;font-family:"Jameel Noori","Segoe UI",serif;font-size:17px}
+#histMore[hidden]{display:none!important}body.supview #histSec>#histMore:not([hidden]){display:block!important}#histMore{display:block;margin:10px auto 0;font-family:"Jameel Noori","Segoe UI",serif;font-size:17px}
 /* v1.26.3: Feed - all 6 boxes in one line on Windows */
 @media (min-width:1000px){html body #vFeed>.sumrow{grid-template-columns:repeat(6,minmax(0,1fr))!important}html body #vFeed>.sumrow>div{padding-inline:12px!important}html body #vFeed>.sumrow{margin-inline:72px 0!important}}
 /* v1.26.3: Kanda form - empty message lines take no space (less gap under Calculate Weight) */
@@ -4154,7 +4157,7 @@ function plan(){try{
   const hist=compute(days),L=hist[hist.length-1],P=hist[hist.length-2];
   if(L){const y=todayDay()-1,fd=days.find(x=>x.day===y);let supOk=null;
    try{if(supInfo&&supInfo.uid){const sd=supd[flockId+"_"+pad(y)];supOk=!!sd&&!supMiss(sd).length}}catch(e){}
-   out.bird={start:flock.start,end:!!flock.end,day:L.day,mort:L.m24,prev:P?P.m24:-1,alive:L.bRem,farmOk:!!fd&&dayDone(fd),supOk,date:today,ts};
+   out.bird={start:flock.start,end:!!flock.end,day:L.day,lday:L.day,eat:L.f24,mort:L.m24,prev:P?P.m24:-1,alive:L.bRem,farmOk:!!fd&&dayDone(fd),supOk,date:today,ts};
    const f=hist.filter(r=>r.f24>0).slice(-3),per=f.length?f.reduce((a,r)=>a+r.f24,0)/f.length:0;
    const fT=k=>{const l=(typeof feeds!=="undefined"?feeds:[]).filter(x=>x.kind===k&&x.date===today);return l.length?{b:Math.round(l.reduce((a,x)=>a+(+x.bags||0),0)*10)/10,n:[...new Set(l.map(x=>x.name).filter(Boolean))].join("، ")}:null};
    out.feed={bags:L.fRem,per:Math.round(per*10)/10,tin:fT("in"),tout:fT("out"),date:today,ts}}
@@ -4883,12 +4886,12 @@ function sugs(){const by={};buys().forEach(x=>{const k=nk(x.name);(by[k]=by[k]||
   Object.values(by).forEach(L=>{const ds=[...new Set(L.map(x=>x.dealer))];if(ds.length<2)out.push(L[0].name);else ds.forEach(d=>{const b=lastBuy(L[0].name,d);out.push(L[0].name+" · "+dName(d)+(b&&b.rate?" · "+F(b.rate):""))})});
   medbuys.filter(x=>x.dealer===MB_STORE.id&&x.name&&!by[nk(x.name)]).forEach(x=>out.push(x.name));
   return [...new Set(out)].sort()}
-function rowsInit(){if(lmRows)return;lmRows=baqMo().sort(byDate).map(x=>({name:x.name,trad:x.trad||"",qty:x.qty||"",rate:x.rate||0,price:x.price||0,src:x.src||null,rateAuto:x.rateAuto!==false,dealer:x.dealer||""}));lmManual=wExtra.medUsed!=null&&wExtra.medUsed!==""}
+function rowsInit(){if(lmRows&&(lmRows.length||baqMo().length||!(window.rmSupRows&&rmSupRows().length)))return;if(!baqMo().length&&window.rmSupRows){const S=rmSupRows();if(S.length){lmRows=S;lmManual=wExtra.medUsed!=null&&wExtra.medUsed!=="";return}}lmRows=baqMo().sort(byDate).map(x=>({name:x.name,trad:x.trad||"",qty:x.qty||"",rate:x.rate||0,price:x.price||0,src:x.src||null,rateAuto:x.rateAuto!==false,dealer:x.dealer||""}));lmManual=wExtra.medUsed!=null&&wExtra.medUsed!==""}
 function medIn(){const mdW=flock&&flock.raw&&flock.raw.medTotal||0;return Math.round(mdW||storeTot()+medbuys.filter(mbCounted).reduce((a,x)=>a+(x.price||0),0))}
 function usedAuto(left){const out=r2(medouts.filter(x=>!x.baq).reduce((a,x)=>a+(x.price||0),0));return {inn:medIn(),out,left,used:Math.round(medIn()-out-left)}}
 window.lmBox=function(){const P=$("lmPart");if(!P)return;rowsInit();
   const left=Math.round(lmRows.reduce((a,x)=>a+(x.price||0),0)),U=usedAuto(left);
-  P.innerHTML=`<h3>بچی ہوئی میڈیسن</h3><div class="legend ur">جو میڈیسن بچ گئی ہو وہ لکھیں (کچھ نہ بچا ہو تو خالی چھوڑ دیں)۔ یہ Out Medicine میں "بقایا" بن کر جائے گی اور اگلے فلاک میں Previous Store Medicine میں آ جائے گی۔ ریٹ Medicine Name کی آخری خرید سے۔</div>
+  const sN=window.rmSupRows?rmSupRows().length:0;P.innerHTML=`<h3>بچی ہوئی میڈیسن</h3>${sN?`<button type="button" class="lmadd" id="lmSupB">⬇ سپروائزر کی بقایا لسٹ ڈالیں (${sN})</button>`:""}<div class="legend ur">جو میڈیسن بچ گئی ہو وہ لکھیں (کچھ نہ بچا ہو تو خالی چھوڑ دیں)۔ یہ Out Medicine میں "بقایا" بن کر جائے گی اور اگلے فلاک میں Previous Store Medicine میں آ جائے گی۔ ریٹ Medicine Name کی آخری خرید سے۔</div>
   <div class="lmf"><label class="en">Medicine Name<span class="sugw"><input id="lmName" class="txt" maxlength="100" autocomplete="off" placeholder="Name written on the medicine" data-sk="lmName"><span class="sug" role="listbox" hidden></span></span></label><label class="en">Traditional Name <span class="lmauto">✓ auto</span><input id="lmTrad" class="txt" maxlength="100"></label></div>
   <div class="lmf3"><label class="en">Quantity<input id="lmQty" class="txt" maxlength="40" placeholder="e.g. 2 Kg"></label><label class="en">Rate <span class="lmauto">✓ auto</span><input id="lmRate" class="txt" inputmode="decimal"></label><label class="en">Total <span class="lmauto">✓ auto</span><input id="lmTot" class="txt" inputmode="decimal"></label></div>
   <div class="lmsrc" id="lmSrc"></div><button type="button" class="lmadd" id="lmAdd">+ یہ میڈیسن لسٹ میں ڈالیں</button>
@@ -4902,7 +4905,7 @@ window.lmBox=function(){const P=$("lmPart");if(!P)return;rowsInit();
   sugData.lmName=sugs();const ni=$("lmName");attachSug(ni,ni.nextElementSibling,"lmName");
   ni.nextElementSibling.addEventListener("click",()=>setTimeout(pick,0));ni.addEventListener("change",pick);
   $("lmQty").addEventListener("input",tot);$("lmRate").addEventListener("input",()=>{lmPick&&(lmPick.manual=true);tot()});$("lmTot").addEventListener("input",()=>{lmPick&&(lmPick.manualTot=true)});
-  $("lmAdd").onclick=add;P.querySelectorAll("[data-lmx]").forEach(b=>b.onclick=()=>{lmRows.splice(+b.dataset.lmx,1);lmBox()})};
+  $("lmAdd").onclick=add;{const sb=$("lmSupB");if(sb)sb.onclick=()=>{lmRows=rmSupRows();lmBox()}}P.querySelectorAll("[data-lmx]").forEach(b=>b.onclick=()=>{lmRows.splice(+b.dataset.lmx,1);lmBox()})};
 function pick(){const v=$("lmName").value.trim();if(!v)return;const a=v.split(" · ");let name=a[0],dl=null;
   if(a.length>1){const d=[MB_WFN,...dealers].find(x=>x.name===a[1]||(x.id===MB_WFN.id&&a[1]==="Waiting For Note"));dl=d?d.id:null}
   $("lmName").value=name;const b=lastBuy(name,dl);lmPick={src:b?b.id:null,dealer:b?b.dealer:"",manual:false,manualTot:false};
@@ -5867,6 +5870,150 @@ document.addEventListener("touchend",e=>{if(!el)return;const t=el;el=null;const 
   const cur=B.find(b=>b.getAttribute("aria-selected")==="true"||b.classList.contains("on")||b.classList.contains("active"));if(!cur)return;
   const X=b=>b.getBoundingClientRect().left;B.sort((a,b)=>X(a)-X(b));const i=B.indexOf(cur),n=dx<0?B[i+1]:B[i-1];if(n){n.click();try{s.scrollIntoView({block:"nearest"})}catch(_){}}},{passive:true});
 })();</script>
+<style>/* v1.30 remaining medicine */
+#maPart{display:none;flex-direction:column;gap:12px}
+#maPart .rmbad td{background:#fdecec!important;color:#a12020}
+#maPart .rmsub{display:block;font-size:11.5px;color:#6b8196}
+#maTable .masub{display:none}
+@media(max-width:999px){#maTable .maw{display:none}#maTable .masub{display:block}#maPart .tablewrap.hpwide{overflow-x:visible}#maTable{font-size:13px}#maTable td:nth-child(2){white-space:normal}#maTable td,#maTable th{padding-left:5px;padding-right:5px}}
+#vSupRem{display:none;flex-direction:column;gap:10px;padding:10px 12px 96px}
+#vSupRem .rmtiles{display:flex;gap:8px}#vSupRem .rmtiles div{flex:1;background:linear-gradient(#f4f8fc,#e9f1f9);border-top:3px solid #17324d;border-radius:10px;padding:8px 10px}
+#vSupRem .rmtiles small{display:block;font-size:11px;color:#4a6782}#vSupRem .rmtiles b{font-size:19px;color:#17324d}
+#vSupRem .rmcard{background:#fff;border-radius:14px;padding:4px 10px;box-shadow:0 1px 2px rgba(23,50,77,.08)}
+#vSupRem .rmi{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid #eef0f3}
+#vSupRem .rmi .nm{flex:1;min-width:0}#vSupRem .rmi .nm b{display:block;font-size:15px;color:#17324d}#vSupRem .rmi .nm i{font-style:normal;font-size:12px;color:#6b8196}
+#vSupRem .rmi .q{font-weight:700;font-size:13.5px;white-space:nowrap;color:#17324d}
+#vSupRem .rmb{font:16px "Jameel Noori","Segoe UI",serif;border:1.5px solid #17324d;color:#17324d;background:#fff;border-radius:9px;padding:3px 10px;white-space:nowrap;direction:rtl;cursor:pointer}
+#vSupRem .rmb.ok{background:#dff3e7;border-color:#3c9a68;color:#14663e}#vSupRem .rmb bdi{font:700 13px Roboto,"Segoe UI",Arial,sans-serif;margin-right:6px}
+#vSupRem .rmed{display:flex;gap:6px;align-items:center;background:#f4f8fc;border:1.5px solid #2f5f8a;border-radius:10px;padding:8px;margin:2px 0 8px}
+#vSupRem .rmed input{flex:1;min-width:0;font-size:16px;padding:7px 8px;border:1.5px solid #9fb0c3;border-radius:8px}
+#vSupRem .rmed button{border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}#vSupRem .rmed .sv{background:#17324d;color:#fff}#vSupRem .rmed .dl{background:#fde4df;color:#b3412e}#vSupRem .rmed .cx{background:#e9eef4;color:#17324d}
+#rmPrompt{margin:10px 12px 0;display:flex;align-items:center;gap:10px;background:#fff8d6;border:2px solid #e0a800;border-radius:14px;padding:10px 12px;font:19px "Jameel Noori","Segoe UI",serif;color:#7a5200;direction:rtl;cursor:pointer}#rmPrompt[hidden]{display:none!important}
+#rmPrompt b{margin-inline-start:auto;font:700 14px Roboto,"Segoe UI",sans-serif;direction:ltr}
+body.hprl #slBox{display:none!important}
+#smNav #smNavR[hidden]{display:none!important}
+</style>
+<script>/* v1.30 remaining medicine */
+(function(){
+const $=i=>document.getElementById(i);
+const nk=v=>String(v||"").toLowerCase().replace(/\s+/g,"");
+const qn2=v=>{const m=String(v||"").replace(/,/g,"").match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):0};
+const UM={kg:"kg",kgs:"kg",kilo:"kg",kilogram:"kg",g:"g",gm:"g",gms:"g",gr:"g",gram:"g",grams:"g",ltr:"l",ltrs:"l",lt:"l",l:"l",litre:"l",liter:"l",litres:"l",liters:"l",ml:"ml",mls:"ml"};
+const U=q=>{const u=String(q||"").replace(/[\d.,]+/g," ").trim().toLowerCase().replace(/\s+/g,"");return UM[u]||u.replace(/s$/,"")};
+const UT=q=>String(q||"").replace(/^[\s\d.,]+/,"").trim();
+function conv(n,f,t){if(!f||f===t)return n;if(f==="g"&&t==="kg")return n/1000;if(f==="kg"&&t==="g")return n*1000;if(f==="ml"&&t==="l")return n/1000;if(f==="l"&&t==="ml")return n*1000;return null}
+const nf=n=>F(Math.round(n*1000)/1000);
+const hash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return h.toString(36)};
+const dName=id=>id===MB_STORE.id?"Previous Store Medicine":(typeof MB_WFN!=="undefined"&&id===MB_WFN.id)?"Waiting For Note":((dealers.find(d=>d.id===id)||{}).name||"...");
+const dm=d=>d?dmy(d).slice(0,5):"";
+/* lines: same Medicine Name + unit + rate + dealer = one line; Out Medicine (not بقایا) is taken off */
+function rmGroups(){const by={};
+  medbuys.filter(x=>x.name&&String(x.name).trim()).slice().sort(byDate).forEach(x=>{const k=nk(x.name)+"|"+U(x.qty)+"|"+(x.rate||0)+"|"+x.dealer;(by[k]=by[k]||[]).push(x)});
+  const G=Object.values(by).map(L=>{const f=L[0],last=L[L.length-1],ids=L.map(x=>x.id);const q=L.reduce((a,x)=>a+qn2(x.qty),0);
+    return {k:hash(ids.slice().sort().join(",")),ids,name:String(f.name).trim(),trad:(L.find(x=>x.trad)||{}).trad||"",q,hasN:L.some(x=>qn2(x.qty)),u:U(last.qty),ut:UT(last.qty),txt:L.length===1?(f.qty||""):"",rate:f.rate||0,dealer:f.dealer,src:dName(f.dealer),dates:[...new Set(L.map(x=>dm(x.date)).filter(Boolean))].join(", "),last:last.id,ld:last.date||""}});
+  medouts.filter(x=>!x.baq&&x.name).forEach(o=>{let n=qn2(o.qty);const ou=U(o.qty);if(!n)return;
+    G.filter(g=>nk(g.name)===nk(o.name)&&g.hasN).sort((a,b)=>(b.ld||"").localeCompare(a.ld||"")).forEach(g=>{if(n<=0)return;const c=conv(n,ou,g.u);if(c==null)return;const t=Math.min(g.q,c);g.q-=t;n-=conv(t,g.u,ou)||t})});
+  G.forEach(g=>{g.q=Math.round(g.q*1000)/1000;g.qd=g.hasN?nf(g.q)+(g.ut?" "+g.ut:""):(g.txt||"...")});
+  return G.filter(g=>!g.hasN||g.q>0).sort((a,b)=>a.name.localeCompare(b.name)||a.src.localeCompare(b.src))}
+window.rmGroups=rmGroups;
+const rlDoc=()=>supmeds.find(x=>x.kind==="rlist"&&x.flock===flockId)||null;
+const rmEntries=()=>supmeds.filter(x=>x.kind==="left"&&x.rk&&x.flock===flockId);
+const rmOnNow=()=>!!rlDoc()&&!!(wExtra&&wExtra.finalEnd);
+/* farm: publish the list for the supervisor (no rate, no price) */
+let pubBusy=false;async function rmPub(){if(pubBusy||HPMODE!=="farm"||!canWrite||!db||!flockId||flockId!==liveFlock)return;const id="rl_"+flockId,ex=supmeds.find(x=>x.id===id);
+  pubBusy=true;try{if(!(wExtra&&wExtra.finalEnd)){if(ex)await db.doc("supmed/"+id).delete()}
+  else{const items=rmGroups().map(g=>({k:g.k,name:g.name,trad:g.trad,qty:g.qd,u:g.u,ut:g.ut,src:g.src,dates:g.dates}));
+    if(!ex||JSON.stringify(ex.items)!==JSON.stringify(items)||ex.date!==wExtra.finalEnd)await db.doc("supmed/"+id).set({kind:"rlist",baq:true,flock:flockId,date:wExtra.finalEnd,items,name:"",updatedAt:new Date().toISOString()})}}catch(e){console.log("rmPub",e&&e.message)}pubBusy=false}
+/* farm: supervisor's remaining lines with dealer rate (empty when the dealer line has no rate) */
+function rmRows(){const G=rmGroups();return rmEntries().map(e=>{const g=G.find(x=>x.k===e.rk)||G.find(x=>nk(x.name)===nk(e.name)&&x.src===e.src&&(!U(e.qty)||conv(1,U(e.qty),x.u)!=null))||null;
+  const n=qn2(e.qty),eu=U(e.qty);if(!g)return {e,g:null,n,bad:0,rate:0,val:0,qty:e.qty};const c=conv(n,eu,g.u);
+  if(c==null)return {e,g,n,bad:1,rate:0,val:0,qty:e.qty};const b=medbuys.find(x=>x.id===g.last)||{},rate=b.rate||0;
+  return {e,g,n,c,bad:0,rate,val:rate?Math.round(rate*c):0,qty:eu&&eu!==g.u?nf(c)+" "+g.ut:(eu?e.qty:nf(n)+" "+g.ut)}}).sort((a,b)=>String(a.e.name).localeCompare(String(b.e.name)))}
+window.rmSupRows=function(){return rmRows().filter(r=>r.n>0).map(r=>({name:r.e.name,trad:r.e.trad||"",qty:r.qty,rate:r.bad?0:r.rate,price:r.bad?0:r.val,src:r.bad||!r.g?null:r.g.last,dealer:r.g?r.g.dealer:"",rateAuto:!r.bad&&!!r.g}))};
+/* ---------- All Medicine tab ---------- */
+function maPart(){let p=$("maPart");if(!p){p=document.createElement("section");p.id="maPart";p.setAttribute("aria-label","All Medicine");$("moPart").after(p)}return p}
+function maRP(x){const hid=x.dealer===MB_STORE&&typeof stMan==='function'&&stMan(),r=hid?0:+x.rate||0,pr=hid?0:+x.price||0;return {r,pr}}
+function maRender(){const p=maPart(),dot=v=>v?esc(v):"...",L=medbuys.filter(x=>x.name).slice().sort(byDate);
+  let h="",ha=`<h2 class="en">All Medicine</h2><div class="tablewrap hpwide"><table class="fdt" id="maTable"><thead><tr><th class="maw">Date</th><th>Medicine Name</th><th class="maw">Traditional Name</th><th>Quantity</th><th class="amt">Rate</th><th class="amt">Total Price</th><th class="maw">Source</th></tr></thead><tbody>`+
+    (L.map(x=>{const q=maRP(x);return `<tr><td class="num maw">${dmy(x.date)}</td><td>${esc(x.name)}<span class="rmsub masub">${dmy(x.date)} · ${x.trad?esc(x.trad)+" · ":""}${esc(dName(x.dealer))}</span></td><td class="maw">${dot(x.trad)}</td><td>${dot(x.qty)}</td><td class="num amt">${q.r?F(q.r):"..."}</td><td class="num amt">${q.pr?F(q.pr):"..."}</td><td class="maw">${esc(dName(x.dealer))}</td></tr>`}).join("")||'<tr><td colspan="7" class="empty">No medicine yet.</td></tr>')+
+    (L.length?`<tr class="tot"><td class="maw"></td><td colspan="2">Total (Rs) · ${F(L.length)} entr${L.length>1?"ies":"y"}</td><td class="maw"></td><td></td><td class="num amt">${F(L.reduce((a,x)=>a+maRP(x).pr,0))}</td><td class="maw"></td></tr>`:"")+`</tbody></table></div>`;
+  if(rlDoc()){const R=rmRows(),N=(rlDoc().items||[]).length,tot=R.reduce((a,r)=>a+(r.val||0),0);
+    h+=`<h2 class="en">Remaining Medicine <span style="font-size:13px;color:#4a6782">· Supervisor · ${F(R.length)} / ${F(N)}</span></h2><div class="tablewrap hpwide"><table class="fdt" id="rmTable"><thead><tr><th>Medicine</th><th class="amt">Remaining</th><th class="amt">Rate</th><th class="amt">Value</th></tr></thead><tbody>`+
+      (R.map(r=>`<tr${r.bad?' class="rmbad"':""}><td>${esc(r.e.name)}<span class="rmsub">${esc(r.g?r.g.src:(r.e.src||""))}${r.g?" · "+esc(r.g.qd):""}</span></td><td class="num amt">${esc(r.e.qty||"...")}</td><td class="num amt">${r.bad?"...":r.rate?F(r.rate):"..."}</td><td class="num amt">${r.bad?"⚠ unit":r.val?F(r.val):"..."}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">Nothing yet.</td></tr>')+
+      (R.length?`<tr class="tot"><td colspan="3">Total Remaining Value (Rs)</td><td class="num amt">${F(tot)}</td></tr>`:"")+`</tbody></table></div>`}
+  p.innerHTML=h+ha}
+window.maPdf=function(tt){const t=typeof tt==="function"?tt:(m,e)=>toast("mqToast",m,e),L=medbuys.filter(x=>x.name).slice().sort(byDate);if(!L.length){t("No medicine yet.",true);return}
+  const dot=v=>v?esc(v):"...",ds=L.map(x=>x.date).filter(Boolean).sort();
+  const h=`<thead><tr><th>Sr</th><th>Date</th><th>Medicine Name</th><th>Traditional Name</th><th>Quantity</th><th>Rate</th><th>Total Price</th><th>Source</th></tr></thead><tbody>`+L.map((x,i)=>{const q=maRP(x);return `<tr><td>${i+1}</td><td>${dmy(x.date)}</td><td>${esc(x.name)}</td><td>${dot(x.trad)}</td><td>${dot(x.qty)}</td><td>${q.r?F(q.r):"..."}</td><td>${q.pr?F(q.pr):"..."}</td><td>${esc(dName(x.dealer))}</td></tr>`}).join("")+"</tbody>";
+  return billPdf({title:"All Medicine",info:[["Dates",ds.length?dmy(ds[0])+" to "+dmy(ds[ds.length-1]):"..."],["Report Date",dmy(todayISO())]],table:h,sum:[["Entries",F(L.length)],["Total (Rs)",F(L.reduce((a,x)=>a+maRP(x).pr,0))]],file:"All Medicine - "+dmy(todayISO()).replace(/\//g,"-")},t)};
+if(typeof renderMedOut==="function"){const _mo=renderMedOut;renderMedOut=function(){const x=_mo.apply(this,arguments);try{
+  const all=mbPart==="all",p=maPart(),qb=document.querySelector(".mqbar");$("mbTabAll").setAttribute("aria-selected",all);
+  if(all){$("mbTabIn").setAttribute("aria-selected",false);$("mbTabOut").setAttribute("aria-selected",false);["mbDealers","mbWfnWarn"].forEach(i=>{const e=$(i);if(e)e.style.setProperty("display","none","important")});
+    ["mbFirst","mbNewBox","moPart"].forEach(i=>{const e=$(i);if(e)e.style.display="none"});if(qb)qb.style.display="none";const r=$("mqRes");if(r)r.style.display="none";p.style.display="flex";maRender()}
+  else{p.style.display="none";if(qb)qb.style.display=""}}catch(e){console.log("maErr",e.message)}rmPub();return x}}
+$("mbTabAll").addEventListener("click",()=>mbPartSet("all"));
+/* ---------- supervisor: بقایا page ---------- */
+let rmOn=false,rmEd=null,lastSg="";
+function rmPage(){let p=$("vSupRem");if(!p){p=document.createElement("section");p.id="vSupRem";p.dir="ltr";p.setAttribute("aria-label","Remaining medicine");$("vSupMed").after(p);p.addEventListener("click",rmClick)}return p}
+function rmNav(){const n=$("smNav");if(!n)return;let b=$("smNavR");if(!b){b=document.createElement("button");b.type="button";b.id="smNavR";b.innerHTML='<i>📦</i><span>بقایا میڈیسن</span>';n.appendChild(b);b.addEventListener("click",()=>rmShow())}
+  const on=rmOnNow();b.hidden=!on;document.body.classList.toggle("hprl",on);
+  let pr=$("rmPrompt");if(!pr){pr=document.createElement("div");pr.id="rmPrompt";pr.hidden=true;const bn=document.querySelector(".hpsupb");if(bn)bn.after(pr);else $("vDaily").prepend(pr);pr.addEventListener("click",()=>rmShow())}
+  const N=on?(rlDoc().items||[]).length:0,w=on?new Set(rmEntries().map(e=>e.rk)).size:0;pr.hidden=!on||rmOn;if(on)pr.innerHTML=`<span>📦 بقایا میڈیسن لکھیں</span><b>${F(w)} / ${F(N)}</b>`;
+  if(!on&&rmOn){rmOn=false;rmPage().style.display="none";if(typeof smShow==="function")smShow(false)}}
+function rmShow(){rmOn=true;$("vSupMed").style.display="none";$("vDaily").style.display="none";rmPage().style.display="flex";["smNavD","smNavM"].forEach(i=>{const e=$(i);if(e)e.classList.remove("on")});const b=$("smNavR");if(b)b.classList.add("on");rmRender();rmNav();scrollTo(0,0)}
+if(typeof smShow==="function"){const _ss=smShow;smShow=function(){rmOn=false;const p=$("vSupRem");if(p)p.style.display="none";const b=$("smNavR");if(b)b.classList.remove("on");const x=_ss.apply(this,arguments);try{rmNav()}catch(e){}return x}}
+function rmRender(){if(!rmOn)return;const p=rmPage(),rl=rlDoc();if(!rl){p.innerHTML="";return}const I=rl.items||[],E={};rmEntries().forEach(e=>E[e.rk]=e);const w=I.filter(it=>E[it.k]).length;
+  p.innerHTML=`<div class="rmtiles"><div><small>Medicines</small><b>${F(I.length)}</b></div><div><small>Written</small><b>${F(w)}</b></div><div><small>Left to write</small><b>${F(I.length-w)}</b></div></div><div class="rmcard">`+
+    I.map(it=>{const e=E[it.k];return `<div class="rmi"><div class="nm"><b>${esc(it.name)}</b><i>${[it.trad,it.src,it.dates].filter(Boolean).map(esc).join(" · ")}</i></div><span class="q">${esc(it.qty||"...")}</span><button type="button" class="rmb${e?" ok":""}" data-rk="${esc(it.k)}">${e?`بقایا<bdi dir="ltr">${esc(e.qty)}</bdi>`:"بقایا لکھیں"}</button></div>`+
+      (rmEd===it.k?`<div class="rmed" dir="ltr"><input id="rmIn" inputmode="text" maxlength="30" value="${e?esc(e.qty):""}" placeholder="e.g. 2 ${esc(it.ut||"Kg")}"><button type="button" class="sv" data-rs="${esc(it.k)}">✓ Save</button>${e?`<button type="button" class="dl" data-rd="${esc(e.id)}">✕</button>`:`<button type="button" class="cx" data-rc="1">✕</button>`}</div>`:"")}).join("")+`</div><div class="toast" id="rmToast" role="status"></div>`;
+  const i=$("rmIn");if(i){i.focus();i.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();const b=p.querySelector("[data-rs]");if(b)b.click()}})}}
+async function rmClick(ev){const b=ev.target.closest("button");if(!b||!db)return;const rl=rlDoc();if(!rl)return;
+  if(b.dataset.rk){rmEd=rmEd===b.dataset.rk?null:b.dataset.rk;rmRender();return}
+  if(b.dataset.rc){rmEd=null;rmRender();return}
+  if(b.dataset.rd){b.disabled=true;try{await db.doc("supmed/"+b.dataset.rd).delete()}catch(e){}rmEd=null;rmRender();return}
+  if(b.dataset.rs){const it=(rl.items||[]).find(x=>x.k===b.dataset.rs);if(!it)return;let v=$("rmIn").value.trim().replace(/\s+/g," ");
+    if(!/\d/.test(v)){toast("rmToast","مقدار اور یونٹ لکھیں، جیسے 2 "+(it.ut||"Kg"),true);$("rmIn").focus();return}
+    if(!/[^\d.,\s]/.test(v)&&it.ut)v=v+" "+it.ut;
+    const id="rm_"+flockId+"_"+it.k,ex=supmeds.find(x=>x.id===id),now=new Date().toISOString();b.disabled=true;
+    try{await db.doc("supmed/"+id).set({kind:"left",rk:it.k,name:it.name,trad:it.trad||"",qty:v,src:it.src||"",party:"",date:todayISO(),flock:flockId||null,createdAt:ex&&ex.createdAt||now,updatedAt:now});rmEd=null}catch(e){toast("rmToast","سیو نہیں ہو سکا۔",true)}
+    b.disabled=false;rmRender()}}
+if(typeof renderSupMed==="function"){const _rs=renderSupMed;renderSupMed=function(){const x=_rs.apply(this,arguments);try{if(HPMODE==="sup"){rmNav();rmRender()}else{if(mbPart==="all")maRender();const sg=JSON.stringify(rmEntries().map(e=>e.id+e.updatedAt)),fb=$("fcBox"),ae=document.activeElement;if(sg!==lastSg){lastSg=sg;if(fb&&!fb.hidden&&window.lmBox&&!(ae&&fb.contains(ae)))lmBox()}}rmPub()}catch(e){console.log("rmErr",e.message)}return x}}
+setInterval(()=>{try{if(HPMODE==="sup")rmNav();else rmPub()}catch(e){}},4000);
+})();
+</script>
+<script>
+/* v1.31 table heading stays (her 2026-12-01): phone lists fill the screen above the bottom tabs; when the list starts scrolling, the page brings the list to the top so its heading row stays visible until the list ends. */
+(function(){
+const st=document.createElement("style");st.textContent=`@media(max-width:999px){html body .tablewrap{max-height:calc(100dvh - var(--hpnavh,76px) - 6px)}}`;document.head.appendChild(st);
+const mq=matchMedia("(max-width:999px)");
+function navH(){const n=document.querySelector(".topnav");const h=n&&getComputedStyle(n).display!=="none"?n.getBoundingClientRect().height:0;document.documentElement.style.setProperty("--hpnavh",Math.round(h)+"px")}
+addEventListener("resize",navH);setTimeout(navH,1500);setTimeout(navH,5000);
+let busy=0;
+document.addEventListener("scroll",e=>{const w=e.target;if(!mq.matches||!w||!w.classList||!w.classList.contains("tablewrap")||busy)return;
+  if(w.scrollTop<=0||w.scrollHeight<=w.clientHeight+4)return;const t=w.getBoundingClientRect().top;if(t>2){busy=1;navH();scrollBy({top:t,behavior:"smooth"});setTimeout(()=>busy=0,450)}},true);
+})();
+</script>
+<script>
+/* v1.31 feed tab shows own record only (her 2026-12-01): In tab = In Feed Record, Out tab = Out Feed Record; search still shows In+Out together. */
+(function(){
+function hd(w){let e=w&&w.previousElementSibling;while(e&&e.tagName!=="H2")e=e.previousElementSibling;return e}
+function fix(){const a=document.getElementById("fdTable"),b=document.getElementById("fdTableOut");if(!a||!b)return;const out=fdKind==="out";
+  [[a.parentElement,!out],[b.parentElement,out]].forEach(([w,show])=>{[w,hd(w)].forEach(e=>{if(!e)return;if(show)e.style.removeProperty("display");else e.style.setProperty("display","none","important")})})}
+if(typeof renderFeed==="function"){const _r=renderFeed;renderFeed=function(){const x=_r.apply(this,arguments);try{fix()}catch(e){console.log("fdtab",e.message)}return x}}
+})();
+</script>
+<script>
+/* v1.31 sup sold sync: the farm's day doc keeps 'sold' equal to what the farm shows (sale written after the day was saved),
+   so the supervisor's phone (reads stored sold) takes out every sale. */
+(function(){const done={};
+function sync(){try{if(typeof HPMODE==="undefined"||HPMODE!=="farm"||(typeof canWrite!=="undefined"&&!canWrite))return;if(!flockId||!days||!days.length)return;
+  if(typeof liveFlock!=="undefined"&&liveFlock&&flockId!==liveFlock)return;
+  days.forEach(d=>{if(!(d.avgW>0))return;const v=soldOf(d);if(v===(d.sold||0))return;const k=flockId+"_"+d.day+"_"+v;if(done[k])return;done[k]=1;
+    db.doc("flocks/"+flockId+"/days/"+String(d.day).padStart(3,"0")).set({sold:v},{merge:true}).catch(e=>console.log("supsold",e.message))})}catch(e){console.log("supsold",e.message)}}
+if(typeof render==="function"){const _r=render;render=function(){const x=_r.apply(this,arguments);setTimeout(sync,300);return x}}
+})();
+</script>
+
 
 </body>
 </html>

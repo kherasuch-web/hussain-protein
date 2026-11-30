@@ -1,11 +1,11 @@
 {
- "ver": "1.26.54",
- "note": "Widgets: auto refresh from server (APK v1.30), medicine names big, feed widget shows today In/Out Feed",
- "noteUr": "ویجٹ: ایپ کھولے بغیر اپڈیٹ، میڈیسن کے نام بڑے، فیڈ ویجٹ میں آج کی ان/آؤٹ فیڈ",
+ "ver": "1.26.55",
+ "note": "Remaining medicine (supervisor list, All Medicine with rate/total, close box auto), table heading stays on phone, Feed tabs own record, supervisor bird sales fix, widget feed eaten fix",
+ "noteUr": "بقایا میڈیسن، All Medicine میں ریٹ اور قیمت، فون پر ہیڈنگ اوپر رہے، فیڈ ٹیب، سپروائزر برڈ سیل، ویجٹ فیڈ کھائی",
  "android": {
-  "zip": "android-1.26.54.zip",
+  "zip": "android-1.26.55.zip",
   "minBuild": 27,
-  "sha256": "38e60dea3fc256881e227e3755c54b8d05a4acc339b8ce06f5e59f50c606a139"
+  "sha256": "7d919a2f924f8bfef98e6a0ebf6c735bd6a881c29f98a4921f4387f081a979f6"
  },
  "windows": {
   "files": [
