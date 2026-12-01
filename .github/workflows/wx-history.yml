@@ -14,7 +14,7 @@ jobs:
           mkdir out
           for c in "Lahore 31.55 74.34" "Rawalpindi 33.6 73.05" "Faisalabad 31.42 73.08" "Multan 30.2 71.47" "Sargodha 32.08 72.67" "Gujranwala 32.16 74.19" "MandiBahauddin 32.59 73.49" "Jhelum 32.94 73.73" "Karachi 24.86 67.0" "Peshawar 34.01 71.58"; do
             set -- $c
-            curl -sf "https://archive-api.open-meteo.com/v1/archive?latitude=$2&longitude=$3&start_date=2026-06-01&end_date=2026-11-30&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Asia%2FKarachi" -o out/$1.json || echo fail $1
+            curl -sf "https://archive-api.open-meteo.com/v1/archive?latitude=$2&longitude=$3&start_date=2026-02-01&end_date=2026-11-30&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Asia%2FKarachi" -o out/$1.json || echo fail $1
             sleep 1
           done
           ls -la out
