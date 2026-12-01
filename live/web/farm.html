@@ -6023,9 +6023,10 @@ const st=document.createElement("style");st.textContent=`@media(max-width:999px)
 const mq=matchMedia("(max-width:999px)");
 function navH(){const n=document.querySelector(".topnav");const h=n&&getComputedStyle(n).display!=="none"?n.getBoundingClientRect().height:0;document.documentElement.style.setProperty("--hpnavh",Math.round(h)+"px")}
 addEventListener("resize",navH);setTimeout(navH,1500);setTimeout(navH,5000);
-let busy=0;
-document.addEventListener("scroll",e=>{const w=e.target;if(!mq.matches||!w||!w.classList||!w.classList.contains("tablewrap")||busy)return;
-  if(w.scrollTop<=0||w.scrollHeight<=w.clientHeight+4)return;const t=w.getBoundingClientRect().top;if(t>2){busy=1;navH();scrollBy({top:t,behavior:"smooth"});setTimeout(()=>busy=0,450)}},true);
+/* v1.32 (her 2026-12-01 19:10): the heading row stays WHERE IT IS (no jump to the top); the list is cut to end just above the bottom tabs, so it scrolls under its heading until its last row */
+let raf=0;function fit(){raf=0;if(!mq.matches)return;const nb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hpnavh"))||76,H=innerHeight-nb-6;
+  document.querySelectorAll(".tablewrap").forEach(w=>{if(!w.offsetParent||w.closest("#spDayBox"))return;const t=w.getBoundingClientRect().top;if(t>=H||t<-40)return;const m=Math.max(220,Math.round(H-Math.max(t,0)));if(Math.abs((parseFloat(w.style.maxHeight)||0)-m)>2)w.style.maxHeight=m+"px"})}
+const q=()=>{if(!raf)raf=requestAnimationFrame(fit)};addEventListener("scroll",q,{passive:true});addEventListener("resize",q);document.addEventListener("click",()=>setTimeout(q,300),true);setInterval(q,1500);
 })();
 </script>
 <script>

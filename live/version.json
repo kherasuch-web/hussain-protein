@@ -1,11 +1,11 @@
 {
- "ver": "1.26.60",
- "note": "Update loop fix; market hint (Mandi Bahauddin, chicks, weather); news and reasons on graph; close button on paste box",
- "noteUr": "اپڈیٹ بار بار آنے کا حل؛ مارکیٹ اشارہ (منڈی بہاؤالدین، چوزہ، موسم)؛ گراف پر خبریں اور وجوہات؛ پیغام والے خانے میں ✕",
+ "ver": "1.26.61",
+ "note": "Windows rates full width; latest rates on top; auto leader-follower hint; weekly trend hint; average line button; Gujrat/Gujranwala rates; table headings stay on phone",
+ "noteUr": "ونڈو پر ریٹ سکرین پوری چوڑائی؛ تازہ ریٹ اوپر؛ خودکار اگلی صبح کا اشارہ؛ ہفتے کا رجحان؛ اوسط لائن بٹن؛ گجرات اور گوجرانوالہ کے ریٹ؛ فون پر ٹیبل ہیڈنگ اپنی جگہ",
  "android": {
-  "zip": "android-1.26.60.zip",
+  "zip": "android-1.26.61.zip",
   "minBuild": 27,
-  "sha256": "1bfe7afe67853e44e8bfb59c5e06a6c392763b9106a279718aefd48f838ebcd8"
+  "sha256": "1d703e5027c32fa3c1f6600dd886f19b63ba3511b4595d6dbc230e1ad55a051f"
  },
  "windows": {
   "files": [
