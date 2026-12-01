@@ -3,10 +3,13 @@ on:
   push:
     branches: [claude/project-thread-x43cw4]
     paths: [.github/workflows/wx-history.yml]
+permissions:
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
           mkdir out
           for c in "Lahore 31.55 74.34" "Rawalpindi 33.6 73.05" "Faisalabad 31.42 73.08" "Multan 30.2 71.47" "Sargodha 32.08 72.67" "Gujranwala 32.16 74.19" "MandiBahauddin 32.59 73.49" "Jhelum 32.94 73.73" "Karachi 24.86 67.0" "Peshawar 34.01 71.58"; do
@@ -15,5 +18,7 @@ jobs:
             sleep 1
           done
           ls -la out
-      - uses: actions/upload-artifact@v4
-        with: {name: wx, path: out}
+      - run: |
+          mkdir -p data/wx && cp out/*.json data/wx/ && rm -rf out
+          git config user.name wx-bot && git config user.email wx-bot@users.noreply.github.com
+          git add data/wx && git commit -m "weather history data" && git push
