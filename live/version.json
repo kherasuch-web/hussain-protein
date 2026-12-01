@@ -1,11 +1,11 @@
 {
- "ver": "1.26.59",
- "note": "Rates: Mandi Bahauddin, mazda loading, provinces, special groups, sort, star; simpler sale bill + General switch; tall bird widget; supervisor Feed (view only)",
- "noteUr": "ریٹس: منڈی بہاؤالدین، مزدا لوڈنگ، صوبے، اسپیشل گروپ، ترتیب، ستارہ؛ آسان سیل بل اور جنرل بٹن؛ لمبا ویجٹ؛ سپروائزر فیڈ",
+ "ver": "1.26.60",
+ "note": "Update loop fix; market hint (Mandi Bahauddin, chicks, weather); news and reasons on graph; close button on paste box",
+ "noteUr": "اپڈیٹ بار بار آنے کا حل؛ مارکیٹ اشارہ (منڈی بہاؤالدین، چوزہ، موسم)؛ گراف پر خبریں اور وجوہات؛ پیغام والے خانے میں ✕",
  "android": {
-  "zip": "android-1.26.59.zip",
+  "zip": "android-1.26.60.zip",
   "minBuild": 27,
-  "sha256": "04a0497fac35839aa69089be681cfda627e952cc8dcee78a3a553d12b929756d"
+  "sha256": "1bfe7afe67853e44e8bfb59c5e06a6c392763b9106a279718aefd48f838ebcd8"
  },
  "windows": {
   "files": [
@@ -15,13 +15,13 @@
    "farm.js",
    "rates.html",
    "rates.js",
-   "rates-hist.json"
+   "rates-hist.json",
+   "market.json"
   ],
   "minDesk": "1.26.0"
  },
  "to": [
   "farm",
-  "main",
-  "sup"
+  "main"
  ]
 }

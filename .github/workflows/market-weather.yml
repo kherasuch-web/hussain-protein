@@ -1,0 +1,27 @@
+name: market-weather
+on:
+  schedule:
+    - cron: "15 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  wx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sf "https://api.open-meteo.com/v1/forecast?latitude=31.55&longitude=74.34&daily=temperature_2m_max&past_days=14&forecast_days=1&timezone=Asia%2FKarachi" -o /tmp/w.json
+          python3 - <<'PY'
+          import json
+          w=json.load(open('/tmp/w.json'))['daily']
+          for p in ['live/market.json','live/web/market.json']:
+              m=json.load(open(p))
+              L=m.setdefault('wx',{}).setdefault('Lahore',{})
+              for t,v in zip(w['time'],w['temperature_2m_max']):
+                  if v is not None: L[t]=round(v,1)
+              json.dump(m,open(p,'w'),ensure_ascii=False,separators=(',',':'))
+          PY
+          git config user.name market-bot && git config user.email market-bot@users.noreply.github.com
+          git add live/market.json live/web/market.json
+          git diff --cached --quiet || (git commit -m "daily weather" && git push)
