@@ -1,11 +1,11 @@
 {
- "ver": "1.26.57",
- "note": "Market Rates (city + mandi rates, up/down, compare chart, today sheet), new bottom bar, dealer button name, All Dealers bill with General Sale",
- "noteUr": "مارکیٹ ریٹ (شہر اور منڈی، اوپر نیچے، موازنہ گراف، آج کے ریٹ)، نئی نیچے والی پٹی، ڈیلر بٹن نام، آل ڈیلرز بل میں جنرل سیل",
+ "ver": "1.26.58",
+ "note": "Egg tray bottom bar, mandi heavy/small birds (mota/chota maal), Less, per-40kg rates",
+ "noteUr": "انڈوں والی ٹرے کی نیچے والی پٹی، منڈی موٹا مال اور چھوٹا مال، لیس، فی من ریٹ",
  "android": {
-  "zip": "android-1.26.57.zip",
+  "zip": "android-1.26.58.zip",
   "minBuild": 27,
-  "sha256": "5e0805bdd905b8524c8f15e53941bd4e216f8d74c09f6f96c7e266143b32284e"
+  "sha256": "7efaae9f4b67a81dd39569309b149b7f03d9a5d2a035a310a2e035cfa2cf226c"
  },
  "windows": {
   "files": [
