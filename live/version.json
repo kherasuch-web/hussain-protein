@@ -1,18 +1,21 @@
 {
- "ver": "1.26.56",
- "note": "Material switch in medicine (goes to General Spendings), All Medicine wraps long names + short date + source button, day/week summary spendings table, yellow highlight fix",
- "noteUr": "میڈیسن میں Material بٹن، All Medicine میں لمبے نام اور چھوٹی تاریخ، خلاصے میں خرچ کا ٹیبل، پیلی ہائیلائٹ ٹھیک",
+ "ver": "1.26.57",
+ "note": "Market Rates (city + mandi rates, up/down, compare chart, today sheet), new bottom bar, dealer button name, All Dealers bill with General Sale",
+ "noteUr": "مارکیٹ ریٹ (شہر اور منڈی، اوپر نیچے، موازنہ گراف، آج کے ریٹ)، نئی نیچے والی پٹی، ڈیلر بٹن نام، آل ڈیلرز بل میں جنرل سیل",
  "android": {
-  "zip": "android-1.26.56.zip",
+  "zip": "android-1.26.57.zip",
   "minBuild": 27,
-  "sha256": "121c6425861e71fb9ecf3ad6d0afa3368184e907aa5c886d6cba9e0cd7235f94"
+  "sha256": "5e0805bdd905b8524c8f15e53941bd4e216f8d74c09f6f96c7e266143b32284e"
  },
  "windows": {
   "files": [
    "index.html",
    "app.js",
    "farm.html",
-   "farm.js"
+   "farm.js",
+   "rates.html",
+   "rates.js",
+   "rates-hist.json"
   ],
   "minDesk": "1.26.0"
  },

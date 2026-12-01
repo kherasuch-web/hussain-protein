@@ -196,7 +196,7 @@ table{border-collapse:collapse;font-size:13px;min-width:100%;white-space:nowrap}
 th,td{padding:7px 9px;text-align:center;border-bottom:1px solid var(--line)}
 th{color:var(--muted);font-weight:600;font-size:12px;background:var(--bg)}
 td.calc{font-weight:600}
-tbody tr{cursor:pointer} tbody tr:hover{background:var(--accent-soft)}
+tbody tr{cursor:pointer} @media (hover:hover) and (pointer:fine){tbody tr:hover{background:var(--accent-soft)}}
 tr:last-child td{border-bottom:0}
 td.neg{color:var(--bad)}
 .empty{padding:16px;text-align:center;color:var(--muted);font-size:13px;white-space:normal}
@@ -1507,7 +1507,8 @@ function allBill(date,toast){
   const M=allRate,dot=v=>v?F(v):"...",pick=T=>date?T.groups.filter(g=>g.date===date):T.groups;
   const V=sdealers.slice().sort((a,b)=>(a.seq||0)-(b.seq||0)).map(d=>({d,gs:pick(slTotals(d.id)),C:M&&slCash(d.id)})).filter(x=>x.gs.length);
   const K=kdDealerList().map(d=>({d,gs:pick(kdTotals(d.dk))})).filter(x=>x.gs.length);
-  if(!V.length&&!K.length){toast("No sale"+(date?" on "+dmy(date):"")+" yet.",true);return}
+  const GS=gsList().filter(x=>!date||x.date===date);
+  if(!V.length&&!K.length&&!GS.length){toast("No sale"+(date?" on "+dmy(date):"")+" yet.",true);return}
   const tot=gs=>({kg:r2(gs.reduce((a,g)=>a+g.kg,0)),rkg:r2(gs.reduce((a,g)=>a+g.rkg,0)),price:r2(gs.reduce((a,g)=>a+g.price,0)),recv:r2(gs.reduce((a,g)=>a+(g.recv||0),0)),n:gs.reduce((a,g)=>a+g.v.length,0)});
   const anyC=V.some(x=>x.C);let sr=0;const G={kg:0,price:0,recv:0,n:0,rem:0};
   const rateTxt=(t,gs)=>date&&!gs[0].ckg?dot(gs[0].rate):(t.rkg&&t.price?F(r2(t.price/t.rkg)):"...");
@@ -1515,6 +1516,7 @@ function allBill(date,toast){
     return `<tr><td>${++sr}</td><td>${esc(x.d.name)}</td><td>${type}</td><td class="r">${F(t.n)}</td><td class="r">${F(t.kg)}</td>${M?`<td class="r">${rateTxt(t,x.gs)}</td><td class="r">${t.price?F(t.price):"..."}</td>`:""}${anyC?(x.C?`<td class="r">${F(t.recv)}</td><td class="r">${F(r2(t.price-t.recv))}</td>`:"<td></td><td></td>"):""}</tr>`};
   let h=`<thead><tr><th>Sr</th><th>Dealer</th><th>Sale</th><th class="r">Vehicles</th><th class="r">Weight (kg)</th>${M?`<th class="r">${date?"Rate":"Avg Rate"}</th><th class="r">Total Price</th>`:""}${anyC?'<th class="r">Received</th><th class="r">Remaining</th>':""}</tr></thead><tbody>`;
   h+=V.map(x=>row(x,"Vehicle")).join("")+K.map(x=>row(x,"Kanda")).join("");
+  if(GS.length){const gp=r2(GS.reduce((a,x)=>a+(x.price||0),0));G.price+=gp;h+=`<tr><td>${++sr}</td><td>${esc([...new Set(GS.map(x=>x.mat).filter(Boolean))].join(", ")||"General")}</td><td>General</td><td class="r">${F(GS.length)}</td><td class="r"></td>${M?`<td></td><td class="r">${gp?F(gp):"..."}</td>`:""}${anyC?"<td></td><td></td>":""}</tr>`}
   h+=`<tr class="bt"><td colspan="3">Total · All Dealers</td><td class="r">${F(G.n)}</td><td class="r">${F(r2(G.kg))}</td>${M?`<td></td><td class="r">${F(r2(G.price))}</td>`:""}${anyC?`<td class="r">${F(r2(G.recv))}</td><td class="r">${F(r2(G.rem))}</td>`:""}</tr></tbody>`;
   const more=[];
   V.forEach(({d,gs,C})=>{let n=0,t=tot(gs);let b=`<thead><tr><th>Sr</th><th>Date</th><th>Vehicle No</th><th class="r">Empty (kg)</th><th class="r">Load (kg)</th><th class="r">Saafi (kg)</th>${M?'<th class="r">Rate</th><th class="r">Total Price</th>':""}${C?'<th class="r">Received</th><th class="r">Remaining</th>':""}</tr></thead><tbody>`;
@@ -1527,8 +1529,9 @@ function allBill(date,toast){
       b+=kdDayRows(d,g,1,M?undefined:false)});
     if(gs.length>1)b+=`<tr class="bt"><td colspan="3">Grand Total · ${esc(d.name)}</td><td class="r">${F(t.kg)}</td>${M?`<td class="r">${t.rkg&&t.price?F(r2(t.price/t.rkg)):""}</td><td class="r">${F(t.price)}</td>`:""}</tr>`;
     more.push({h:d.name+" · Kanda Sale",table:b+"</tbody>"})});
-  const ds=[...V,...K].flatMap(x=>x.gs.map(g=>g.date)).sort();
-  const sum=[["Dealers",F(V.length+K.length)],["Vehicles",F(G.n)],["Total Weight",F(r2(G.kg))+" kg"]];
+  if(GS.length){let n=0;more.push({h:"General Sale",table:`<thead><tr><th>Sr</th><th>Date</th><th>Material</th><th>Quantity</th>${M?'<th class="r">Rate</th><th class="r">Total Price</th>':""}</tr></thead><tbody>`+GS.map(x=>`<tr><td>${++n}</td><td>${dmy(x.date)}</td><td>${esc(x.mat||"...")}</td><td>${esc(x.qty||"...")}</td>${M?`<td class="r">${x.rate?F(x.rate):"..."}</td><td class="r">${x.price?F(x.price):"..."}</td>`:""}</tr>`).join("")+(GS.length>1&&M?`<tr class="bt"><td colspan="5">Total · General Sale</td><td class="r">${F(r2(GS.reduce((a,x)=>a+(x.price||0),0)))}</td></tr>`:"")+"</tbody>"})}
+  const ds=[...V,...K].flatMap(x=>x.gs.map(g=>g.date)).concat(GS.map(x=>x.date)).sort();
+  const sum=[["Dealers",F(V.length+K.length)+(GS.length?" + General Sale":"")],["Vehicles",F(G.n)],["Total Weight",F(r2(G.kg))+" kg"]];
   if(M){sum.push(["Total Price","Rs "+F(Math.round(G.price))]);if(anyC)sum.push(["Received (cash dealers)","Rs "+F(Math.round(G.recv))],["Remaining (cash dealers)","Rs "+F(Math.round(G.rem))])}
   return billPdf({title:"All Dealers · Sale Bill",info:[["Bill",date?"Sale of "+dmy(date)+" (one day)":"Complete sale ("+dmy(ds[0])+" to "+dmy(ds[ds.length-1])+")"],["Bill Date",dmy(todayISO())]],
     table:h,sum,more,file:"Sale Bill - All Dealers - "+(date?dmy(date).replace(/\//g,"-"):"Complete")},toast);
@@ -2031,7 +2034,15 @@ function mnTiles(){
   const el=$("mnTiles");if(!el)return;
   const val=l=>{for(const tr of document.querySelectorAll("#vMain tr")){const c=tr.querySelectorAll("td");if(c.length>=2&&c[0].textContent.trim().startsWith(l))return c[c.length-1].textContent.trim()}return "..."};
   el.innerHTML=MT.map(([n,l,c,p],i)=>{const v=val(l),pc=(v.match(/\(([^)]*)\)/)||[])[1];return `<div class="mt" role="button" tabindex="0" data-tgo="${MTGO[i]||""}" style="--c:${c}"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span><small>${n}</small><b class="num">${esc(v.replace(/\s*\(.*$/,""))}${pc?`<em>${esc(pc)}</em>`:""}</b></div>`}).join("");
+  mkBar();
 }
+let farmRates=false;
+/* v1.26.57 Market Rates bar under the Main tiles (Main always; a farm only when Main turned Rates on) */
+function mkBar(){const el=$("mnTiles");if(!el)return;let b=$("mkBar");const on=HPMODE==="ro"||(HPMODE==="farm"&&farmRates);
+  if(!on){if(b)b.remove();return}
+  if(!b){b=document.createElement("a");b.id="mkBar";b.href="rates.html";el.insertAdjacentElement("afterend",b)}
+  if(!window.hpMarket&&window.hpMarketWatch)window.hpMarketWatch();const m=window.hpMarket;b.innerHTML=`<span class="mki">📈</span><b>Rates</b><span class="ur">مارکیٹ ریٹ</span>${m?`<span class="mkv">${esc(m.city)} <b>${esc(m.rate)}</b>${m.ch?`<i class="${m.ch>0?"mkup":"mkdn"}">${m.ch>0?"▲":"▼"}${Math.abs(m.ch)}</i>`:""} <small>${esc(m.date.slice(8)+"/"+m.date.slice(5,7))}</small></span>`:""}<span class="mkc">›</span>`}
+addEventListener("hpmarket",mkBar);
 let farmMoney=false;const moneyOK=()=>HPMODE!=="farm"||farmMoney;
 /* v1.26.12 feed cost = feed EATEN. Lots of each type (oldest first) minus Out; leftover = newest lots.
    Before the flock is closed the leftover is the daily report's Feed In Store (estimate). After closing,
@@ -2516,7 +2527,7 @@ function dealerSection(d){
     <label class="elf">Quantity<input class="txt" maxlength="40" data-f="eqty" placeholder="e.g. 2 Pcs, 20 m"></label>
     <label class="elf">Amount (Rs)<input class="txt" inputmode="decimal" data-f="eamt" placeholder="e.g. 2500"></label>
     <div class="row elf"><button class="save" type="button" data-act="elsave">Save</button></div>
-    <div class="row" data-srcrow><button class="ghost srctog" type="button" data-act="srctog">Source column: Off</button><button class="ghost srctog" type="button" data-act="nmtog">⚡ Electrician: Off</button></div>
+    <div class="row" data-srcrow><button class="ghost srctog" type="button" data-act="srctog">Source column: Off</button><button class="ghost srctog" type="button" data-act="nmtog">⚡ Electrician: Off</button><label class="mbbtnl"><span class="ur">بٹن نام</span><input class="mbbtnin" type="text" maxlength="30" placeholder="..."></label></div>
     <div class="row" data-box="del" hidden><button class="danger" type="button" data-act="delyes">Yes, delete</button><button class="ghost" type="button" data-act="delno">No</button></div>
     <div class="toast" role="status"></div>
     <h2 class="en" style="margin-top:6px">Record</h2>
@@ -2544,6 +2555,7 @@ function dealerSection(d){
   const autoTot=()=>{if(!fld("rate")||!fld("price"))return;const m=fld("qty").value.replace(/,/g,"").match(/\d+(\.\d+)?/),r=mNum(fld("rate").value);
     if(m&&r)fld("price").value=String(Math.round(parseFloat(m[0])*r*100)/100)};
   if(fld("rate")){fld("rate").addEventListener("input",autoTot);fld("qty").addEventListener("input",autoTot);fld("qty").addEventListener("change",autoTot)}
+  {const bi=el.querySelector(".mbbtnin");if(bi)bi.addEventListener("change",async()=>{const d=dealers.find(x=>x.id===k);if(!d||!db)return;const v=bi.value.trim()||null;if((d.btn||null)===v)return;const {id:_i,...rest}=d;const ok=await write(db.doc("dealers/"+k),{...rest,btn:v,updatedAt:new Date().toISOString()});if(!ok)t("Could not save. Please try again.",true);renderMed();if(typeof maRender==="function")try{maRender()}catch(e){}})}
   el.addEventListener("click",async ev=>{
     if(ev.target.closest(".mbhead")){mbOpen=mbOpen===k?null:k;mbApplyOpen();if(mbOpen)el.scrollIntoView({behavior:"smooth",block:"start"});return}
     const mvb=ev.target.closest("[data-mv]");if(mvb){wfnMove(mvb.dataset.mv);return}
@@ -2713,7 +2725,7 @@ function renderMed(){
     el.querySelector(".mbdname").textContent=(mbEdit[d.id]?"Edit · ":"")+d.name+(EL?" (Electrician)":"");el.querySelector(".mbdtot").textContent=rs(tot);
     const isW=d.id===MB_WFN.id,mvOk=isW&&canWrite;
     const sf=!isW&&mbSelf(d),nt=mbNoTrad(d),sl=el.querySelector("[data-srcl]"),tl=el.querySelector("[data-tradl]");if(sl){if(sf)sl.style.removeProperty("display");else sl.style.setProperty("display","none","important")}if(tl){if(nt)tl.style.setProperty("display","none","important");else tl.style.removeProperty("display")}
-    const sr=el.querySelector("[data-srcrow]");if(sr){if(isSt)sr.remove();else{const sb=sr.querySelector(".srctog");sb.textContent="Source column: "+(sf?"On ✓":"Off");sb.classList.toggle("on",sf);sb.disabled=!canWrite;const nb=sr.querySelector('[data-act="nmtog"]');if(nb){const on=!!d.nomed;nb.textContent="⚡ Electrician: "+(on?"On ✓":"Off");nb.classList.toggle("on",on);nb.disabled=!canWrite}}}
+    const sr=el.querySelector("[data-srcrow]");if(sr){if(isSt)sr.remove();else{const sb=sr.querySelector(".srctog");sb.textContent="Source column: "+(sf?"On ✓":"Off");sb.classList.toggle("on",sf);sb.disabled=!canWrite;const nb=sr.querySelector('[data-act="nmtog"]');if(nb){const on=!!d.nomed;nb.textContent="⚡ Electrician: "+(on?"On ✓":"Off");nb.classList.toggle("on",on);nb.disabled=!canWrite}const bi=sr.querySelector(".mbbtnin");if(bi){if(document.activeElement!==bi)bi.value=d.btn||"";bi.placeholder=String(d.name||"").trim().split(/\s+/)[0]||"...";bi.disabled=!canWrite}}}
     let h=`<thead><tr><th>Date</th><th>Medicine Name</th>${nt?"":"<th>Traditional Name</th>"}${sf?"<th>Source</th>":""}<th>Quantity</th>${isM?"":`<th class="amt">Rate</th><th class="amt">Total Price</th>`}${mvOk?"<th></th>":""}</tr></thead><tbody>`;
     h+=list.map(x=>`<tr data-mb="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="w"><div>${esc(x.name)}${x.mat?' <span class="mattag">Material</span>':""}</div></td>${nt?"":`<td class="w"><div>${dot(x.trad)}</div></td>`}${sf?`<td class="w"><div>${dot(x.src)}</div></td>`:""}<td class="w"><div>${dot(x.qty)}</div></td>${isM?"":`<td class="num amt">${x.rate?F(x.rate):"..."}</td><td class="num amt">${x.price?F(x.price):"..."}</td>`}${mvOk?`<td><button type="button" class="wfnmv" data-mv="${esc(x.id)}">↪ Move</button></td>`:""}</tr>`).join("");
     h+=(list.length||(isSt&&tot))?`<tr class="tot"><td colspan="${(isM?3:5)+(sf?1:0)-(nt?1:0)}">Total (Rs) · ${esc(d.name)}</td><td class="num amt">${isSt&&!tot?"...":F(tot)}</td>${mvOk?"<td></td>":""}</tr>`:`<tr><td colspan="${(isM?4:6)+(sf?1:0)-(nt?1:0)+(mvOk?1:0)}" class="empty">${isW?"Nothing waiting.":d.id===MB_STORE.id?"No store medicine yet.":"No medicine from this dealer yet."}</td></tr>`;
@@ -3422,7 +3434,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
   db.collection("flocks").onSnapshot(s=>{allFlocks=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.start).localeCompare(String(b.start))||String(a.createdAt).localeCompare(String(b.createdAt)));drawFlBar()},e=>{});
   db.doc("sheds/s1").onSnapshot(s=>{
     const n=s.exists&&s.data().name?s.data().name:"شیڈ 1";
-    shedNm=s.exists&&s.data().name?s.data().name:"";{const m=!!(s.exists&&s.data().money);if(m!==farmMoney){farmMoney=m;if(view==="main"&&flock)renderMain()}}$("shedName").textContent=n; if(document.activeElement!==$("shedInput"))$("shedInput").value=s.exists&&s.data().name?n:"";
+    shedNm=s.exists&&s.data().name?s.data().name:"";{const m=!!(s.exists&&s.data().money);if(m!==farmMoney){farmMoney=m;if(view==="main"&&flock)renderMain()}}{const r=!!(s.exists&&s.data().rates);if(r!==farmRates){farmRates=r;mkBar()}}$("shedName").textContent=n; if(document.activeElement!==$("shedInput"))$("shedInput").value=s.exists&&s.data().name?n:"";
   },e=>{});
   db.doc("config/msg").onSnapshot(s=>{msgLine1=s.exists?(s.data().line1||""):""},e=>{});
   if(HPMODE==="farm"||HPMODE==="sup")db.collection("supnote").onSnapshot(s=>{supnotes=s.docs.map(d=>({id:d.id,...d.data()}));renderSupRem()},e=>{});
@@ -3679,6 +3691,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .mbchk{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:10px;font-size:15px;cursor:pointer;grid-column:1/-1!important;text-align:start}
 .mbchk input{width:20px;height:20px;accent-color:#1f7a4d}
 .srctog{font-size:14px;padding:6px 12px}
+.mbbtnl{display:flex!important;flex:1 1 100%;flex-direction:row!important;align-items:center;gap:8px;font-size:14px;margin:0!important}.mbbtnl .ur{font-size:15px}.mbbtnin{flex:1;min-width:0;width:auto!important;max-width:220px;padding:5px 8px!important;font-size:14px}
 .srctog.on{background:#e7f5ec;border-color:#1f7a4d;color:#1f7a4d;font-weight:600}
 </style>
 <style>.mbsec.elec .mbf,.mbsec:not(.elec) .elf,.mbsec.elec .mbbody>label:not(.elf),.mbsec.elec [data-act="srctog"],.mbsec.elec .mbbody>.legend{display:none!important}</style>
@@ -5934,12 +5947,12 @@ window.rmSupRows=function(){return rmRows().filter(r=>r.n>0).map(r=>({name:r.e.n
 /* ---------- All Medicine tab ---------- */
 function maPart(){let p=$("maPart");if(!p){p=document.createElement("section");p.id="maPart";p.setAttribute("aria-label","All Medicine");$("moPart").after(p)}return p}
 function rmIsMed(x){return !x.mat&&!(typeof dealers!=="undefined"&&dealers.some(d=>d.id===x.dealer&&d.nomed))}
-function maSrcB(n){n=String(n||"");const f=n.trim().split(/\s+/)[0]||"";return f&&f!==n.trim()?`<button type="button" class="masrc" data-full="${esc(n)}">${esc(f)}…</button>`:esc(n)}
+function maSrcB(n,id){n=String(n||"");const dd=id&&(dealers||[]).find(x=>x.id===id),f=(dd&&dd.btn||"").trim()||n.trim().split(/\s+/)[0]||"";return f&&f!==n.trim()?`<button type="button" class="masrc" data-full="${esc(n)}">${esc(f)}…</button>`:esc(n)}
 function maRP(x){const hid=x.dealer===MB_STORE&&typeof stMan==='function'&&stMan(),r=hid?0:+x.rate||0,pr=hid?0:+x.price||0;return {r,pr}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#maTable .masrc");if(!b)return;e.stopPropagation();const o=b.dataset.open==="1";if(!b.dataset.short)b.dataset.short=b.textContent;b.textContent=o?b.dataset.short:b.dataset.full;b.dataset.open=o?"0":"1"},true);
 function maRender(){const p=maPart(),dot=v=>v?esc(v):"...",L=medbuys.filter(x=>x.name&&rmIsMed(x)).slice().sort(byDate);
   let h="",ha=`<h2 class="en">All Medicine</h2><div class="tablewrap hpwide"><table class="fdt" id="maTable"><thead><tr><th class="maw">Date</th><th>Medicine Name</th><th class="maw">Traditional Name</th><th>Quantity</th><th class="amt">Rate</th><th class="amt">Total Price</th><th class="maw">Source</th></tr></thead><tbody>`+
-    (L.map(x=>{const q=maRP(x);return `<tr><td class="num maw">${dmy(x.date)}</td><td>${esc(x.name).replace(/,(?=\S)/g,",\u200B")}<span class="rmsub masub">${dmy(x.date).replace(/\/20(\d\d)$/,"/$1")} · ${x.trad&&x.trad.trim().toLowerCase()!==String(x.name).trim().toLowerCase()?esc(x.trad)+" · ":""}${maSrcB(dName(x.dealer))}</span></td><td class="maw">${dot(x.trad)}</td><td>${dot(x.qty)}</td><td class="num amt">${q.r?F(q.r):"..."}</td><td class="num amt">${q.pr?F(q.pr):"..."}</td><td class="maw">${esc(dName(x.dealer))}</td></tr>`}).join("")||'<tr><td colspan="7" class="empty">No medicine yet.</td></tr>')+
+    (L.map(x=>{const q=maRP(x);return `<tr><td class="num maw">${dmy(x.date)}</td><td>${esc(x.name).replace(/,(?=\S)/g,",\u200B")}<span class="rmsub masub">${dmy(x.date).replace(/\/20(\d\d)$/,"/$1")} · ${x.trad&&x.trad.trim().toLowerCase()!==String(x.name).trim().toLowerCase()?esc(x.trad)+" · ":""}${maSrcB(dName(x.dealer),x.dealer)}</span></td><td class="maw">${dot(x.trad)}</td><td>${dot(x.qty)}</td><td class="num amt">${q.r?F(q.r):"..."}</td><td class="num amt">${q.pr?F(q.pr):"..."}</td><td class="maw">${esc(dName(x.dealer))}</td></tr>`}).join("")||'<tr><td colspan="7" class="empty">No medicine yet.</td></tr>')+
     (L.length?`<tr class="tot"><td class="maw"></td><td colspan="2">Total (Rs) · ${F(L.length)} entr${L.length>1?"ies":"y"}</td><td class="maw"></td><td></td><td class="num amt">${F(L.reduce((a,x)=>a+maRP(x).pr,0))}</td><td class="maw"></td></tr>`:"")+`</tbody></table></div>`;
   if(rlDoc()){const R=rmRows(),N=(rlDoc().items||[]).length,tot=R.reduce((a,r)=>a+(r.val||0),0);
     h+=`<h2 class="en">Remaining Medicine <span style="font-size:13px;color:#4a6782">· Supervisor · ${F(R.length)} / ${F(N)}</span></h2><div class="tablewrap hpwide"><table class="fdt" id="rmTable"><thead><tr><th>Medicine</th><th class="amt">Remaining</th><th class="amt">Rate</th><th class="amt">Value</th></tr></thead><tbody>`+
@@ -6063,6 +6076,46 @@ window.spDayShow=function(ds,label,back){const L=$("hpDayL"),M=$("hpDayM");if(!L
 })();
 </script>
 
+<style>#mkBar{display:flex;align-items:center;gap:8px;margin:10px 0 4px;padding:9px 12px;background:#fff;border:1px solid #d5e0ea;border-top:3px solid #17324d;border-radius:10px;color:#17324d;text-decoration:none;font-size:15px}#mkBar .ur{font-size:16px;color:#4a6782}#mkBar .mkv{margin-left:auto;font-size:14px}#mkBar .mkv small{color:#6b819a}#mkBar .mkc{font-size:22px;color:#6b819a;margin-left:4px}#mkBar .mkv+.mkc{margin-left:4px}#mkBar>.mkc:only-of-type{margin-left:auto}</style>
+
+<style>
+#mkBar i{font-style:normal;font-weight:700;font-size:13px;margin-left:3px}#mkBar .mkup{color:#1f7a4d}#mkBar .mkdn{color:#b42318}
+#navRates{display:none}html.hprates #navRates{display:block}
+.topnav .nvlogo{display:none}
+@media (max-width:999px){
+ :root body .topnav.topnav{overflow:visible!important;padding:6px 4px calc(8px + env(safe-area-inset-bottom))!important;border-radius:0!important;align-items:flex-end!important}
+ :root:not(.d2k) body .topnav.topnav{background:#fff!important;border-top:1px solid #dfe6ee!important;box-shadow:0 -4px 14px rgba(23,50,77,.08)!important}
+ :root body .topnav.topnav>button{flex:1 1 0!important;min-width:0!important;padding:4px 0 2px!important;background:transparent!important}
+ :root body .topnav.topnav>button svg{width:46px!important;height:30px!important;padding:3px 11px!important;box-sizing:border-box!important;border-radius:15px!important;background:transparent!important;color:#7d93a8!important;margin:0 auto 1px!important}
+ :root body .topnav.topnav>button .tl{color:#7d93a8!important;font-size:11.5px!important;font-weight:600!important}
+ :root body .topnav.topnav>button:not(.en) .tl{font-size:14.5px!important}
+ :root body .topnav.topnav>button[aria-selected="true"] svg{width:54px!important;background:#17324d!important;color:#fff!important}
+ :root.d2k body .topnav.topnav>button[aria-selected="true"] svg{background:#e0a800!important;color:#17324d!important}
+ :root body .topnav.topnav>button[aria-selected="true"] .tl{color:#17324d!important;font-weight:800!important}
+ :root.d2k body .topnav.topnav>button[aria-selected="true"] .tl{color:#fff!important}
+ :root body .topnav.topnav>button[aria-selected="true"]:not(.en) .tl{font-size:17px!important}
+ #navDaily{order:1}#navSpend{order:2}#navSale{order:3}#navMain{order:4}#navMed{order:5}#navFeed{order:6}#navRates{order:7}
+ :root body .topnav.topnav>#navMain{flex:0 0 76px!important;align-self:flex-end;padding:0!important;margin-top:-34px!important}
+ :root body .topnav.topnav>#navMain svg,:root body .topnav.topnav>#navMain .tl{display:none!important}
+ .topnav #navMain .nvlogo{display:block;width:68px;height:68px;margin:0 auto 6px;border-radius:50%;border:3px solid #17324d;background:#fff;box-shadow:0 4px 10px rgba(23,50,77,.28);box-sizing:border-box}
+ .topnav #navMain[aria-selected="true"] .nvlogo{border-color:#e0a800;box-shadow:0 0 0 3px #17324d,0 4px 12px rgba(23,50,77,.35)}
+ #smNav{background:#fff;border-top:1px solid #dfe6ee}
+ #smNav i{display:flex;align-items:center;justify-content:center;width:54px;height:30px;color:#7d93a8;border-radius:15px}#smNav i svg{width:24px;height:24px}
+ #smNav button{color:#7d93a8}#smNav .on{color:#17324d;font-weight:800}#smNav .on i{background:#17324d;color:#fff}#smNav .on span{font-size:17px}
+}
+</style>
+<script>
+(function(){const nav=document.querySelector(".topnav");if(!nav)return;
+ const m=document.getElementById("navMain");if(m&&!m.querySelector(".nvlogo")){const i=document.createElement("img");i.className="nvlogo";i.src="img/logo-192.png";i.alt="";m.appendChild(i);m.setAttribute("aria-label","Main")}
+ if(!document.getElementById("navRates")){const b=document.createElement("button");b.type="button";b.id="navRates";b.className="en";b.setAttribute("aria-selected","false");
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><span class="tl">Rates</span>';
+  b.addEventListener("click",()=>{location.href="rates.html"});nav.appendChild(b)}
+ const upd=()=>document.documentElement.classList.toggle("hprates",HPMODE==="ro"||(HPMODE==="farm"&&farmRates));
+ const old=mkBar;mkBar=function(){upd();return old.apply(this,arguments)};upd();
+ const sm=document.getElementById("smNav");if(sm){const g=id=>{const x=document.querySelector("#"+id+" svg");return x?x.outerHTML:""};
+  const d=sm.querySelector("#smNavD i"),md=sm.querySelector("#smNavM i");if(d)d.innerHTML=g("navDaily");if(md)md.innerHTML=g("navMed")}
+})();
+</script>
 
 </body>
 </html>
