@@ -11,15 +11,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -sf "https://api.open-meteo.com/v1/forecast?latitude=31.55&longitude=74.34&daily=temperature_2m_max&past_days=14&forecast_days=1&timezone=Asia%2FKarachi" -o /tmp/w.json
+          for c in "Lahore 31.55 74.34" "Faisalabad 31.42 73.08" "Multan 30.2 71.47" "Rawalpindi 33.6 73.05" "Gujranwala 32.16 74.19" "Sargodha 32.08 72.67" "Mandi_Bahauddin 32.59 73.49" "Jhelum 32.94 73.73" "Karachi 24.86 67.0" "Peshawar 34.01 71.58" "Gujrat 32.57 74.08" "Sialkot 32.49 74.53" "Sahiwal 30.66 73.11" "Bahawalpur 29.4 71.68" "Rahim_Yar_Khan 28.42 70.3" "Hyderabad 25.4 68.37" "Sukkur 27.7 68.86" "Kasur 31.12 74.45" "Sheikhupura 31.71 73.99" "Okara 30.81 73.45"; do
+            set -- $c
+            curl -sf "https://api.open-meteo.com/v1/forecast?latitude=$2&longitude=$3&daily=temperature_2m_max&past_days=14&forecast_days=1&timezone=Asia%2FKarachi" -o "/tmp/w-$1.json" || echo fail $1
+            sleep 1
+          done
           python3 - <<'PY'
-          import json
-          w=json.load(open('/tmp/w.json'))['daily']
-          for p in ['live/market.json','live/web/market.json']:
-              m=json.load(open(p))
-              L=m.setdefault('wx',{}).setdefault('Lahore',{})
+          import json,glob
+          D={}
+          for p in glob.glob('/tmp/w-*.json'):
+              c=p[7:-5].replace('_',' ')
+              w=json.load(open(p))['daily']
               for t,v in zip(w['time'],w['temperature_2m_max']):
-                  if v is not None: L[t]=round(v,1)
+                  if v is not None: D.setdefault(c,{})[t]=round(v,1)
+          PJ=['Lahore','Faisalabad','Multan','Rawalpindi','Gujranwala']
+          for p in ['live/market.json','live/web/market.json']:
+              m=json.load(open(p));wx=m.setdefault('wx',{})
+              for c,x in D.items(): wx.setdefault(c,{}).update(x)
+              P=wx.setdefault('Punjab',{})
+              for t in set(t for c in PJ if c in D for t in D[c]):
+                  x=[D[c][t] for c in PJ if c in D and t in D[c]]
+                  if len(x)>=3: P[t]=round(sum(x)/len(x),1)
               json.dump(m,open(p,'w'),ensure_ascii=False,separators=(',',':'))
           PY
           git config user.name market-bot && git config user.email market-bot@users.noreply.github.com

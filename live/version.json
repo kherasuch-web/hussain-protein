@@ -1,11 +1,11 @@
 {
- "ver": "1.26.61",
- "note": "Windows rates full width; latest rates on top; auto leader-follower hint; weekly trend hint; average line button; Gujrat/Gujranwala rates; table headings stay on phone",
- "noteUr": "ونڈو پر ریٹ سکرین پوری چوڑائی؛ تازہ ریٹ اوپر؛ خودکار اگلی صبح کا اشارہ؛ ہفتے کا رجحان؛ اوسط لائن بٹن؛ گجرات اور گوجرانوالہ کے ریٹ؛ فون پر ٹیبل ہیڈنگ اپنی جگہ",
+ "ver": "1.26.62",
+ "note": "Medicine Usage for next flock (farm + supervisor); Farhan account with Received Amount; rate news auto; city weather; FCR/flock info buttons; Eaten Feed tile; Urdu font + row hover fixes",
+ "noteUr": "اگلے فلاک کیلئے میڈیسن استعمال (فارم + سپروائزر)؛ فرحان کا کھاتہ؛ ریٹ میسج سے خبریں؛ شہروں کا موسم؛ FCR اور فلاک معلومات بٹن؛ Eaten Feed؛ اردو فونٹ اور لائن ہائی لائٹ",
  "android": {
-  "zip": "android-1.26.61.zip",
+  "zip": "android-1.26.62.zip",
   "minBuild": 27,
-  "sha256": "1d703e5027c32fa3c1f6600dd886f19b63ba3511b4595d6dbc230e1ad55a051f"
+  "sha256": "5f2e5cc0ba78f234ec87ebef13e96e4737a6862a477ee9f27a056143b89029b6"
  },
  "windows": {
   "files": [
