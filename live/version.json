@@ -1,11 +1,11 @@
 {
- "ver": "1.26.62",
- "note": "Medicine Usage for next flock (farm + supervisor); Farhan account with Received Amount; rate news auto; city weather; FCR/flock info buttons; Eaten Feed tile; Urdu font + row hover fixes",
- "noteUr": "اگلے فلاک کیلئے میڈیسن استعمال (فارم + سپروائزر)؛ فرحان کا کھاتہ؛ ریٹ میسج سے خبریں؛ شہروں کا موسم؛ FCR اور فلاک معلومات بٹن؛ Eaten Feed؛ اردو فونٹ اور لائن ہائی لائٹ",
+ "ver": "1.26.63",
+ "note": "Rates section fast again on phone and Windows (no recalculation on every tap)",
+ "noteUr": "ریٹ سیکشن فون اور ونڈوز پر دوبارہ تیز",
  "android": {
-  "zip": "android-1.26.62.zip",
+  "zip": "android-1.26.63.zip",
   "minBuild": 27,
-  "sha256": "5f2e5cc0ba78f234ec87ebef13e96e4737a6862a477ee9f27a056143b89029b6"
+  "sha256": "ea784e6fb63d691bdb25de65f84b4940ae02481867c8a0645e828734c88368c8"
  },
  "windows": {
   "files": [
@@ -22,7 +22,6 @@
  },
  "to": [
   "farm",
-  "main",
-  "sup"
+  "main"
  ]
 }
