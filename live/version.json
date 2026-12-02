@@ -1,11 +1,11 @@
 {
- "ver": "1.26.63",
- "note": "Rates section fast again on phone and Windows (no recalculation on every tap)",
- "noteUr": "ریٹ سیکشن فون اور ونڈوز پر دوبارہ تیز",
+ "ver": "1.26.64",
+ "note": "Rates: correct Change (only vs rate within 7 days), High/Low from last 2 days, future paste date saved on paste day, new top bar, Windows Compare chart full width",
+ "noteUr": "ریٹ: درست چینج، ہائی لو، نیا اوپر والا بار، ونڈوز موازنہ گراف پورا",
  "android": {
-  "zip": "android-1.26.63.zip",
+  "zip": "android-1.26.64.zip",
   "minBuild": 27,
-  "sha256": "ea784e6fb63d691bdb25de65f84b4940ae02481867c8a0645e828734c88368c8"
+  "sha256": "0c7c21162598822307a06fbc39c5ee5cc07dd71a7f11facc0f332a8b1856739f"
  },
  "windows": {
   "files": [
