@@ -1,11 +1,11 @@
 {
- "ver": "1.26.64",
- "note": "Rates: correct Change (only vs rate within 7 days), High/Low from last 2 days, future paste date saved on paste day, new top bar, Windows Compare chart full width",
- "noteUr": "ریٹ: درست چینج، ہائی لو، نیا اوپر والا بار، ونڈوز موازنہ گراف پورا",
+ "ver": "1.26.65",
+ "note": "Sale: CP Rate field (vehicle, kanda, waiting), Sale search bar with date range + PDF bill, Live Sale strip under tiles",
+ "noteUr": "سیل: سی پی ریٹ، سیل سرچ بار اور بل، لائیو سیل پٹی",
  "android": {
-  "zip": "android-1.26.64.zip",
+  "zip": "android-1.26.65.zip",
   "minBuild": 27,
-  "sha256": "0c7c21162598822307a06fbc39c5ee5cc07dd71a7f11facc0f332a8b1856739f"
+  "sha256": "b06d4fcb09d17e0bc1847a3ea7f5e3b0f67ad390a5e46acb16a0b6e43825542e"
  },
  "windows": {
   "files": [
