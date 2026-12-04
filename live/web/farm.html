@@ -454,6 +454,7 @@ body.supview #hpLogoBtn{display:none}
     <div class="legend" id="sub"></div>
   </header>
 
+  <div id="hsBar" class="hsbar" hidden></div>
   <div class="note" id="status" role="status">ریکارڈ لوڈ ہو رہا ہے…</div>
 
   <!-- New flock setup -->
@@ -1128,6 +1129,8 @@ body.supview #hpLogoBtn{display:none}
       <div id="fiForm" class="hpxf" hidden>
       <div class="grid" id="fiBox">
         <label for="fiNo">فلاک نمبر<input id="fiNo" inputmode="numeric"></label>
+        <label for="fiPl">آئے چوزے<input id="fiPl" inputmode="numeric"></label>
+        <label for="fiFd">شروع کی فیڈ (بیگ)<input id="fiFd" inputmode="decimal"></label>
         <label for="fiCo">چوزوں کی کمپنی<input id="fiCo" class="txt" maxlength="40"></label>
         <label for="fiBr">نسل (چوزہ)<select id="fiBr"><option value="">—</option><option value="ross">Ross 308</option><option value="cobb">Cobb 500</option><option value="aa">Arbor Acres Plus</option></select></label>
         <label for="fiDow">اوسط وزن (گرام)<input id="fiDow" inputmode="decimal"></label>
@@ -1154,9 +1157,11 @@ let db=null, canWrite=true, baseWrite=true;
 // v1.14: every section shows only the flock being looked at. Entries saved before v1.14 have no flock tag:
 // they belong to the flock that was running then (config/app legacyFlock).
 let liveFlock=null, legacyFlock=null, oldView=false, allFlocks=[];
+let cfgApp={}, nHouses=1, curHouse=1, h1Flock=null;try{curHouse=+localStorage.getItem("hp-house")||1}catch(e){}
+const hsLive=h=>h>1?((cfgApp.hFlocks||{})[h]||null):(cfgApp.currentFlock||null);
 const RAW={};
-const inF=x=>(x.flock||legacyFlock||liveFlock)===flockId;
-const storeId=()=>!flockId||flockId===(legacyFlock||liveFlock)?"prevstore":"prevstore_"+flockId;
+const inF=x=>(x.flock||legacyFlock||h1Flock||liveFlock)===flockId;
+const storeId=()=>!flockId||flockId===(legacyFlock||h1Flock||liveFlock)?"prevstore":"prevstore_"+flockId;
 const FLOCKED=new Set(["spendings","dealers","medbuy","medout","salary","supervisor","saledealers","salev","salerate","kandav","kandarate","gensale","feedlog"]);
 let flockId=null, flock=null, days=[];   // days: raw inputs, sorted by day
 let weeks={};                            // weeks: {weekNo: {week, weight}}
@@ -1301,8 +1306,9 @@ function dayMsg(short){
   if(!flock||!days.length)return "";
   const cur=editDay??nextDay(), hist=compute(days), r=hist.filter(x=>x.day<=cur).pop()||hist[hist.length-1];
   const n=x=>String(r2(x||0)), mo=(v,z)=>z>0?(v-z)+"Zibha"+z+"="+v:n(v), d=dayISO(r.day).split("-");
-  const L=[];const l1=(msgLine1||"").trim()||shedNm;if(l1)L.push(l1);
+  const L=[];const l1=(msgLine1||"").trim()||shedNm;if(l1)L.push(l1);if(nHouses>1)L.push("*House* = ("+String(curHouse).padStart(2,"0")+")");
   if(short){const fr=flock.raw||{};if(fr.no)L.push("Flock.No="+fr.no);L.push("Date"+(+d[2])+"."+(+d[1])+"."+d[0].slice(2));if(fr.company)L.push(" "+fr.company+" CHICKS");L.push("Day="+r.day,"Day Motality="+mo(r.md||0,r.zibD||0),"Day Feed="+n(r.fd));return L.join("\n")}
+  if(nHouses>1)return hsBlk(r,hist,l1,true);
   L.push("Date="+d[2]+"."+d[1]+"."+d[0],"Day="+r.day,"Total bird="+n(r.bStore),"Day Motility="+mo(r.md||0,r.zibD||0),"Night Motility="+mo(r.mn||0,r.zibN||0),
     "24 Hours Motility="+n(r.m24),"Total Motility="+n(r.mTot),"Baqi bird="+n(r.bRem),"Day Feed="+n(r.fd),"Night Feed="+n(r.fn),"24 Hours Feed="+n(r.f24),"Total Feed="+n(r.fTot),"Baqi Feed="+n(r.fRem));
   return L.join("\n");
@@ -1311,7 +1317,42 @@ async function copyText(t){
   try{await navigator.clipboard.writeText(t);return true}catch(e){}
   try{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(e){return false}
 }
+// v1.26.66 multi-house WhatsApp block (her format); head=farm+flock line
+function hsBlk(r,hist,l1,head,h){
+  const n=x=>String(r2(x||0)),mo=(v,z)=>z>0?(v-z)+"Zibha"+z+"="+v:n(v),d=dayISO(r.day).split("-"),fr=flock.raw||{},M=[],e=x=>x?n(x):"";
+  const upto=hist.filter(x=>x.day<=r.day),rcv=upto.reduce((a,x)=>a+(x.in||0),0),out=upto.reduce((a,x)=>a+(x.out||0),0);
+  const wk=r.day%7===0?weekRows(hist).find(x=>x.w===r.day/7&&x.wt):null;
+  if(head)M.push((l1||"")+(fr.no?" Flock ("+fr.no+")":""));if(fr.company)M.push("        "+fr.company+" chicks🐔");
+  M.push("*House* = ("+String(h||curHouse).padStart(2,"0")+")","Date="+d[2]+"_"+d[1]+"_"+d[0],"Days="+String(r.day).padStart(2,"0"),
+    "Day mortality ="+mo(r.md||0,r.zibD||0),"Night mortality="+mo(r.mn||0,r.zibN||0),"Mortality 24HR="+n(r.m24),"Totel mortality="+n(r.mTot)," Remaining bird="+n(r.bRem),
+    "Day feed="+n(r.fd),"Night feed="+n(r.fn),"feed 24HR ="+n(r.f24),"Totel used feed="+n(r.fTot),
+    "Receive Feed="+n(rcv)+"("+n(rcv+(flock.openFeed||0))+"bag)","Out feed bags="+e(out),"*Remaining Feed="+n(r.fRem)+"bag","",
+    "Weight  = "+(wk?wk.wt:""),"FCR    = "+(wk&&wk.fcr?wk.fcr.toFixed(2):""));
+  return M.join("\n");
+}
+// all houses in one message, same date as the open house's report
+const hsOnce=ref=>new Promise((res,rej)=>{let u=null,done=false;u=ref.onSnapshot(s=>{if(done)return;done=true;res(s);setTimeout(()=>{if(u)u()},0)},e=>{if(!done){done=true;rej(e)}})});
+async function hsAllMsg(){
+  const cur=editDay??nextDay(),hist=compute(days),r=hist.filter(x=>x.day<=cur).pop()||hist[hist.length-1];if(!r)return "";
+  const iso=dayISO(r.day),l1=(msgLine1||"").trim()||shedNm,parts=[],miss=[];let first=true;
+  for(let h=1;h<=nHouses;h++){
+    if(h===curHouse){parts.push(hsBlk(r,hist,l1,first,h));first=false;continue}
+    const id=hsLive(h);if(!id){miss.push(h);continue}
+    const sv={flock,days,weeks};
+    try{
+      const ref=db.doc("flocks/"+id),fs=await hsOnce(ref);if(!fs.exists){miss.push(h);continue}
+      const fd=fs.data();flock={start:fd.start,placed:fd.placed,openFeed:fd.openFeed,bagKg:fd.bagKg||50,raw:fd};
+      days=(await hsOnce(ref.collection("days"))).docs.map(x=>x.data()).filter(x=>x&&x.day&&!dayEmpty(x)).sort((a,b)=>a.day-b.day);
+      weeks={};(await hsOnce(ref.collection("weeks"))).docs.forEach(x=>{const y=x.data();if(x.id!=="extra"&&y&&y.week)weeks[y.week]=y});
+      const hh=compute(days),rr=hh.find(x=>dayISO(x.day)===iso);
+      if(rr){parts.push(hsBlk(rr,hh,l1,first,h));first=false}else miss.push(h);
+    }catch(e){miss.push(h)}finally{flock=sv.flock;days=sv.days;weeks=sv.weeks}
+  }
+  return {t:parts.join("\n\n\n"),miss};
+}
 async function msgCopy(full){
+  if(full&&nHouses>1&&HPMODE!=="sup"){const o=await hsAllMsg();if(!o||!o.t){toast("toast","پہلے آج کا اندراج محفوظ کریں۔",true);return}
+    const ok=await copyText(o.t);$("msgHd").textContent=(ok?"✓ Message copied · paste it in WhatsApp":"Copy this message")+(o.miss.length?" · ہاؤس "+o.miss.join("، ")+" کا اس تاریخ کا اندراج باقی ہے":"");$("msgTxt").textContent=o.t;$("msgPop").hidden=false;return}
   const t=dayMsg(!full);if(!t){toast("toast","پہلے آج کا اندراج محفوظ کریں۔",true);return}
   const ok=await copyText(t);
   $("msgHd").textContent=ok?"✓ Message copied · paste it in WhatsApp":"Copy this message";$("msgTxt").textContent=t;$("msgPop").hidden=false;
@@ -2816,7 +2857,7 @@ function watchFlock(id){
   unFlock=ref.onSnapshot(s=>{
     if(!s.exists)return;
     const d=s.data(); flock={start:d.start,placed:d.placed,openFeed:d.openFeed,bagKg:d.bagKg||50,raw:d};
-    if(document.activeElement!==$("fiNo")&&document.activeElement!==$("fiCo")){$("fiNo").value=d.no||"";$("fiCo").value=d.company||"";$("fiBr").value=d.breed||"";if(document.activeElement!==$("fiDow"))$("fiDow").value=d.dow??"";ckSet("fiGr",d.grade||"")}ckBox();
+    if(document.activeElement!==$("fiNo")&&document.activeElement!==$("fiCo")){$("fiNo").value=d.no||"";if(document.activeElement!==$("fiPl"))$("fiPl").value=d.placed||"";if(document.activeElement!==$("fiFd"))$("fiFd").value=d.openFeed??"";$("fiCo").value=d.company||"";$("fiBr").value=d.breed||"";if(document.activeElement!==$("fiDow"))$("fiDow").value=d.dow??"";ckSet("fiGr",d.grade||"")}ckBox();
     setStatus(""); showMain(); loadEntry(); render();
   },e=>setStatus("ریکارڈ لوڈ نہیں ہو سکا۔ صفحہ دوبارہ کھولیں۔",true));
   unDays=ref.collection("days").onSnapshot(s=>{
@@ -2846,8 +2887,8 @@ $("sGo").addEventListener("click",async()=>{
   if(!db){toast("sToast","ڈیٹا محفوظ کرنے کی سہولت دستیاب نہیں۔",true);return}
   $("sGo").disabled=true;
   const id="f"+start.replace(/-/g,"")+"-"+Date.now().toString(36);
-  const ok=await write(db.doc("flocks/"+id),{start,placed,openFeed,bagKg:50,shed:"1",no,company,breed,dow,grade,ckBy:(company||breed||dow||grade)?"farm":"",ck:1,createdAt:new Date().toISOString()})
-        && await write(db.doc("config/app"),{currentFlock:id,legacyFlock:legacyFlock||liveFlock||id});
+  const ok=await write(db.doc("flocks/"+id),{start,placed,openFeed,bagKg:50,shed:"1",house:curHouse,no,company,breed,dow,grade,ckBy:(company||breed||dow||grade)?"farm":"",ck:1,createdAt:new Date().toISOString()})
+        && await write(db.doc("config/app"),curHouse>1?{...cfgApp,hFlocks:{...(cfgApp.hFlocks||{}),[curHouse]:id}}:{...cfgApp,currentFlock:id,legacyFlock:legacyFlock||h1Flock||id});
   $("sGo").disabled=false;
   if(!ok){toast("sToast","محفوظ نہیں ہو سکا، دوبارہ کوشش کریں۔",true);return}
   toast("sToast","");$("sPlaced").value="";$("sFeed").value="";$("sNo").value="";$("sCo").value="";$("sDow").value="";ckSet("sGr","");
@@ -2855,7 +2896,7 @@ $("sGo").addEventListener("click",async()=>{
 $("fiSave").addEventListener("click",async()=>{
   if(!flockId||!db)return;
   const no=iNum($("fiNo").value)||null, company=$("fiCo").value.trim();
-  if(!flock||!flock.raw)return;const breed=$("fiBr").value,dow=ckNum($("fiDow").value),grade=$("fiGr").dataset.v||"",R=flock.raw;const ch=(R.company||"")!==company||(R.breed||"")!==breed||(R.dow??null)!==dow||(R.grade||"")!==grade;const ok=await write(db.doc("flocks/"+flockId),{...R,no,company,breed,dow,grade,ckBy:ch?"farm":(R.ckBy||"")});
+  if(!flock||!flock.raw)return;const breed=$("fiBr").value,dow=ckNum($("fiDow").value),grade=$("fiGr").dataset.v||"",R=flock.raw;const ch=(R.company||"")!==company||(R.breed||"")!==breed||(R.dow??null)!==dow||(R.grade||"")!==grade;const placed=iNum($("fiPl").value),openFeed=fNum($("fiFd").value);if(!placed){toast("fiToast","آئے چوزوں کی تعداد لازمی ہے۔",true);return}const ok=await write(db.doc("flocks/"+flockId),{...R,no,company,breed,dow,grade,placed,openFeed:openFeed||0,ckBy:ch?"farm":(R.ckBy||"")});
   toast("fiToast",ok?"محفوظ ہو گیا۔":"محفوظ نہیں ہو سکا۔",!ok);
 });
 $("sCancel").addEventListener("click",()=>{if(flock)showMain()});
@@ -3500,7 +3541,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
   db.collection("flocks").onSnapshot(s=>{allFlocks=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.start).localeCompare(String(b.start))||String(a.createdAt).localeCompare(String(b.createdAt)));drawFlBar()},e=>{});
   db.doc("sheds/s1").onSnapshot(s=>{
     const n=s.exists&&s.data().name?s.data().name:"شیڈ 1";
-    shedNm=s.exists&&s.data().name?s.data().name:"";{const m=!!(s.exists&&s.data().money);if(m!==farmMoney){farmMoney=m;if(view==="main"&&flock)renderMain()}}{const r=!!(s.exists&&s.data().rates);if(r!==farmRates){farmRates=r;mkBar()}}$("shedName").textContent=n; if(document.activeElement!==$("shedInput"))$("shedInput").value=s.exists&&s.data().name?n:"";
+    shedNm=s.exists&&s.data().name?s.data().name:"";{const h=Math.max(1,+(s.exists&&s.data().houses)||1);if(h!==nHouses){nHouses=h;if(curHouse>nHouses)hsSet(1);else hsDraw()}}{const m=!!(s.exists&&s.data().money);if(m!==farmMoney){farmMoney=m;if(view==="main"&&flock)renderMain()}}{const r=!!(s.exists&&s.data().rates);if(r!==farmRates){farmRates=r;mkBar()}}$("shedName").textContent=n; if(document.activeElement!==$("shedInput"))$("shedInput").value=s.exists&&s.data().name?n:"";
   },e=>{});
   db.doc("config/msg").onSnapshot(s=>{msgLine1=s.exists?(s.data().line1||""):""},e=>{});
   if(HPMODE==="farm"||HPMODE==="sup")db.collection("supnote").onSnapshot(s=>{supnotes=s.docs.map(d=>({id:d.id,...d.data()}));renderSupRem()},e=>{});
@@ -3511,10 +3552,11 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
     db.doc("suplogin/info").onSnapshot(s=>{supInfo=s.exists?s.data():{};if(flock)render()},e=>{});
   }
   db.doc("config/app").onSnapshot(s=>{
-    const id=s.exists?s.data().currentFlock:null;
-    liveFlock=id;legacyFlock=s.exists?(s.data().legacyFlock||null):null;
-    if(id&&!legacyFlock&&HPMODE==="farm"&&canWrite&&!s.metadata?.fromCache){legacyFlock=id;db.doc("config/app").set({...s.data(),legacyFlock:id}).catch(()=>{})}
-    if(!id){if(canWrite&&HPMODE!=="sup"){setStatus("");showSetup(false)}else setStatus("ابھی کوئی فلاک شروع نہیں ہوا۔");return}
+    cfgApp=s.exists?(s.data()||{}):{};h1Flock=cfgApp.currentFlock||null;if(curHouse>nHouses)curHouse=1;
+    const id=hsLive(curHouse);
+    liveFlock=id;legacyFlock=s.exists?(s.data().legacyFlock||null):null;hsDraw();
+    if(h1Flock&&!legacyFlock&&HPMODE==="farm"&&canWrite&&!s.metadata?.fromCache){legacyFlock=h1Flock;db.doc("config/app").set({...s.data(),legacyFlock:h1Flock}).catch(()=>{})}
+    if(!id){if(curHouse>1&&flockId){if(unFlock)unFlock();if(unDays)unDays();if(unWeeks)unWeeks();flockId=null;flock=null;days=[];derive()}if(canWrite&&HPMODE!=="sup"){setStatus("");showSetup(false)}else setStatus("ابھی کوئی فلاک شروع نہیں ہوا۔");return}
     if(!oldView&&id!==flockId){watchFlock(id);derive();try{renderSupRem();renderSpend();renderSal();renderSup();renderMed();renderSale();renderFeed()}catch(e){}}
     drawFlBar();
   },e=>setStatus("ریکارڈ لوڈ نہیں ہو سکا۔ صفحہ دوبارہ کھولیں۔",true));
@@ -3530,15 +3572,24 @@ function derive(){
 const flName=f=>"فلاک "+(f.no||(allFlocks.indexOf(f)+1));
 function drawFlBar(){
   const bar=$("flBar");if(!bar)return;
-  bar.hidden=HPMODE==="sup"||allFlocks.length<2;
+  const HF=allFlocks.filter(f=>(f.house||1)===curHouse);bar.hidden=HPMODE==="sup"||HF.length<2;
   const live=allFlocks.find(f=>f.id===liveFlock), cur=allFlocks.find(f=>f.id===flockId);
   document.body.classList.toggle("oldview",oldView);
   $("flBtn").hidden=oldView;$("flOld").hidden=!oldView;
   if(live){$("flBtn").innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14c0-4 3-7 7-7 2 0 4 2 4 4l3 1-3 1c0 4-3 7-7 7H7z"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg><span>فلاک <b>${esc(String(live.no||(allFlocks.indexOf(live)+1)))}</b></span>`;$("flBtn").title=flName(live)+" (چل رہا ہے)"} // v1.23: small round button
   if(oldView&&cur&&live){$("flOldT").textContent=flName(cur)+" · پرانا فلاک، صرف دیکھنے کیلئے";$("flBack").textContent="‹ واپس "+flName(live)}
-  $("flList").innerHTML=allFlocks.filter(f=>f.id!==liveFlock).map(f=>`<button type="button" data-fl="${esc(f.id)}">${esc(flName(f))} · ${esc(String(f.start||"").split("-").reverse().join("-"))} · مکمل</button>`).join("");
+  $("flList").innerHTML=HF.filter(f=>f.id!==liveFlock).map(f=>`<button type="button" data-fl="${esc(f.id)}">${esc(flName(f))} · ${esc(String(f.start||"").split("-").reverse().join("-"))} · مکمل</button>`).join("");
   $("flList").querySelectorAll("[data-fl]").forEach(b=>b.onclick=()=>openFlock(b.dataset.fl));
 }
+function hsDraw(){const b=$("hsBar");if(!b)return;const on=nHouses>1;b.hidden=!on;document.body.classList.toggle("hshouses",on);if(!on)return;
+  let h="";for(let i=1;i<=nHouses;i++){const f=hsLive(i);h+=`<button type="button" data-h="${i}" class="${i===curHouse?"on":""}">ہاؤس ${i}${f?"":" <small>· نیا</small>"}</button>`}
+  if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}}
+function hsSet(h){h=Math.max(1,Math.min(nHouses,h|0));curHouse=h;try{localStorage.setItem("hp-house",String(h))}catch(e){}
+  const id=hsLive(h);liveFlock=id;hsDraw();
+  if(!id){if(unFlock)unFlock();if(unDays)unDays();if(unWeeks)unWeeks();flockId=null;flock=null;days=[];weeks={};wExtra={};derive();drawFlBar();
+    if(canWrite&&HPMODE!=="sup"){setStatus("");$("sStart").value="";showSetup(false);const t=document.querySelector("#setup h2");if(t)t.textContent="ہاؤس "+h+" کا فلاک شروع کریں"}else{$("main").hidden=true;$("main").style.display="none";setStatus("ہاؤس "+h+" میں ابھی کوئی فلاک شروع نہیں ہوا۔")}return}
+  const t=document.querySelector("#setup h2");if(t)t.textContent="نیا فلاک شروع کریں";setStatus("");openFlock(id)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#hsBar [data-h]");if(b)hsSet(+b.dataset.h)});
 function openFlock(id){
   $("flList").hidden=true;
   oldView=id!==liveFlock;canWrite=baseWrite&&!oldView;
@@ -4963,6 +5014,7 @@ window.hpClosed=isClosed;
 let mt=0;function lkMsg(m){let e=$("lkMsg");if(!e){e=document.createElement("div");e.id="lkMsg";document.body.appendChild(e)}e.textContent=m||"فلاک بند ہے (End Date لگی ہے)۔ اب صرف ریٹ اور بقایا بدل سکتے ہیں۔";e.hidden=false;clearTimeout(mt);mt=setTimeout(()=>e.hidden=true,3500)}
 const RK=new Set(["rate","price","priceManual","updatedAt","savedAt","feedrate","feed","feedManual","rateAuto"]);
 function allowed(p,d,del){if(!isClosed())return true;const a=String(p).split("/");
+  if(a[0]==="spendings"||a[0]==="supervisor")return true; /* v1.26.66: General Spendings + Supervisor Advance stay open after End Date (Lock flock still blocks) */
   if(a[0]==="flocks"){if(a[1]!==flockId)return true;if(a.length===2)return false;return a[2]==="weeks"&&a[3]==="extra"}
   if(!FLOCKED.has(a[0])||a.length!==2)return true;
   const ex=(RAW[a[0]]||[]).find(x=>x.id===a[1]);
@@ -6376,6 +6428,14 @@ window.frPdf=function(toast){const L=ledger(),R=L.filter(x=>x.a>0).reduce((a,x)=
     sum:[["Received","Rs "+F(R)],["Spent","Rs "+F(S)],["Balance","Rs "+F(R-S)]]},toast)};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();
 </script>
-
+<style>/* v1.26.66 houses */
+.hsbar{display:flex;gap:4px;margin:6px 0 8px;padding:4px;background:#fff;border:1px solid #d3dfec;border-radius:14px;direction:rtl}
+.hsbar[hidden]{display:none!important}
+.hsbar button{flex:1;border:0;background:transparent;border-radius:10px;padding:7px 0;font-family:var(--f-body);font-size:18px;color:#4b6584;cursor:pointer;min-height:40px}
+.hsbar button.on{background:#17324d;color:#fff}
+.hsbar small{font-size:13px;opacity:.8}
+html.d2k .hsbar{background:#16263a;border-color:#2a3d55}html.d2k .hsbar button{color:#c9d6e5}html.d2k .hsbar button.on{background:#e6edf5;color:#16263a}
+@media(min-width:1000px){.hsbar{max-width:520px}}
+</style>
 </body>
 </html>

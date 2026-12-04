@@ -1,11 +1,11 @@
 {
- "ver": "1.26.65",
- "note": "Sale: CP Rate field (vehicle, kanda, waiting), Sale search bar with date range + PDF bill, Live Sale strip under tiles",
- "noteUr": "سیل: سی پی ریٹ، سیل سرچ بار اور بل، لائیو سیل پٹی",
+ "ver": "1.26.66",
+ "note": "Multi-house farms (house switch, per-house flock), edit chicks/opening feed, spendings + supervisor allowed after End Date, WhatsApp message in house format",
+ "noteUr": "ایک سے زیادہ ہاؤس، چوزے اور فیڈ تبدیل، اینڈ ڈیٹ کے بعد اخراجات اور ایڈوانس، ہاؤس والا واٹس ایپ میسج",
  "android": {
-  "zip": "android-1.26.65.zip",
+  "zip": "android-1.26.66.zip",
   "minBuild": 27,
-  "sha256": "b06d4fcb09d17e0bc1847a3ea7f5e3b0f67ad390a5e46acb16a0b6e43825542e"
+  "sha256": "cfeec5627d16cee58c5940aac013bcf386c665c545258657294f0506ec3c5a20"
  },
  "windows": {
   "files": [
