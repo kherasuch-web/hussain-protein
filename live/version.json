@@ -1,11 +1,11 @@
 {
- "ver": "1.26.66",
- "note": "Multi-house farms (house switch, per-house flock), edit chicks/opening feed, spendings + supervisor allowed after End Date, WhatsApp message in house format",
- "noteUr": "ایک سے زیادہ ہاؤس، چوزے اور فیڈ تبدیل، اینڈ ڈیٹ کے بعد اخراجات اور ایڈوانس، ہاؤس والا واٹس ایپ میسج",
+ "ver": "1.26.67",
+ "note": "Fix: flock info form shows the selected house's chicks/feed after switching house",
+ "noteUr": "ہاؤس بدلنے پر فلاک کی معلومات درست",
  "android": {
-  "zip": "android-1.26.66.zip",
+  "zip": "android-1.26.67.zip",
   "minBuild": 27,
-  "sha256": "cfeec5627d16cee58c5940aac013bcf386c665c545258657294f0506ec3c5a20"
+  "sha256": "c6d161aa17be46e7421fe25816bb1e1393ab6ed0c01188cdce6f744d25614682"
  },
  "windows": {
   "files": [

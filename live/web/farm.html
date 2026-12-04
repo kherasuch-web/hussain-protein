@@ -2857,7 +2857,8 @@ function watchFlock(id){
   unFlock=ref.onSnapshot(s=>{
     if(!s.exists)return;
     const d=s.data(); flock={start:d.start,placed:d.placed,openFeed:d.openFeed,bagKg:d.bagKg||50,raw:d};
-    if(document.activeElement!==$("fiNo")&&document.activeElement!==$("fiCo")){$("fiNo").value=d.no||"";if(document.activeElement!==$("fiPl"))$("fiPl").value=d.placed||"";if(document.activeElement!==$("fiFd"))$("fiFd").value=d.openFeed??"";$("fiCo").value=d.company||"";$("fiBr").value=d.breed||"";if(document.activeElement!==$("fiDow"))$("fiDow").value=d.dow??"";ckSet("fiGr",d.grade||"")}ckBox();
+    const fiNew=window.__fiFor!==id;window.__fiFor=id;if(fiNew&&document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#fiForm"))document.activeElement.blur(); /* v1.26.67 house switch: always refill */
+    if(fiNew||(document.activeElement!==$("fiNo")&&document.activeElement!==$("fiCo"))){$("fiNo").value=d.no||"";if(document.activeElement!==$("fiPl"))$("fiPl").value=d.placed||"";if(document.activeElement!==$("fiFd"))$("fiFd").value=d.openFeed??"";$("fiCo").value=d.company||"";$("fiBr").value=d.breed||"";if(document.activeElement!==$("fiDow"))$("fiDow").value=d.dow??"";ckSet("fiGr",d.grade||"")}ckBox();
     setStatus(""); showMain(); loadEntry(); render();
   },e=>setStatus("ریکارڈ لوڈ نہیں ہو سکا۔ صفحہ دوبارہ کھولیں۔",true));
   unDays=ref.collection("days").onSnapshot(s=>{
