@@ -1164,7 +1164,7 @@ const inF=x=>(x.flock||legacyFlock||h1Flock||liveFlock)===flockId;
 /* v1.26.68: salary + supervisor advance are farm-level in multi-house farms: they live on house 1's flock */
 const FARMWIDE=new Set(["salary","supervisor"]);
 const fwFlock=()=>nHouses>1&&curHouse>1&&flockId&&flockId===hsLive(curHouse)&&h1Flock?h1Flock:flockId;
-const inFW=x=>(x.flock||legacyFlock||h1Flock||liveFlock)===fwFlock();
+const inFW=x=>{const f=x.flock||legacyFlock||h1Flock||liveFlock,w=fwFlock();if(f===w)return true;return nHouses>1&&!!h1Flock&&w===h1Flock&&Object.entries(cfgApp.hFlocks||{}).some(([h,id])=>+h>1&&+h<=nHouses&&id===f)};
 const storeId=()=>!flockId||flockId===(legacyFlock||h1Flock||liveFlock)?"prevstore":"prevstore_"+flockId;
 const FLOCKED=new Set(["spendings","dealers","medbuy","medout","salary","supervisor","saledealers","salev","salerate","kandav","kandarate","gensale","feedlog"]);
 let flockId=null, flock=null, days=[];   // days: raw inputs, sorted by day

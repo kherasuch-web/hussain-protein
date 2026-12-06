@@ -1,11 +1,11 @@
 {
- "ver": "1.26.68",
- "note": "Feed avg rate per source/type, Birds Alive 0 + Birds Short after End Date, 2-house salary + supervisor advance in one place, weight estimate record",
- "noteUr": "فیڈ ایوریج ریٹ، اینڈ ڈیٹ کے بعد برڈ صفر، سیلری اور ایڈوانس ایک جگہ",
+ "ver": "1.26.69",
+ "note": "2-house farms: salary + supervisor advance show both houses data together right away",
+ "noteUr": "دونوں ہاؤس کی سیلری اور ایڈوانس ایک جگہ",
  "android": {
-  "zip": "android-1.26.68.zip",
+  "zip": "android-1.26.69.zip",
   "minBuild": 27,
-  "sha256": "ec5a4f95b6dd53ff4cfa4c3dcfa937077af2c8713b6b4b39cabd316217d55cc8"
+  "sha256": "b9df96513ba464fb0e5d29b60c9ff113c7e5ab68a04c5b54078d84c05095eb97"
  },
  "windows": {
   "files": [
