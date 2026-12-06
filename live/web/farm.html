@@ -820,7 +820,7 @@ body.supview #hpLogoBtn{display:none}
       <section class="card"><div class="dayhead"><h2 class="en">2. Feed Summary (bags)</h2></div><div class="tablewrap"><table class="fdt mntab" id="mnFeed"></table></div></section>
       <section class="card" id="mnSaleCard"><div class="dayhead"><h2 class="en">3. Income (Sale)</h2></div><div class="tablewrap"><table class="fdt mntab" id="mnSale"></table></div></section>
       <section class="card"><div class="dayhead"><h2 class="en" id="mnExpH">4. Expenses</h2><span class="daybadge num" id="mnGrand"></span></div><div class="tablewrap"><table class="fdt mntab" id="mnExp"></table></div><div class="legend">Tap a line to open its section.</div></section>
-      <section class="card" id="mnResCard"><div class="dayhead"><h2 class="en">5. Result</h2></div><div class="ccrow"><button type="button" id="ccBtn" class="save">Check Cost</button><button type="button" id="plBtn" class="save">Calculate Profit</button><button type="button" id="fcBtn" class="save" hidden>📊 Flock Comparison</button></div><label for="mnAvgW">Average Weight (g) · optional<input id="mnAvgW" class="txt" inputmode="decimal" placeholder="Empty = newest weight (Sale or FCR)"></label><div class="row"><button class="ghost" id="mnAvgSave" type="button">Save Weight</button></div><div class="toast" id="mnAvgToast" role="status"></div><div class="tablewrap"><table class="fdt mntab" id="mnRes"></table></div></section>
+      <section class="card" id="mnResCard"><div class="dayhead"><h2 class="en">5. Result</h2></div><div class="ccrow"><button type="button" id="ccBtn" class="save">Check Cost</button><button type="button" id="plBtn" class="save">Calculate Profit</button><button type="button" id="fcBtn" class="save" hidden>📊 Flock Comparison</button></div><label for="mnAvgW">Average Weight (g) · optional<input id="mnAvgW" class="txt" inputmode="decimal" placeholder="Empty = newest weight (Sale or FCR)"></label><div class="row"><button class="ghost" id="mnAvgSave" type="button">Save Weight</button></div><div class="toast" id="mnAvgToast" role="status"></div><div class="tablewrap"><table class="fdt mntab" id="mnRes"></table></div><div id="weAcc" hidden><h3 class="weh">🎯 وزن کے اندازے کا ریکارڈ</h3><div class="tablewrap"><table class="fdt mntab" id="weAccT"></table></div></div></section>
     </div>
     <div id="vSale" dir="ltr" class="spend" style="display:none">
       <nav class="tabs" role="tablist" aria-label="Sale parts">
@@ -1161,6 +1161,10 @@ let cfgApp={}, nHouses=1, curHouse=1, h1Flock=null;try{curHouse=+localStorage.ge
 const hsLive=h=>h>1?((cfgApp.hFlocks||{})[h]||null):(cfgApp.currentFlock||null);
 const RAW={};
 const inF=x=>(x.flock||legacyFlock||h1Flock||liveFlock)===flockId;
+/* v1.26.68: salary + supervisor advance are farm-level in multi-house farms: they live on house 1's flock */
+const FARMWIDE=new Set(["salary","supervisor"]);
+const fwFlock=()=>nHouses>1&&curHouse>1&&flockId&&flockId===hsLive(curHouse)&&h1Flock?h1Flock:flockId;
+const inFW=x=>(x.flock||legacyFlock||h1Flock||liveFlock)===fwFlock();
 const storeId=()=>!flockId||flockId===(legacyFlock||h1Flock||liveFlock)?"prevstore":"prevstore_"+flockId;
 const FLOCKED=new Set(["spendings","dealers","medbuy","medout","salary","supervisor","saledealers","salev","salerate","kandav","kandarate","gensale","feedlog"]);
 let flockId=null, flock=null, days=[];   // days: raw inputs, sorted by day
@@ -1498,6 +1502,7 @@ function setView(v){
   $("vSpend").style.display=v==="spend"?"flex":"none";
   try{localStorage.setItem("hpg-view",v)}catch(e){}
   if(v==="spend"){renderSpend();renderSup()}
+  hsDraw();
   fitMed();fitTA($("spDesc"));
 }
 const todayISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -1875,6 +1880,7 @@ async function fullReport(withMoney,toast){
     ${withMoney?`<div class="rsum"><h3>Income (Sale)</h3>${T("mnSale")}</div>`:""}
     <div class="rsum"><h3>Expenses · ${esc($("mnGrand").textContent)}</h3>${T("mnExp")}</div>
     <div class="rsum"><h3>Result</h3>${res}</div>
+    ${weAccRows().length?`<div class="rsum"><h3>Weight Estimate Record</h3>${T("weAccT")}</div>`:""}
     ${rptCharts()}
     <h3 class="ur">روزانہ رپورٹ: فیڈ (بیگ)</h3><div class="rtl">${hFeed}</div>
     <h3 class="ur">روزانہ رپورٹ: برڈ</h3><div class="rtl">${hBird}</div>
@@ -2164,7 +2170,7 @@ function renderMain(){
   const sold=days.reduce((a,d)=>a+(d.sold||0),0), mort=last?last.mTot:0, alive=last?last.bRem:flock.placed;
   const wk=weekRows(hist).filter(r=>r.fcr!=null).pop();
   $("mnFlock").innerHTML="<tbody>"+row("Shed",'<span class="urf">'+esc($("shedName").textContent)+"</span>")+row("Flock Start",dateFor(1))+row("Day",last?F(last.day):dot)+row("Chicks Placed",F(flock.placed))+ckRows()+
-    row("Total Mortality",F(mort)+(flock.placed?" ("+(mort/flock.placed*100).toFixed(2)+"%)":""))+row("Birds Sold",F(sold))+row("Birds Alive",F(alive),{c:"tot"})+(()=>{if(!(alive>0)||(wExtra&&wExtra.finalEnd)||todayDay()<=28)return "";const w=costKg(alive,0);const e=typeof oldView!=="undefined"&&oldView?null:estW();return row("Live Weight",w.aKg?F(Math.round(w.aKg))+" kg"+`<div class="lwsub">avg ${F(w.g)} g · ${esc(w.src)}</div>`:"...")+(e?row("Today Weight (estimate)",F(Math.round(e.g*alive/1000))+" kg"+`<div class="lwsub">avg ${F(e.g)} g · day ${e.day} · +${F(e.gain)} g/day</div>`,{c:"tot"}):"")})()+
+    row("Total Mortality",F(mort)+(flock.placed?" ("+(mort/flock.placed*100).toFixed(2)+"%)":""))+row("Birds Sold",F(sold))+(wExtra&&wExtra.finalEnd?row("Birds Alive","0",{c:"tot"})+(alive?row("Birds Short (کمی)",F(alive),{neg:alive>0}):""):row("Birds Alive",F(alive),{c:"tot"}))+(()=>{if(!(alive>0)||(wExtra&&wExtra.finalEnd)||todayDay()<=28)return "";const w=costKg(alive,0);const e=typeof oldView!=="undefined"&&oldView?null:estW();return row("Live Weight",w.aKg?F(Math.round(w.aKg))+" kg"+`<div class="lwsub">avg ${F(w.g)} g · ${esc(w.src)}</div>`:"...")+(e?row("Today Weight (estimate)",F(Math.round(e.g*alive/1000))+" kg"+`<div class="lwsub">avg ${F(e.g)} g · day ${e.day} · +${F(e.gain)} g/day</div>`,{c:"tot"}):"")})()+
     row("FCR"+(wk?" (week "+wk.w+")":""),wk?wk.fcr.toFixed(2):dot)+row("FCR International",wk&&wk.totW?(wk.tFeed*(flock.bagKg||50)/wk.totW).toFixed(2):dot)+"</tbody>";
   const fIn=r2(flock.openFeed+days.reduce((a,d)=>a+(d.in||0),0)), fOut=r2(days.reduce((a,d)=>a+(d.out||0),0));
   $("mnFeed").innerHTML="<tbody>"+row("Feed In (with opening store)",F(fIn),{go:"daily"})+row("Feed Eaten",F(last?last.fTot:0),{go:"daily"})+row("Feed Out",F(fOut),{go:"daily"})+row("Feed In Store",F(last?last.fRem:flock.openFeed),{c:"tot",go:"daily",neg:last&&last.fRem<0})+"</tbody>";
@@ -2406,16 +2412,18 @@ function renderFeed(){
   $("lfBags").textContent=isIn?"In Feed (bags)":"Out Feed (bags)";$("lfName").textContent=isIn?"C/S Name":"Name";$("lfLoc").textContent=isIn?"C/S Location":"Location";
   $("fdName").placeholder=isIn?"Company or source name":"Which feed / sent to whom";$("fdLoc").placeholder=isIn?"Place it came from":"Place it went to";
   $("fdTitle").textContent=(fdEdit?"Edit ":"")+(isIn?"In Feed":"Out Feed");
+  const avR=l=>{const q=l.filter(x=>x.rate>0),b=q.reduce((a,x)=>a+(+x.bags||0),0);return b?Math.round(q.reduce((a,x)=>a+x.rate*(+x.bags||0),0)/b):0};
   const recTable=(isIn,list)=>{
   let h=`<thead><tr><th>Date</th><th class="amt">${isIn?"In Feed":"Out Feed"}</th><th>Type</th><th>${isIn?"C/S Name":"Name"}</th><th>${isIn?"C/S Location":"Location"}</th><th class="amt">Rate</th><th class="amt">TPrice</th></tr></thead><tbody>`;
   h+=list.map(x=>`<tr data-fd="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="num amt">${F(x.bags)}</td><td class="w"><div>${dot(x.type)}</div></td><td class="w"><div>${dot(x.name)}</div></td><td class="w"><div>${dot(x.loc)}</div></td><td class="num amt">${x.rate?F(x.rate):"..."}</td><td class="num amt">${x.price?F(x.price):"..."}${x.priceManual?'<br><small class="mn">manual</small>':""}</td></tr>`).join("");
-  h+=list.length?`<tr class="tot"><td>Total</td><td class="num amt">${F(sum(list))}</td><td colspan="4">bags</td><td class="num amt">${F(val(list))}</td></tr>`:`<tr><td colspan="7" class="empty">No ${isIn?"In":"Out"} Feed entries yet.</td></tr>`;
+  if(list.length){const S=[...new Set(list.map(x=>(x.name||"").trim()))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b));h+=S.map(n=>{const l=list.filter(x=>(x.name||"").trim()===n),a=avR(l);return `<tr class="fdavg"><td colspan="3">${n?esc(n):"..."} · Avg</td><td class="num amt" colspan="2">${F(sum(l))} bags</td><td class="num amt"><b>${a?F(a):"..."}</b></td><td class="num amt">${F(val(l))}</td></tr>`}).join("")}
+  h+=list.length?`<tr class="tot"><td>Total</td><td class="num amt">${F(sum(list))}</td><td colspan="3">bags · Avg Rate</td><td class="num amt">${avR(list)?F(avR(list)):"..."}</td><td class="num amt">${F(val(list))}</td></tr>`:`<tr><td colspan="7" class="empty">No ${isIn?"In":"Out"} Feed entries yet.</td></tr>`;
   return h+"</tbody>"};
   $("fdTable").innerHTML=recTable(true,ins);$("fdTableOut").innerHTML=recTable(false,outs);
   const types=[...new Set(all.map(x=>x.type||""))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b));
-  let t=`<thead><tr><th>Type</th><th class="amt">In</th><th class="amt">Out</th><th class="amt">Balance</th><th class="amt">In Rs</th><th class="amt">Out Rs</th></tr></thead><tbody>`;
-  t+=types.map(ty=>{const fi=ins.filter(x=>(x.type||"")===ty),fo=outs.filter(x=>(x.type||"")===ty),i=sum(fi),o=sum(fo);return `<tr><td class="w"><div>${dot(ty)}</div></td><td class="num amt">${F(i)}</td><td class="num amt">${F(o)}</td><td class="num amt">${F(r2(i-o))}</td><td class="num amt">${F(val(fi))}</td><td class="num amt">${F(val(fo))}</td></tr>`}).join("");
-  t+=all.length?`<tr class="tot"><td>Total</td><td class="num amt">${F(tIn)}</td><td class="num amt">${F(tOut)}</td><td class="num amt">${F(r2(tIn-tOut))}</td><td class="num amt">${F(val(ins))}</td><td class="num amt">${F(val(outs))}</td></tr>`:`<tr><td colspan="6" class="empty">No feed entries yet.</td></tr>`;
+  let t=`<thead><tr><th>Type</th><th class="amt">In</th><th class="amt">Out</th><th class="amt">Balance</th><th class="amt">In Rs</th><th class="amt">Avg Rate</th><th class="amt">Out Rs</th></tr></thead><tbody>`;
+  t+=types.map(ty=>{const fi=ins.filter(x=>(x.type||"")===ty),fo=outs.filter(x=>(x.type||"")===ty),i=sum(fi),o=sum(fo);return `<tr><td class="w"><div>${dot(ty)}</div></td><td class="num amt">${F(i)}</td><td class="num amt">${F(o)}</td><td class="num amt">${F(r2(i-o))}</td><td class="num amt">${F(val(fi))}</td><td class="num amt fdav">${avR(fi)?F(avR(fi)):"..."}</td><td class="num amt">${F(val(fo))}</td></tr>`}).join("");
+  t+=all.length?`<tr class="tot"><td>Total</td><td class="num amt">${F(tIn)}</td><td class="num amt">${F(tOut)}</td><td class="num amt">${F(r2(tIn-tOut))}</td><td class="num amt">${F(val(ins))}</td><td class="num amt">${avR(ins)?F(avR(ins)):"..."}</td><td class="num amt">${F(val(outs))}</td></tr>`:`<tr><td colspan="7" class="empty">No feed entries yet.</td></tr>`;
   $("fdTypeTable").innerHTML=t+"</tbody>";
   const uniq=(l,k)=>[...new Set(l.map(x=>x[k]).filter(Boolean))].sort();
   sugData.fdType=uniq(all,"type");sugData.fdName=uniq(list,"name");sugData.fdLoc=uniq(all,"loc");
@@ -2506,7 +2514,7 @@ function suSearchPdf(){const t=(m,e)=>toast("suQToast",m,e),f=suFilter();if(!f){
 function renderSup(){
   const gen=spPart==="gen";
   $("spTabGen").setAttribute("aria-selected",gen);$("spTabSup").setAttribute("aria-selected",spPart==="sup");$("spTabSal").setAttribute("aria-selected",spPart==="sal");
-  $("spGen").style.display=gen?"contents":"none";$("spSup").style.display=spPart==="sup"?"flex":"none";$("spSal").style.display=spPart==="sal"?"flex":"none";
+  hsDraw();  $("spGen").style.display=gen?"contents":"none";$("spSup").style.display=spPart==="sup"?"flex":"none";$("spSal").style.display=spPart==="sal"?"flex":"none";
   renderSal();
   const list=dateOrder(sups);
   const items=list.filter(x=>x.type!=="break"), sum=l=>r2(l.reduce((a,x)=>a+(x.amount||0),0)), tot=sum(items), mk=todayISO().slice(0,7), dot=v=>v?esc(v):"...";
@@ -2555,7 +2563,7 @@ const saEx=x=>x.extra?F(Math.round(x.extra)):"";
 let saDay=todayISO();setInterval(()=>{if(todayISO()!==saDay){saDay=todayISO();try{renderSal();if(view==="main")renderMain()}catch(e){}}},60000);
 /* v1.25: a Main with the "Set sale rates" right may also write the labour Feed Rate and Make / Clear Salary */
 const salRW=()=>HPMODE==="ro"&&!!window.hpRates&&!oldView&&!!flockId;
-const saX=()=>sals.find(x=>x.kind==="extras"&&x.flock===flockId)||{};
+const saX=()=>{const f=fwFlock();return sals.find(x=>x.id==="extras_"+f)||sals.find(x=>x.kind==="extras"&&x.flock===f)||{}};
 function saQ(){const q=($("sqQ").value||"").trim(),a=$("sqD1").value,b=$("sqD2").value;if(!q&&!a&&!b)return null;
   const from=a||"",to=b||saPayDate()||todayISO(),ql=q.toLowerCase();
   const people=sals.filter(x=>x.kind==="person"&&(!q||String(x.name||"").toLowerCase().includes(ql))).sort((x,y)=>(x.seq||0)-(y.seq||0)||(x.createdAt||"").localeCompare(y.createdAt||""));
@@ -3298,8 +3306,8 @@ $("saSave").addEventListener("click",async()=>{
 $("saXSave").addEventListener("click",async()=>{
   if(!db)return;
   const {id:_x,...keep}=saX();
-  if(!canWrite&&salRW()){const fr=xNum($("saFRate").value),man=!!keep.feedManual;const ok=await write(db.doc("salary/extras_"+flockId),{...keep,kind:"extras",feedrate:fr,feed:man?keep.feed:saFeedCalc(fr).amt,shed:"s1",flock:flockId,updatedAt:new Date().toISOString()});toast("saXToast",ok?"Feed rate saved.":"Could not save. Please try again.",!ok);$("saXSave").blur();renderSal();return}
-  const ok=await write(db.doc("salary/extras_"+flockId),{...keep,kind:"extras",caching:xNum($("saCach").value),feedrate:xNum($("saFRate").value),feedManual:saFManOn(),feed:saFManOn()?Math.round(xNum($("saFHand").value)||0):saFeedCalc(xNum($("saFRate").value)).amt,birdfee:xNum($("saBird").value),shed:"s1",flock:flockId,updatedAt:new Date().toISOString()});
+  if(!canWrite&&salRW()){const fr=xNum($("saFRate").value),man=!!keep.feedManual;const ok=await write(db.doc("salary/extras_"+fwFlock()),{...keep,kind:"extras",feedrate:fr,feed:man?keep.feed:saFeedCalc(fr).amt,shed:"s1",flock:fwFlock(),updatedAt:new Date().toISOString()});toast("saXToast",ok?"Feed rate saved.":"Could not save. Please try again.",!ok);$("saXSave").blur();renderSal();return}
+  const ok=await write(db.doc("salary/extras_"+fwFlock()),{...keep,kind:"extras",caching:xNum($("saCach").value),feedrate:xNum($("saFRate").value),feedManual:saFManOn(),feed:saFManOn()?Math.round(xNum($("saFHand").value)||0):saFeedCalc(xNum($("saFRate").value)).amt,birdfee:xNum($("saBird").value),shed:"s1",flock:fwFlock(),updatedAt:new Date().toISOString()});
   if(ok)saFManUI=null;  toast("saXToast",ok?"Charges saved.":"Could not save. Please try again.",!ok);$("saXSave").blur();renderSal();
 });
 $("saMake").addEventListener("click",()=>{const miss=saXMissing();if(miss.length){toast("saPayToast","Please fill and save "+miss.join(", ")+" in Labour Charges first (write 0 if none).",true);return}$("saPay").value=saPayDate()||todayISO();$("saPayBox").hidden=false;$("saPayBox").style.display="flex";$("saMake").hidden=true;$("saClear").hidden=true;toast("saPayToast","")});
@@ -3307,7 +3315,7 @@ const saPayClose=()=>{$("saPayBox").hidden=true;$("saPayBox").style.display="non
 $("saClear").addEventListener("click",async()=>{
   if(!db)return;
   const {id:_x,payDate:_p,...keep}=saX();
-  const ok=await write(db.doc("salary/extras_"+flockId),{...keep,kind:"extras",shed:"s1",flock:flockId,updatedAt:new Date().toISOString()});
+  const ok=await write(db.doc("salary/extras_"+fwFlock()),{...keep,kind:"extras",shed:"s1",flock:fwFlock(),updatedAt:new Date().toISOString()});
   toast("saPayToast",ok?"Salary cleared. Press Salary again whenever you want to check it.":"Could not clear. Please try again.",!ok);renderSal();
 });
 $("saPayNo").addEventListener("click",saPayClose);
@@ -3318,7 +3326,7 @@ $("saPayOk").addEventListener("click",async()=>{
   if(late.length){toast("saPayToast","Salary Date is before the Joining Date of: "+late.map(x=>x.name).join(", "),true);return}
   if(!db)return;
   const {id:_x,...keep}=saX();
-  const ok=await write(db.doc("salary/extras_"+flockId),{...keep,kind:"extras",payDate:pay,shed:"s1",flock:flockId,updatedAt:new Date().toISOString()});
+  const ok=await write(db.doc("salary/extras_"+fwFlock()),{...keep,kind:"extras",payDate:pay,shed:"s1",flock:fwFlock(),updatedAt:new Date().toISOString()});
   if(ok){saPayClose();toast("saPayToast","Salary made for "+dmy(pay)+".")}else toast("saPayToast","Could not save. Please try again.",true);
   renderSal();
 });
@@ -3327,7 +3335,7 @@ $("saXClear").addEventListener("click",async()=>{
   $("saCach").value="";$("saFRate").value="";$("saBird").value="";$("saFHand").value="";saFManUI=null;
   if(!has||!db){toast("saXToast","Charges cleared.");return}
   const {id:_x,payDate:_p,...keep}=X, wasMade=!!X.payDate;
-  const ok=await write(db.doc("salary/extras_"+flockId),{...keep,kind:"extras",caching:null,feed:null,feedrate:null,feedManual:false,birdfee:null,shed:"s1",flock:flockId,updatedAt:new Date().toISOString()});
+  const ok=await write(db.doc("salary/extras_"+fwFlock()),{...keep,kind:"extras",caching:null,feed:null,feedrate:null,feedManual:false,birdfee:null,shed:"s1",flock:fwFlock(),updatedAt:new Date().toISOString()});
   toast("saXToast",ok?"Charges cleared."+(wasMade?" Salary was also cleared, because it needs these charges.":""):"Could not clear. Please try again.",!ok);renderSal();
 });
 $("saCancel").addEventListener("click",()=>{saEdit=null;saFill(null);toast("saToast","");renderSal()});
@@ -3503,7 +3511,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
 (async()=>{
   db=window.claude?.use?await window.claude.use("db"):null;
   if(!db){setStatus("ریکارڈ محفوظ کرنے کی سہولت اس وقت نہیں مل سکی۔ claude.ai میں سائن ان کر کے یہ صفحہ کھولیں۔",true);return}
-  {const _doc=db.doc.bind(db);db.doc=p=>{const r=_doc(p),c=String(p).split("/")[0];if(FLOCKED.has(c)&&r.set){const st=r.set.bind(r);r.set=d=>st(d&&typeof d==="object"&&d.flock===undefined&&flockId?{...d,flock:flockId}:d)}return r}}
+  {const _doc=db.doc.bind(db);db.doc=p=>{const r=_doc(p),c=String(p).split("/")[0];if(FLOCKED.has(c)&&r.set){const st=r.set.bind(r);r.set=d=>st(d&&typeof d==="object"&&d.flock===undefined&&flockId?{...d,flock:FARMWIDE.has(c)?fwFlock():flockId}:d)}return r}}
   try{const u=await window.claude.use("user");const w=u?await u.can("data.write"):null;if(w===false){canWrite=baseWrite=false;setStatus("آپ یہ ریکارڈ دیکھ سکتے ہیں مگر بدل نہیں سکتے۔",true)}}catch(e){}
   db.collection("spendings").onSnapshot(s=>{
     RAW.spendings=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");window.frRecv=RAW.spendings.filter(x=>x.type==="recv"&&inF(x));spends=RAW.spendings.filter(x=>x.type!=="recv"&&inF(x));window.matMerge&&matMerge();
@@ -3522,11 +3530,11 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
     if(view==="med")renderMed();if(view==="main")renderMain();
   },e=>{});
   db.collection("salary").onSnapshot(s=>{
-    RAW.salary=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");sals=RAW.salary.filter(inF);
+    RAW.salary=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");sals=RAW.salary.filter(inFW);hsFwMove();
     if(view==="spend")renderSal();if(view==="main")renderMain();
   },e=>{});
   db.collection("supervisor").onSnapshot(s=>{
-    RAW.supervisor=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");sups=RAW.supervisor.filter(inF);
+    RAW.supervisor=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");sups=RAW.supervisor.filter(inFW);hsFwMove();
     if(view==="spend")renderSup();if(view==="main")renderMain();
   },e=>{});
   db.collection("saledealers").onSnapshot(s=>{RAW.saledealers=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");sdealers=RAW.saledealers.filter(inF);if(view==="sale")renderSale();if(view==="main")renderMain()},e=>{});
@@ -3566,7 +3574,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
 // ---------- v1.14: old flocks (view only) ----------
 function derive(){
   const g=k=>(RAW[k]||[]).filter(inF);
-  spends=g("spendings").filter(x=>x.type!=="recv");window.frRecv=g("spendings").filter(x=>x.type==="recv");medbuys=g("medbuy");medouts=g("medout");sals=g("salary");sups=g("supervisor");sdealers=g("saledealers");svehs=g("salev");
+  spends=g("spendings").filter(x=>x.type!=="recv");window.frRecv=g("spendings").filter(x=>x.type==="recv");medbuys=g("medbuy");medouts=g("medout");sals=(RAW.salary||[]).filter(inFW);sups=(RAW.supervisor||[]).filter(inFW);sdealers=g("saledealers");svehs=g("salev");
   kvehs=g("kandav");krates=g("kandarate");gsales=g("gensale");srates=g("salerate");feeds=g("feedlog");window.matMerge&&matMerge();
   const all=RAW.dealers||[];mbStore=all.find(x=>x.id===storeId())||null;dealers=all.filter(x=>x.shed==="s1"&&!/^prevstore/.test(x.id)&&inF(x));
 }
@@ -3582,7 +3590,7 @@ function drawFlBar(){
   $("flList").innerHTML=HF.filter(f=>f.id!==liveFlock).map(f=>`<button type="button" data-fl="${esc(f.id)}">${esc(flName(f))} · ${esc(String(f.start||"").split("-").reverse().join("-"))} · مکمل</button>`).join("");
   $("flList").querySelectorAll("[data-fl]").forEach(b=>b.onclick=()=>openFlock(b.dataset.fl));
 }
-function hsDraw(){const b=$("hsBar");if(!b)return;const on=nHouses>1;b.hidden=!on;document.body.classList.toggle("hshouses",on);if(!on)return;
+function hsDraw(){const b=$("hsBar");if(!b)return;const on=nHouses>1;b.hidden=!on||(view==="spend"&&spPart!=="gen");document.body.classList.toggle("hshouses",on);if(!on)return;
   let h="";for(let i=1;i<=nHouses;i++){const f=hsLive(i);h+=`<button type="button" data-h="${i}" class="${i===curHouse?"on":""}">ہاؤس ${i}${f?"":" <small>· نیا</small>"}</button>`}
   if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}}
 function hsSet(h){h=Math.max(1,Math.min(nHouses,h|0));curHouse=h;try{localStorage.setItem("hp-house",String(h))}catch(e){}
@@ -6438,5 +6446,28 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 html.d2k .hsbar{background:#16263a;border-color:#2a3d55}html.d2k .hsbar button{color:#c9d6e5}html.d2k .hsbar button.on{background:#e6edf5;color:#16263a}
 @media(min-width:1000px){.hsbar{max-width:520px}}
 </style>
+<style>#weAcc{margin-top:12px}#weAcc .weh{font-family:"Jameel Noori",serif;font-weight:400;font-size:19px;margin:4px 0;direction:rtl;text-align:right}#weAccT td,#weAccT th{text-align:center}#weAccT .wp{color:#0a7a3a}#weAccT .wn{color:#c0392b}#weAccT small{color:#4a6782}</style>
+<script>/* v1.26.67 weight estimate accuracy: estimate (from weekly weights known that day) vs sale average weight */
+function weEstAt(D){const W=Object.values(weeks).filter(x=>x.weight>0&&x.week&&x.week*7<=D).sort((a,b)=>a.week-b.week);if(W.length<2||D<=28)return null;
+  const a=W[W.length-2],b=W[W.length-1],gain=(b.weight-a.weight)/((b.week-a.week)*7);if(!(gain>0))return null;return Math.round(b.weight+gain*Math.max(0,Math.min(14,D-b.week*7)))}
+function weAccRows(){if(!flock)return [];return compute(days).filter(r=>r.avgW>0).map(r=>{const e=weEstAt(r.day),act=Math.round(r.avgW*1000);if(!e)return null;const d=act-e;return {day:r.day,iso:dayISO(r.day),e,act,d,pct:Math.abs(d)/act*100}}).filter(Boolean)}
+function weAccDraw(){const box=document.getElementById("weAcc");if(!box)return;const R=weAccRows();box.hidden=!R.length;if(!R.length)return;
+  const av=R.reduce((a,r)=>a+r.pct,0)/R.length,sg=v=>(v>0?"+":v<0?"−":"")+F(Math.abs(v));
+  document.getElementById("weAccT").innerHTML="<thead><tr><th>Sale</th><th>Estimate (g)</th><th>Actual (g)</th><th>Diff</th></tr></thead><tbody>"+
+    R.map(r=>`<tr><td>Day ${r.day}<br><small>${dmy(r.iso).slice(0,5)}</small></td><td class="num">${F(r.e)}</td><td class="num">${F(r.act)}</td><td class="num ${r.d>=0?"wp":"wn"}">${sg(r.d)} g<br><small>${r.pct.toFixed(1)}%</small></td></tr>`).join("")+
+    `<tr class="tot"><td colspan="3">Average difference ${av.toFixed(1)}% · Accuracy</td><td class="num wp">${Math.round(100-av)}%</td></tr></tbody>`}
+if(typeof renderMain==="function"){const _rmW=renderMain;renderMain=function(){const x=_rmW.apply(this,arguments);try{weAccDraw()}catch(e){console.log("weAcc",e.message)}return x}}
+</script>
+
+<style>tr.fdavg td{background:#eef6ff!important;color:#1c4f9c;font-weight:700}tr.fdavg td.amt{text-align:right}td.fdav{color:#1c4f9c;font-weight:700}</style>
+
+<script>/* v1.26.68: move salary + supervisor advance written in house 2+ onto house 1 (one time, farm phone) */
+let hsFwBusy=false;function hsFwMove(){try{if(hsFwBusy||HPMODE!=="farm"||!canWrite||!db||nHouses<2||!h1Flock)return;
+  const others=new Set();for(let h=2;h<=nHouses;h++){const id=hsLive(h);if(id&&id!==h1Flock)others.add(id)}if(!others.size)return;
+  const mv=[];["salary","supervisor"].forEach(c=>(RAW[c]||[]).forEach(x=>{if(x.flock&&others.has(x.flock)&&!(x.kind==="extras"&&(RAW.salary||[]).some(y=>y.id==="extras_"+h1Flock)))mv.push([c,x])}));if(!mv.length)return;
+  hsFwBusy=true;Promise.all(mv.map(([c,x])=>{const {id,...d}=x;return db.doc(c+"/"+id).set({...d,flock:h1Flock,movedFrom:x.flock})})).catch(e=>console.log("fwMove",e&&e.message)).finally(()=>{hsFwBusy=false})}catch(e){hsFwBusy=false}}
+setInterval(hsFwMove,5000);
+</script>
+
 </body>
 </html>

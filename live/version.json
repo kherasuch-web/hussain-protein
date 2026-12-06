@@ -1,11 +1,11 @@
 {
- "ver": "1.26.67",
- "note": "Fix: flock info form shows the selected house's chicks/feed after switching house",
- "noteUr": "ہاؤس بدلنے پر فلاک کی معلومات درست",
+ "ver": "1.26.68",
+ "note": "Feed avg rate per source/type, Birds Alive 0 + Birds Short after End Date, 2-house salary + supervisor advance in one place, weight estimate record",
+ "noteUr": "فیڈ ایوریج ریٹ، اینڈ ڈیٹ کے بعد برڈ صفر، سیلری اور ایڈوانس ایک جگہ",
  "android": {
-  "zip": "android-1.26.67.zip",
+  "zip": "android-1.26.68.zip",
   "minBuild": 27,
-  "sha256": "c6d161aa17be46e7421fe25816bb1e1393ab6ed0c01188cdce6f744d25614682"
+  "sha256": "ec5a4f95b6dd53ff4cfa4c3dcfa937077af2c8713b6b4b39cabd316217d55cc8"
  },
  "windows": {
   "files": [
