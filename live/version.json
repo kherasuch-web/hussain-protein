@@ -1,11 +1,11 @@
 {
- "ver": "1.26.69",
- "note": "2-house farms: salary + supervisor advance show both houses data together right away",
- "noteUr": "دونوں ہاؤس کی سیلری اور ایڈوانس ایک جگہ",
+ "ver": "1.26.70",
+ "note": "2-house farms: only daily report + vehicle/kanda sale per house; feed, medicine, spendings, salary, advance, general sale farm-level; Main house buttons + combined; advance counterparts + Via buttons; own-salary persons; feed value (Rs)",
+ "noteUr": "دو ہاؤس: مکمل ترتیب، کاؤنٹر پارٹ، Via، الگ سیلری",
  "android": {
-  "zip": "android-1.26.69.zip",
+  "zip": "android-1.26.70.zip",
   "minBuild": 27,
-  "sha256": "b9df96513ba464fb0e5d29b60c9ff113c7e5ab68a04c5b54078d84c05095eb97"
+  "sha256": "1795ae6123a47844cb08d8b91f83264f6ac6c4aaa426486cfd497b550367e808"
  },
  "windows": {
   "files": [

@@ -714,8 +714,11 @@ body.supview #hpLogoBtn{display:none}
         <div class="dayhead"><h2 class="en" id="suTitle">Supervisor Advance Section</h2></div>
         <label for="suDate">Date<input id="suDate" type="date" class="txt"></label>
         <label for="suAmt">Amount Given (Rs)<input id="suAmt" class="txt" inputmode="decimal" placeholder="e.g. 50000"></label>
-        <label for="suCp">Counterpart<span class="sugw"><input id="suCp" class="txt" maxlength="80" autocomplete="off" placeholder="Supervisor name"><span class="sug" id="sgSuCp" role="listbox" hidden></span></span></label>
-        <label for="suVia">Via<span class="sugw"><input id="suVia" class="txt" maxlength="60" autocomplete="off" placeholder="e.g. Cash, Bank, JazzCash"><span class="sug" id="sgSuVia" role="listbox" hidden></span></span></label>
+        <label for="suCpSel">Counterpart<select id="suCpSel" class="txt"></select></label>
+        <div id="suNc" class="card" hidden style="gap:8px"><b class="en">+ New Counterpart</b><label for="suNcName">Name<input id="suNcName" class="txt" maxlength="80" autocomplete="off"></label><label class="ckl">Advance minus from<span class="ckseg en" id="suNcRole" data-v=""><button type="button" data-v="sup">Supervisor (all salary)</button><button type="button" data-v="person">Salary person</button></span></label><label for="suNcPer" id="suNcPerL" hidden>Salary person<select id="suNcPer" class="txt"></select></label><div class="row"><button class="save" id="suNcSave" type="button">Save Counterpart</button><button class="ghost" id="suNcNo" type="button">Cancel</button></div></div>
+        <label for="suCp" hidden>Counterpart<span class="sugw"><input id="suCp" class="txt" maxlength="80" autocomplete="off" placeholder="Supervisor name"><span class="sug" id="sgSuCp" role="listbox" hidden></span></span></label>
+        <label class="ckl">Via<span class="ckseg en suvia" id="suViaSeg" data-v=""><button type="button" data-v="Cash">Cash</button><button type="button" data-v="EasyPaisa">EasyPaisa</button><button type="button" data-v="Jazz Cash">Jazz Cash</button><button type="button" data-v="Bank">Bank</button></span></label>
+        <label for="suVia" hidden>Via<span class="sugw"><input id="suVia" class="txt" maxlength="60" autocomplete="off" placeholder="e.g. Cash, Bank, JazzCash"><span class="sug" id="sgSuVia" role="listbox" hidden></span></span></label>
         <div class="row">
           <button class="save" id="suSave" type="button">Save</button>
           <button class="ghost" id="suCancel" type="button" hidden>Cancel edit</button>
@@ -796,6 +799,7 @@ body.supview #hpLogoBtn{display:none}
         <div class="legend" id="saPayShow">Salary not made yet. At the end of the flock press Salary and enter the date.</div>
         <button class="save" id="saMake" type="button">Salary</button>
         <button class="ghost" id="saClear" type="button" hidden>Clear Salary</button>
+        <div id="saOwnBox" style="display:flex;flex-direction:column;gap:8px"></div>
         <div id="saPayBox" hidden style="display:flex;flex-direction:column;gap:10px">
           <label for="saPay">Salary Date<input id="saPay" type="date" class="txt"></label>
           <div class="row">
@@ -816,9 +820,9 @@ body.supview #hpLogoBtn{display:none}
         <div class="legend">Downloads this farm's complete record till today in one PDF.</div>
         <div class="row"><button class="save" id="rpGo" type="button">Download Full Report PDF</button></div>
         <div class="toast pdftoast" id="rpToast" role="status"></div></section>
-      <section class="card"><div class="dayhead"><h2 class="en">1. Flock</h2></div><div class="tablewrap"><table class="fdt mntab" id="mnFlock"></table></div></section>
+      <section class="card"><div class="dayhead"><h2 class="en">1. Flock</h2><span class="mnhs" data-p="flock"></span></div><div class="tablewrap"><table class="fdt mntab" id="mnFlock"></table></div></section>
       <section class="card"><div class="dayhead"><h2 class="en">2. Feed Summary (bags)</h2></div><div class="tablewrap"><table class="fdt mntab" id="mnFeed"></table></div></section>
-      <section class="card" id="mnSaleCard"><div class="dayhead"><h2 class="en">3. Income (Sale)</h2></div><div class="tablewrap"><table class="fdt mntab" id="mnSale"></table></div></section>
+      <section class="card" id="mnSaleCard"><div class="dayhead"><h2 class="en">3. Income (Sale)</h2><span class="mnhs" data-p="sale"></span></div><div class="tablewrap"><table class="fdt mntab" id="mnSale"></table></div></section>
       <section class="card"><div class="dayhead"><h2 class="en" id="mnExpH">4. Expenses</h2><span class="daybadge num" id="mnGrand"></span></div><div class="tablewrap"><table class="fdt mntab" id="mnExp"></table></div><div class="legend">Tap a line to open its section.</div></section>
       <section class="card" id="mnResCard"><div class="dayhead"><h2 class="en">5. Result</h2></div><div class="ccrow"><button type="button" id="ccBtn" class="save">Check Cost</button><button type="button" id="plBtn" class="save">Calculate Profit</button><button type="button" id="fcBtn" class="save" hidden>📊 Flock Comparison</button></div><label for="mnAvgW">Average Weight (g) · optional<input id="mnAvgW" class="txt" inputmode="decimal" placeholder="Empty = newest weight (Sale or FCR)"></label><div class="row"><button class="ghost" id="mnAvgSave" type="button">Save Weight</button></div><div class="toast" id="mnAvgToast" role="status"></div><div class="tablewrap"><table class="fdt mntab" id="mnRes"></table></div><div id="weAcc" hidden><h3 class="weh">🎯 وزن کے اندازے کا ریکارڈ</h3><div class="tablewrap"><table class="fdt mntab" id="weAccT"></table></div></div></section>
     </div>
@@ -1073,8 +1077,8 @@ body.supview #hpLogoBtn{display:none}
         <div><small>Total In (bags)</small><b class="num" id="fdInT">0</b></div>
         <div><small>Total Out (bags)</small><b class="num" id="fdOutT">0</b></div>
         <div><small>Balance (bags)</small><b class="num" id="fdBal">0</b></div>
-        <div><small>In Value</small><b class="num" id="fdInV">Rs 0</b></div>
-        <div><small>Out Value</small><b class="num" id="fdOutV">Rs 0</b></div>
+        <div><small>In Value (Rs)</small><b class="num" id="fdInV">0</b></div>
+        <div><small>Out Value (Rs)</small><b class="num" id="fdOutV">0</b></div>
         <div><small>Eaten Feed (bags)</small><b class="num" id="fdCount">0</b></div>
       </section>
       <nav class="tabs" role="tablist" aria-label="Feed parts">
@@ -1162,10 +1166,10 @@ const hsLive=h=>h>1?((cfgApp.hFlocks||{})[h]||null):(cfgApp.currentFlock||null);
 const RAW={};
 const inF=x=>(x.flock||legacyFlock||h1Flock||liveFlock)===flockId;
 /* v1.26.68: salary + supervisor advance are farm-level in multi-house farms: they live on house 1's flock */
-const FARMWIDE=new Set(["salary","supervisor"]);
+const FARMWIDE=new Set(["salary","supervisor","spendings","dealers","medbuy","medout","feedlog","saledealers","gensale"]);
 const fwFlock=()=>nHouses>1&&curHouse>1&&flockId&&flockId===hsLive(curHouse)&&h1Flock?h1Flock:flockId;
 const inFW=x=>{const f=x.flock||legacyFlock||h1Flock||liveFlock,w=fwFlock();if(f===w)return true;return nHouses>1&&!!h1Flock&&w===h1Flock&&Object.entries(cfgApp.hFlocks||{}).some(([h,id])=>+h>1&&+h<=nHouses&&id===f)};
-const storeId=()=>!flockId||flockId===(legacyFlock||h1Flock||liveFlock)?"prevstore":"prevstore_"+flockId;
+const storeId=()=>{const f=typeof fwFlock==="function"?fwFlock():flockId;return !f||f===(legacyFlock||h1Flock||liveFlock)?"prevstore":"prevstore_"+f};
 const FLOCKED=new Set(["spendings","dealers","medbuy","medout","salary","supervisor","saledealers","salev","salerate","kandav","kandarate","gensale","feedlog"]);
 let flockId=null, flock=null, days=[];   // days: raw inputs, sorted by day
 let weeks={};                            // weeks: {weekNo: {week, weight}}
@@ -1173,7 +1177,7 @@ let unFlock=null, unDays=null, unWeeks=null;
 let tab="feed", editDay=null, busy=false, showPL=(()=>{try{return localStorage.getItem("hpg-pl")==="1"}catch(e){return false}})();
 let spends=[], spEdit=null, view="daily";
 let feeds=[], fdEdit=null, fdKind="in";
-let sups=[], suEdit=null, spPart="gen";
+let sups=[], suCps=[], suEdit=null, spPart="gen";
 let sals=[], saEdit=null;
 let medouts=[], moEdit=null, mbPart="in", supmeds=[], smEdit=null, smKind="in", smOn=false;
 let dealers=[], medbuys=[], mbEdit={}, mbStore=null;
@@ -1714,7 +1718,7 @@ function sqOpen(e){const r=e.target.closest("tr[data-sq]");if(!r)return;const [p
   slPart=p;if(p==="v")slOpen=id;if(p==="k")kdOpen=id;renderSale();setTimeout(()=>{const el=p==="v"?document.querySelector(`.slsec[data-sd="${CSS.escape(id)}"]`):p==="k"?document.querySelector(`.kdsec[data-dk="${CSS.escape(id)}"]`):$("slPartG");if(el&&el.scrollIntoView)el.scrollIntoView({block:"start"})},60)}
 function kdApplyOpen(){document.querySelectorAll(".kdsec").forEach(el=>{const o=el.dataset.dk===kdOpen;el.classList.toggle("open",o);el.querySelector(".mbbody").hidden=!o;el.querySelector(".mbhead").setAttribute("aria-expanded",o)})}
 function renderKanda(){
-  $("slTabV").setAttribute("aria-selected",slPart==="v");$("slTabK").setAttribute("aria-selected",slPart==="k");$("slTabG").setAttribute("aria-selected",slPart==="g");
+  hsDraw();$("slTabV").setAttribute("aria-selected",slPart==="v");$("slTabK").setAttribute("aria-selected",slPart==="k");$("slTabG").setAttribute("aria-selected",slPart==="g");
   $("slPartV").style.display=slPart==="v"?"contents":"none";$("slPartK").style.display=slPart==="k"?"contents":"none";$("slPartG").style.display=slPart==="g"?"contents":"none";
   renderGen();try{renderSq()}catch(e){}
   const ds=kdDealerList(), wrap=$("kdDealers");
@@ -2037,13 +2041,13 @@ function finalFcrPdf(toast){
 function salaryPdf(toast){
   const people=sals.filter(x=>x.kind==="person").sort((a,b)=>(a.seq||0)-(b.seq||0)||(a.createdAt||"").localeCompare(b.createdAt||""));
   if(!people.length){toast("No salaries yet.",true);return}
-  const X=saX(), C=saFeedCalc(), till=saPayDate()||todayISO(), tSal=r2(people.reduce((a,x)=>a+saTotal(x),0));
-  const adv=Math.round(sups.filter(x=>x.type!=="break").reduce((a,x)=>a+(x.amount||0),0)), cach=X.caching||0, bird=X.birdfee||0, gross=Math.round(tSal+cach+C.amt+bird);
+  const X=saX(), C=saFeedCalc(), till=saPayDate()||todayISO(), own=people.filter(saOwn), tSal=r2(people.filter(x=>!saOwn(x)).reduce((a,x)=>a+saTotal(x),0));
+  const adv=saSupAdv(), cach=X.caching||0, bird=X.birdfee||0, gross=Math.round(tSal+cach+C.amt+bird);
   let h=`<thead><tr><th>Sr</th><th>Name &amp; Work</th><th>Joining Date</th><th class="r">Salary</th><th class="r">Days (till ${dmy(till).slice(0,5)})</th><th class="r">Extra</th><th class="r">Total Salary</th></tr></thead><tbody>`;
   h+=people.map((x,i)=>{const d=saDays(x);return `<tr><td>${i+1}</td><td>${esc(x.name)}${x.leave?" <b>(Left "+dmy(x.leave).slice(0,5)+")</b>":""}</td><td>${x.join?dmy(x.join).slice(0,5):"..."}</td><td class="r">${F(x.salary)}</td><td class="r">${d==null?"...":F(d)}</td><td class="r">${saEx(x)}</td><td class="r">${d==null&&!x.extra?"...":F(saTotal(x))}</td></tr>`}).join("");
-  h+=`<tr class="bt"><td colspan="6">Total Salaries (Rs)</td><td class="r">${F(tSal)}</td></tr>`;
+  h+=`<tr class="bt"><td colspan="6">${own.length?"Total Salaries · Labour (Rs)":"Total Salaries (Rs)"}</td><td class="r">${F(tSal)}</td></tr>`;
   return billPdf({title:"Salary",info:[["Salary",saPayDate()?"Made with Salary Date "+dmy(saPayDate()):"Not made yet (counted till "+dmy(till)+")"],["Report Date",dmy(todayISO())]],
-    table:h+"</tbody>",sum:[["Total Salaries",F(tSal)],["Caching",F(cach)],["Feed"+(C.rate!=null?" ("+F(C.bags)+" bags × "+F(C.rate)+")":""),F(C.amt)],["Bird Fee",F(bird)],["Total",F(gross)],["Less: Advance (Supervisor)","− "+F(adv)],["Net Salary","Rs "+F(Math.round(gross-adv))]],
+    table:h+"</tbody>",sum:[["Total Salaries",F(tSal)],["Caching",F(cach)],["Feed"+(C.rate!=null?" ("+F(C.bags)+" bags × "+F(C.rate)+")":""),F(C.amt)],["Bird Fee",F(bird)],["Total",F(gross)],["Less: Advance (Supervisor)","− "+F(adv)],[own.length?"Net Salary (Labour)":"Net Salary","Rs "+F(Math.round(gross-adv))],...own.flatMap(x=>{const S=saTotal(x),A=saOwnAdv(x.id);return [[x.name+" · Salary"+(x.payDate?" ("+dmy(x.payDate)+")":" (till today)"),F(S)],[x.name+" · Less: Advance","− "+F(A)],[x.name+" · Net","Rs "+F(Math.round(S-A))]]}),...(own.length?[["Total Net Salary","Rs "+F(Math.round(gross-adv)+own.reduce((a,x)=>a+Math.round(saTotal(x)-saOwnAdv(x.id)),0))]]:[])],
     file:"Salary - "+dmy(till).replace(/\//g,"-")},toast);
 }
 const pbN=n=>"Page Break · "+n+" entr"+(n===1?"y":"ies");
@@ -2163,7 +2167,51 @@ function fdCost(last){const ins=feeds.filter(x=>x.kind==="in"),outs=feeds.filter
   if(cc){const lots=fdLots(outs);T.forEach(t=>{const n=fNum(cc[t]);if(!n)return;const r=fdTake(lots,t,n);sb[t]=r.b;sv[t]=r.v})}
   const rows=T.map(t=>{const fi=ins.filter(x=>fdTy(x)===t),fo=outs.filter(x=>fdTy(x)===t);return {t,eat:r2(B(fi)-B(fo)-(sb[t]||0)),cost:Math.round(P(fi)-P(fo)-(sv[t]||0))}});
   return {mode:done?"closed":"check",rows,cost:rows.reduce((a,x)=>a+x.cost,0),storeB:r2(Object.values(sb).reduce((a,b)=>a+b,0)),storeV:Math.round(Object.values(sv).reduce((a,b)=>a+b,0))}}
+/* ---------- v1.26.70: Main with 2+ houses ---------- */
+let mnSel={flock:0,sale:0};const mnHC={};
+function mnLoad(h){const id=hsLive(h);if(!id||!db)return null;const c=mnHC[id];if(c&&c.d&&Date.now()-c.t<60000)return c.d;
+  if(!(c&&c.busy)){mnHC[id]={...(c||{}),busy:1};(async()=>{try{const ref=db.doc("flocks/"+id),fs=await hsOnce(ref);const fd=fs.exists?fs.data():{};
+    const dd=(await hsOnce(ref.collection("days"))).docs.map(x=>x.data()).filter(x=>x&&x.day&&!dayEmpty(x)).sort((a,b)=>a.day-b.day);const wk={};let we={};
+    (await hsOnce(ref.collection("weeks"))).docs.forEach(x=>{const y=x.data();if(x.id==="extra")we=y||{};else if(y&&y.week)wk[y.week]=y});
+    mnHC[id]={t:Date.now(),d:{fid:id,flock:{start:fd.start,placed:fd.placed||0,openFeed:fd.openFeed||0,bagKg:fd.bagKg||50,raw:fd},days:dd,weeks:wk,wExtra:we}};if(view==="main")renderMain()}catch(e){mnHC[id]={t:Date.now(),d:null}}})()}
+  return c&&c.d||null}
+function mnH(h){const id=hsLive(h);if(!id)return null;if(id===flockId)return {fid:flockId,flock,days,weeks,wExtra};return mnLoad(h)}
+function mnRefilter(){const g=k=>(RAW[k]||[]).filter(inF);svehs=g("salev");kvehs=g("kandav");krates=g("kandarate");gsales=(RAW.gensale||[]).filter(inFW);srates=g("salerate")}
+function withH(d,fn){if(!d||d.fid===flockId)return fn();const sv={flock,days,weeks,wExtra,flockId};flock=d.flock;days=d.days;weeks=d.weeks;wExtra=d.wExtra;flockId=d.fid;mnRefilter();
+  try{return fn()}finally{flock=sv.flock;days=sv.days;weeks=sv.weeks;wExtra=sv.wExtra;flockId=sv.flockId;mnRefilter()}}
+function mnStats(){const hist=compute(days),last=hist[hist.length-1]||null,sold=days.reduce((a,d)=>a+(d.sold||0),0),mort=last?last.mTot:0,end=!!(wExtra&&wExtra.finalEnd),aliveR=last?last.bRem:flock.placed;
+  const wk=weekRows(hist).filter(r=>r.fcr!=null).pop();const fIn=r2(flock.openFeed+days.reduce((a,d)=>a+(d.in||0),0)),fOut=r2(days.reduce((a,d)=>a+(d.out||0),0));
+  const SL=sdealers.map(d=>slTotals(d.id)),vKg=r2(SL.reduce((a,x)=>a+x.kg,0)),vRs=Math.round(SL.reduce((a,x)=>a+x.price,0)),KD=kdAllTot(),GS=gsTotal(),rKg=r2(SL.reduce((a,x)=>a+(x.rkg||0),0)+(KD.rkg||0));
+  const C=costKg(end?0:aliveR,0);let lw=0,lwE=0;try{if(!end&&aliveR>0&&(last?last.day:0)>28){lw=C.aKg||0;const e=estW();if(e)lwE=Math.round(e.g*aliveR/1000)}}catch(e){}
+  return {start:flock.start,day:last?last.day:null,placed:flock.placed||0,mort,sold,alive:end?0:aliveR,short:end?aliveR:0,fcr:wk?wk.fcr:null,wk:wk?wk.w:null,fIn,eat:last?last.fTot:0,fOut,store:last?last.fRem:flock.openFeed,
+    sN:SL.reduce((a,x)=>a+x.n,0)+KD.n,vKg,vRs,kKg:KD.kg,kRs:Math.round(KD.price),kN:KD.n,GS,sKg:r2(vKg+KD.kg),bRs:Math.round(vRs+KD.price),sRs:Math.round(vRs+KD.price),rKg,C,end,lw,lwE}}
+function mnSegs(){document.querySelectorAll(".mnhs").forEach(e=>{if(nHouses<2){e.innerHTML="";return}const p=e.dataset.p,v=mnSel[p]||curHouse;let h="";for(let i=1;i<=nHouses;i++)h+=`<button type="button" class="ur${v===i?" on":""}" dir="rtl" data-h="${i}">ہاؤس ${i}</button>`;h+=`<button type="button" class="ur${v==="all"?" on":""}" data-h="all">کل</button>`;e.innerHTML=h})}
+document.addEventListener("click",e=>{const b=e.target.closest(".mnhs button");if(!b)return;const p=b.parentElement.dataset.p;mnSel[p]=b.dataset.h==="all"?"all":+b.dataset.h;renderMain()});
 function renderMain(){
+  if(!flock)return;
+  if(nHouses<2){window.__mnOv=null;mnSegs();return renderMain0()}
+  const D={},S={};for(let h=1;h<=nHouses;h++){D[h]=mnH(h);S[h]=D[h]?withH(D[h],mnStats):null}
+  const HS=Object.keys(S).filter(h=>S[h]).map(Number),sumK=k=>HS.reduce((a,h)=>a+(S[h][k]||0),0);
+  const C={g:null,src:"",aKg:r2(HS.reduce((a,h)=>a+(S[h].C.aKg||0),0)),sKg:r2(HS.reduce((a,h)=>a+(S[h].C.sKg||0),0))};C.kg=Math.round(C.aKg+C.sKg);
+  const GSf=gsTotal();window.__mnOv={sRs:sumK("sRs")+GSf,sKg:r2(sumK("sKg")),alive:sumK("alive"),soldB:sumK("sold"),fb:Math.max(0,sumK("placed")-sumK("mort")),C};
+  const fs=mnSel.flock||curHouse,ss=mnSel.sale||curHouse,part={};
+  if(fs!=="all"&&fs!==curHouse&&D[fs]){withH(D[fs],renderMain0);part.flock=$("mnFlock").innerHTML;part.feed=$("mnFeed").innerHTML}
+  if(ss!=="all"&&ss!==curHouse&&D[ss]){withH(D[ss],renderMain0);part.sale=$("mnSale").innerHTML}
+  renderMain0();mnSegs();
+  const row=(l,v,o={})=>`<tr${o.go?` data-go="${o.go}"`:""} class="${o.c||""}"><td>${l}</td><td class="num amt${o.neg?" neg":""}">${v}</td></tr>`,dot="...";
+  const per=f=>HS.map(h=>"H"+h+" "+f(S[h],h)).join(" · ");
+  if(fs==="all"){const pl=sumK("placed"),mo=sumK("mort");
+    $("mnFlock").innerHTML="<tbody>"+row("Shed",'<span class="urf">'+esc($("shedName").textContent)+"</span>")+row("Houses",F(HS.length))+row("Flock Start",per(x=>x.start?dmy(x.start).slice(0,5):dot))+row("Day",per(x=>x.day!=null?F(x.day):dot))+row("Chicks Placed",F(pl))+
+      row("Total Mortality",F(mo)+(pl?" ("+(mo/pl*100).toFixed(2)+"%)":""))+row("Birds Sold",F(sumK("sold")))+row("Birds Alive",F(sumK("alive")),{c:"tot"})+(sumK("short")?row("Birds Short (کمی)",F(sumK("short")),{neg:true}):"")+
+      (sumK("lw")?row("Live Weight",F(Math.round(sumK("lw")))+" kg"+`<div class="lwsub">${per(x=>x.lw?F(Math.round(x.lw))+" kg":"...")}</div>`):"")+(sumK("lwE")?row("Today Weight (estimate)",F(sumK("lwE"))+" kg"+`<div class="lwsub">${per(x=>x.lwE?F(x.lwE)+" kg":"...")}</div>`,{c:"tot"}):"")+
+      row("FCR",per(x=>x.fcr!=null?x.fcr.toFixed(2):dot))+"</tbody>";
+    $("mnFeed").innerHTML="<tbody>"+row("Feed In (with opening store)",F(r2(sumK("fIn"))))+row("Feed Eaten",F(r2(sumK("eat"))))+row("Feed Out",F(r2(sumK("fOut"))))+row("Feed In Store",F(r2(sumK("store"))),{c:"tot"})+"</tbody>"}
+  else if(part.flock){$("mnFlock").innerHTML=part.flock;$("mnFeed").innerHTML=part.feed}
+  if(ss==="all"){const bRs=sumK("bRs"),rKg=sumK("rKg");
+    $("mnSale").innerHTML="<tbody>"+row("Vehicles",F(sumK("sN")),{go:"sale"})+row("Weight Sold (kg)",F(r2(sumK("sKg"))),{go:"sale"})+HS.map(h=>row("ہاؤس "+h+" · kg / Rs",F(S[h].sKg)+" kg · "+F(S[h].sRs),{c:"sub",go:"sale"})).join("")+row("Average Rate (Rs per kg)",rKg&&bRs?F(r2(bRs/rKg)):dot,{go:"sale"})+(GSf?row("General Sale (Rs) · farm",F(GSf),{c:"sub",go:"sale"}):"")+row("Total Sale (Rs)",F(sumK("sRs")+GSf),{c:"tot",go:"sale"})+"</tbody>"}
+  else if(part.sale)$("mnSale").innerHTML=part.sale;
+}
+function renderMain0(){
   if(!flock)return;
   const hist=compute(days), last=hist[hist.length-1]||null, dot="...";
   const row=(l,v,o={})=>`<tr${o.go?` data-go="${o.go}"`:""} class="${o.c||""}"><td>${l}</td><td class="num amt${o.neg?" neg":""}">${v}</td></tr>`;
@@ -2193,10 +2241,11 @@ function renderMain(){
     row("Net Salary (to pay)",F(net),{c:"sub",go:"spend:sal",neg:net<0})+
     row("Grand Total (Rs)",F(grand),{c:"tot big"})+"</tbody>";
   $("mnGrand").textContent=rs(grand);window.__mn={grand,feedC,sRs,alive,soldB:sold,fb:Math.max(0,(flock.placed||0)-(mort||0)),fdW:!!fdW};
-  const pl=Math.round(sRs-grand);
-  window.hpGrandExp=grand;{let pk=0;try{pk=costKg(alive,grand).cost||0}catch(e){}window.hpExpCat={feed:feedC,gen,med,lab,perKg:pk}}$("mnRes").innerHTML="<tbody>"+row("Total Sale",F(sRs))+row("Grand Total Expenses","− "+F(grand))+(showPL?row(pl>=0?"Profit":"Loss",F(Math.abs(pl)),{c:"tot big",neg:pl<0}):row("Profit / Loss",dot,{c:"tot big"}))+
-    (()=>{const al=window.__mn.alive,C=costKg(al,grand);const ts=(l,v)=>`<tr class="twsub"><td>${l}</td><td class="num amt">${v}</td></tr>`;const oN=(wExtra&&wExtra.finalEnd?0:al)+(window.__mn.soldB||0),oG=C.kg&&oN>0?Math.round(C.kg*1000/oN):0;return `<tr class="twrow"><td><span class="ckhd">Total Weight</span><span class="twar"> ${window.twOpen?"▾":"▸"}</span></td><td class="num amt">${C.kg?F(C.kg)+" kg":dot}</td></tr>`+ts("Overall Average (all birds)",oG?F(oG)+" g":dot)+ts("Average Weight"+(C.src?" ("+C.src+")":""),C.g?F(C.g)+" g":dot)+ts("Alive Birds"+(C.g?" ("+(C.g/1000).toFixed(3)+" × "+F(al)+")":""),C.aKg?F(Math.round(C.aKg))+" kg":dot)+ts("Sold (Vehicle + Kanda)",C.sKg?F(Math.round(C.sKg))+" kg":dot)+row("Cost per kg",C.cost?F(C.cost):dot,{c:"tot"})})()+
-    row("Cost per Bird",window.__mn.fb>0?F(r2(grand/window.__mn.fb)):dot)+row("Cost per kg Sold",showPL&&sKg?F(r2(grand/sKg)):dot)+"</tbody>"+
+  const OV=window.__mnOv||null;const sRsP=OV?OV.sRs:sRs,sKgP=OV?OV.sKg:sKg;if(OV){window.__mn.alive=OV.alive;window.__mn.soldB=OV.soldB;window.__mn.fb=OV.fb;window.__mn.sRs=OV.sRs}
+  const pl=Math.round(sRsP-grand);
+  window.hpGrandExp=grand;{let pk=0;try{pk=costKg(alive,grand).cost||0}catch(e){}window.hpExpCat={feed:feedC,gen,med,lab,perKg:pk}}$("mnRes").innerHTML="<tbody>"+row("Total Sale"+(OV?" (all houses)":""),F(sRsP))+row("Grand Total Expenses","− "+F(grand))+(showPL?row(pl>=0?"Profit":"Loss",F(Math.abs(pl)),{c:"tot big",neg:pl<0}):row("Profit / Loss",dot,{c:"tot big"}))+
+    (()=>{const al=window.__mn.alive,C=OV&&OV.C?{...OV.C,cost:OV.C.kg?r2(grand/OV.C.kg):0}:costKg(al,grand);const ts=(l,v)=>`<tr class="twsub"><td>${l}</td><td class="num amt">${v}</td></tr>`;const oN=(wExtra&&wExtra.finalEnd?0:al)+(window.__mn.soldB||0),oG=C.kg&&oN>0?Math.round(C.kg*1000/oN):0;return `<tr class="twrow"><td><span class="ckhd">Total Weight</span><span class="twar"> ${window.twOpen?"▾":"▸"}</span></td><td class="num amt">${C.kg?F(C.kg)+" kg":dot}</td></tr>`+ts("Overall Average (all birds)",oG?F(oG)+" g":dot)+ts("Average Weight"+(C.src?" ("+C.src+")":""),C.g?F(C.g)+" g":dot)+ts("Alive Birds"+(C.g?" ("+(C.g/1000).toFixed(3)+" × "+F(al)+")":""),C.aKg?F(Math.round(C.aKg))+" kg":dot)+ts("Sold (Vehicle + Kanda)",C.sKg?F(Math.round(C.sKg))+" kg":dot)+row("Cost per kg",C.cost?F(C.cost):dot,{c:"tot"})})()+
+    row("Cost per Bird",window.__mn.fb>0?F(r2(grand/window.__mn.fb)):dot)+row("Cost per kg Sold",showPL&&sKgP?F(r2(grand/sKgP)):dot)+"</tbody>"+
     (showPL?"":`<tbody><tr><td colspan="2" style="color:var(--muted);font-size:11px">Press "Calculate Profit" to count Profit / Loss.</td></tr></tbody>`);
   if(document.activeElement!==$("mnAvgW"))$("mnAvgW").value=wExtra.costAvgW||"";$("mnAvgSave").disabled=!canWrite;
   const pb=$("plBtn");if(pb){pb.textContent=showPL?"Hide Profit":"Calculate Profit";pb.className=showPL?"ghost":"save"}
@@ -2405,7 +2454,7 @@ function renderFeed(){
   const ins=all.filter(x=>x.kind==="in"), outs=all.filter(x=>x.kind==="out"), tIn=sum(ins), tOut=sum(outs);
   const val=l=>r2(l.reduce((a,x)=>a+(x.price||0),0));
   $("fdInT").textContent=F(tIn);$("fdOutT").textContent=F(tOut);$("fdBal").textContent=F(r2(tIn-tOut));
-  $("fdInV").textContent=rs(val(ins));$("fdOutV").textContent=rs(val(outs));$("fdCount").textContent=F((()=>{try{const h=compute(days),l=h[h.length-1];return l?l.fTot:0}catch(e){return 0}})());
+  $("fdInV").textContent=F(Math.round(val(ins)));$("fdOutV").textContent=F(Math.round(val(outs)));$("fdCount").textContent=F((()=>{try{const h=compute(days),l=h[h.length-1];return l?l.fTot:0}catch(e){return 0}})());
   const isIn=fdKind==="in", list=isIn?ins:outs, dot=v=>v?esc(v):"...";
   $("fdTabIn").setAttribute("aria-selected",isIn);$("fdTabOut").setAttribute("aria-selected",!isIn);
   {const wI=$("fdTable").parentElement,wO=$("fdTableOut").parentElement,hI=wI.previousElementSibling,hO=wO.previousElementSibling,sc=wI.parentElement;if(sc&&hI&&hO&&(isIn?sc.firstElementChild!==hI:sc.firstElementChild!==hO)){if(isIn){sc.prepend(hI,wI);wI.after(hO,wO)}else{sc.prepend(hO,wO);wO.after(hI,wI)}const a=isIn?hI:hO,c=isIn?hO:hI;a.style.marginTop="0";c.style.marginTop="8px"}}
@@ -2514,7 +2563,7 @@ function suSearchPdf(){const t=(m,e)=>toast("suQToast",m,e),f=suFilter();if(!f){
 function renderSup(){
   const gen=spPart==="gen";
   $("spTabGen").setAttribute("aria-selected",gen);$("spTabSup").setAttribute("aria-selected",spPart==="sup");$("spTabSal").setAttribute("aria-selected",spPart==="sal");
-  hsDraw();  $("spGen").style.display=gen?"contents":"none";$("spSup").style.display=spPart==="sup"?"flex":"none";$("spSal").style.display=spPart==="sal"?"flex":"none";
+  $("spGen").style.display=gen?"contents":"none";$("spSup").style.display=spPart==="sup"?"flex":"none";$("spSal").style.display=spPart==="sal"?"flex":"none";
   renderSal();
   const list=dateOrder(sups);
   const items=list.filter(x=>x.type!=="break"), sum=l=>r2(l.reduce((a,x)=>a+(x.amount||0),0)), tot=sum(items), mk=todayISO().slice(0,7), dot=v=>v?esc(v):"...";
@@ -2533,6 +2582,7 @@ function renderSup(){
   sugData.suCp=uniq("cp");sugData.suVia=uniq("via");
   const ed=suEdit?sups.find(x=>x.id===suEdit):null,isBrk=ed&&ed.type==="break";
   $("suTitle").textContent=isBrk?"Page Break selected":suEdit?"Edit Supervisor Advance":"Supervisor Advance Section";
+  if(document.activeElement!==$("suCpSel"))suCpDraw();
   $("suCancel").hidden=$("suDel").hidden=!suEdit;$("suSave").disabled=!canWrite||isBrk;$("suBreak").hidden=!!suEdit;
 }
 const xNum=v=>String(v).trim()===""?null:mNum(v);
@@ -2553,12 +2603,17 @@ function saFeedShow(){
     (C.rate!=null?`<div>${F(C.bags)} × ${F(C.rate)} = <b>Rs ${F(C.amt)}</b></div>`:C.old?`<div>No rate saved yet. Old amount: <b>Rs ${F(C.amt)}</b>. Write the Feed Rate and press Save Charges.</div>`:`<div>Write the Feed Rate and press Save Charges.</div>`);
 }
 const saPayDate=()=>saX().payDate||"";
+/* v1.26.70: own-salary persons (counterpart linked to a Salary person) */
+function cpOf(x){if(x.cpId){const c=suCps.find(c=>c.id===x.cpId);if(c)return c}const n=String(x.cp||"").trim().toLowerCase();return n?suCps.find(c=>String(c.name||"").trim().toLowerCase()===n)||null:null}
+function saOwn(x){return !!x&&suCps.some(c=>c.role==="person"&&c.person===x.id)}
+function saOwnAdv(pid){return Math.round(sups.filter(x=>x.type!=="break").reduce((a,x)=>{const c=cpOf(x);return a+(c&&c.role==="person"&&c.person===pid?(x.amount||0):0)},0))}
+function saSupAdv(){return Math.round(sups.filter(x=>x.type!=="break").reduce((a,x)=>{const c=cpOf(x);return a+(c&&c.role==="person"&&sals.some(p=>p.id===c.person&&saOwn(p))?0:(x.amount||0))},0))}
 // a person who left the job is counted only till the Leaving Date
 // v1.29: leaving day is NOT counted; the salary date (or To date) IS counted
 const saDaysR=(x,from,to)=>{if(!x.join||!to)return null;const st=from&&from>x.join?from:x.join;const dd=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);if(x.leave&&x.leave<=to)return x.leave>st?dd(st,x.leave):0;return to>=st?dd(st,to)+1:0};
-const saDays=(x,pay=saPayDate()||todayISO())=>{const d=saDaysR(x,null,pay);return d==null?null:(d===0&&!(x.leave&&x.leave<=pay)?null:d)};
+const saDays=(x,pay)=>{if(pay===undefined||saOwn(x))pay=(saOwn(x)?x.payDate:saPayDate())||todayISO();const d=saDaysR(x,null,pay);return d==null?null:(d===0&&!(x.leave&&x.leave<=pay)?null:d)};
 const saLeftTag=x=>x.leave?`<span class="lefttag" role="button" tabindex="0" data-id="${esc(x.id)}" data-n="${esc(x.name)}" data-d="${dmy(x.leave).slice(0,5)}">${esc(x.name)}${saLeftOpen.has(x.id)?" (Left "+dmy(x.leave).slice(0,5)+")":""}</span>`:"";const saLeftOpen=new Set();
-const saTotal=(x,pay)=>{const d=saDays(x,pay);return (d==null?0:Math.round((x.salary||0)/30*d))+Math.round(x.extra||0)};
+const saTotal=(x,pay)=>{const d=saDays(x,saOwn(x)?undefined:pay);return (d==null?0:Math.round((x.salary||0)/30*d))+Math.round(x.extra||0)};
 const saEx=x=>x.extra?F(Math.round(x.extra)):"";
 let saDay=todayISO();setInterval(()=>{if(todayISO()!==saDay){saDay=todayISO();try{renderSal();if(view==="main")renderMain()}catch(e){}}},60000);
 /* v1.25: a Main with the "Set sale rates" right may also write the labour Feed Rate and Make / Clear Salary */
@@ -2575,19 +2630,34 @@ function saQHtml(f){let h=`<thead><tr><th>Name &amp; Work</th><th>Joining Date</
 function saQPdf(pt){const t=typeof pt==="function"?pt:(m,e)=>toast("sqToast",m,e),f=saQ();if(!f){t("Write a name or pick dates first.",true);return}if(!f.rows.length){t("No worker with this name.",true);return}
   let h=`<thead><tr><th>Sr</th><th>Name &amp; Work</th><th>Joining Date</th><th class="r">Salary</th><th class="r">Days</th><th class="r">Total Salary</th></tr></thead><tbody>`+f.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.x.name)}${r.x.leave?" <b>(Left "+dmy(r.x.leave).slice(0,5)+")</b>":""}</td><td>${r.x.join?dmy(r.x.join).slice(0,5):"..."}</td><td class="r">${F(r.x.salary)}</td><td class="r">${r.d==null?"...":F(r.d)}</td><td class="r">${F(r.t)}</td></tr>`).join("")+`<tr class="bt"><td colspan="5">Total Salaries (Rs)</td><td class="r">${F(f.sal)}</td></tr>`;
   return billPdf({title:"Salary"+(f.q?" · "+f.q:" · All Labour"),info:[["Dates",f.lab],["Report Date",dmy(todayISO())]],table:h+"</tbody>",sum:f.ch?[["Workers",F(f.rows.length)],["Total Salaries",F(f.sal)],["Caching",F(f.ch.c)],["Feed",F(f.ch.f)],["Bird Fee",F(f.ch.b)],["Total","Rs "+F(f.tot)]]:[["Workers",F(f.rows.length)],["Total Salaries","Rs "+F(f.sal)]],file:"Salary - "+f.file,fit:1},t)}
+let tSalLab=0;
+function saOwnRows(own){const row=(l,v,c)=>`<tr${c?` class="${c}"`:""}><td>${l}</td><td class="num amt">${v}</td></tr>`;return own.map(x=>{const d=saDays(x),S=saTotal(x),A=saOwnAdv(x.id);return `<tr class="sahd"><td colspan="2"><b>${esc(x.name)}</b> · own salary</td></tr>`+row(x.payDate?"Salary Date":"Salary till today",dmy(x.payDate||todayISO()))+row("Salary"+(d!=null?" ("+F(x.salary)+" ÷ 30 × "+F(d)+")":"")+(x.extra?" + Extra":""),F(S))+row("Less: Advance","− "+F(A))+row(esc(x.name)+" Net",F(Math.round(S-A)),"tot")}).join("")}
+function saOwnDraw(own){const b=$("saOwnBox");if(!b)return;const rw=canWrite;
+  b.innerHTML=own.map(x=>`<div class="saown" data-p="${esc(x.id)}"><div class="row" style="gap:6px;align-items:center;flex-wrap:wrap">${x.payDate?`<span class="legend" style="flex:1">${esc(x.name)}: salary made ${dmy(x.payDate)}</span>${rw?`<button class="ghost" type="button" data-oc="${esc(x.id)}">Clear ${esc(x.name)} Salary</button>`:""}`:(rw?`<button class="save" type="button" data-om="${esc(x.id)}">${esc(x.name)} Salary</button>`:`<span class="legend">${esc(x.name)}: salary not made yet</span>`)}</div><div class="row" data-ob="${esc(x.id)}" hidden style="gap:6px;align-items:center"><input type="date" class="txt" style="flex:1" value="${x.payDate||todayISO()}"><button class="save" type="button" data-ok="${esc(x.id)}">Make Salary</button><button class="ghost" type="button" data-no="${esc(x.id)}">Cancel</button></div></div>`).join("")}
+document.addEventListener("click",async e=>{const t=e.target.closest("#saOwnBox button");if(!t||!db)return;const id=t.dataset.om||t.dataset.oc||t.dataset.ok||t.dataset.no;const x=sals.find(y=>y.id===id);if(!x)return;
+  const box=$("saOwnBox").querySelector(`[data-ob="${CSS.escape(id)}"]`);
+  if(t.dataset.om){box.hidden=false;t.hidden=true;return}
+  if(t.dataset.no){renderSal();return}
+  const {id:_i,...keep}=x;
+  if(t.dataset.oc){const {payDate:_p,...k2}=keep;const ok=await write(db.doc("salary/"+id),k2);toast("saPayToast",ok?x.name+" salary cleared.":"Could not clear. Please try again.",!ok);renderSal();return}
+  if(t.dataset.ok){const pay=box.querySelector("input").value;if(!pay){toast("saPayToast","Please enter the Salary Date.",true);return}if(x.join&&x.join>pay){toast("saPayToast","Salary Date is before the Joining Date of "+x.name,true);return}
+    const ok=await write(db.doc("salary/"+id),{...keep,payDate:pay});toast("saPayToast",ok?x.name+" salary made for "+dmy(pay)+".":"Could not save. Please try again.",!ok);renderSal()}});
 function renderSal(){
   const people=sals.filter(x=>x.kind==="person").sort((a,b)=>(a.seq||0)-(b.seq||0)||(a.createdAt||"").localeCompare(b.createdAt||""));
-  const tSal=r2(people.reduce((a,x)=>a+saTotal(x),0)), adv=Math.round(sups.filter(x=>x.type!=="break").reduce((a,x)=>a+(x.amount||0),0));
+  const own=people.filter(saOwn),lab=people.filter(x=>!saOwn(x));
+  const tSal=r2(lab.reduce((a,x)=>a+saTotal(x),0)), adv=saSupAdv();
   const X=saX(), cach=X.caching||0, feed=saFeedCalc().amt, bird=X.birdfee||0, gross=Math.round(tSal+cach+feed+bird), net=Math.round(gross-adv);
-  $("saTot").textContent=rs(tSal);$("saAdv").textContent=rs(adv);$("saNet").textContent=rs(net);
-  let h=`<thead><tr><th>Name &amp; Work</th><th>Joining Date</th><th class="amt">Salary</th><th class="amt d1">1 Day</th><th class="amt">Days</th><th class="amt">Extra</th><th class="amt">Total Salary</th></tr></thead><tbody>`;
+  const oS=x=>saTotal(x),oA=x=>saOwnAdv(x.id),oN=x=>Math.round(oS(x)-oA(x)),oNet=own.reduce((a,x)=>a+oN(x),0);
+  $("saTot").textContent=rs(r2(people.reduce((a,x)=>a+saTotal(x),0)));$("saAdv").textContent=rs(adv+own.reduce((a,x)=>a+oA(x),0));$("saNet").textContent=rs(net+oNet);
+  let h=`<thead><tr><th>Name &amp; Work</th><th>Joining Date</th><th class="amt">Salary</th><th class="amt d1">1 Day</th><th class="amt">Days</th><th class="amt">Extra</th><th class="amt">Total Salary</th>${own.length?'<th class="amt">Advance</th><th class="amt">Net</th>':""}</tr></thead><tbody>`;
   const d1=x=>x.salary?Math.round(x.salary/30):0,d1T=people.filter(x=>!x.leave).reduce((a,x)=>a+d1(x),0);
   const till=saPayDate()||todayISO();h=h.replace("<th class=\"amt\">Days</th>","<th class=\"amt\">Days<br><small style=\"font-weight:400\">till "+dmy(till).slice(0,5)+"</small></th>");
-  h+=people.map(x=>`<tr data-sa="${esc(x.id)}"${x.leave?' class="left"':""}><td class="w"><div>${x.leave?saLeftTag(x):esc(x.name)}</div></td><td class="num">${x.join?dmy(x.join).slice(0,5):"..."}</td><td class="num amt">${F(x.salary)}</td><td class="num amt d1">${d1(x)?F(d1(x)):"..."}</td><td class="num amt">${saDays(x)==null?"...":F(saDays(x))}</td><td class="num amt">${saEx(x)}</td><td class="num amt">${saDays(x)==null&&!x.extra?"...":F(saTotal(x))}</td></tr>`).join("");
-  h+=people.length?`<tr class="tot"><td colspan="3">Total Salaries (Rs)</td><td class="num amt d1" title="All working staff, one day">${F(d1T)}</td><td colspan="2"></td><td class="num amt">${F(tSal)}</td></tr>`:`<tr><td colspan="7" class="empty">No salaries yet.</td></tr>`;
+  h+=people.map(x=>`<tr data-sa="${esc(x.id)}"${x.leave?' class="left"':""}><td class="w"><div>${x.leave?saLeftTag(x):esc(x.name)}</div></td><td class="num">${x.join?dmy(x.join).slice(0,5):"..."}</td><td class="num amt">${F(x.salary)}</td><td class="num amt d1">${d1(x)?F(d1(x)):"..."}</td><td class="num amt">${saDays(x)==null?"...":F(saDays(x))}</td><td class="num amt">${saEx(x)}</td><td class="num amt">${saDays(x)==null&&!x.extra?"...":F(saTotal(x))}</td>${own.length?(saOwn(x)?`<td class="num amt">${oA(x)?F(oA(x)):"..."}</td><td class="num amt">${F(oN(x))}</td>`:'<td class="num amt">...</td><td class="num amt">...</td>'):""}</tr>`).join("");
+  h+=people.length?`<tr class="tot"><td colspan="3">Total Salaries (Rs)</td><td class="num amt d1" title="All working staff, one day">${F(d1T)}</td><td colspan="2"></td><td class="num amt">${F(r2(people.reduce((a,x)=>a+saTotal(x),0)))}</td>${own.length?`<td class="num amt">${F(own.reduce((a,x)=>a+oA(x),0))}</td><td class="num amt">${F(own.reduce((a,x)=>a+oN(x),0))}</td>`:""}</tr>`:`<tr><td colspan="7" class="empty">No salaries yet.</td></tr>`;
   const sqf=saQ();$("saTable").innerHTML=sqf?saQHtml(sqf):h+"</tbody>";$("sqPdf").hidden=!sqf;
   const row=(l,v,c)=>`<tr${c?` class="${c}"`:""}><td>${l}</td><td class="num amt">${v}</td></tr>`;
-  $("saFinal").innerHTML=`<thead><tr><th>Item</th><th class="amt">Rs</th></tr></thead><tbody>`+row("Total Salaries",F(tSal))+row("Caching",F(cach))+row("Feed",F(feed))+row("Bird Fee",F(bird))+row("Total",F(gross),"tot")+row("Less: Advance (Supervisor)","− "+F(adv))+row("Net Salary",F(net),"tot")+"</tbody>";
+  if(own.length)tSalLab=1;$("saFinal").innerHTML=`<thead><tr><th>Item</th><th class="amt">Rs</th></tr></thead><tbody>`+row(own.length?"Total Salaries (Labour)":"Total Salaries",F(tSal))+row("Caching",F(cach))+row("Feed",F(feed))+row("Bird Fee",F(bird))+row("Total",F(gross),"tot")+row("Less: Advance (Supervisor)","− "+F(adv))+row(own.length?"Net Salary (Labour)":"Net Salary",F(net),"tot")+saOwnRows(own)+(own.length?row("Total Net Salary",F(net+oNet),"tot"):"")+"</tbody>";
+  saOwnDraw(own);
   if(document.activeElement===null||!["saCach","saFRate","saBird","saFHand"].includes(document.activeElement.id)){$("saCach").value=X.caching??"";$("saFRate").value=X.feedrate??"";$("saBird").value=X.birdfee??"";$("saFHand").value=X.feedManual?(X.feed??""):""}
   saFeedShow();
   const pd=saPayDate();$("saPayShow").textContent=pd?"Salary made with Salary Date "+dmy(pd)+". Press Salary to change the date.":"Salary not made yet. Days and Total Salary are counted till today ("+dmy(todayISO())+") and go up by themselves every day. At the end of the flock press Salary and enter the date.";
@@ -2602,7 +2672,24 @@ function saFill(x){
 }
 function suFill(x){
   $("suDate").value=x?x.date:todayISO();$("suAmt").value=x&&x.amount?x.amount:"";$("suCp").value=x&&x.cp||"";$("suVia").value=x&&x.via||"";$("suDelBox").hidden=true;
+  const c=x?cpOf(x):null;suCpDraw(c?c.id:(x&&x.cp?"old":""));cks("suViaSeg",x&&x.via||"");$("suNc").hidden=true;
 }
+function cks(id,v){const e=$(id);if(!e)return;e.dataset.v=v||"";e.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
+const cpRole=c=>c.role==="person"?((sals.find(p=>p.id===c.person)||{}).name||"Salary person")+" · own salary":"Supervisor · all salary";
+function suCpDraw(sel){const s=$("suCpSel");if(!s)return;if(sel===undefined)sel=s.value;const ed=suEdit?sups.find(x=>x.id===suEdit):null;
+  const cs=[...suCps].sort((a,b)=>(a.role==="sup"?0:1)-(b.role==="sup"?0:1)||String(a.name).localeCompare(String(b.name)));
+  s.innerHTML='<option value="">— Select —</option>'+cs.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} (${esc(cpRole(c))})</option>`).join("")+(ed&&ed.cp&&!cpOf(ed)?`<option value="old">${esc(ed.cp)} (old)</option>`:"")+(canWrite?'<option value="__new">+ New Counterpart</option>':"");
+  s.value=[...s.options].some(o=>o.value===sel)?sel:"";}
+$("suCpSel").addEventListener("change",()=>{const v=$("suCpSel").value;if(v==="__new"){$("suCpSel").value="";$("suNc").hidden=false;$("suNcName").value="";cks("suNcRole","");$("suNcPerL").hidden=true;$("suNcName").focus();return}
+  const c=suCps.find(c=>c.id===v);if(c)$("suCp").value=c.name;else if(v!=="old")$("suCp").value=""});
+document.addEventListener("click",e=>{const b=e.target.closest("#suNcRole button,#suViaSeg button");if(!b)return;setTimeout(()=>{$("suVia").value=$("suViaSeg").dataset.v||"";
+  const per=$("suNcRole").dataset.v==="person";$("suNcPerL").hidden=!per;if(per){const ps=sals.filter(x=>x.kind==="person"&&!x.leave);$("suNcPer").innerHTML='<option value="">— Select —</option>'+ps.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}},0)});
+$("suNcNo").addEventListener("click",()=>{$("suNc").hidden=true});
+$("suNcSave").addEventListener("click",async()=>{const name=$("suNcName").value.trim(),role=$("suNcRole").dataset.v,per=$("suNcPer").value;
+  if(!name||!role||(role==="person"&&!per)){toast("suToast","Name and 'Advance minus from' are required"+(role==="person"?" (pick the Salary person)":"")+".",true);return}
+  if(suCps.some(c=>String(c.name).trim().toLowerCase()===name.toLowerCase())){toast("suToast","This counterpart already exists.",true);return}
+  if(!db)return;const id="cp"+Date.now().toString(36);const ok=await write(db.doc("supervisor/"+id),{kind:"cp",name,role,person:role==="person"?per:null,shed:"s1",createdAt:new Date().toISOString()});
+  if(ok){$("suNc").hidden=true;$("suCp").value=name;setTimeout(()=>{suCpDraw(id)},300);toast("suToast","Counterpart saved: "+name)}else toast("suToast","Could not save. Please try again.",true)});
 const sugIn=(id,ph,ml,key)=>`<span class="sugw"><input id="${id}" class="txt" maxlength="${ml}" autocomplete="off" placeholder="${ph}" data-sk="${key}"><span class="sug" role="listbox" hidden></span></span>`;
 const MB_STORE={id:"prevstore",name:"Previous Store Medicine",seq:0};
 // v1.27: "Waiting For Note" = medicine whose dealer is not known yet; later each entry is moved to its dealer
@@ -3322,7 +3409,7 @@ $("saPayNo").addEventListener("click",saPayClose);
 $("saPayOk").addEventListener("click",async()=>{
   const miss=saXMissing();if(miss.length){toast("saPayToast","Please fill and save "+miss.join(", ")+" in Labour Charges first (write 0 if none).",true);return}
   const pay=$("saPay").value;if(!pay){toast("saPayToast","Please enter the Salary Date.",true);return}
-  const late=sals.filter(x=>x.kind==="person"&&x.join>pay);
+  const late=sals.filter(x=>x.kind==="person"&&!saOwn(x)&&x.join>pay);
   if(late.length){toast("saPayToast","Salary Date is before the Joining Date of: "+late.map(x=>x.name).join(", "),true);return}
   if(!db)return;
   const {id:_x,...keep}=saX();
@@ -3356,11 +3443,11 @@ $("saTable").addEventListener("click",ev=>{
 const suId=()=>"su"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const suSeq=()=>sups.reduce((m,x)=>Math.max(m,x.seq||0),0)+1;
 $("suSave").addEventListener("click",async()=>{
-  const date=$("suDate").value, amount=mNum($("suAmt").value), cp=$("suCp").value.trim();
+  const date=$("suDate").value, amount=mNum($("suAmt").value), cpSel=$("suCpSel").value, cpD=suCps.find(c=>c.id===cpSel), cp=cpD?cpD.name:(cpSel==="old"?$("suCp").value.trim():"");$("suVia").value=$("suViaSeg").dataset.v||$("suVia").value;
   if(!date||!amount||!cp){toast("suToast","Date, Amount Given and Counterpart are required.",true);return}
   if(!db)return;
   const id=suEdit||suId(), old=suEdit?sups.find(x=>x.id===suEdit):null;
-  const data={...(window.frSet?frSet("suFr"):{}),date,amount,cp,via:$("suVia").value.trim(),seq:old&&old.seq?old.seq:suSeq(),shed:"s1",flock:flockId,
+  const data={...(window.frSet?frSet("suFr"):{}),date,amount,cp,cpId:cpD?cpD.id:null,via:$("suVia").value.trim(),seq:old&&old.seq?old.seq:suSeq(),shed:"s1",flock:flockId,
     createdAt:old&&old.createdAt?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   $("suSave").disabled=true;const ok=await write(db.doc("supervisor/"+id),data);$("suSave").disabled=false;
   if(ok){toast("suToast",suEdit?"Updated.":"Saved: "+rs(amount)+" to "+cp);suEdit=null;suFill(null)}
@@ -3511,10 +3598,10 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
 (async()=>{
   db=window.claude?.use?await window.claude.use("db"):null;
   if(!db){setStatus("ریکارڈ محفوظ کرنے کی سہولت اس وقت نہیں مل سکی۔ claude.ai میں سائن ان کر کے یہ صفحہ کھولیں۔",true);return}
-  {const _doc=db.doc.bind(db);db.doc=p=>{const r=_doc(p),c=String(p).split("/")[0];if(FLOCKED.has(c)&&r.set){const st=r.set.bind(r);r.set=d=>st(d&&typeof d==="object"&&d.flock===undefined&&flockId?{...d,flock:FARMWIDE.has(c)?fwFlock():flockId}:d)}return r}}
+  {const _doc=db.doc.bind(db);db.doc=p=>{const r=_doc(p),c=String(p).split("/")[0];if(FLOCKED.has(c)&&r.set){const st=r.set.bind(r);r.set=d=>st(d&&typeof d==="object"&&flockId&&(d.flock===undefined||(FARMWIDE.has(c)&&d.flock===flockId))?{...d,flock:FARMWIDE.has(c)?fwFlock():flockId}:d)}return r}}
   try{const u=await window.claude.use("user");const w=u?await u.can("data.write"):null;if(w===false){canWrite=baseWrite=false;setStatus("آپ یہ ریکارڈ دیکھ سکتے ہیں مگر بدل نہیں سکتے۔",true)}}catch(e){}
   db.collection("spendings").onSnapshot(s=>{
-    RAW.spendings=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");window.frRecv=RAW.spendings.filter(x=>x.type==="recv"&&inF(x));spends=RAW.spendings.filter(x=>x.type!=="recv"&&inF(x));window.matMerge&&matMerge();
+    RAW.spendings=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");window.frRecv=RAW.spendings.filter(x=>x.type==="recv"&&inFW(x));spends=RAW.spendings.filter(x=>x.type!=="recv"&&inFW(x));hsFwMove();window.matMerge&&matMerge();
     if(view==="spend")renderSpend();if(view==="main")renderMain();if(view==="med")try{renderMed()}catch(e){}
   },e=>{});
   db.collection("dealers").onSnapshot(s=>{
@@ -3522,11 +3609,11 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
     if(view==="med")renderMed();if(view==="main")renderMain();
   },e=>{});
   db.collection("medbuy").onSnapshot(s=>{
-    RAW.medbuy=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");medbuys=RAW.medbuy.filter(inF);mbSrcMove();if(window.matMerge){matMerge();try{renderSpend()}catch(e){}}
+    RAW.medbuy=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");medbuys=RAW.medbuy.filter(inFW);hsFwMove();mbSrcMove();if(window.matMerge){matMerge();try{renderSpend()}catch(e){}}
     if(view==="med")renderMed();if(view==="main")renderMain();
   },e=>{});
   db.collection("medout").onSnapshot(s=>{
-    RAW.medout=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");medouts=RAW.medout.filter(inF);
+    RAW.medout=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");medouts=RAW.medout.filter(inFW);hsFwMove();
     if(view==="med")renderMed();if(view==="main")renderMain();
   },e=>{});
   db.collection("salary").onSnapshot(s=>{
@@ -3534,17 +3621,17 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
     if(view==="spend")renderSal();if(view==="main")renderMain();
   },e=>{});
   db.collection("supervisor").onSnapshot(s=>{
-    RAW.supervisor=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");sups=RAW.supervisor.filter(inFW);hsFwMove();
+    RAW.supervisor=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");{const a=RAW.supervisor.filter(inFW);sups=a.filter(x=>x.kind!=="cp");suCps=a.filter(x=>x.kind==="cp")}hsFwMove();
     if(view==="spend")renderSup();if(view==="main")renderMain();
   },e=>{});
-  db.collection("saledealers").onSnapshot(s=>{RAW.saledealers=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");sdealers=RAW.saledealers.filter(inF);if(view==="sale")renderSale();if(view==="main")renderMain()},e=>{});
+  db.collection("saledealers").onSnapshot(s=>{RAW.saledealers=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");sdealers=RAW.saledealers.filter(inFW);hsFwMove();if(view==="sale")renderSale();if(view==="main")renderMain()},e=>{});
   db.collection("salev").onSnapshot(s=>{RAW.salev=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");svehs=RAW.salev.filter(inF);if(view==="sale")renderSale();if(view==="main")renderMain();if(flock)render()},e=>{});
   db.collection("kandav").onSnapshot(s=>{RAW.kandav=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");kvehs=RAW.kandav.filter(inF);if(view==="sale")renderSale();if(view==="main")renderMain();if(flock)render()},e=>{});
   db.collection("kandarate").onSnapshot(s=>{RAW.kandarate=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");krates=RAW.kandarate.filter(inF);if(view==="sale")renderSale();if(view==="main")renderMain()},e=>{});
-  db.collection("gensale").onSnapshot(s=>{RAW.gensale=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");gsales=RAW.gensale.filter(inF);if(view==="sale")renderSale();if(view==="main")renderMain()},e=>{});
+  db.collection("gensale").onSnapshot(s=>{RAW.gensale=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");gsales=RAW.gensale.filter(inFW);hsFwMove();if(view==="sale")renderSale();if(view==="main")renderMain()},e=>{});
   db.collection("salerate").onSnapshot(s=>{RAW.salerate=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");srates=RAW.salerate.filter(inF);if(view==="sale")renderSale();if(view==="main")renderMain()},e=>{});
   db.collection("feedlog").onSnapshot(s=>{
-    RAW.feedlog=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");feeds=RAW.feedlog.filter(inF);
+    RAW.feedlog=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");feeds=RAW.feedlog.filter(inFW);hsFwMove();
     if(view==="feed")renderFeed();if(view==="main")renderMain();renderSal();if(window.fcRender)fcRender();if(window.sfRender)sfRender();
   },e=>{});
   db.collection("flocks").onSnapshot(s=>{allFlocks=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.start).localeCompare(String(b.start))||String(a.createdAt).localeCompare(String(b.createdAt)));drawFlBar()},e=>{});
@@ -3574,9 +3661,9 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
 // ---------- v1.14: old flocks (view only) ----------
 function derive(){
   const g=k=>(RAW[k]||[]).filter(inF);
-  spends=g("spendings").filter(x=>x.type!=="recv");window.frRecv=g("spendings").filter(x=>x.type==="recv");medbuys=g("medbuy");medouts=g("medout");sals=(RAW.salary||[]).filter(inFW);sups=(RAW.supervisor||[]).filter(inFW);sdealers=g("saledealers");svehs=g("salev");
-  kvehs=g("kandav");krates=g("kandarate");gsales=g("gensale");srates=g("salerate");feeds=g("feedlog");window.matMerge&&matMerge();
-  const all=RAW.dealers||[];mbStore=all.find(x=>x.id===storeId())||null;dealers=all.filter(x=>x.shed==="s1"&&!/^prevstore/.test(x.id)&&inF(x));
+  const gw=k=>(RAW[k]||[]).filter(inFW);spends=gw("spendings").filter(x=>x.type!=="recv");window.frRecv=gw("spendings").filter(x=>x.type==="recv");medbuys=gw("medbuy");medouts=gw("medout");sals=(RAW.salary||[]).filter(inFW);{const a=(RAW.supervisor||[]).filter(inFW);sups=a.filter(x=>x.kind!=="cp");suCps=a.filter(x=>x.kind==="cp")}sdealers=(RAW.saledealers||[]).filter(inFW);svehs=g("salev");
+  kvehs=g("kandav");krates=g("kandarate");gsales=(RAW.gensale||[]).filter(inFW);srates=g("salerate");feeds=gw("feedlog");window.matMerge&&matMerge();
+  const all=RAW.dealers||[];mbStore=all.find(x=>x.id===storeId())||null;dealers=all.filter(x=>x.shed==="s1"&&!/^prevstore/.test(x.id)&&inFW(x));
 }
 const flName=f=>"فلاک "+(f.no||(allFlocks.indexOf(f)+1));
 function drawFlBar(){
@@ -3590,7 +3677,7 @@ function drawFlBar(){
   $("flList").innerHTML=HF.filter(f=>f.id!==liveFlock).map(f=>`<button type="button" data-fl="${esc(f.id)}">${esc(flName(f))} · ${esc(String(f.start||"").split("-").reverse().join("-"))} · مکمل</button>`).join("");
   $("flList").querySelectorAll("[data-fl]").forEach(b=>b.onclick=()=>openFlock(b.dataset.fl));
 }
-function hsDraw(){const b=$("hsBar");if(!b)return;const on=nHouses>1;b.hidden=!on||(view==="spend"&&spPart!=="gen");document.body.classList.toggle("hshouses",on);if(!on)return;
+function hsDraw(){const b=$("hsBar");if(!b)return;const on=nHouses>1;b.hidden=!on||view==="spend"||view==="feed"||view==="med"||view==="main"||(view==="sale"&&slPart==="g");document.body.classList.toggle("hshouses",on);if(!on)return;
   let h="";for(let i=1;i<=nHouses;i++){const f=hsLive(i);h+=`<button type="button" data-h="${i}" class="${i===curHouse?"on":""}">ہاؤس ${i}${f?"":" <small>· نیا</small>"}</button>`}
   if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}}
 function hsSet(h){h=Math.max(1,Math.min(nHouses,h|0));curHouse=h;try{localStorage.setItem("hp-house",String(h))}catch(e){}
@@ -5023,7 +5110,8 @@ window.hpClosed=isClosed;
 let mt=0;function lkMsg(m){let e=$("lkMsg");if(!e){e=document.createElement("div");e.id="lkMsg";document.body.appendChild(e)}e.textContent=m||"فلاک بند ہے (End Date لگی ہے)۔ اب صرف ریٹ اور بقایا بدل سکتے ہیں۔";e.hidden=false;clearTimeout(mt);mt=setTimeout(()=>e.hidden=true,3500)}
 const RK=new Set(["rate","price","priceManual","updatedAt","savedAt","feedrate","feed","feedManual","rateAuto"]);
 function allowed(p,d,del){if(!isClosed())return true;const a=String(p).split("/");
-  if(a[0]==="spendings"||a[0]==="supervisor")return true; /* v1.26.66: General Spendings + Supervisor Advance stay open after End Date (Lock flock still blocks) */
+  if(a[0]==="spendings"||a[0]==="supervisor")return true;
+  if(nHouses>1&&FARMWIDE.has(a[0]))return true; /* v1.26.70: farm-level sections stay open till all houses end */ /* v1.26.66: General Spendings + Supervisor Advance stay open after End Date (Lock flock still blocks) */
   if(a[0]==="flocks"){if(a[1]!==flockId)return true;if(a.length===2)return false;return a[2]==="weeks"&&a[3]==="extra"}
   if(!FLOCKED.has(a[0])||a.length!==2)return true;
   const ex=(RAW[a[0]]||[]).find(x=>x.id===a[1]);
@@ -6440,6 +6528,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <style>/* v1.26.66 houses */
 .hsbar{display:flex;gap:4px;margin:6px 0 8px;padding:4px;background:#fff;border:1px solid #d3dfec;border-radius:14px;direction:rtl}
 .hsbar[hidden]{display:none!important}
+#spSup .ckseg button.on{background:#17324d!important;color:#fff!important;border-color:#17324d!important}
+.mnhs{display:inline-flex;gap:3px;margin-left:auto}.mnhs:empty{display:none}.mnhs button{border:1px solid #c8d4e2;background:#fff;border-radius:8px;padding:3px 8px;font:600 12px "Segoe UI",Roboto,sans-serif;color:#4b6584;cursor:pointer}.mnhs button.on{background:#17324d;border-color:#17324d;color:#fff}.mnhs button.ur{font-family:var(--f-body);font-size:15px;padding:0 9px}
+#saFinal tr.sahd td{background:var(--bg);padding-top:10px}.suvia{flex-wrap:wrap}
 .hsbar button{flex:1;border:0;background:transparent;border-radius:10px;padding:7px 0;font-family:var(--f-body);font-size:18px;color:#4b6584;cursor:pointer;min-height:40px}
 .hsbar button.on{background:#17324d;color:#fff}
 .hsbar small{font-size:13px;opacity:.8}
@@ -6464,7 +6555,7 @@ if(typeof renderMain==="function"){const _rmW=renderMain;renderMain=function(){c
 <script>/* v1.26.68: move salary + supervisor advance written in house 2+ onto house 1 (one time, farm phone) */
 let hsFwBusy=false;function hsFwMove(){try{if(hsFwBusy||HPMODE!=="farm"||!canWrite||!db||nHouses<2||!h1Flock)return;
   const others=new Set();for(let h=2;h<=nHouses;h++){const id=hsLive(h);if(id&&id!==h1Flock)others.add(id)}if(!others.size)return;
-  const mv=[];["salary","supervisor"].forEach(c=>(RAW[c]||[]).forEach(x=>{if(x.flock&&others.has(x.flock)&&!(x.kind==="extras"&&(RAW.salary||[]).some(y=>y.id==="extras_"+h1Flock)))mv.push([c,x])}));if(!mv.length)return;
+  const mv=[];[...FARMWIDE].forEach(c=>(RAW[c]||[]).forEach(x=>{if(x.flock&&others.has(x.flock)&&!/^prevstore/.test(x.id)&&!(x.kind==="extras"&&(RAW.salary||[]).some(y=>y.id==="extras_"+h1Flock)))mv.push([c,x])}));if(!mv.length)return;
   hsFwBusy=true;Promise.all(mv.map(([c,x])=>{const {id,...d}=x;return db.doc(c+"/"+id).set({...d,flock:h1Flock,movedFrom:x.flock})})).catch(e=>console.log("fwMove",e&&e.message)).finally(()=>{hsFwBusy=false})}catch(e){hsFwBusy=false}}
 setInterval(hsFwMove,5000);
 </script>
