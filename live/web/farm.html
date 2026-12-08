@@ -752,10 +752,11 @@ body.supview #hpLogoBtn{display:none}
       </section>
       <section class="card" aria-label="Add salary">
         <div class="dayhead"><h2 class="en" id="saTitle">Salary Section</h2></div>
-        <label for="saName">Name &amp; Work<span class="sugw"><input id="saName" class="txt" maxlength="80" autocomplete="off" placeholder="e.g. Shahid - Supervisor"><span class="sug" id="sgSaName" role="listbox" hidden></span></span></label>
+        <label for="saName">Name<span class="sugw"><input id="saName" class="txt" maxlength="80" autocomplete="off" placeholder="e.g. Akram"><span class="sug" id="sgSaName" role="listbox" hidden></span></span></label>
+        <label class="ckl"><span>Post <span class="ur" style="display:inline">(عہدہ)</span></span><span class="ckseg sapost" id="saPostSeg" data-v="wk"><button type="button" data-v="sup" class="p-sup">Supervisor</button><button type="button" data-v="ast" class="p-ast">Assistant</button><button type="button" data-v="cook" class="p-cook">Cook</button><button type="button" data-v="wk" class="p-wk on">Worker</button></span></label>
         <label for="saJoin">Joining Date<input id="saJoin" type="date" class="txt"></label>
         <label for="saSal">Salary (Rs per month, 30 days)<input id="saSal" class="txt" inputmode="decimal" placeholder="e.g. 30000"></label>
-        <label class="ckl"><span class="ur">سیلری</span><span class="ckseg sasep" id="saSepSeg" data-v="lab"><button type="button" data-v="lab" class="on">لیبر میں شامل</button><button type="button" data-v="sep">الگ</button></span></label>
+        <label class="ckl" id="saSepL"><span class="ur">سیلری</span><span class="ckseg sasep" id="saSepSeg" data-v="lab"><button type="button" data-v="lab" class="on">لیبر میں شامل</button><button type="button" data-v="sep">الگ</button></span></label>
         <label for="saExtra">Extra (Rs) (optional, e.g. internet package)<input id="saExtra" class="txt" inputmode="decimal" placeholder="e.g. 1800"></label>
         <label for="saLeave">Leaving Date (if the person left the job)<input id="saLeave" type="date" class="txt"></label>
         <div class="legend" id="saCalc" hidden>Days = Today (or Salary Date once made) − Joining Date · Total Salary = Salary ÷ 30 × Days</div>
@@ -2045,8 +2046,8 @@ function salaryPdf(toast){
   if(!people.length){toast("No salaries yet.",true);return}
   const X=saX(), C=saFeedCalc(), till=saPayDate()||todayISO(), own=people.filter(saOwn), tSal=r2(people.filter(x=>!saOwn(x)).reduce((a,x)=>a+saTotal(x),0));
   const adv=saSupAdv(), cach=X.caching||0, bird=X.birdfee||0, gross=Math.round(tSal+cach+C.amt+bird);
-  let h=`<thead><tr><th>Sr</th><th>Name &amp; Work</th><th>Joining Date</th><th class="r">Salary</th><th class="r">Days (till ${dmy(till).slice(0,5)})</th><th class="r">Extra</th><th class="r">Total Salary</th></tr></thead><tbody>`;
-  h+=people.map((x,i)=>{const d=saDays(x);return `<tr><td>${i+1}</td><td>${esc(x.name)}${x.leave?" <b>(Left "+dmy(x.leave).slice(0,5)+")</b>":""}</td><td>${x.join?dmy(x.join).slice(0,5):"..."}</td><td class="r">${F(x.salary)}</td><td class="r">${d==null?"...":F(d)}</td><td class="r">${saEx(x)}</td><td class="r">${d==null&&!x.extra?"...":F(saTotal(x))}</td></tr>`}).join("");
+  let h=`<thead><tr><th>Sr</th><th>Name</th><th>Joining Date</th><th class="r">Salary</th><th class="r">Days (till ${dmy(till).slice(0,5)})</th><th class="r">Extra</th><th class="r">Total Salary</th></tr></thead><tbody>`;
+  h+=people.map((x,i)=>{const d=saDays(x);return `<tr><td>${i+1}</td><td><span class="sp-${esc(x.post||"wk")}">${esc(x.name)}</span>${saOwn(x)?' <span class="septag">الگ</span>':""}${x.leave?" <b>(Left "+dmy(x.leave).slice(0,5)+")</b>":""}</td><td>${x.join?dmy(x.join).slice(0,5):"..."}</td><td class="r">${F(x.salary)}</td><td class="r">${d==null?"...":F(d)}</td><td class="r">${saEx(x)}</td><td class="r">${d==null&&!x.extra?"...":F(saTotal(x))}</td></tr>`}).join("");
   h+=`<tr class="bt"><td colspan="6">${own.length?"Total Salaries · Labour (Rs)":"Total Salaries (Rs)"}</td><td class="r">${F(tSal)}</td></tr>`;
   return billPdf({title:"Salary",info:[["Salary",saPayDate()?"Made with Salary Date "+dmy(saPayDate()):"Not made yet (counted till "+dmy(till)+")"],["Report Date",dmy(todayISO())]],
     table:h+"</tbody>",sum:[["Total Salaries",F(tSal)],["Caching",F(cach)],["Feed"+(C.rate!=null?" ("+F(C.bags)+" bags × "+F(C.rate)+")":""),F(C.amt)],["Bird Fee",F(bird)],["Total",F(gross)],["Less: Advance (Supervisor)","− "+F(adv)],[own.length?"Net Salary (Labour)":"Net Salary","Rs "+F(Math.round(gross-adv))],...own.flatMap(x=>{const S=saTotal(x),A=saOwnAdv(x.id);return [[x.name+" · Salary"+(x.payDate?" ("+dmy(x.payDate)+")":" (till today)"),F(S)],[x.name+" · Less: Advance","− "+F(A)],[x.name+" · Net","Rs "+F(Math.round(S-A))]]}),...(own.length?[["Total Net Salary","Rs "+F(Math.round(gross-adv)+own.reduce((a,x)=>a+Math.round(saTotal(x)-saOwnAdv(x.id)),0))]]:[])],
@@ -2626,11 +2627,11 @@ function saQ(){const q=($("sqQ").value||"").trim(),a=$("sqD1").value,b=$("sqD2")
   const people=sals.filter(x=>x.kind==="person"&&(!q||String(x.name||"").toLowerCase().includes(ql))).sort((x,y)=>(x.seq||0)-(y.seq||0)||(x.createdAt||"").localeCompare(y.createdAt||""));
   const rows=people.map(x=>{const d=saDaysR(x,from,to);return {x,d,t:d==null?0:Math.round((x.salary||0)/30*d)}});
   const lab=(from?dmy(from):"Joining")+" to "+dmy(to);const sal=rows.reduce((a,r)=>a+r.t,0),X=saX(),ch=q?null:{c:X.caching||0,f:saFeedCalc().amt||0,b:X.birdfee||0};return {q,from,to,rows,sal,ch,tot:sal+(ch?Math.round(ch.c+ch.f+ch.b):0),lab,file:(q?q+" - ":"All Labour - ")+lab.replace(/\//g,"-")}}
-function saQHtml(f){let h=`<thead><tr><th>Name &amp; Work</th><th>Joining Date</th><th class="amt">Salary</th><th class="amt">Days<br><small style="font-weight:400">${f.from?dmy(f.from).slice(0,5)+" – ":"till "}${dmy(f.to).slice(0,5)}</small></th><th class="amt">Total Salary</th></tr></thead><tbody>`;
-  h+=f.rows.map(r=>`<tr data-sa="${esc(r.x.id)}"${r.x.leave?' class="left"':""}><td class="w"><div>${esc(r.x.name)}${saLeftTag(r.x)}</div></td><td class="num">${r.x.join?dmy(r.x.join).slice(0,5):"..."}</td><td class="num amt">${F(r.x.salary)}</td><td class="num amt">${r.d==null?"...":F(r.d)}</td><td class="num amt">${F(r.t)}</td></tr>`).join("");
+function saQHtml(f){let h=`<thead><tr><th>Name</th><th>Joining Date</th><th class="amt">Salary</th><th class="amt">Days<br><small style="font-weight:400">${f.from?dmy(f.from).slice(0,5)+" – ":"till "}${dmy(f.to).slice(0,5)}</small></th><th class="amt">Total Salary</th></tr></thead><tbody>`;
+  h+=f.rows.map(r=>`<tr data-sa="${esc(r.x.id)}"${r.x.leave?' class="left"':""}><td class="w"><div>${saNm(r.x,esc(r.x.name)+saLeftTag(r.x))}</div></td><td class="num">${r.x.join?dmy(r.x.join).slice(0,5):"..."}</td><td class="num amt">${F(r.x.salary)}</td><td class="num amt">${r.d==null?"...":F(r.d)}</td><td class="num amt">${F(r.t)}</td></tr>`).join("");
   return h+(f.rows.length?`<tr class="tot"><td colspan="4">Total Salaries (Rs)</td><td class="num amt">${F(f.sal)}</td></tr>`+(f.ch?`<tr><td colspan="4">Caching</td><td class="num amt">${F(f.ch.c)}</td></tr><tr><td colspan="4">Feed</td><td class="num amt">${F(f.ch.f)}</td></tr><tr><td colspan="4">Bird Fee</td><td class="num amt">${F(f.ch.b)}</td></tr><tr class="tot"><td colspan="4">Total (Rs)</td><td class="num amt">${F(f.tot)}</td></tr>`:""):`<tr><td colspan="5" class="empty">No worker with this name.</td></tr>`)+"</tbody>"}
 function saQPdf(pt){const t=typeof pt==="function"?pt:(m,e)=>toast("sqToast",m,e),f=saQ();if(!f){t("Write a name or pick dates first.",true);return}if(!f.rows.length){t("No worker with this name.",true);return}
-  let h=`<thead><tr><th>Sr</th><th>Name &amp; Work</th><th>Joining Date</th><th class="r">Salary</th><th class="r">Days</th><th class="r">Total Salary</th></tr></thead><tbody>`+f.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.x.name)}${r.x.leave?" <b>(Left "+dmy(r.x.leave).slice(0,5)+")</b>":""}</td><td>${r.x.join?dmy(r.x.join).slice(0,5):"..."}</td><td class="r">${F(r.x.salary)}</td><td class="r">${r.d==null?"...":F(r.d)}</td><td class="r">${F(r.t)}</td></tr>`).join("")+`<tr class="bt"><td colspan="5">Total Salaries (Rs)</td><td class="r">${F(f.sal)}</td></tr>`;
+  let h=`<thead><tr><th>Sr</th><th>Name</th><th>Joining Date</th><th class="r">Salary</th><th class="r">Days</th><th class="r">Total Salary</th></tr></thead><tbody>`+f.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.x.name)}${r.x.leave?" <b>(Left "+dmy(r.x.leave).slice(0,5)+")</b>":""}</td><td>${r.x.join?dmy(r.x.join).slice(0,5):"..."}</td><td class="r">${F(r.x.salary)}</td><td class="r">${r.d==null?"...":F(r.d)}</td><td class="r">${F(r.t)}</td></tr>`).join("")+`<tr class="bt"><td colspan="5">Total Salaries (Rs)</td><td class="r">${F(f.sal)}</td></tr>`;
   return billPdf({title:"Salary"+(f.q?" · "+f.q:" · All Labour"),info:[["Dates",f.lab],["Report Date",dmy(todayISO())]],table:h+"</tbody>",sum:f.ch?[["Workers",F(f.rows.length)],["Total Salaries",F(f.sal)],["Caching",F(f.ch.c)],["Feed",F(f.ch.f)],["Bird Fee",F(f.ch.b)],["Total","Rs "+F(f.tot)]]:[["Workers",F(f.rows.length)],["Total Salaries","Rs "+F(f.sal)]],file:"Salary - "+f.file,fit:1},t)}
 let tSalLab=0;
 function saOwnRows(own){const row=(l,v,c)=>`<tr${c?` class="${c}"`:""}><td>${l}</td><td class="num amt">${v}</td></tr>`;return own.map(x=>{const d=saDays(x),S=saTotal(x),A=saOwnAdv(x.id);return `<tr class="sahd"><td colspan="2"><b>${esc(x.name)}</b> · own salary</td></tr>`+row(x.payDate?"Salary Date":"Salary till today",dmy(x.payDate||todayISO()))+row("Salary"+(d!=null?" ("+F(x.salary)+" ÷ 30 × "+F(d)+")":"")+(x.extra?" + Extra":""),F(S))+row("Less: Advance","− "+F(A))+row(esc(x.name)+" Net",F(Math.round(S-A)),"tot")}).join("")}
@@ -2651,10 +2652,10 @@ function renderSal(){
   const X=saX(), cach=X.caching||0, feed=saFeedCalc().amt, bird=X.birdfee||0, gross=Math.round(tSal+cach+feed+bird), net=Math.round(gross-adv);
   const oS=x=>saTotal(x),oA=x=>saOwnAdv(x.id),oN=x=>Math.round(oS(x)-oA(x)),oNet=own.reduce((a,x)=>a+oN(x),0);
   $("saTot").textContent=rs(r2(people.reduce((a,x)=>a+saTotal(x),0)));$("saAdv").textContent=rs(adv+own.reduce((a,x)=>a+oA(x),0));$("saNet").textContent=rs(net+oNet);
-  let h=`<thead><tr><th>Name &amp; Work</th><th>Joining Date</th><th class="amt">Salary</th><th class="amt d1">1 Day</th><th class="amt">Days</th><th class="amt">Extra</th><th class="amt">Total Salary</th>${own.length?'<th class="amt">Advance</th><th class="amt">Net</th>':""}</tr></thead><tbody>`;
+  let h=`<thead><tr><th>Name</th><th>Joining Date</th><th class="amt">Salary</th><th class="amt d1">1 Day</th><th class="amt">Days</th><th class="amt">Extra</th><th class="amt">Total Salary</th>${own.length?'<th class="amt">Advance</th><th class="amt">Net</th>':""}</tr></thead><tbody>`;
   const d1=x=>x.salary?Math.round(x.salary/30):0,d1T=people.filter(x=>!x.leave).reduce((a,x)=>a+d1(x),0);
   const till=saPayDate()||todayISO();h=h.replace("<th class=\"amt\">Days</th>","<th class=\"amt\">Days<br><small style=\"font-weight:400\">till "+dmy(till).slice(0,5)+"</small></th>");
-  h+=people.map(x=>`<tr data-sa="${esc(x.id)}"${x.leave?' class="left"':""}><td class="w"><div>${x.leave?saLeftTag(x):esc(x.name)}</div></td><td class="num">${x.join?dmy(x.join).slice(0,5):"..."}</td><td class="num amt">${F(x.salary)}</td><td class="num amt d1">${d1(x)?F(d1(x)):"..."}</td><td class="num amt">${saDays(x)==null?"...":F(saDays(x))}</td><td class="num amt">${saEx(x)}</td><td class="num amt">${saDays(x)==null&&!x.extra?"...":F(saTotal(x))}</td>${own.length?(saOwn(x)?`<td class="num amt">${oA(x)?F(oA(x)):"..."}</td><td class="num amt">${F(oN(x))}</td>`:'<td class="num amt">...</td><td class="num amt">...</td>'):""}</tr>`).join("");
+  h+=people.map(x=>`<tr data-sa="${esc(x.id)}"${x.leave?' class="left"':""}><td class="w"><div>${saNm(x,x.leave?saLeftTag(x):esc(x.name))}</div></td><td class="num">${x.join?dmy(x.join).slice(0,5):"..."}</td><td class="num amt">${F(x.salary)}</td><td class="num amt d1">${d1(x)?F(d1(x)):"..."}</td><td class="num amt">${saDays(x)==null?"...":F(saDays(x))}</td><td class="num amt">${saEx(x)}</td><td class="num amt">${saDays(x)==null&&!x.extra?"...":F(saTotal(x))}</td>${own.length?(saOwn(x)?`<td class="num amt">${oA(x)?F(oA(x)):"..."}</td><td class="num amt">${F(oN(x))}</td>`:'<td class="num amt">...</td><td class="num amt">...</td>'):""}</tr>`).join("");
   h+=people.length?`<tr class="tot"><td colspan="3">Total Salaries (Rs)</td><td class="num amt d1" title="All working staff, one day">${F(d1T)}</td><td colspan="2"></td><td class="num amt">${F(r2(people.reduce((a,x)=>a+saTotal(x),0)))}</td>${own.length?`<td class="num amt">${F(own.reduce((a,x)=>a+oA(x),0))}</td><td class="num amt">${F(own.reduce((a,x)=>a+oN(x),0))}</td>`:""}</tr>`:`<tr><td colspan="7" class="empty">No salaries yet.</td></tr>`;
   const sqf=saQ();$("saTable").innerHTML=sqf?saQHtml(sqf):h+"</tbody>";$("sqPdf").hidden=!sqf;
   const row=(l,v,c)=>`<tr${c?` class="${c}"`:""}><td>${l}</td><td class="num amt">${v}</td></tr>`;
@@ -2670,19 +2671,23 @@ function renderSal(){
 }
 function saCalc(){const sv=mNum($("saSal").value),ex=Math.round(mNum($("saExtra").value)),d=saDays({join:$("saJoin").value,leave:$("saLeave").value||null});$("saCalc").textContent=sv&&d!=null?"Days = "+F(d)+" · Total Salary = "+F(sv)+" ÷ 30 × "+F(d)+(ex?" + Extra "+F(ex):"")+" = Rs "+F(Math.round(sv/30*d)+ex):"Days and Total Salary count by themselves every day till today (Total Salary = Salary ÷ 30 × Days)."}
 function saFill(x){
-  $("saName").value=x&&x.name||"";$("saJoin").value=x&&x.join||"";$("saLeave").value=x&&x.leave||"";$("saSal").value=x&&x.salary?x.salary:"";$("saExtra").value=x&&x.extra?x.extra:"";$("saDelBox").hidden=true;saCalc();cks("saSepSeg",x&&saOwn(x)?"sep":"lab");
+  $("saName").value=x&&x.name||"";$("saJoin").value=x&&x.join||"";$("saLeave").value=x&&x.leave||"";$("saSal").value=x&&x.salary?x.salary:"";$("saExtra").value=x&&x.extra?x.extra:"";$("saDelBox").hidden=true;saCalc();cks("saSepSeg",x&&saOwn(x)?"sep":"lab");cks("saPostSeg",x&&x.post||"wk");$("saSepL").hidden=$("saPostSeg").dataset.v==="sup";
 }
 function suFill(x){
   $("suDate").value=x?x.date:todayISO();$("suAmt").value=x&&x.amount?x.amount:"";$("suCp").value=x&&x.cp||"";$("suVia").value=x&&x.via||"";$("suDelBox").hidden=true;
   const c=x?cpOf(x):null;suCpDraw(c?c.id:(x&&x.cp?"old":""));cks("suViaSeg",x&&x.via||"");$("suNc").hidden=true;
 }
-async function saSepSync(pid,name,sep){try{const mine=suCps.filter(c=>c.role==="person"&&c.person===pid);
+async function saSepSync(pid,name,sep,isSup){try{const mine=suCps.filter(c=>c.role==="person"&&c.person===pid);
+  {const sc=suCps.filter(c=>c.role==="sup");const myS=sc.find(c=>c.person===pid);
+   if(isSup){const t=myS||sc.find(c=>!c.person)||null;if(t){if(t.name!==name||t.person!==pid){const {id,...d}=t;await write(db.doc("supervisor/"+id),{...d,name,person:pid})}}else await write(db.doc("supervisor/cps_"+pid),{kind:"cp",name,role:"sup",person:pid,shed:"s1",createdAt:new Date().toISOString()})}
+   else if(myS)await db.doc("supervisor/"+myS.id).delete()}
   if(sep){if(!mine.length){const id="cp"+Date.now().toString(36);await write(db.doc("supervisor/"+id),{kind:"cp",name,role:"person",person:pid,shed:"s1",createdAt:new Date().toISOString()})}
     else for(const c of mine)if(c.name!==name){const {id,...d}=c;await write(db.doc("supervisor/"+id),{...d,name})}}
   else for(const c of mine)await db.doc("supervisor/"+c.id).delete()}catch(e){console.log("saSep",e&&e.message)}}
 let cpAutoBusy=false;function cpAuto(){try{if(cpAutoBusy||HPMODE!=="farm"||!canWrite||!db||!flockId)return;const nm=String((typeof supInfo!=="undefined"&&supInfo&&supInfo.name)||"").trim();if(!nm)return;
-  if(suCps.some(c=>c.role==="sup"))return;cpAutoBusy=true;write(db.doc("supervisor/cpsup_"+(typeof fwFlock==="function"?fwFlock():flockId)),{kind:"cp",name:nm,role:"sup",person:null,shed:"s1",createdAt:new Date().toISOString()}).finally(()=>{setTimeout(()=>{cpAutoBusy=false},3000)})}catch(e){cpAutoBusy=false}}
-document.addEventListener("click",e=>{if(!e.target.closest("#saSepSeg button"))return;setTimeout(()=>{if(!$("saSepSeg").dataset.v)cks("saSepSeg","lab")},0)});
+  if(suCps.some(c=>c.role==="sup")||sals.some(x=>x.kind==="person"&&x.post==="sup"))return;cpAutoBusy=true;write(db.doc("supervisor/cpsup_"+(typeof fwFlock==="function"?fwFlock():flockId)),{kind:"cp",name:nm,role:"sup",person:null,shed:"s1",createdAt:new Date().toISOString()}).finally(()=>{setTimeout(()=>{cpAutoBusy=false},3000)})}catch(e){cpAutoBusy=false}}
+document.addEventListener("click",e=>{if(!e.target.closest("#saSepSeg button,#saPostSeg button"))return;setTimeout(()=>{if(!$("saSepSeg").dataset.v)cks("saSepSeg","lab");if(!$("saPostSeg").dataset.v)cks("saPostSeg","wk");$("saSepL").hidden=$("saPostSeg").dataset.v==="sup"},0)});
+const saNm=(x,inner)=>`<span class="sp-${esc(x.post||"wk")}">${inner}</span>${saOwn(x)?'<span class="septag">الگ</span>':""}`;
 function cks(id,v){const e=$(id);if(!e)return;e.dataset.v=v||"";e.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
 const cpRole=c=>c.role==="person"?((sals.find(p=>p.id===c.person)||{}).name||"Salary person")+" · own salary":"Supervisor · all salary";
 function suCpDraw(sel){const s=$("suCpSel");if(!s)return;if(sel===undefined)sel=s.value;const ed=suEdit?sups.find(x=>x.id===suEdit):null;
@@ -3404,12 +3409,13 @@ $("saSave").addEventListener("click",async()=>{
   if(leave&&join&&leave<join){toast("saToast","Leaving Date cannot be before the Joining Date.",true);return}
   if(!name||!join||!salary){toast("saToast","Name & Work, Joining Date and Salary are required.",true);return}
   if(pay&&pay<join){toast("saToast","Joining Date cannot be after the Salary Date ("+dmy(pay)+").",true);return}
+  const post=$("saPostSeg").dataset.v||"wk";{const o=post==="sup"&&sals.find(x=>x.kind==="person"&&x.post==="sup"&&x.id!==saEdit);if(o){toast("saToast","Supervisor already exists: "+o.name+". A farm can have only one Supervisor.",true);return}}
   if(!db)return;
   const id=saEdit||("sa"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)), old=saEdit?sals.find(x=>x.id===saEdit):null;
-  const data={kind:"person",name,join,salary,extra,leave,seq:old&&old.seq?old.seq:sals.reduce((m,x)=>Math.max(m,x.seq||0),0)+1,shed:"s1",flock:flockId,
+  const data={kind:"person",name,post,join,salary,extra,leave,seq:old&&old.seq?old.seq:sals.reduce((m,x)=>Math.max(m,x.seq||0),0)+1,shed:"s1",flock:flockId,
     createdAt:old&&old.createdAt?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   $("saSave").disabled=true;const ok=await write(db.doc("salary/"+id),data);$("saSave").disabled=false;
-  if(ok){await saSepSync(id,name,$("saSepSeg").dataset.v==="sep");toast("saToast",saEdit?"Updated.":"Saved: "+name+(pay&&pay>=join?" · "+rs(saTotal(data)):""));saEdit=null;saFill(null)}
+  if(ok){await saSepSync(id,name,post!=="sup"&&$("saSepSeg").dataset.v==="sep",post==="sup");toast("saToast",saEdit?"Updated.":"Saved: "+name+(pay&&pay>=join?" · "+rs(saTotal(data)):""));saEdit=null;saFill(null)}
   else toast("saToast","Could not save. Please try again.",true);
   renderSal();
 });
@@ -6551,6 +6557,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <style>/* v1.26.66 houses */
 .hsbar{display:flex;gap:4px;margin:6px 0 8px;padding:4px;background:#fff;border:1px solid #d3dfec;border-radius:14px;direction:rtl}
 .hsbar[hidden]{display:none!important}
+.sp-sup{color:#1c5d93;font-weight:700}.sp-ast{color:#1f7a4d;font-weight:700}.sp-cook{color:#b06a12;font-weight:700}.sp-wk{font-weight:700}tr.left .sp-sup,tr.left .sp-ast,tr.left .sp-cook,tr.left .sp-wk{color:inherit;font-weight:inherit}
+.septag{font-family:"Jameel Noori",serif;color:#7a3fa0;font-size:15px;margin:0 6px;white-space:nowrap}
+.sapost{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}.sapost button{font-size:13.5px!important;padding:9px 2px!important}html body #saPostSeg button.p-sup:not(.on){color:#1c5d93!important}html body #saPostSeg button.p-ast:not(.on){color:#1f7a4d!important}html body #saPostSeg button.p-cook:not(.on){color:#b06a12!important}
+html.d2k .sp-sup{color:#7fb3ea}html.d2k .sp-ast{color:#7fd3a6}html.d2k .sp-cook{color:#f0b76a}html.d2k .septag{color:#c79be6}
 .sasep button{font-family:"Jameel Noori",serif!important;font-size:18px!important;font-weight:400!important}#spSal .ckseg button.on,#spSup .ckseg button.on{background:#17324d!important;color:#fff!important;border-color:#17324d!important}
 .nxbox{background:#eef6ff;border:1px solid #9cc2ea}#spNxT{width:100%}#spNxT .nxsub{display:block!important;font-size:12px;color:#667}#spNxT td.w{white-space:normal}#spNxT tr[data-nx]{cursor:pointer}
 .mnhs{display:inline-flex;gap:3px;margin-left:auto}.mnhs:empty{display:none}.mnhs button{border:1px solid #c8d4e2;background:#fff;border-radius:8px;padding:3px 8px;font:600 12px "Segoe UI",Roboto,sans-serif;color:#4b6584;cursor:pointer}.mnhs button.on{background:#17324d;border-color:#17324d;color:#fff}.mnhs button.ur{font-family:var(--f-body);font-size:15px;padding:0 9px}

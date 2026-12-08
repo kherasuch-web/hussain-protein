@@ -1,11 +1,11 @@
 {
- "ver": "1.26.71",
- "note": "Main home: phones only via Phones button, 2 farms per row, 2-house table; salary worker Labour/Separate switch with auto counterpart; next-flock spendings (Bagri)",
- "noteUr": "مین خلاصہ نیا، الگ ورکر کا کاؤنٹر پارٹ، اگلا فلاک",
+ "ver": "1.26.72",
+ "note": "Salary worker Post (Supervisor/Assistant/Cook/Worker) with name colours; Supervisor post makes the supervisor counterpart; one supervisor per farm",
+ "noteUr": "ورکر کا عہدہ اور رنگ، سپروائزر کاؤنٹر پارٹ",
  "android": {
-  "zip": "android-1.26.71.zip",
+  "zip": "android-1.26.72.zip",
   "minBuild": 27,
-  "sha256": "7b5bcb263318b6d42cd248bd480c2e8f2a01c280a53822a3a1901de620c74b91"
+  "sha256": "16c6cf2a1a8dae5033008b799f813ecdd600bf908a321e41d2937ec7676490d9"
  },
  "windows": {
   "files": [
