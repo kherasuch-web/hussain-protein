@@ -680,6 +680,7 @@ body.supview #hpLogoBtn{display:none}
         <label for="spQty">If Quantity<input id="spQty" class="txt" maxlength="40" placeholder="e.g. 3 Bottle, 1,100 Ltr (optional)"></label>
         <label for="spCp">If Counterpart<span class="sugw"><input id="spCp" class="txt" maxlength="80" autocomplete="off" placeholder="Person or company (optional)"><span class="sug" id="sgCp" role="listbox" hidden></span></span></label>
         <label for="spAmt">Spendings (Rs)<input id="spAmt" class="txt" inputmode="decimal" placeholder="e.g. 25000 (leave empty if not known yet)"></label>
+        <div class="frow" id="spNxRow" hidden><span class="ur">اگلا فلاک</span><button class="ghost" id="spNx" type="button" aria-pressed="false" style="min-width:110px">Off</button></div>
         <div class="row">
           <button class="save" id="spSave" type="button">Save</button>
           <button class="ghost" id="spCancel" type="button" hidden>Cancel edit</button>
@@ -696,6 +697,7 @@ body.supview #hpLogoBtn{display:none}
       <section style="display:flex;flex-direction:column;gap:8px" aria-label="Spendings record">
         <h2 class="en">General Spendings Record</h2>
         <div class="row spbar" style="gap:6px;align-items:center"><input id="spQ" class="txt" type="search" autocomplete="off" placeholder="Search name (e.g. Petrol, Usman Ele)" style="flex:1"><span id="spDR" hidden><small>From</small><input id="spD1" type="date"><small>To</small><input id="spD2" type="date"></span><button class="spcal" id="spCal" type="button" aria-pressed="false" title="Search by dates" aria-label="Search by dates">📅</button></div>
+        <section id="spNxBox" class="card nxbox" hidden><h2 class="en">Next Flock · <span class="ur">اگلا فلاک</span></h2><div class="tablewrap"><table id="spNxT" class="fdt"></table></div></section>
         <div class="tablewrap"><table id="spTable"></table></div>
         <button class="save pdfbtn" id="spQPdf" type="button" hidden>⬇ Download Search PDF</button>
         <div class="toast pdftoast" id="spQToast" role="status"></div>
@@ -753,10 +755,10 @@ body.supview #hpLogoBtn{display:none}
         <label for="saName">Name &amp; Work<span class="sugw"><input id="saName" class="txt" maxlength="80" autocomplete="off" placeholder="e.g. Shahid - Supervisor"><span class="sug" id="sgSaName" role="listbox" hidden></span></span></label>
         <label for="saJoin">Joining Date<input id="saJoin" type="date" class="txt"></label>
         <label for="saSal">Salary (Rs per month, 30 days)<input id="saSal" class="txt" inputmode="decimal" placeholder="e.g. 30000"></label>
+        <label class="ckl"><span class="ur">سیلری</span><span class="ckseg sasep" id="saSepSeg" data-v="lab"><button type="button" data-v="lab" class="on">لیبر میں شامل</button><button type="button" data-v="sep">الگ</button></span></label>
         <label for="saExtra">Extra (Rs) (optional, e.g. internet package)<input id="saExtra" class="txt" inputmode="decimal" placeholder="e.g. 1800"></label>
         <label for="saLeave">Leaving Date (if the person left the job)<input id="saLeave" type="date" class="txt"></label>
-        <div class="legend">Leave it empty while the person is working. Salary stops on the Leaving Date.</div>
-        <div class="legend" id="saCalc">Days = Today (or Salary Date once made) − Joining Date · Total Salary = Salary ÷ 30 × Days</div>
+        <div class="legend" id="saCalc" hidden>Days = Today (or Salary Date once made) − Joining Date · Total Salary = Salary ÷ 30 × Days</div>
         <div class="row">
           <button class="save" id="saSave" type="button">Save</button>
           <button class="ghost" id="saCancel" type="button" hidden>Cancel edit</button>
@@ -2094,7 +2096,7 @@ function spSearchPdf(toast){
   return billPdf({title:nm||"Spendings",info:[[f.q?"Search":"Dates chosen",qq],["Dates",ds.length?dmy(ds[0])+" to "+dmy(ds[ds.length-1]):"..."],["Report Date",dmy(todayISO())]],
     table:h+"</tbody>",sum:[["Entries",F(hit.length)],["Total Amount","Rs "+F(Math.round(tot))]],file:"Spendings - "+f.file,fit:1},toast);
 }
-function renderSpend(){
+function renderSpend(){try{nfDraw()}catch(e){}
   const list=dateOrder(spends);
   const items=list.filter(x=>x.type!=="break");
   const tot=items.reduce((a,x)=>a+(x.amount||0),0), mk=todayISO().slice(0,7);
@@ -2668,19 +2670,26 @@ function renderSal(){
 }
 function saCalc(){const sv=mNum($("saSal").value),ex=Math.round(mNum($("saExtra").value)),d=saDays({join:$("saJoin").value,leave:$("saLeave").value||null});$("saCalc").textContent=sv&&d!=null?"Days = "+F(d)+" · Total Salary = "+F(sv)+" ÷ 30 × "+F(d)+(ex?" + Extra "+F(ex):"")+" = Rs "+F(Math.round(sv/30*d)+ex):"Days and Total Salary count by themselves every day till today (Total Salary = Salary ÷ 30 × Days)."}
 function saFill(x){
-  $("saName").value=x&&x.name||"";$("saJoin").value=x&&x.join||"";$("saLeave").value=x&&x.leave||"";$("saSal").value=x&&x.salary?x.salary:"";$("saExtra").value=x&&x.extra?x.extra:"";$("saDelBox").hidden=true;saCalc();
+  $("saName").value=x&&x.name||"";$("saJoin").value=x&&x.join||"";$("saLeave").value=x&&x.leave||"";$("saSal").value=x&&x.salary?x.salary:"";$("saExtra").value=x&&x.extra?x.extra:"";$("saDelBox").hidden=true;saCalc();cks("saSepSeg",x&&saOwn(x)?"sep":"lab");
 }
 function suFill(x){
   $("suDate").value=x?x.date:todayISO();$("suAmt").value=x&&x.amount?x.amount:"";$("suCp").value=x&&x.cp||"";$("suVia").value=x&&x.via||"";$("suDelBox").hidden=true;
   const c=x?cpOf(x):null;suCpDraw(c?c.id:(x&&x.cp?"old":""));cks("suViaSeg",x&&x.via||"");$("suNc").hidden=true;
 }
+async function saSepSync(pid,name,sep){try{const mine=suCps.filter(c=>c.role==="person"&&c.person===pid);
+  if(sep){if(!mine.length){const id="cp"+Date.now().toString(36);await write(db.doc("supervisor/"+id),{kind:"cp",name,role:"person",person:pid,shed:"s1",createdAt:new Date().toISOString()})}
+    else for(const c of mine)if(c.name!==name){const {id,...d}=c;await write(db.doc("supervisor/"+id),{...d,name})}}
+  else for(const c of mine)await db.doc("supervisor/"+c.id).delete()}catch(e){console.log("saSep",e&&e.message)}}
+let cpAutoBusy=false;function cpAuto(){try{if(cpAutoBusy||HPMODE!=="farm"||!canWrite||!db||!flockId)return;const nm=String((typeof supInfo!=="undefined"&&supInfo&&supInfo.name)||"").trim();if(!nm)return;
+  if(suCps.some(c=>c.role==="sup"))return;cpAutoBusy=true;write(db.doc("supervisor/cpsup_"+(typeof fwFlock==="function"?fwFlock():flockId)),{kind:"cp",name:nm,role:"sup",person:null,shed:"s1",createdAt:new Date().toISOString()}).finally(()=>{setTimeout(()=>{cpAutoBusy=false},3000)})}catch(e){cpAutoBusy=false}}
+document.addEventListener("click",e=>{if(!e.target.closest("#saSepSeg button"))return;setTimeout(()=>{if(!$("saSepSeg").dataset.v)cks("saSepSeg","lab")},0)});
 function cks(id,v){const e=$(id);if(!e)return;e.dataset.v=v||"";e.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))}
 const cpRole=c=>c.role==="person"?((sals.find(p=>p.id===c.person)||{}).name||"Salary person")+" · own salary":"Supervisor · all salary";
 function suCpDraw(sel){const s=$("suCpSel");if(!s)return;if(sel===undefined)sel=s.value;const ed=suEdit?sups.find(x=>x.id===suEdit):null;
   const cs=[...suCps].sort((a,b)=>(a.role==="sup"?0:1)-(b.role==="sup"?0:1)||String(a.name).localeCompare(String(b.name)));
-  s.innerHTML='<option value="">— Select —</option>'+cs.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} (${esc(cpRole(c))})</option>`).join("")+(ed&&ed.cp&&!cpOf(ed)?`<option value="old">${esc(ed.cp)} (old)</option>`:"")+(canWrite?'<option value="__new">+ New Counterpart</option>':"");
+  s.innerHTML='<option value="">— Select —</option>'+cs.map(c=>`<option value="${esc(c.id)}">${esc(c.name)} (${esc(cpRole(c))})</option>`).join("")+(ed&&ed.cp&&!cpOf(ed)?`<option value="old">${esc(ed.cp)} (old)</option>`:"")+(canWrite&&!suCps.some(c=>c.role==="sup")?'<option value="__new">+ New Counterpart</option>':"");
   s.value=[...s.options].some(o=>o.value===sel)?sel:"";}
-$("suCpSel").addEventListener("change",()=>{const v=$("suCpSel").value;if(v==="__new"){$("suCpSel").value="";$("suNc").hidden=false;$("suNcName").value="";cks("suNcRole","");$("suNcPerL").hidden=true;$("suNcName").focus();return}
+$("suCpSel").addEventListener("change",()=>{const v=$("suCpSel").value;if(v==="__new"){$("suCpSel").value="";$("suNc").hidden=false;$("suNcName").value="";cks("suNcRole","sup");$("suNcRole").closest("label").hidden=true;$("suNcPerL").hidden=true;$("suNcName").focus();return}
   const c=suCps.find(c=>c.id===v);if(c)$("suCp").value=c.name;else if(v!=="old")$("suCp").value=""});
 document.addEventListener("click",e=>{const b=e.target.closest("#suNcRole button,#suViaSeg button");if(!b)return;setTimeout(()=>{$("suVia").value=$("suViaSeg").dataset.v||"";
   const per=$("suNcRole").dataset.v==="person";$("suNcPerL").hidden=!per;if(per){const ps=sals.filter(x=>x.kind==="person"&&!x.leave);$("suNcPer").innerHTML='<option value="">— Select —</option>'+ps.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}},0)});
@@ -2943,7 +2952,21 @@ const nextSeq=()=>spends.reduce((m,x)=>Math.max(m,x.seq||0),0)+1;
 function spFill(x){
   $("spDate").value=x?x.date:todayISO();$("spDesc").value=x?x.desc||"":"";fitTA($("spDesc"));$("spQty").value=x&&x.qty?x.qty:"";
   $("spCp").value=x?x.cp||"":"";$("spAmt").value=x&&x.amount?x.amount:"";$("spDelBox").hidden=true;
+  spNxOn=!!(x&&x.nextFl);nfDraw();
 }
+/* v1.26.71: 'اگلا فلاک' - spendings for the next flock written before its chicks come (Bagri farm only) */
+let spNx=[],spNxOn=false;
+function nfOn(){return HPMODE!=="sup"&&/گڑیانوال|bagri/i.test(typeof shedNm!=="undefined"?shedNm:"")}
+function nfSplit(){spNx=spends.filter(x=>x.nextFl);spends=spends.filter(x=>!x.nextFl);nfMove()}
+function nfDraw(){const r=$("spNxRow");if(!r)return;r.hidden=!nfOn()||!canWrite;const b=$("spNx");b.textContent=spNxOn?"On":"Off";b.className=spNxOn?"save":"ghost";b.setAttribute("aria-pressed",spNxOn);
+  const box=$("spNxBox");if(!box)return;const L=dateOrder(spNx).filter(x=>x.type!=="break");box.hidden=!nfOn()||!L.length;if(box.hidden)return;
+  const tot=Math.round(L.reduce((a,x)=>a+(x.amount||0),0)),dot=v=>v?esc(v):"...";
+  $("spNxT").innerHTML=`<thead><tr><th>Date</th><th>Description</th><th class="amt">Rs</th></tr></thead><tbody>`+L.map(x=>{const sub=[x.qty,x.cp].filter(Boolean).map(esc).join(" · ");return `<tr data-nx="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="w"><div>${esc(x.desc||"")}</div>${sub?`<div class="nxsub">${sub}</div>`:""}</td><td class="num amt">${x.amount?F(x.amount):"..."}</td></tr>`}).join("")+`<tr class="tot"><td colspan="2">Total (Rs) · ${F(L.length)} entr${L.length>1?"ies":"y"}</td><td class="num amt">${F(tot)}</td></tr></tbody>`}
+let nfBusy=false;function nfMove(){try{if(nfBusy||!nfOn()||!canWrite||HPMODE!=="farm"||!db)return;const live=h1Flock||liveFlock;if(!live)return;
+  const mv=(RAW.spendings||[]).filter(x=>x.nextFl&&x.flock&&x.flock!==live&&allFlocks.some(f=>f.id===live));if(!mv.length)return;
+  nfBusy=true;Promise.all(mv.map(x=>{const {id,...d}=x;return db.doc("spendings/"+id).set({...d,flock:live,nextFl:false,nextFrom:x.flock})})).catch(e=>console.log("nfMove",e&&e.message)).finally(()=>{nfBusy=false})}catch(e){nfBusy=false}}
+$("spNx").addEventListener("click",()=>{spNxOn=!spNxOn;nfDraw()});
+document.addEventListener("click",e=>{const tr=e.target.closest("#spNxT tr[data-nx]");if(!tr)return;const x=spNx.find(y=>y.id===tr.dataset.nx);if(!x)return;spEdit=x.id;spFill(x);toast("spToast","Editing: change and Save, or Delete.");renderSpend();$("vSpend").scrollIntoView({behavior:"smooth"})});
 
 function watchFlock(id){
   if(unFlock)unFlock(); if(unDays)unDays(); if(unWeeks)unWeeks();
@@ -3386,7 +3409,7 @@ $("saSave").addEventListener("click",async()=>{
   const data={kind:"person",name,join,salary,extra,leave,seq:old&&old.seq?old.seq:sals.reduce((m,x)=>Math.max(m,x.seq||0),0)+1,shed:"s1",flock:flockId,
     createdAt:old&&old.createdAt?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   $("saSave").disabled=true;const ok=await write(db.doc("salary/"+id),data);$("saSave").disabled=false;
-  if(ok){toast("saToast",saEdit?"Updated.":"Saved: "+name+(pay&&pay>=join?" · "+rs(saTotal(data)):""));saEdit=null;saFill(null)}
+  if(ok){await saSepSync(id,name,$("saSepSeg").dataset.v==="sep");toast("saToast",saEdit?"Updated.":"Saved: "+name+(pay&&pay>=join?" · "+rs(saTotal(data)):""));saEdit=null;saFill(null)}
   else toast("saToast","Could not save. Please try again.",true);
   renderSal();
 });
@@ -3514,8 +3537,8 @@ $("spSave").addEventListener("click",async()=>{
   if(!date||!desc){toast("spToast","Date and Description are required.",true);return}
   if(!db)return;
   const id=spEdit||("sp"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
-  const old=spEdit?spends.find(x=>x.id===spEdit):null;
-  const data={...(window.frSet?frSet("spFr"):{}),date,desc,qty:$("spQty").value.trim(),cp:$("spCp").value.trim(),amount,seq:old&&old.seq?old.seq:nextSeq(),shed:"s1",flock:flockId,
+  const old=spEdit?(spends.find(x=>x.id===spEdit)||spNx.find(x=>x.id===spEdit)):null;
+  const data={...(window.frSet?frSet("spFr"):{}),...(nfOn()?{nextFl:spNxOn}:{}),date,desc,qty:$("spQty").value.trim(),cp:$("spCp").value.trim(),amount,seq:old&&old.seq?old.seq:nextSeq(),shed:"s1",flock:flockId,
     createdAt:old&&old.createdAt?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   $("spSave").disabled=true;
   const ok=await write(db.doc("spendings/"+id),data);
@@ -3601,7 +3624,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
   {const _doc=db.doc.bind(db);db.doc=p=>{const r=_doc(p),c=String(p).split("/")[0];if(FLOCKED.has(c)&&r.set){const st=r.set.bind(r);r.set=d=>st(d&&typeof d==="object"&&flockId&&(d.flock===undefined||(FARMWIDE.has(c)&&d.flock===flockId))?{...d,flock:FARMWIDE.has(c)?fwFlock():flockId}:d)}return r}}
   try{const u=await window.claude.use("user");const w=u?await u.can("data.write"):null;if(w===false){canWrite=baseWrite=false;setStatus("آپ یہ ریکارڈ دیکھ سکتے ہیں مگر بدل نہیں سکتے۔",true)}}catch(e){}
   db.collection("spendings").onSnapshot(s=>{
-    RAW.spendings=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");window.frRecv=RAW.spendings.filter(x=>x.type==="recv"&&inFW(x));spends=RAW.spendings.filter(x=>x.type!=="recv"&&inFW(x));hsFwMove();window.matMerge&&matMerge();
+    RAW.spendings=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");window.frRecv=RAW.spendings.filter(x=>x.type==="recv"&&inFW(x));spends=RAW.spendings.filter(x=>x.type!=="recv"&&inFW(x));nfSplit();hsFwMove();window.matMerge&&matMerge();
     if(view==="spend")renderSpend();if(view==="main")renderMain();if(view==="med")try{renderMed()}catch(e){}
   },e=>{});
   db.collection("dealers").onSnapshot(s=>{
@@ -3621,7 +3644,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
     if(view==="spend")renderSal();if(view==="main")renderMain();
   },e=>{});
   db.collection("supervisor").onSnapshot(s=>{
-    RAW.supervisor=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");{const a=RAW.supervisor.filter(inFW);sups=a.filter(x=>x.kind!=="cp");suCps=a.filter(x=>x.kind==="cp")}hsFwMove();
+    RAW.supervisor=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");{const a=RAW.supervisor.filter(inFW);sups=a.filter(x=>x.kind!=="cp");suCps=a.filter(x=>x.kind==="cp")}hsFwMove();cpAuto();
     if(view==="spend")renderSup();if(view==="main")renderMain();
   },e=>{});
   db.collection("saledealers").onSnapshot(s=>{RAW.saledealers=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");sdealers=RAW.saledealers.filter(inFW);hsFwMove();if(view==="sale")renderSale();if(view==="main")renderMain()},e=>{});
@@ -3645,7 +3668,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
   if(HPMODE==="farm"){
     db.collection("supdays").onSnapshot(s=>{supd={};s.docs.forEach(d=>supd[d.id]=d.data());if(flock)render()},e=>{});
     db.collection("supweeks").onSnapshot(s=>{supw={};s.docs.forEach(d=>supw[d.id]=d.data());if(flock)render()},e=>{});
-    db.doc("suplogin/info").onSnapshot(s=>{supInfo=s.exists?s.data():{};if(flock)render()},e=>{});
+    db.doc("suplogin/info").onSnapshot(s=>{supInfo=s.exists?s.data():{};cpAuto();if(flock)render()},e=>{});
   }
   db.doc("config/app").onSnapshot(s=>{
     cfgApp=s.exists?(s.data()||{}):{};h1Flock=cfgApp.currentFlock||null;if(curHouse>nHouses)curHouse=1;
@@ -3661,7 +3684,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
 // ---------- v1.14: old flocks (view only) ----------
 function derive(){
   const g=k=>(RAW[k]||[]).filter(inF);
-  const gw=k=>(RAW[k]||[]).filter(inFW);spends=gw("spendings").filter(x=>x.type!=="recv");window.frRecv=gw("spendings").filter(x=>x.type==="recv");medbuys=gw("medbuy");medouts=gw("medout");sals=(RAW.salary||[]).filter(inFW);{const a=(RAW.supervisor||[]).filter(inFW);sups=a.filter(x=>x.kind!=="cp");suCps=a.filter(x=>x.kind==="cp")}sdealers=(RAW.saledealers||[]).filter(inFW);svehs=g("salev");
+  const gw=k=>(RAW[k]||[]).filter(inFW);spends=gw("spendings").filter(x=>x.type!=="recv");nfSplit();window.frRecv=gw("spendings").filter(x=>x.type==="recv");medbuys=gw("medbuy");medouts=gw("medout");sals=(RAW.salary||[]).filter(inFW);{const a=(RAW.supervisor||[]).filter(inFW);sups=a.filter(x=>x.kind!=="cp");suCps=a.filter(x=>x.kind==="cp")}sdealers=(RAW.saledealers||[]).filter(inFW);svehs=g("salev");
   kvehs=g("kandav");krates=g("kandarate");gsales=(RAW.gensale||[]).filter(inFW);srates=g("salerate");feeds=gw("feedlog");window.matMerge&&matMerge();
   const all=RAW.dealers||[];mbStore=all.find(x=>x.id===storeId())||null;dealers=all.filter(x=>x.shed==="s1"&&!/^prevstore/.test(x.id)&&inFW(x));
 }
@@ -6528,7 +6551,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <style>/* v1.26.66 houses */
 .hsbar{display:flex;gap:4px;margin:6px 0 8px;padding:4px;background:#fff;border:1px solid #d3dfec;border-radius:14px;direction:rtl}
 .hsbar[hidden]{display:none!important}
-#spSup .ckseg button.on{background:#17324d!important;color:#fff!important;border-color:#17324d!important}
+.sasep button{font-family:"Jameel Noori",serif!important;font-size:18px!important;font-weight:400!important}#spSal .ckseg button.on,#spSup .ckseg button.on{background:#17324d!important;color:#fff!important;border-color:#17324d!important}
+.nxbox{background:#eef6ff;border:1px solid #9cc2ea}#spNxT{width:100%}#spNxT .nxsub{display:block!important;font-size:12px;color:#667}#spNxT td.w{white-space:normal}#spNxT tr[data-nx]{cursor:pointer}
 .mnhs{display:inline-flex;gap:3px;margin-left:auto}.mnhs:empty{display:none}.mnhs button{border:1px solid #c8d4e2;background:#fff;border-radius:8px;padding:3px 8px;font:600 12px "Segoe UI",Roboto,sans-serif;color:#4b6584;cursor:pointer}.mnhs button.on{background:#17324d;border-color:#17324d;color:#fff}.mnhs button.ur{font-family:var(--f-body);font-size:15px;padding:0 9px}
 #saFinal tr.sahd td{background:var(--bg);padding-top:10px}.suvia{flex-wrap:wrap}
 .hsbar button{flex:1;border:0;background:transparent;border-radius:10px;padding:7px 0;font-family:var(--f-body);font-size:18px;color:#4b6584;cursor:pointer;min-height:40px}

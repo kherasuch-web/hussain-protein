@@ -1,11 +1,11 @@
 {
- "ver": "1.26.70",
- "note": "2-house farms: only daily report + vehicle/kanda sale per house; feed, medicine, spendings, salary, advance, general sale farm-level; Main house buttons + combined; advance counterparts + Via buttons; own-salary persons; feed value (Rs)",
- "noteUr": "دو ہاؤس: مکمل ترتیب، کاؤنٹر پارٹ، Via، الگ سیلری",
+ "ver": "1.26.71",
+ "note": "Main home: phones only via Phones button, 2 farms per row, 2-house table; salary worker Labour/Separate switch with auto counterpart; next-flock spendings (Bagri)",
+ "noteUr": "مین خلاصہ نیا، الگ ورکر کا کاؤنٹر پارٹ، اگلا فلاک",
  "android": {
-  "zip": "android-1.26.70.zip",
+  "zip": "android-1.26.71.zip",
   "minBuild": 27,
-  "sha256": "1795ae6123a47844cb08d8b91f83264f6ac6c4aaa426486cfd497b550367e808"
+  "sha256": "7b5bcb263318b6d42cd248bd480c2e8f2a01c280a53822a3a1901de620c74b91"
  },
  "windows": {
   "files": [
