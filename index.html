@@ -4,10 +4,15 @@
 <main>
 <section class="card dl"><h2>Download the app</h2>
 <p class="ur">حسین پروٹین ایپ ڈاؤن لوڈ کریں</p>
-<a class="btn" href="download/HussainProtein.apk" download="HussainProtein.apk">📥 Download App (Android)</a>
+<a class="btn" href="#" data-f="HussainProtein.apk">📥 Download App (Android)</a>
 <p class="mut">Version 1.31 · 14 MB</p>
-<a class="btn win" href="download/HussainProtein-Setup.exe" download="HussainProtein-Setup.exe">💻 Download for Windows</a>
-<p class="mut">Windows 10 / 11 · 8 MB</p></section>
+<a class="btn win" href="#" data-f="HussainProtein-Setup.exe">💻 Download for Windows</a>
+<p class="mut">Windows 10 / 11 · 8 MB</p><div id="pwBox" hidden><p class="ur">پاس ورڈ لکھیں</p><input id="pwIn" type="password" autocomplete="off" placeholder="Password"><button id="pwGo" class="btn sm">Download</button><p id="pwErr" class="ur err"></p></div>
+<script>(function(){var f="";document.querySelectorAll(".dl [data-f]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();f=a.dataset.f;var b=document.getElementById("pwBox");b.hidden=false;a.after(b);document.getElementById("pwErr").textContent="";document.getElementById("pwIn").focus()})});
+async function go(){var p=document.getElementById("pwIn").value,er=document.getElementById("pwErr");if(!p)return;var h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("hp-dl:"+p));var x=Array.from(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,"0")}).join("").slice(0,32);var u="d/"+x+"/"+f;
+try{var r=await fetch(u,{method:"HEAD",cache:"no-store"});if(!r.ok)throw 0;er.textContent="";var a=document.createElement("a");a.href=u;a.download=f;document.body.appendChild(a);a.click();a.remove()}catch(e){er.textContent="غلط پاس ورڈ"}}
+document.getElementById("pwGo").addEventListener("click",go);document.getElementById("pwIn").addEventListener("keydown",function(e){if(e.key==="Enter")go()})})();</script>
+</section>
 <section class="card"><h2>Screenshots</h2><h3 class="sh3">Phone</h3><div class="shots"><figure><img src="img/shots/main.jpg" alt="Main summary" loading="lazy"><figcaption><span class="ur">مین خلاصہ</span></figcaption></figure><figure><img src="img/shots/daily.jpg" alt="Daily report" loading="lazy"><figcaption><span class="ur">روزانہ رپورٹ</span></figcaption></figure><figure><img src="img/shots/feed.jpg" alt="Feed" loading="lazy"><figcaption><span class="ur">فیڈ</span></figcaption></figure><figure><img src="img/shots/medicine.jpg" alt="Medicine" loading="lazy"><figcaption><span class="ur">میڈیسن</span></figcaption></figure><figure><img src="img/shots/sale.jpg" alt="Sale" loading="lazy"><figcaption><span class="ur">سیل</span></figcaption></figure><figure><img src="img/shots/spendings.jpg" alt="Spendings" loading="lazy"><figcaption><span class="ur">خرچ</span></figcaption></figure></div><h3 class="sh3">Windows</h3><div class="shots win"><figure><img src="img/shots/win-main.jpg" alt="Windows Main" loading="lazy"><figcaption><span class="ur">مین خلاصہ</span></figcaption></figure><figure><img src="img/shots/win-daily.jpg" alt="Windows Daily" loading="lazy"><figcaption><span class="ur">روزانہ رپورٹ</span></figcaption></figure><figure><img src="img/shots/win-feed.jpg" alt="Windows Feed" loading="lazy"><figcaption><span class="ur">فیڈ</span></figcaption></figure><figure><img src="img/shots/win-sale.jpg" alt="Windows Sale" loading="lazy"><figcaption><span class="ur">سیل</span></figcaption></figure></div></section>
 <section class="card"><h2>What is this app?</h2>
 <p>Hussain Protein is a private app for our own broiler farms. The farm staff write the daily farm record in it, and every farm can be seen from anywhere on a phone or computer.</p>
