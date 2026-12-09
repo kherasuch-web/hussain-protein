@@ -10,3 +10,4 @@ h2{font-size:20px;color:var(--dk);margin:0 0 8px}ul{padding-left:20px;margin:6px
 .mut{color:var(--mut);font-size:14px}a{color:var(--acc)}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.feat div{background:#f3f7fb;border-radius:14px;padding:12px 14px}
 footer{text-align:center;color:var(--mut);font-size:14px;padding:10px 16px 30px}
+.dl{text-align:center}.btn{display:inline-block;background:#1f7a4d;color:#fff!important;text-decoration:none;font-size:20px;font-weight:600;padding:14px 28px;border-radius:16px;margin:6px 0;box-shadow:0 6px 16px rgba(31,122,77,.3)}
