@@ -834,6 +834,7 @@ body.supview #hpLogoBtn{display:none}
         <button type="button" role="tab" id="slTabV" aria-selected="true" class="en">Vehicle Sale</button>
         <button type="button" role="tab" id="slTabK" aria-selected="false" class="en">Kanda Sale</button>
         <button type="button" role="tab" id="slTabG" aria-selected="false" class="en">General Sale</button>
+        <button type="button" role="tab" id="slTabB" aria-selected="false" class="en" hidden>Balance</button>
       </nav>
       <div class="row spbar sxbar" style="gap:6px;align-items:center;flex-wrap:wrap"><input id="sxQ" class="txt" type="search" autocomplete="off" placeholder="Search sale (dealer, vehicle no, driver, mobile)" style="flex:1"><button class="spcal" id="sxCal" type="button" aria-pressed="false" title="Search by dates" aria-label="Search by dates">📅</button></div>
       <div class="row spbar sxdr" id="sxDR" hidden style="gap:6px;align-items:center"><small>From</small><input id="sxD1" type="date" style="flex:1;min-width:0"><small>To</small><input id="sxD2" type="date" style="flex:1;min-width:0"></div>
@@ -2162,7 +2163,10 @@ function mnTiles(){
   el.innerHTML=MT.map(([n,l,c,p],i)=>{const v=val(l),pc=(v.match(/\(([^)]*)\)/)||[])[1];const two=/^H\d/.test(v),vv=two?v.replace(/H\d+\s*/g,""):v;return `<div class="mt" role="button" tabindex="0" data-tgo="${MTGO[i]||""}" style="--c:${c}"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span><small>${n}${two?" <i class=\"hs2\">H1 · H2</i>":""}</small><b class="num${two?" two":""}">${esc(vv.replace(/\s*\(.*$/,""))}${pc?`<em>${esc(pc)}</em>`:""}</b></div>`}).join("");
   mkBar();
 }
-let farmRates=false;
+let farmRates=false,farmBal=false;
+/* v1.26.74: Balance (dealer khata) part in Sale: farm when Main turned it on; Main view when the Main has the Balance right */
+function balTab(){const b=$("slTabB");if(b)b.hidden=!((HPMODE==="farm"&&farmBal)||(HPMODE==="ro"&&!!(window.hpMR&&window.hpMR.bal)))}
+addEventListener("hpmr",balTab);
 /* v1.26.57 Market Rates bar under the Main tiles (Main always; a farm only when Main turned Rates on) */
 function mkBar(){const el=$("mnTiles");if(!el)return;let b=$("mkBar");const on=HPMODE==="ro"||(HPMODE==="farm"&&farmRates);
   if(!on){if(b)b.remove();return}
@@ -3374,6 +3378,7 @@ window.hpBack=function(){
   if(oldView&&liveFlock){openFlock(liveFlock);return true}
   if(HPMODE!=="sup"&&view!=="daily"&&!$("main").hidden){setView("daily");scrollTo(0,0);return true}
   return false};
+$("slTabB").addEventListener("click",()=>{window.hpRatesOpen?window.hpRatesOpen("balance.html"):location.href="balance.html"});balTab();
 [["slTabV","v"],["slTabK","k"],["slTabG","g"]].forEach(([id,p])=>$(id).addEventListener("click",()=>{slPart=p;try{localStorage.setItem("hpg-slpart",p)}catch(e){}renderSale()}));
 document.querySelectorAll("#kdForm input[data-sk]").forEach(inp=>attachSug(inp,inp.nextElementSibling,inp.dataset.sk));
 kdFill(null);
@@ -3686,7 +3691,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
   db.collection("flocks").onSnapshot(s=>{allFlocks=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.start).localeCompare(String(b.start))||String(a.createdAt).localeCompare(String(b.createdAt)));drawFlBar()},e=>{});
   db.doc("sheds/s1").onSnapshot(s=>{
     const n=s.exists&&s.data().name?s.data().name:"شیڈ 1";
-    shedNm=s.exists&&s.data().name?s.data().name:"";{const h=Math.max(1,+(s.exists&&s.data().houses)||1);if(h!==nHouses){nHouses=h;if(curHouse>nHouses)hsSet(1);else hsDraw()}}{const m=!!(s.exists&&s.data().money);if(m!==farmMoney){farmMoney=m;if(view==="main"&&flock)renderMain()}}{const r=!!(s.exists&&s.data().rates);if(r!==farmRates){farmRates=r;mkBar()}}$("shedName").textContent=n; if(document.activeElement!==$("shedInput"))$("shedInput").value=s.exists&&s.data().name?n:"";
+    shedNm=s.exists&&s.data().name?s.data().name:"";{const h=Math.max(1,+(s.exists&&s.data().houses)||1);if(h!==nHouses){nHouses=h;if(curHouse>nHouses)hsSet(1);else hsDraw()}}{const m=!!(s.exists&&s.data().money);if(m!==farmMoney){farmMoney=m;if(view==="main"&&flock)renderMain()}}{const r=!!(s.exists&&s.data().rates);if(r!==farmRates){farmRates=r;mkBar()}}{farmBal=!!(s.exists&&s.data().bal);balTab()}$("shedName").textContent=n; if(document.activeElement!==$("shedInput"))$("shedInput").value=s.exists&&s.data().name?n:"";
   },e=>{});
   db.doc("config/msg").onSnapshot(s=>{msgLine1=s.exists?(s.data().line1||""):""},e=>{});
   if(HPMODE==="farm"||HPMODE==="sup")db.collection("supnote").onSnapshot(s=>{supnotes=s.docs.map(d=>({id:d.id,...d.data()}));renderSupRem()},e=>{});
@@ -6423,7 +6428,7 @@ window.spDayShow=function(ds,label,back){const L=$("hpDayL"),M=$("hpDayM");if(!L
  if(!document.getElementById("navRates")){const b=document.createElement("button");b.type="button";b.id="navRates";b.className="en";b.setAttribute("aria-selected","false");
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><span class="tl">Rates</span>';
   b.addEventListener("click",()=>{window.hpRatesOpen?window.hpRatesOpen():location.href="rates.html"});nav.appendChild(b)}
- const upd=()=>document.documentElement.classList.toggle("hprates",HPMODE==="ro"||(HPMODE==="farm"&&farmRates));
+ const upd=()=>document.documentElement.classList.toggle("hprates",(HPMODE==="ro"&&!!(window.hpMR&&window.hpMR.rv))||(HPMODE==="farm"&&farmRates));addEventListener("hpmr",upd);
  const old=mkBar;mkBar=function(){upd();return old.apply(this,arguments)};upd();
  const sm=document.getElementById("smNav");if(sm){const g=id=>{const x=document.querySelector("#"+id+" svg");return x?x.outerHTML:""};
   const d=sm.querySelector("#smNavD i"),md=sm.querySelector("#smNavM i");if(d)d.innerHTML=g("navDaily");if(md)md.innerHTML=g("navMed")}

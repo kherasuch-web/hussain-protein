@@ -195,7 +195,7 @@ document.addEventListener("DOMContentLoaded",function(){var a=document.getElemen
 <style>/* v1.26.71 Main home: phones only via Phones button; farms 2 per row on Windows; 2-house table */
 #phones{display:none!important}
 body.phv #phones{display:block!important;position:static!important;max-height:none!important;margin-top:0}
-body.phv #farms,body.phv #add,body.phv .emerg,body.phv #ratesb,body.phv #reqs,body.phv #mvreq,body.phv #phbtn{display:none!important}
+body.phv #farms,body.phv #add,body.phv .emerg,body.phv #ratesb,body.phv #balb,body.phv #reqs,body.phv #mvreq,body.phv #phbtn{display:none!important}
 #phbtn{display:flex;justify-content:space-between;align-items:center;width:100%;margin:12px 0;background:#fff;border:1px solid #c9d6e3;border-radius:16px;padding:12px 16px;font:inherit;font-size:16px;color:#17324d;font-weight:700;cursor:pointer}
 .phback{border:1px solid #c9d6e3;background:#fff;border-radius:12px;padding:6px 14px;font:inherit;font-size:14px;color:#17324d;margin-bottom:10px;cursor:pointer}
 .fcard .nm .hsn{font-family:inherit;font-size:12px;background:#eef3f8;color:#17324d;border-radius:10px;padding:2px 8px;margin:0 8px;vertical-align:middle;font-weight:600}
@@ -224,7 +224,7 @@ html.d2k table.hsum td,html.d2k table.hsum th{color:inherit;border-color:rgba(25
  document.addEventListener("click",e=>{const b=e.target.closest("#dkNav [data-go]");if(!b)return;const g=b.dataset.go;if(g==="phones"){e.stopImmediatePropagation();e.preventDefault();on(true);return}if(document.body.classList.contains("phv"))on(false)},true);
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{fix();setInterval(fix,500)});else{fix();setInterval(fix,500)}})();</script>
 <script>/* v1.25 Windows: sidebar on Main home */(function(){
- const ic={farms:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',add:'<path d="M12 5v14M5 12h14"/>',phones:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',req:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',gd:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>'};
+ const ic={farms:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',add:'<path d="M12 5v14M5 12h14"/>',phones:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',req:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>',gd:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',rates:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',bal:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>'};
  const sv=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ic[k]+'</svg>';
  let nav=null,last="";
  function up(){const app=document.getElementById("app");if(!app)return;const home=!!document.getElementById("farms");
@@ -232,6 +232,8 @@ html.d2k table.hsum td,html.d2k table.hsum th{color:inherit;border-color:rgba(25
   if(!home){last="";return}
   const sub=((document.querySelector("header.top .t span")||{}).textContent||"").trim();
   const items=[["farms","All farms","farms"]];
+  if(document.getElementById("ratesb"))items.push(["rates","Rates","ratesb"]);
+  if(document.getElementById("balb"))items.push(["bal","Balance","balb"]);
   if(document.getElementById("add"))items.push(["add","+ Add Farm","add"]);
   if(document.getElementById("phones"))items.push(["phones","Phones","phones"]);
   if(document.querySelector("#reqs .card,#mvreq .card"))items.push(["req","Requests","reqs"]);
@@ -241,7 +243,7 @@ html.d2k table.hsum td,html.d2k table.hsum th{color:inherit;border-color:rgba(25
   nav.innerHTML='<div class="bt"><span>Hussain Protein<br>Broiler Farm App</span><img src="img/logo-192.png" alt=""></div>'+items.map((i,n)=>'<button type="button" data-go="'+i[2]+'"'+(n?'':' class="on"')+'><span>'+i[1]+'</span>'+sv(i[0])+'</button>').join("")+'<div class="ft"><span class="dot"></span><div><b></b><small>all farms</small></div><span class="av"></span></div>';
   nav.querySelector(".ft b").textContent=nm;nav.querySelector(".ft .av").textContent=(nm[0]||"M").toUpperCase();
   nav.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{nav.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));const id=b.dataset.go,el=document.getElementById(id);if(!el)return;
-   if(id==="add"){el.click();return}if(id==="farms"){scrollTo({top:0,behavior:"smooth"});return}el.scrollIntoView({behavior:"smooth",block:"start"})})}
+   if(id==="add"||id==="ratesb"||id==="balb"){nav.querySelectorAll("button").forEach((x,n)=>x.classList.toggle("on",!n));el.click();return}if(id==="farms"){scrollTo({top:0,behavior:"smooth"});return}el.scrollIntoView({behavior:"smooth",block:"start"})})}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{up();setInterval(up,700)});else{up();setInterval(up,700)}})();</script>
 <script>/* v1.25 Windows: Enter in the login boxes = Log in */document.addEventListener("keydown",e=>{if(e.key!=="Enter"||!matchMedia("(min-width:1000px)").matches||e.defaultPrevented)return;const t=e.target;if(!t||!t.matches||!t.matches("input"))return;const c=t.closest(".card");if(!c)return;const go=c.querySelector("#go,#fgo,#fpok,#mk,#cpok,#gmok");if(!go||go.disabled)return;const f=[...c.querySelectorAll("input")].filter(x=>x.offsetParent!==null&&!x.disabled&&x.type!=="checkbox");const i=f.indexOf(t);e.preventDefault();if(i>-1&&i<f.length-1)f[i+1].focus();else go.click()});</script>
 <div id="app"></div>

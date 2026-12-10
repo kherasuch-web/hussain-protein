@@ -1,11 +1,11 @@
 {
- "ver": "1.26.73",
- "note": "2-house: one farm feed store; Main house buttons on tiles/charts; after End Date: no feed warning, vehicle lists fold, Live Sale hidden, flock editable till Lock (dates up to End Date), leftover kept when End Date cleared",
- "noteUr": "ایک فیڈ سٹور، ہاؤس بٹن، End Date کے بعد ایڈیٹ",
+ "ver": "1.26.74",
+ "note": "Balance (dealer khata): dealers, opening balance, bordered ledger, PDF; farm Sale > Balance when Main allows; Rates see / write permissions",
+ "noteUr": "بیلنس کھاتا، ریٹ دیکھنے اور لکھنے کی الگ اجازت",
  "android": {
-  "zip": "android-1.26.73.zip",
+  "zip": "android-1.26.74.zip",
   "minBuild": 27,
-  "sha256": "6b8dfe2d6893c5f29bfbf35b4be94f7dad7c464d5d27bbe79b8d887dffe0afe6"
+  "sha256": "bf1208b769f43e5be22c7a1f30095f583ee06e94d90c0c7151dc8885131fa89c"
  },
  "windows": {
   "files": [
@@ -16,7 +16,9 @@
    "rates.html",
    "rates.js",
    "rates-hist.json",
-   "market.json"
+   "market.json",
+   "balance.html",
+   "balance.js"
   ],
   "minDesk": "1.26.0"
  },
