@@ -1,11 +1,11 @@
 {
- "ver": "1.26.75",
- "note": "Fix: 2-house farms show the house bar again (houses setting restored)",
- "noteUr": "دو ہاؤس والے فارم کی درستگی",
+ "ver": "1.26.77",
+ "note": "Widgets after flock End Date: profit card (or flock report) + medicine bill",
+ "noteUr": "فلاک ختم ہونے کے بعد نئے ویجٹ",
  "android": {
-  "zip": "android-1.26.75.zip",
+  "zip": "android-1.26.77.zip",
   "minBuild": 27,
-  "sha256": "34c63f0e94f0ef3e811b0d374ae5b34f12a8def6d2c99dd3b25a6f421f685e19"
+  "sha256": "a90fba81b1efb079954c18ba24cb57a432a38179be108e5ba11e68970905a41a"
  },
  "windows": {
   "files": [

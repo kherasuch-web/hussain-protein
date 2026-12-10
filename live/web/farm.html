@@ -4291,6 +4291,68 @@ function plan(){try{
 setInterval(plan,30000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")plan()});setTimeout(plan,6000);window.hpRemindPlan=plan;
 })();</script>
 <script>/* v1.29: widget pictures drawn here (Jameel Noori), so widget design can change by live update */
+/* v1.26.77: widgets after the flock ends (End Date set; 2-house farms: all houses ended) */
+window.hpWEnd=function(kind,d,W,H,g,small,done){
+ const UR='"Jameel Noori","Noto Nastaliq Urdu",serif',NUM='"Roboto","Liberation Sans",Arial,sans-serif';
+ const F=v=>Math.round(+v||0).toLocaleString("en-US"),m=Math.min(W,H);
+ const rr=(x,y,w,h,q)=>{g.beginPath();g.roundRect(x,y,w,h,q)};
+ const T=(t,x,y,sz,col,bold,al)=>{g.font=(bold?"800 ":"500 ")+sz+"px "+NUM;g.fillStyle=col;g.textAlign=al||"left";g.direction="ltr";g.fillText(t,x,y);return g.measureText(t).width};
+ const U=(t,x,y,sz,col,al)=>{g.font="400 "+sz+"px "+UR;g.fillStyle=col;g.textAlign=al||"right";g.direction="rtl";g.fillText(t,x,y);return g.measureText(t).width};
+ const fit=(t,sz,max,bold)=>{g.font=(bold?"800 ":"500 ")+sz+"px "+NUM;const w=g.measureText(t).width;return w>max?sz*max/w:sz};
+ const E=(e,x,y,sz)=>{g.font=sz+"px sans-serif";g.textAlign="center";g.direction="ltr";g.fillStyle="#000";g.fillText(e,x,y)};
+ const R0=m*.13;rr(0,0,W,H,R0);g.fillStyle="#fbf7ee";g.fill();g.save();rr(0,0,W,H,R0);g.clip();
+ const uW=W/270,NEED={med:[150,112],p:[250,124],r:[200,112]}[kind==="med"?"med":d.money?"p":"r"],tall=H/uW>=118+NEED[0];
+ const u=tall?uW:Math.min(uW,H/(84+NEED[1])),hh=tall?(kind!=="med"&&d.money?118*u+Math.max(0,H-(118+NEED[0])*u)*.4:Math.max(118*u,H*.5)):Math.max(84*u,Math.min(H*.45,H-NEED[1]*u));
+ const C1={p:["#1f7a4d","#2fa56a","#7ccf8f"],m:["#6a3fb5","#8e5fd8","#c59af0"],r:["#b06a12","#d99a2b","#f0c36a"]}[kind==="med"?"m":d.money?"p":"r"];
+ const hg=g.createLinearGradient(0,0,W,hh);hg.addColorStop(0,C1[0]);hg.addColorStop(.6,C1[1]);hg.addColorStop(1,C1[2]);g.fillStyle=hg;rr(0,-30*u,W,(small?H*.5:hh)+30*u,24*u);g.fill();
+ const end=d.endD?d.endD.slice(8,10)+"/"+d.endD.slice(5,7):"";
+ const hdr=(lab,big,sub,emo)=>{
+  if(small){U(lab,W/2,H*.3,m*.14,"#fff","center");T(big,W/2,H*.75,fit(big,m*.26,W*.9,true),"#1f2a36",true,"center");return}
+  const tz=(tall?14:12)*u,ty=tz*1.5;U(tall?"فلاک ختم "+end:lab+" · فلاک ختم "+end,W-14*u,ty,tz*1.15,"rgba(255,255,255,.95)");
+  if(d.ts){const a=new Date(d.ts),p=v=>String(v).padStart(2,"0");T(p(a.getHours())+":"+p(a.getMinutes()),14*u,ty,tz,"rgba(255,255,255,.9)")}
+  const pill=sub?20*u:0,top=ty+6*u,lh=tall?24*u:0,bz=fit(big,(tall?36:28)*u,W-(tall?100:80)*u,true),free=hh-top-lh-bz-pill-6*u,by=top+free/2+lh+bz*.85;
+  if(tall)U(lab,W/2,by-bz*.95,18*u,"#fff","center");E(emo,26*u,by-bz*.25,(tall?28:20)*u);
+  g.save();g.shadowColor="rgba(0,0,0,.2)";g.shadowBlur=6*u;T(big,W/2,by,bz,"#fff",true,"center");g.restore();
+  if(sub){g.font="500 "+12*u+"px "+NUM;const sw=g.measureText(sub).width+18*u,sy=by+6*u;g.fillStyle="rgba(255,255,255,.2)";rr(W/2-sw/2,sy,sw,17*u,9*u);g.fill();T(sub,W/2,sy+12.5*u,12*u,"#fff",false,"center")}};
+ // body pieces
+ const rows=(L,y0,y1)=>{const n=L.length,rh=Math.min((y1-y0)/n,52*u);y0+=((y1-y0)-rh*n)/2,mx=Math.max(1,...L.map(x=>x[1]||0));
+  L.forEach((x,i)=>{const y=y0+i*rh,iz=Math.min(rh*.62,24*u),cy=y+rh*.42,fz=Math.min(rh*.45,17*u);
+   g.fillStyle=x[3]+"26";rr(W-16*u-iz,cy-iz/2,iz,iz,iz*.3);g.fill();E(x[2],W-16*u-iz/2,cy+iz*.33,iz*.6);
+   U(x[0],W-22*u-iz,cy+fz*.35,fz*1.05,"#1f2a36");T(F(x[1]),16*u,cy+fz*.38,fz,"#1f2a36",true,"left");
+   const by=cy+iz/2+2.5*u,bx=16*u+iz*1.3,bw=W-32*u-iz*1.3;if(rh>iz+7*u){g.fillStyle="rgba(0,0,0,.07)";rr(bx,by,bw,4*u,2*u);g.fill();g.fillStyle=x[3];rr(bx,by,Math.max(3*u,bw*(x[1]||0)/mx*.98),4*u,2*u);g.fill()}})};
+ const boxes=(L,y,h)=>{const gap=8*u,n=L.length,bw=(W-32*u-gap*(n-1))/n;
+  L.forEach((x,i)=>{const bx=W-16*u-(i+1)*bw-i*gap;g.fillStyle=x[2];rr(bx,y,bw,h,12*u);g.fill();
+   const lz=Math.min(h*.3,(h>66*u?18:15)*u);U(x[0],bx+bw/2,y+h*.38,lz,x[3],"center");T(x[1],bx+bw/2,y+h*.82,fit(x[1],Math.min(h*.36,(h>66*u?24:18)*u),bw-8*u,true),x[3],true,"center")})};
+ const body0=hh+(tall?10:6)*u,bot=H-(tall?12:8)*u;
+ if(kind==="med"){
+  hdr("میڈیسن بل","Rs "+F(d.total),d.expPct?d.expPct+"% of expenses":"","💊");if(small){g.restore();return done()}
+  const bh=Math.min(tall?84*u:64*u,(bot-body0-8*u)/2),y=body0+(bot-body0-2*bh-8*u)/2;
+  boxes([["خریدی",F(d.bought),"#efe7fb","#6a3fb5"],["آؤٹ / واپس",(d.out?"− ":"")+F(d.out),"#fde4e1","#b3261e"]],y,bh);
+  boxes([["ڈیلر",F(d.dealers),"#ffffff","#1c5d93"],["اینٹریاں",F(d.entries),"#ffffff","#b06a12"]],y+bh+8*u,bh);
+  g.restore();return done()}
+ if(d.money){
+  const pl=d.profit;hdr(pl>=0?"پرافٹ":"لاس","Rs "+F(Math.abs(pl)),d.sale?(Math.round(pl/d.sale*1000)/10)+"% of sale":"",pl>=0?"🏆":"📉");if(small){g.restore();return done()}
+  const L=[["فیڈ",d.feed,"🌾","#e9a23b"],["میڈیسن",d.med,"💊","#8a5cd6"],["اخراجات",d.gen,"🧾","#3b7fd9"]];
+  const FC=d.fcr!=null?d.fcr.toFixed(2):"…",MP=d.mp!=null?d.mp.toFixed(1)+"%":"…";
+  if(tall){const bh=Math.min(60*u,(bot-body0)*.22),gap=8*u,cy=bot-bh,by=cy-gap-bh;
+   rows(L,body0,by-gap);boxes([["کل سیل",F(d.sale),"#dff3e6","#1f7a4d"],["کل اخراجات",F(d.grand),"#fde4e1","#b3261e"]],by,bh);
+   boxes([["موٹیلٹی",MP,"#ffffff","#b06a12"],["فائنل FCR",FC,"#ffffff","#1c5d93"]],cy,bh)}
+  else{const bh=Math.min(44*u,(bot-body0)*.4);rows(L,body0,bot-bh-6*u);
+   boxes([["کل سیل",F(d.sale),"#dff3e6","#1f7a4d"],["کل اخراجات",F(d.grand),"#fde4e1","#b3261e"],["FCR",FC,"#ffffff","#1c5d93"],["موٹیلٹی",MP,"#ffffff","#b06a12"]],bot-bh,bh)}
+  g.restore();return done()}
+ // Sale and Profit OFF for this farm: the flock report
+ hdr("کل دن",String(d.days||"…"),"","🐔");if(small){g.restore();return done()}
+ const FC=d.fcr!=null?d.fcr.toFixed(2):"…";
+ const MO=F(d.mort)+(d.mp!=null?" · "+d.mp.toFixed(1)+"%":""),AV=d.avg?F(d.avg)+" g":"…",LF=d.left!=null?String(Math.round(d.left*10)/10):"…";
+ if(tall){const bh=Math.min(80*u,(bot-body0-16*u)/3),y=body0+(bot-body0-3*bh-16*u)/2;
+  boxes([["بکے پرندے",F(d.sold),"#dff3e6","#1f7a4d"],["موٹیلٹی",MO,"#fde4e1","#b3261e"]],y,bh);
+  boxes([["اوسط وزن",AV,"#ffffff","#1f2a36"],["فائنل FCR",FC,"#ffffff","#1c5d93"]],y+bh+8*u,bh);
+  boxes([["بچی فیڈ (بیگ)",LF,"#fdf0d8","#b06a12"]],y+2*bh+16*u,bh)}
+ else{const bh=Math.min(48*u,(bot-body0-8*u)/2);
+  boxes([["بکے پرندے",F(d.sold),"#dff3e6","#1f7a4d"],["موٹیلٹی",MO,"#fde4e1","#b3261e"],["فائنل FCR",FC,"#ffffff","#1c5d93"]],bot-2*bh-8*u,bh);
+  boxes([["اوسط وزن",AV,"#ffffff","#1f2a36"],["بچی فیڈ (بیگ)",LF,"#fdf0d8","#b06a12"]],bot-bh,bh)}
+ g.restore();return done()};
+
 window.hpWidgetDraw=function(kind,d,wdp,hdp,K0){
  const K=K0||3,W=Math.round(wdp*K),H=Math.round(hdp*K),cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");
  const small=wdp<130||hdp<95,s=Math.min(W/177,H/140),ox=(W-177*s)/2,oy=(H-140*s)/2,X=x=>ox+x*s,Y=y=>oy+y*s,m=Math.min(W,H);
@@ -4306,6 +4368,7 @@ window.hpWidgetDraw=function(kind,d,wdp,hdp,K0){
  const stamp=c=>{if(small||!d||!d.ts)return;const a=new Date(d.ts),n=new Date(),p=v=>String(v).padStart(2,"0");T((a.toDateString()===n.toDateString()?"":p(a.getDate())+"/"+p(a.getMonth()+1)+" ")+p(a.getHours())+":"+p(a.getMinutes()),X(10),Y(134),8*s,c)};
  const title={bird:"برڈ",feed:"فیڈ",exp:"اخراجات",med:"میڈیسن"}[kind];
  const done=()=>cv.toDataURL("image/png");
+ if(d&&d.ended&&window.hpWEnd)return window.hpWEnd(kind,d,W,H,g,small,done);
  // ---------- BIRD: dawn sky, sun rises with the flock day ----------
  if(kind==="bird"){
   const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#f6e7c8");bg.addColorStop(1,SKY);g.fillStyle=bg;shape();g.fill();
@@ -4449,11 +4512,21 @@ const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Stri
 function plan(){try{
  if(!window.hpWidgetSet||typeof flock==="undefined"||!flock||!flock.start||(typeof oldView!=="undefined"&&oldView))return;
  const out={},ts=Date.now(),today=todayISO();
+ const EN=HPMODE!=="sup"&&typeof hpAllEnded==="function"&&hpAllEnded();let EB=null,EM=null;
+ if(EN){try{
+  if(typeof view!=="undefined"&&view!=="main"&&(!window.__wEndT||ts-window.__wEndT>3e5)){window.__wEndT=ts;try{renderMain()}catch(e){}}
+  const M=window.__mn||{},C=window.hpExpCat||{},G=Math.round(window.hpGrandExp||0),FF=finalFcr(),h2=compute(days),Lh=h2[h2.length-1];
+  const endD=wExtra.finalEnd,mp=FF.placed?Math.round(FF.mort/FF.placed*1000)/10:null,fcr=FF.fcr!=null?Math.round(FF.fcr*100)/100:null;
+  if(moneyOK()&&M.sRs!=null)EB={ended:1,money:true,endD,profit:Math.round(M.sRs-G),sale:Math.round(M.sRs),grand:G,feed:Math.round(C.feed||0),med:Math.round(C.med||0),gen:Math.round((C.gen||0)+(C.lab||0)),fcr,mp,ts};
+  else EB={ended:1,money:false,endD,days:Lh?Lh.day:null,sold:days.reduce((a,x)=>a+(x.sold||0),0),mort:FF.mort,mp,avg:FF.avg?Math.round(FF.avg*1000):null,fcr,left:Lh?Lh.fRem:null,ts};
+  if(HPMODE==="farm"){const mb=medbuys.filter(mbCounted),bought=Math.round(storeTot()+mb.reduce((a,x)=>a+(x.price||0),0)),out=Math.round(moTot()),tot=C.med!=null?Math.round(C.med):bought-out;
+   EM={ended:1,endD,total:tot,bought,out,dealers:dealers.filter(x=>!x.nomed&&x.id!==MB_STORE.id&&x.id!==MB_WFN.id).length,entries:mb.length,expPct:G?Math.round(tot/G*1000)/10:null,ts}}
+ }catch(e){EB=EM=null}}
  if(HPMODE!=="sup"){
   const hist=compute(days),L=hist[hist.length-1],P=hist[hist.length-2];
   if(L){const y=todayDay()-1,fd=days.find(x=>x.day===y);let supOk=null;
    try{if(supInfo&&supInfo.uid){const sd=supd[flockId+"_"+pad(y)];supOk=!!sd&&!supMiss(sd).length}}catch(e){}
-   out.bird={start:flock.start,end:!!flock.end,day:L.day,lday:L.day,eat:L.f24,mort:L.m24,prev:P?P.m24:-1,alive:L.bRem,farmOk:!!fd&&dayDone(fd),supOk,date:today,ts};
+   out.bird={start:flock.start,end:!!flock.end,day:L.day,lday:L.day,eat:L.f24,mort:L.m24,prev:P?P.m24:-1,alive:L.bRem,farmOk:!!fd&&dayDone(fd),supOk,date:today,ts};if(EB)out.bird=EB;
    const f=hist.filter(r=>r.f24>0).slice(-3),per=f.length?f.reduce((a,r)=>a+r.f24,0)/f.length:0;
    const fT=k=>{const l=(typeof feeds!=="undefined"?feeds:[]).filter(x=>x.kind===k&&x.date===today);return l.length?{b:Math.round(l.reduce((a,x)=>a+(+x.bags||0),0)*10)/10,n:[...new Set(l.map(x=>x.name).filter(Boolean))].join("، ")}:null};
    out.feed={bags:L.fRem,per:Math.round(per*10)/10,tin:fT("in"),tout:fT("out"),date:today,ts}}
@@ -4466,6 +4539,7 @@ function plan(){try{
   const z=L.slice().sort((a,b)=>Date.parse(b.createdAt||0)-Date.parse(a.createdAt||0))[0];
   out.med={in:L.filter(x=>x.kind==="in").length,out:L.filter(x=>x.kind==="out").length,newN:HPMODE==="farm"?L.filter(x=>Date.parse(x.createdAt||0)>seen).length:0,
    last:z?(z.kind==="in"?"In · ":"Out · ")+[z.name,z.qty].filter(Boolean).join(" · "):"",items:L.slice().sort((a,b)=>Date.parse(b.createdAt||0)-Date.parse(a.createdAt||0)).slice(0,3).map(x=>({k:x.kind,t:[x.name,x.qty].filter(Boolean).join(" · "),d:x.date?x.date.slice(8,10)+"/"+x.date.slice(5,7):""})),est:(()=>{try{const e=estW();return e?{g:e.g,gain:e.gain}:null}catch(x){return null}})(),date:today,ts}}
+ if(EM)out.med=EM;
  window.hpWidgetSet(out)}catch(e){}}
 setInterval(plan,30000);document.addEventListener("visibilitychange",()=>plan());setTimeout(plan,4000);window.hpWidgetPlan=plan;
 })();</script>
