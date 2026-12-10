@@ -6328,7 +6328,8 @@ const rmOnNow=()=>!!rlDoc()&&!!(wExtra&&wExtra.finalEnd);
 let pubBusy=false;async function rmPub(){if(pubBusy||HPMODE!=="farm"||!canWrite||!db||!flockId||flockId!==liveFlock)return;const id="rl_"+flockId,ex=supmeds.find(x=>x.id===id);
   pubBusy=true;try{if(!(wExtra&&wExtra.finalEnd)){if(ex)await db.doc("supmed/"+id).delete()}
   else{const items=rmGroups().map(g=>({k:g.k,name:g.name,trad:g.trad,qty:g.qd,u:g.u,ut:g.ut,src:g.src,dates:g.dates}));
-    if(!ex||JSON.stringify(ex.items)!==JSON.stringify(items)||ex.date!==wExtra.finalEnd)await db.doc("supmed/"+id).set({kind:"rlist",baq:true,flock:flockId,date:wExtra.finalEnd,items,name:"",updatedAt:new Date().toISOString()})}}catch(e){console.log("rmPub",e&&e.message)}pubBusy=false}
+    const SS=o=>JSON.stringify(o,(q,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.keys(v).sort().reduce((r,x)=>(v[x]!==undefined&&(r[x]=v[x]),r),{}):v),sig=id+"|"+wExtra.finalEnd+"|"+SS(items); /* v1.26.76: key-order safe compare; same list never re-sent */
+    if(sig!==window.__rmSig&&(!ex||SS(ex.items)!==SS(items)||ex.date!==wExtra.finalEnd)){window.__rmSig=sig;await db.doc("supmed/"+id).set({kind:"rlist",baq:true,flock:flockId,date:wExtra.finalEnd,items,name:"",updatedAt:new Date().toISOString()})}else window.__rmSig=sig}}catch(e){console.log("rmPub",e&&e.message)}pubBusy=false}
 /* farm: supervisor's remaining lines with dealer rate (empty when the dealer line has no rate) */
 function rmRows(){const G=rmGroups();return rmEntries().map(e=>{const g=G.find(x=>x.k===e.rk)||G.find(x=>nk(x.name)===nk(e.name)&&x.src===e.src&&(!U(e.qty)||conv(1,U(e.qty),x.u)!=null))||null;
   const n=qn2(e.qty),eu=U(e.qty);if(!g)return {e,g:null,n,bad:0,rate:0,val:0,qty:e.qty};const c=conv(n,eu,g.u);

@@ -1,11 +1,11 @@
 {
- "ver": "1.26.77",
- "note": "Widgets after flock End Date: profit card (or flock report) + medicine bill",
- "noteUr": "فلاک ختم ہونے کے بعد نئے ویجٹ",
+ "ver": "1.26.78",
+ "note": "Fix: \"entries not uploaded\" count no longer sticks; remaining-medicine list sent only when changed",
+ "noteUr": "اپلوڈ گنتی کی درستگی",
  "android": {
-  "zip": "android-1.26.77.zip",
+  "zip": "android-1.26.78.zip",
   "minBuild": 27,
-  "sha256": "a90fba81b1efb079954c18ba24cb57a432a38179be108e5ba11e68970905a41a"
+  "sha256": "7a485785024b95ed29a400c1f45d837794ce9abc8d4a23bfd8df5544a1c47b4b"
  },
  "windows": {
   "files": [
