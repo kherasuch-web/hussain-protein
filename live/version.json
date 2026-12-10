@@ -1,11 +1,11 @@
 {
- "ver": "1.26.72",
- "note": "Salary worker Post (Supervisor/Assistant/Cook/Worker) with name colours; Supervisor post makes the supervisor counterpart; one supervisor per farm",
- "noteUr": "ورکر کا عہدہ اور رنگ، سپروائزر کاؤنٹر پارٹ",
+ "ver": "1.26.73",
+ "note": "2-house: one farm feed store; Main house buttons on tiles/charts; after End Date: no feed warning, vehicle lists fold, Live Sale hidden, flock editable till Lock (dates up to End Date), leftover kept when End Date cleared",
+ "noteUr": "ایک فیڈ سٹور، ہاؤس بٹن، End Date کے بعد ایڈیٹ",
  "android": {
-  "zip": "android-1.26.72.zip",
+  "zip": "android-1.26.73.zip",
   "minBuild": 27,
-  "sha256": "16c6cf2a1a8dae5033008b799f813ecdd600bf908a321e41d2937ec7676490d9"
+  "sha256": "6b8dfe2d6893c5f29bfbf35b4be94f7dad7c464d5d27bbe79b8d887dffe0afe6"
  },
  "windows": {
   "files": [

@@ -817,7 +817,7 @@ body.supview #hpLogoBtn{display:none}
 
 
     <div id="vMain" dir="ltr" class="spend" style="display:none">
-      <section class="mtiles" id="mnTiles" aria-label="Summary"></section>
+      <div class="mnhsTop"><span class="mnhs" data-p="flock"></span></div><section class="mtiles" id="mnTiles" aria-label="Summary"></section>
       <section class="card" id="supCard" hidden></section>
       <section class="card" id="rpCard"><div class="dayhead"><h2 class="en">Full Report PDF</h2></div>
         <div class="legend">Downloads this farm's complete record till today in one PDF.</div>
@@ -1206,12 +1206,30 @@ const saleKgOn=iso=>r2(svehs.filter(x=>x.date===iso).reduce((a,x)=>a+slSaafi(x),
 // birds sold on a day: with an average weight they are counted from the sold weight; old days keep the typed number
 const soldOf=r=>r.avgW>0&&HPMODE!=="sup"?Math.round(saleKgOn(dayISO(r.day))/r.avgW):(r.sold||0);
 
+/* v1.26.73 multi-house: ONE farm feed store. Other houses' opening feed, In, Out and eaten feed (by calendar date) join this house's store. */
+const HSF={};let hsfU=[],hsfKey="";
+const hsfIso=(st,n)=>{const d=new Date(st+"T12:00:00");d.setDate(d.getDate()+n-1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function hsfWatch(){try{const ids=[];if(nHouses>1&&db)for(let h=1;h<=nHouses;h++){const id=hsLive(h);if(id)ids.push(h+":"+id)}const k=ids.join(",");if(k===hsfKey)return;hsfKey=k;hsfU.forEach(u=>{try{u()}catch(e){}});hsfU=[];for(const x in HSF)delete HSF[x];
+  ids.forEach(t=>{const [h,id]=t.split(":"),ref=db.doc("flocks/"+id),e=HSF[h]={id,start:null,open:0,placed:0,days:[]};
+    hsfU.push(ref.collection("weeks").doc("extra").onSnapshot(s=>{e.end=(s.exists&&s.data().finalEnd)||null;hsfRedraw()},()=>{}));
+    hsfU.push(ref.onSnapshot(s=>{const d=s.exists?s.data():{};e.start=d.start||null;e.open=+d.openFeed||0;e.placed=+d.placed||0;hsfRedraw()},()=>{}));
+    hsfU.push(ref.collection("days").onSnapshot(s=>{e.days=s.docs.map(x=>x.data()).filter(x=>x&&x.day&&!dayEmpty(x));hsfRedraw()},()=>{}))})}catch(e){console.log("hsfWatch",e&&e.message)}}
+let hsfT=0;function hsfRedraw(){clearTimeout(hsfT);hsfT=setTimeout(()=>{try{if(flock){render();if(view==="main"&&typeof renderMain==="function")renderMain()}}catch(e){}},150)}
+setInterval(hsfWatch,2000);
+function hsfOthers(){if(!(nHouses>1)||!flock||!flock.start)return null;const me=String((flock.raw&&flock.raw.house)||1),mine=HSF[me];
+  if(!mine||mine.start!==flock.start||mine.placed!==(+flock.placed||0))return null; /* old flock or not live: own store only */
+  const o=Object.entries(HSF).filter(([h,e])=>h!==me&&e.start);if(!o.length)return null;
+  const by={};let open=0;for(const [,e] of o){open+=e.open;for(const d of e.days){const k=hsfIso(e.start,d.day),b=by[k]||(by[k]={i:0,o:0,f:0});b.i+=+d.in||0;b.o+=+d.out||0;b.f+=(+d.fd||0)+(+d.fn||0)}}
+  return {open,by}}
 function compute(list){
-  let fStore=flock.openFeed,fTot=0,bStore=flock.placed,mTot=0;
+  const OH=hsfOthers();let pre=0;
+  if(OH&&list.length){const d1=dayISO(list[0].day);for(const k in OH.by)if(k<d1){const b=OH.by[k];pre+=b.i-b.o-b.f}}
+  let fStore=r2(flock.openFeed+(OH?OH.open+pre:0)),fTot=0,bStore=flock.placed,mTot=0;
   return list.map(r=>{
-    const f24=r2(r.fd+r.fn); fTot=r2(fTot+f24); const fRem=r2(fStore+r.in-r.out-f24);
+    const ob=OH?(OH.by[dayISO(r.day)]||{i:0,o:0,f:0}):{i:0,o:0,f:0};
+    const f24=r2(r.fd+r.fn); fTot=r2(fTot+f24); const fRem=r2(fStore+(+r.in||0)+ob.i-(+r.out||0)-ob.o-f24-ob.f);
     const m24=r.md+r.mn; mTot+=m24; const sold=soldOf(r), bRem=bStore-m24-sold;
-    const o={...r,sold,date:dateFor(r.day),inShow:r.day===1?r2(flock.openFeed+r.in):r.in,fStore,f24,fTot,fRem,bStore,m24,mTot,bRem};
+    const o={...r,sold,date:dateFor(r.day),inShow:r2((r.day===1?flock.openFeed+(OH?OH.open+pre:0):0)+(+r.in||0)+ob.i),outShow:r2((+r.out||0)+ob.o),oEat:r2(ob.f),fStore,f24,fTot,fRem,bStore,m24,mTot,bRem};
     fStore=fRem; bStore=bRem; return o;
   });
 }
@@ -1278,7 +1296,7 @@ function render(){
   $("histH").textContent=supView?"سپروائزر کا ریکارڈ":"پچھلا ریکارڈ";
   if(tab==="feed"){
     h="<thead><tr><th>تاریخ</th><th>دن</th><th>سٹور فیڈ</th><th>ان</th><th>آؤٹ</th><th>دن</th><th>رات</th><th>24 گھنٹے</th><th>ٹوٹل</th><th>باقی</th></tr></thead><tbody>"+
-      hist.map(r=>`<tr data-day="${r.day}"><td class="num">${r.date}</td><td class="num">${r.day}</td><td class="num calc">${F(r.fStore)}</td><td class="num">${F(r.inShow)}</td><td class="num">${F(r.out)}</td><td class="num">${F(r.fd)}</td><td class="num">${F(r.fn)}</td><td class="num calc">${F(r.f24)}</td><td class="num calc">${F(r.fTot)}</td><td class="num calc${r.fRem<0?" neg":""}">${F(r.fRem)}</td></tr>`).join("");
+      hist.map(r=>`<tr data-day="${r.day}"><td class="num">${r.date}</td><td class="num">${r.day}</td><td class="num calc">${F(r.fStore)}</td><td class="num">${F(r.inShow)}</td><td class="num">${F(r.outShow??r.out)}</td><td class="num">${F(r.fd)}</td><td class="num">${F(r.fn)}</td><td class="num calc">${F(r.f24)}</td><td class="num calc">${F(r.fTot)}</td><td class="num calc${r.fRem<0?" neg":""}">${F(r.fRem)}</td></tr>`).join("");
   }else if(tab==="med"){
     h="<thead><tr><th class=\"en\">Date</th><th class=\"en\">Day</th><th class=\"en\">Day Medicine</th><th class=\"en\">Night Medicine</th><th class=\"en\">Water (Ltr)</th></tr></thead><tbody>"+
       hist.map(r=>`<tr data-day="${r.day}"><td class="num">${r.date}</td><td class="num">${r.day}</td><td class="medt"><div>${esc(r.medD)||"—"}</div></td><td class="medt"><div>${esc(r.medN)||"—"}</div></td><td class="num">${r.water!=null?F(r.water):"—"}</td></tr>`).join("");
@@ -2141,7 +2159,7 @@ document.addEventListener("keydown",e=>{const t=e.key==="Enter"&&e.target.closes
 function mnTiles(){
   const el=$("mnTiles");if(!el)return;
   const val=l=>{for(const tr of document.querySelectorAll("#vMain tr")){const c=tr.querySelectorAll("td");if(c.length>=2&&c[0].textContent.trim().startsWith(l))return c[c.length-1].textContent.trim()}return "..."};
-  el.innerHTML=MT.map(([n,l,c,p],i)=>{const v=val(l),pc=(v.match(/\(([^)]*)\)/)||[])[1];return `<div class="mt" role="button" tabindex="0" data-tgo="${MTGO[i]||""}" style="--c:${c}"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span><small>${n}</small><b class="num">${esc(v.replace(/\s*\(.*$/,""))}${pc?`<em>${esc(pc)}</em>`:""}</b></div>`}).join("");
+  el.innerHTML=MT.map(([n,l,c,p],i)=>{const v=val(l),pc=(v.match(/\(([^)]*)\)/)||[])[1];const two=/^H\d/.test(v),vv=two?v.replace(/H\d+\s*/g,""):v;return `<div class="mt" role="button" tabindex="0" data-tgo="${MTGO[i]||""}" style="--c:${c}"><span class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span><small>${n}${two?" <i class=\"hs2\">H1 · H2</i>":""}</small><b class="num${two?" two":""}">${esc(vv.replace(/\s*\(.*$/,""))}${pc?`<em>${esc(pc)}</em>`:""}</b></div>`}).join("");
   mkBar();
 }
 let farmRates=false;
@@ -2188,7 +2206,7 @@ function mnStats(){const hist=compute(days),last=hist[hist.length-1]||null,sold=
   const C=costKg(end?0:aliveR,0);let lw=0,lwE=0;try{if(!end&&aliveR>0&&(last?last.day:0)>28){lw=C.aKg||0;const e=estW();if(e)lwE=Math.round(e.g*aliveR/1000)}}catch(e){}
   return {start:flock.start,day:last?last.day:null,placed:flock.placed||0,mort,sold,alive:end?0:aliveR,short:end?aliveR:0,fcr:wk?wk.fcr:null,wk:wk?wk.w:null,fIn,eat:last?last.fTot:0,fOut,store:last?last.fRem:flock.openFeed,
     sN:SL.reduce((a,x)=>a+x.n,0)+KD.n,vKg,vRs,kKg:KD.kg,kRs:Math.round(KD.price),kN:KD.n,GS,sKg:r2(vKg+KD.kg),bRs:Math.round(vRs+KD.price),sRs:Math.round(vRs+KD.price),rKg,C,end,lw,lwE}}
-function mnSegs(){document.querySelectorAll(".mnhs").forEach(e=>{if(nHouses<2){e.innerHTML="";return}const p=e.dataset.p,v=mnSel[p]||curHouse;let h="";for(let i=1;i<=nHouses;i++)h+=`<button type="button" class="ur${v===i?" on":""}" dir="rtl" data-h="${i}">ہاؤس ${i}</button>`;h+=`<button type="button" class="ur${v==="all"?" on":""}" data-h="all">کل</button>`;e.innerHTML=h})}
+function mnSegs(){document.querySelectorAll(".mnhs").forEach(e=>{if(nHouses<2){e.innerHTML="";return}const p=e.dataset.p,v=mnSel[p]||(p==="flock"?"all":curHouse);let h="";for(let i=1;i<=nHouses;i++)h+=`<button type="button" class="ur${v===i?" on":""}" dir="rtl" data-h="${i}">ہاؤس ${i}</button>`;h+=`<button type="button" class="ur${v==="all"?" on":""}" data-h="all">کل</button>`;e.innerHTML=h})}
 document.addEventListener("click",e=>{const b=e.target.closest(".mnhs button");if(!b)return;const p=b.parentElement.dataset.p;mnSel[p]=b.dataset.h==="all"?"all":+b.dataset.h;renderMain()});
 function renderMain(){
   if(!flock)return;
@@ -2197,7 +2215,7 @@ function renderMain(){
   const HS=Object.keys(S).filter(h=>S[h]).map(Number),sumK=k=>HS.reduce((a,h)=>a+(S[h][k]||0),0);
   const C={g:null,src:"",aKg:r2(HS.reduce((a,h)=>a+(S[h].C.aKg||0),0)),sKg:r2(HS.reduce((a,h)=>a+(S[h].C.sKg||0),0))};C.kg=Math.round(C.aKg+C.sKg);
   const GSf=gsTotal();window.__mnOv={sRs:sumK("sRs")+GSf,sKg:r2(sumK("sKg")),alive:sumK("alive"),soldB:sumK("sold"),fb:Math.max(0,sumK("placed")-sumK("mort")),C};
-  const fs=mnSel.flock||curHouse,ss=mnSel.sale||curHouse,part={};
+  const fs=mnSel.flock||"all",ss=mnSel.sale||curHouse,part={};
   if(fs!=="all"&&fs!==curHouse&&D[fs]){withH(D[fs],renderMain0);part.flock=$("mnFlock").innerHTML;part.feed=$("mnFeed").innerHTML}
   if(ss!=="all"&&ss!==curHouse&&D[ss]){withH(D[ss],renderMain0);part.sale=$("mnSale").innerHTML}
   renderMain0();mnSegs();
@@ -2208,11 +2226,13 @@ function renderMain(){
       row("Total Mortality",F(mo)+(pl?" ("+(mo/pl*100).toFixed(2)+"%)":""))+row("Birds Sold",F(sumK("sold")))+row("Birds Alive",F(sumK("alive")),{c:"tot"})+(sumK("short")?row("Birds Short (کمی)",F(sumK("short")),{neg:true}):"")+
       (sumK("lw")?row("Live Weight",F(Math.round(sumK("lw")))+" kg"+`<div class="lwsub">${per(x=>x.lw?F(Math.round(x.lw))+" kg":"...")}</div>`):"")+(sumK("lwE")?row("Today Weight (estimate)",F(sumK("lwE"))+" kg"+`<div class="lwsub">${per(x=>x.lwE?F(x.lwE)+" kg":"...")}</div>`,{c:"tot"}):"")+
       row("FCR",per(x=>x.fcr!=null?x.fcr.toFixed(2):dot))+"</tbody>";
-    $("mnFeed").innerHTML="<tbody>"+row("Feed In (with opening store)",F(r2(sumK("fIn"))))+row("Feed Eaten",F(r2(sumK("eat"))))+row("Feed Out",F(r2(sumK("fOut"))))+row("Feed In Store",F(r2(sumK("store"))),{c:"tot"})+"</tbody>"}
+    $("mnFeed").innerHTML="<tbody>"+row("Feed In (with opening store)",F(r2(sumK("fIn"))))+row("Feed Eaten",F(r2(sumK("eat"))))+row("Feed Out",F(r2(sumK("fOut"))))+row("Feed In Store",F(r2(sumK("fIn")-sumK("fOut")-sumK("eat"))),{c:"tot"})+"</tbody>"}
   else if(part.flock){$("mnFlock").innerHTML=part.flock;$("mnFeed").innerHTML=part.feed}
   if(ss==="all"){const bRs=sumK("bRs"),rKg=sumK("rKg");
     $("mnSale").innerHTML="<tbody>"+row("Vehicles",F(sumK("sN")),{go:"sale"})+row("Weight Sold (kg)",F(r2(sumK("sKg"))),{go:"sale"})+HS.map(h=>row("ہاؤس "+h+" · kg / Rs",F(S[h].sKg)+" kg · "+F(S[h].sRs),{c:"sub",go:"sale"})).join("")+row("Average Rate (Rs per kg)",rKg&&bRs?F(r2(bRs/rKg)):dot,{go:"sale"})+(GSf?row("General Sale (Rs) · farm",F(GSf),{c:"sub",go:"sale"}):"")+row("Total Sale (Rs)",F(sumK("sRs")+GSf),{c:"tot",go:"sale"})+"</tbody>"}
   else if(part.sale)$("mnSale").innerHTML=part.sale;
+  {const fsT=r2(sumK("fIn")-sumK("fOut")-sumK("eat"));for(const tr of document.querySelectorAll("#mnFeed tr")){const c=tr.querySelectorAll("td");if(c.length>=2&&c[0].textContent.trim().startsWith("Feed In Store"))c[c.length-1].textContent=F(fsT)}} /* one farm store in every house view */
+  mnTiles();
 }
 function renderMain0(){
   if(!flock)return;
@@ -4474,8 +4494,11 @@ setInterval(plan,30000);document.addEventListener("visibilitychange",()=>plan())
 <script>(function(){
 const $=id=>document.getElementById(id);const LIMIT=3;let key="";
 const N=n=>Math.round(n).toLocaleString("en-US");
-function rows(){try{return compute(days)}catch(e){return []}}
-function warnHTML(h){if(!h.length)return "";const last=h[h.length-1],eat=h.filter(r=>r.fd>0&&r.fn>0).slice(-3).map(r=>r.f24);if(!eat.length)return "";
+function rows(){try{if(HPMODE!=="sup"&&!oldView&&typeof nHouses!=="undefined"&&nHouses>1){const s=mnSel.flock||"all";if(s==="all")return hsMerged();if(s!==curHouse){const D=mnH(s);if(D)return withH(D,()=>compute(days))}}return compute(days)}catch(e){return []}}
+function hsMerged(){const by={};for(let h=1;h<=nHouses;h++){const D=mnH(h);if(!D)continue;const hh=withH(D,()=>compute(days).map(r=>({...r,iso:dayISO(r.day)})));
+  for(const r of hh){const b=by[r.iso]||(by[r.iso]={iso:r.iso,date:r.date,m24:0,md:0,mn:0,f24:0,fd:0,fn:0,bRem:0,fRem:r.fRem,oEat:0,full:true});b.m24+=r.m24||0;b.md+=r.md||0;b.mn+=r.mn||0;b.f24=r2(b.f24+(r.f24||0));b.fd=r2(b.fd+(r.fd||0));b.fn=r2(b.fn+(r.fn||0));b.bRem+=r.bRem||0;b.fRem=r.fRem;if(!(r.fd>0&&r.fn>0))b.full=false}}
+  const L=Object.values(by).sort((a,b)=>a.iso<b.iso?-1:1);L.forEach((r,i)=>{r.day=i+1;if(!r.full){r.fd=r.fd||0;r.fn=0}});return L}
+function warnHTML(h){if(!h.length)return "";const last=h[h.length-1],eat=h.filter(r=>r.fd>0&&r.fn>0).slice(-3).map(r=>r.f24+(r.oEat||0));if(!eat.length)return "";
  const avg=eat.reduce((a,v)=>a+v,0)/eat.length,store=Math.max(0,last.fRem),left=store/avg;if(left>=LIMIT)return "";
  const lv=left<1?"red":left<2?"":"yel";return `<div class="hpFeedWarn ${lv}" role="alert"><i>⚠️</i><div class="fwt"><b>فیڈ منگوا لیں <small class="fwav">· اوسط <bdi>${N(avg)}</bdi> بیگ</small></b><span>اسٹور میں <bdi>${N(store)}</bdi> بیگ · تقریباً ${left<1?"<bdi>1</bdi> دن سے&nbsp;کم":"<bdi>"+Math.max(1,Math.round(left))+"</bdi>&nbsp;دن"}&nbsp;کی&nbsp;فیڈ</span></div></div>`}
 function chartHTML(h){if(h.length<2)return "";
@@ -4498,9 +4521,9 @@ function chartHTML(h){if(h.length<2)return "";
  <div class="gt"><span>روز کی کھائی گئی فیڈ (بیگ)</span><b>${(()=>{const c=h.filter(r=>r.fd>0&&r.fn>0),lc=c[c.length-1];return lc&&lc!==last?`آخری مکمل دن (${lc.day}): <span style="font-family:"HPUS","Segoe UI",Roboto,Arial,sans-serif">${N(lc.f24)}</span>`:`آخری دن: <span style="font-family:"HPUS","Segoe UI",Roboto,Arial,sans-serif">${N(last.f24)}</span>`})()}</b></div>${f}${h.length>1&&!(last.fd>0&&last.fn>0)?`<div class="lg"><span><i style="background:none;border-top:2px dashed #e08a1e;height:0;margin-top:4px"></i>دن ${last.day} ابھی ادھورا (رات کی فیڈ باقی)</span></div>`:""}`}
 function up(){try{
  if(typeof flock==="undefined"||!flock||!Array.isArray(days))return;
- const h=rows(),k=[flockId,oldView,h.length,h.length?h[h.length-1].fRem+"|"+h[h.length-1].m24+"|"+h[h.length-1].f24:""].join("~");if(k===key)return;key=k;
+ const h=rows(),k=[flockId,oldView,(typeof mnSel!=="undefined"&&mnSel.flock)||"",h.length,hpAllEnded(),h.length?h[h.length-1].fRem+"|"+h[h.length-1].m24+"|"+h[h.length-1].f24:""].join("~");if(k===key)return;key=k;
  const tiles=HPMODE==="sup"?document.querySelector("#vDaily>.flock"):$("mnTiles");if(tiles){const keep=$("hpChartInfo")&&!$("hpChartInfo").hidden?$("hpChartInfo").innerHTML:"";let c=$("hpChart");if(!c){c=document.createElement("section");c.id="hpChart";c.className="hpchart";tiles.after(c)}const x=chartHTML(h);c.innerHTML=x;c.hidden=!x;if(keep&&$("hpChartInfo")){$("hpChartInfo").innerHTML=keep;$("hpChartInfo").hidden=false}}
- const w=(oldView||flock.end||HPMODE==="sup")?"":warnHTML(h);
+ const w=(oldView||flock.end||HPMODE==="sup"||hpAllEnded())?"":warnHTML(h);
  [["hpFWMain",tiles,"before"],["hpFWDaily",document.querySelector("#vDaily>.flock"),"after"]].forEach(([id,ref,how])=>{let e=$(id);if(!ref)return;if(!e){e=document.createElement("div");e.id=id;ref[how](e)}e.innerHTML=w;e.hidden=!w;e.style.display=w?"":"none"});
  hpFWPlace();
 }catch(e){}}
@@ -5138,7 +5161,15 @@ window.hpClosed=isClosed;
 /* ---------- lock ---------- */
 let mt=0;function lkMsg(m){let e=$("lkMsg");if(!e){e=document.createElement("div");e.id="lkMsg";document.body.appendChild(e)}e.textContent=m||"فلاک بند ہے (End Date لگی ہے)۔ اب صرف ریٹ اور بقایا بدل سکتے ہیں۔";e.hidden=false;clearTimeout(mt);mt=setTimeout(()=>e.hidden=true,3500)}
 const RK=new Set(["rate","price","priceManual","updatedAt","savedAt","feedrate","feed","feedManual","rateAuto"]);
-function allowed(p,d,del){if(!isClosed())return true;const a=String(p).split("/");
+function allowed(p,d,del){if(!isClosed())return true;const a=String(p).split("/"),E=wExtra.finalEnd;
+  /* v1.26.73: after End Date the whole flock stays editable till Lock flock; only dates after End Date are refused (except General Sale, Spendings, Supervisor Advance) */
+  if(a[0]==="spendings"||a[0]==="supervisor"||a[0]==="gensale")return true;
+  if(a[0]==="flocks"){if(a[1]!==flockId||a.length<4||a[2]!=="days"||del)return true;const di=dayISO(+a[3]);if(di>E){lkMsg("End Date ("+dmy(E)+") کے بعد کا دن نہیں لکھ سکتے۔");return false}return true}
+  if(!FLOCKED.has(a[0])||a.length!==2)return true;
+  const ex0=(RAW[a[0]]||[]).find(x=>x.id===a[1]);if(ex0&&ex0.flock&&ex0.flock!==flockId)return true;if(!ex0&&d&&d.flock&&d.flock!==flockId)return true;
+  if(del||!d||d.baq||!d.date||d.date<=E)return true;
+  if(ex0&&ex0.date===d.date)return true;
+  lkMsg("End Date ("+dmy(E)+") کے بعد کی تاریخ نہیں لکھ سکتے۔");return false;
   if(a[0]==="spendings"||a[0]==="supervisor")return true;
   if(nHouses>1&&FARMWIDE.has(a[0]))return true; /* v1.26.70: farm-level sections stay open till all houses end */ /* v1.26.66: General Spendings + Supervisor Advance stay open after End Date (Lock flock still blocks) */
   if(a[0]==="flocks"){if(a[1]!==flockId)return true;if(a.length===2)return false;return a[2]==="weeks"&&a[3]==="extra"}
@@ -5151,11 +5182,11 @@ function allowed(p,d,del){if(!isClosed())return true;const a=String(p).split("/"
   for(const k of ks){if(RK.has(k))continue;if(JSON.stringify(ex[k]??null)!==JSON.stringify((d||{})[k]??null))return false}
   return true}
 const lockReady=setInterval(()=>{if(!db)return;clearInterval(lockReady);const _doc=db.doc.bind(db);
-  db.doc=p=>{const r=_doc(p);if(r&&r.set){const st=r.set.bind(r);r.set=d=>allowed(p,d,false)?st(d):(lkMsg(),Promise.reject({code:"locked"}))}
-    if(r&&r.delete){const dl=r.delete.bind(r);r.delete=()=>allowed(p,null,true)?dl():(lkMsg(),Promise.reject({code:"locked"}))}return r}},100);
+  db.doc=p=>{const r=_doc(p);if(r&&r.set){const st=r.set.bind(r);r.set=d=>allowed(p,d,false)?st(d):Promise.reject({code:"locked"})}
+    if(r&&r.delete){const dl=r.delete.bind(r);r.delete=()=>allowed(p,null,true)?dl():Promise.reject({code:"locked"})}return r}},100);
 function lkBar(){let b=$("lkBar");if(!b){b=document.createElement("div");b.id="lkBar";b.hidden=true;const hd=document.querySelector("header");if(hd)hd.after(b);else document.body.prepend(b)}
-  const on=isClosed();b.hidden=!on;document.body.classList.toggle("lkview",on&&HPMODE==="farm");
-  if(on)b.innerHTML=`<span>🔒 فلاک بند ہے · End Date ${dmy(wExtra.finalEnd)} · صرف ریٹ اور بقایا بدل سکتے ہیں۔ کھولنا ہو تو Final FCR میں End Date خالی کریں۔</span>`}
+  const on=isClosed();b.hidden=!on;if(!(wExtra&&wExtra.fullLock))document.body.classList.remove("lkview");
+  if(on&&!(wExtra&&wExtra.fullLock)){const t=`End Date ${dmy(wExtra.finalEnd)} · Lock کرنے پر فلاک بند ہوگا`;if(b.textContent!==t)b.innerHTML=`<span>${t}</span>`}}
 /* ---------- leftover medicine (close box) ---------- */
 let lmRows=null,lmPick=null,lmManual=false;
 const baqMo=()=>medouts.filter(x=>x.baq);
@@ -5213,9 +5244,17 @@ let auT=0,auBusy=false;function autoRates(){clearTimeout(auT);auT=setTimeout(asy
   }catch(e){console.log("auErr",e.message)}auBusy=false},1500)}
 /* End Date cleared -> remove بقایا rows, flock opens again */
 const _se=saveExtra;saveExtra=async function(patch,tid){const had=!!wExtra.finalEnd;
-  if(patch&&"finalEnd" in patch&&!patch.finalEnd&&had){for(const x of feeds.filter(x=>x.baq).concat([])){try{await db.doc("feedlog/"+x.id).delete()}catch(e){}}
-    for(const x of baqMo()){try{await db.doc("medout/"+x.id).delete()}catch(e){}}patch={...patch,feedLeftDone:false,medLeftDone:false};lmRows=null}
-  return _se.call(this,patch,tid)};
+  if(patch&&"finalEnd" in patch&&!patch.finalEnd&&had){const bf=feeds.filter(x=>x.baq),bm=baqMo();
+    const bak=(bf.length||bm.length||wExtra.feedLeftDone||wExtra.medLeftDone)?{f:bf.map(x=>({...x})),m:bm.map(x=>({...x})),x:{feedLeftDone:!!wExtra.feedLeftDone,feedLeftTo:wExtra.feedLeftTo||"",feedLeftLoc:wExtra.feedLeftLoc||"",feedLeftKeep:wExtra.feedLeftKeep!==false,medLeftDone:!!wExtra.medLeftDone,medUsed:wExtra.medUsed??null}}:null;
+    for(const x of bf){try{await db.doc("feedlog/"+x.id).delete()}catch(e){}}
+    for(const x of bm){try{await db.doc("medout/"+x.id).delete()}catch(e){}}patch={...patch,feedLeftDone:false,medLeftDone:false,...(bak?{baqBak:bak}:{})};lmRows=null}
+  const bk=patch&&patch.finalEnd&&!had&&wExtra.baqBak;
+  const r=await _se.call(this,patch,tid);
+  if(r&&bk){const E=patch.finalEnd;let ok=true;
+    for(const x of bk.f||[]){const {id,...d}=x;try{await db.doc("feedlog/"+id).set({...d,date:E,flock:flockId})}catch(e){ok=false}}
+    for(const x of bk.m||[]){const {id,...d}=x;try{await db.doc("medout/"+id).set({...d,date:E,flock:flockId})}catch(e){ok=false}}
+    if(ok){lmRows=null;await _se.call(this,{...patch,...(bk.x||{}),finalEnd:E,baqBak:null})}}
+  return r};
 /* Out Medicine table: tag بقایا rows */
 function tagMo(){document.querySelectorAll("#moTable tr[data-mo]").forEach(r=>{const x=medouts.find(y=>y.id===r.dataset.mo);if(x&&x.baq){r.classList.add("hpbaq");const c=r.cells[1];if(c&&!c.querySelector(".bqt2"))c.insertAdjacentHTML("beforeend",'<span class="bqt2">بقایا</span>')}})}
 if(typeof renderMedOut==="function"){const _m=renderMedOut;renderMedOut=function(){const x=_m.apply(this,arguments);try{tagMo()}catch(e){}autoRates();return x}}
@@ -6563,7 +6602,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 html.d2k .sp-sup{color:#7fb3ea}html.d2k .sp-ast{color:#7fd3a6}html.d2k .sp-cook{color:#f0b76a}html.d2k .septag{color:#c79be6}
 .sasep button{font-family:"Jameel Noori",serif!important;font-size:18px!important;font-weight:400!important}#spSal .ckseg button.on,#spSup .ckseg button.on{background:#17324d!important;color:#fff!important;border-color:#17324d!important}
 .nxbox{background:#eef6ff;border:1px solid #9cc2ea}#spNxT{width:100%}#spNxT .nxsub{display:block!important;font-size:12px;color:#667}#spNxT td.w{white-space:normal}#spNxT tr[data-nx]{cursor:pointer}
-.mnhs{display:inline-flex;gap:3px;margin-left:auto}.mnhs:empty{display:none}.mnhs button{border:1px solid #c8d4e2;background:#fff;border-radius:8px;padding:3px 8px;font:600 12px "Segoe UI",Roboto,sans-serif;color:#4b6584;cursor:pointer}.mnhs button.on{background:#17324d;border-color:#17324d;color:#fff}.mnhs button.ur{font-family:var(--f-body);font-size:15px;padding:0 9px}
+.mnhs{display:inline-flex;gap:3px;margin-left:auto}.mnhs:empty{display:none}.mnhs button{border:1px solid #c8d4e2;background:#fff;border-radius:8px;padding:3px 8px;font:600 12px "Segoe UI",Roboto,sans-serif;color:#4b6584;cursor:pointer}.mnhs button.on{background:#17324d;border-color:#17324d;color:#fff}html body #vMain .mnhs button.on{background:#17324d!important;border-color:#17324d!important;color:#fff!important;box-shadow:0 2px 6px rgba(23,50,77,.35)!important}html.d2k body #vMain .mnhs button.on{background:#4a8fd6!important;border-color:#4a8fd6!important}html body #vMain .mnhs button{min-height:0!important}#mnTiles .mt b.two{font-size:17px!important;white-space:normal!important;line-height:1.2!important;overflow:visible!important;text-overflow:clip!important}#mnTiles .mt small .hs2{font-style:normal;font-size:10.5px;color:#8a99a8;font-weight:600}.mnhsTop{display:flex;justify-content:flex-end;margin:0 0 8px}.mnhsTop:has(.mnhs:empty){display:none}.mnhsTop .mnhs button{padding:4px 14px!important;font-size:16px!important}.mnhs button.ur{font-family:var(--f-body);font-size:15px;padding:0 9px}
 #saFinal tr.sahd td{background:var(--bg);padding-top:10px}.suvia{flex-wrap:wrap}
 .hsbar button{flex:1;border:0;background:transparent;border-radius:10px;padding:7px 0;font-family:var(--f-body);font-size:18px;color:#4b6584;cursor:pointer;min-height:40px}
 .hsbar button.on{background:#17324d;color:#fff}
@@ -6593,6 +6632,31 @@ let hsFwBusy=false;function hsFwMove(){try{if(hsFwBusy||HPMODE!=="farm"||!canWri
   hsFwBusy=true;Promise.all(mv.map(([c,x])=>{const {id,...d}=x;return db.doc(c+"/"+id).set({...d,flock:h1Flock,movedFrom:x.flock})})).catch(e=>console.log("fwMove",e&&e.message)).finally(()=>{hsFwBusy=false})}catch(e){hsFwBusy=false}}
 setInterval(hsFwMove,5000);
 </script>
+<script>
+/* v1.26.73 flock ended: no feed warning, vehicle lists fold into one button, Live Sale strip hidden */
+function hpAllEnded(){try{if(!(wExtra&&wExtra.finalEnd))return false;if(!(nHouses>1))return true;const me=String((flock&&flock.raw&&flock.raw.house)||1);
+  for(let h=1;h<=nHouses;h++){if(String(h)===me)continue;const e=HSF[String(h)];if(!e||(e.start&&!e.end))return false}return true}catch(e){return false}}
+const EFO={};
+function hpEndFold(){try{const end=typeof HPMODE!=="undefined"&&HPMODE!=="sup"&&!!(typeof wExtra!=="undefined"&&wExtra&&wExtra.finalEnd);
+  document.documentElement.classList.toggle("hpended",end);
+  [["dvCard","dvH","dvTable"],["wvCard","wvH","wvTable"],["kvCard","kvH","kvTable"]].forEach(([c,hd,t])=>{const C=$(c),H=$(hd),T=$(t);if(!C||!H)return;
+    let b=H.querySelector(".effold");if(!end){C.classList.remove("effd");C.classList.remove("efopen");if(b)b.hidden=true;return}
+    let n=T&&T.tBodies[0]?T.tBodies[0].querySelectorAll("tr:not(.hpgap):not(.dvmore)").length:0;const m=T&&T.querySelector(".dvmore button");if(m){const x=(m.textContent.match(/\((\d+)\)/)||[])[1];if(x)n+=+x}
+    if(!b){b=document.createElement("span");b.className="effold";H.appendChild(b);H.addEventListener("click",ev=>{if(!C.classList.contains("effd"))return;EFO[c]=!EFO[c];hpEndFold()})}
+    b.hidden=false;const o=!!EFO[c];const tx="("+n+") "+(o?"▾":"▸");if(b.textContent!==tx)b.textContent=tx;C.classList.add("effd");C.classList.toggle("efopen",o);C.classList.toggle("efnone",!n)})}catch(e){}}
+setInterval(hpEndFold,600);
+</script>
+<style>
+html.hpended #slLive,html.hpended #kdLive{display:none!important}
+.dvcard.effd>h2{cursor:pointer;user-select:none;background:#eef3f8;border:1px solid #c9d6e3;border-radius:10px;padding:9px 12px;margin:0}
+.dvcard.effd:not(.efopen)>:not(h2),.dvcard.effd.efopen>:not(h2):not(.tablewrap){display:none!important}
+.dvcard.effd.efopen>h2{margin-bottom:8px}
+.dvcard.effd .dvcnt{display:none!important}
+.dvcard.effd>h2 .hpch{display:none!important}
+.dvcard.effd.efnone{display:none!important}
+.effold{float:right;font-weight:700;color:#17324d;margin-left:8px}
+html.d2k .dvcard.effd>h2{background:#1d2a38;border-color:#2c3e52}html.d2k .effold{color:#cfe0f2}
+</style>
 
 </body>
 </html>
