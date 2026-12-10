@@ -1,11 +1,11 @@
 {
- "ver": "1.26.78",
- "note": "Fix: \"entries not uploaded\" count no longer sticks; remaining-medicine list sent only when changed",
- "noteUr": "اپلوڈ گنتی کی درستگی",
+ "ver": "1.26.79",
+ "note": "Feed widget after flock End Date: leftover bags + totals",
+ "noteUr": "فلاک ختم کے بعد فیڈ ویجٹ",
  "android": {
-  "zip": "android-1.26.78.zip",
+  "zip": "android-1.26.79.zip",
   "minBuild": 27,
-  "sha256": "7a485785024b95ed29a400c1f45d837794ce9abc8d4a23bfd8df5544a1c47b4b"
+  "sha256": "c9f8dfbc56a815f960a45118a7eaf5559810a56d2bf9186c7d334de3cea03497"
  },
  "windows": {
   "files": [

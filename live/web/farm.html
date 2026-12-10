@@ -4301,9 +4301,9 @@ window.hpWEnd=function(kind,d,W,H,g,small,done){
  const fit=(t,sz,max,bold)=>{g.font=(bold?"800 ":"500 ")+sz+"px "+NUM;const w=g.measureText(t).width;return w>max?sz*max/w:sz};
  const E=(e,x,y,sz)=>{g.font=sz+"px sans-serif";g.textAlign="center";g.direction="ltr";g.fillStyle="#000";g.fillText(e,x,y)};
  const R0=m*.13;rr(0,0,W,H,R0);g.fillStyle="#fbf7ee";g.fill();g.save();rr(0,0,W,H,R0);g.clip();
- const uW=W/270,NEED={med:[150,112],p:[250,124],r:[200,112]}[kind==="med"?"med":d.money?"p":"r"],tall=H/uW>=118+NEED[0];
- const u=tall?uW:Math.min(uW,H/(84+NEED[1])),hh=tall?(kind!=="med"&&d.money?118*u+Math.max(0,H-(118+NEED[0])*u)*.4:Math.max(118*u,H*.5)):Math.max(84*u,Math.min(H*.45,H-NEED[1]*u));
- const C1={p:["#1f7a4d","#2fa56a","#7ccf8f"],m:["#6a3fb5","#8e5fd8","#c59af0"],r:["#b06a12","#d99a2b","#f0c36a"]}[kind==="med"?"m":d.money?"p":"r"];
+ const uW=W/270,NEED={med:[150,112],p:[250,124],r:[200,112]}[kind==="med"||kind==="feed"?"med":d.money?"p":"r"],tall=H/uW>=118+NEED[0];
+ const u=tall?uW:Math.min(uW,H/(84+NEED[1])),hh=tall?(kind!=="med"&&kind!=="feed"&&d.money?118*u+Math.max(0,H-(118+NEED[0])*u)*.4:Math.max(118*u,H*.5)):Math.max(84*u,Math.min(H*.45,H-NEED[1]*u));
+ const C1={p:["#1f7a4d","#2fa56a","#7ccf8f"],m:["#6a3fb5","#8e5fd8","#c59af0"],r:["#b06a12","#d99a2b","#f0c36a"],f:["#5a3d1c","#8a5a26","#c99a52"]}[kind==="feed"?"f":kind==="med"?"m":d.money?"p":"r"];
  const hg=g.createLinearGradient(0,0,W,hh);hg.addColorStop(0,C1[0]);hg.addColorStop(.6,C1[1]);hg.addColorStop(1,C1[2]);g.fillStyle=hg;rr(0,-30*u,W,(small?H*.5:hh)+30*u,24*u);g.fill();
  const end=d.endD?d.endD.slice(8,10)+"/"+d.endD.slice(5,7):"";
  const hdr=(lab,big,sub,emo)=>{
@@ -4324,6 +4324,12 @@ window.hpWEnd=function(kind,d,W,H,g,small,done){
   L.forEach((x,i)=>{const bx=W-16*u-(i+1)*bw-i*gap;g.fillStyle=x[2];rr(bx,y,bw,h,12*u);g.fill();
    const lz=Math.min(h*.3,(h>66*u?18:15)*u);U(x[0],bx+bw/2,y+h*.38,lz,x[3],"center");T(x[1],bx+bw/2,y+h*.82,fit(x[1],Math.min(h*.36,(h>66*u?24:18)*u),bw-8*u,true),x[3],true,"center")})};
  const body0=hh+(tall?10:6)*u,bot=H-(tall?12:8)*u;
+ if(kind==="feed"){
+  hdr("بچی فیڈ (بیگ)",String(Math.round((d.left||0)*10)/10),"","🌾");if(small){g.restore();return done()}
+  const bh=Math.min(tall?84*u:64*u,(bot-body0-8*u)/2),y=body0+(bot-body0-2*bh-8*u)/2,B=v=>String(Math.round((v||0)*10)/10);
+  boxes([["کل آئی",B(d.fin),"#dff3e6","#1f7a4d"],["کل کھائی",B(d.eat),"#fdf0d8","#b06a12"]],y,bh);
+  boxes([["کل گئی",B(d.fout),"#fde4e1","#b3261e"],["فیڈ خرچہ",F(d.cost),"#ffffff","#1f2a36"]],y+bh+8*u,bh);
+  g.restore();return done()}
  if(kind==="med"){
   hdr("میڈیسن بل","Rs "+F(d.total),d.expPct?d.expPct+"% of expenses":"","💊");if(small){g.restore();return done()}
   const bh=Math.min(tall?84*u:64*u,(bot-body0-8*u)/2),y=body0+(bot-body0-2*bh-8*u)/2;
@@ -4512,11 +4518,12 @@ const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+Stri
 function plan(){try{
  if(!window.hpWidgetSet||typeof flock==="undefined"||!flock||!flock.start||(typeof oldView!=="undefined"&&oldView))return;
  const out={},ts=Date.now(),today=todayISO();
- const EN=HPMODE!=="sup"&&typeof hpAllEnded==="function"&&hpAllEnded();let EB=null,EM=null;
+ const EN=HPMODE!=="sup"&&typeof hpAllEnded==="function"&&hpAllEnded();let EB=null,EM=null,EF=null;
  if(EN){try{
   if(typeof view!=="undefined"&&view!=="main"&&(!window.__wEndT||ts-window.__wEndT>3e5)){window.__wEndT=ts;try{renderMain()}catch(e){}}
   const M=window.__mn||{},C=window.hpExpCat||{},G=Math.round(window.hpGrandExp||0),FF=finalFcr(),h2=compute(days),Lh=h2[h2.length-1];
   const endD=wExtra.finalEnd,mp=FF.placed?Math.round(FF.mort/FF.placed*1000)/10:null,fcr=FF.fcr!=null?Math.round(FF.fcr*100)/100:null;
+  try{EF={ended:1,endD,left:Lh?Lh.fRem:0,fin:Math.round(((flock.openFeed||0)+days.reduce((a,x)=>a+(x.in||0),0))*10)/10,eat:Lh?Lh.fTot:0,fout:Math.round(days.reduce((a,x)=>a+(x.out||0),0)*10)/10,cost:Math.round(C.feed||0),ts}}catch(e){}
   if(moneyOK()&&M.sRs!=null)EB={ended:1,money:true,endD,profit:Math.round(M.sRs-G),sale:Math.round(M.sRs),grand:G,feed:Math.round(C.feed||0),med:Math.round(C.med||0),gen:Math.round((C.gen||0)+(C.lab||0)),fcr,mp,ts};
   else EB={ended:1,money:false,endD,days:Lh?Lh.day:null,sold:days.reduce((a,x)=>a+(x.sold||0),0),mort:FF.mort,mp,avg:FF.avg?Math.round(FF.avg*1000):null,fcr,left:Lh?Lh.fRem:null,ts};
   if(HPMODE==="farm"){const mb=medbuys.filter(mbCounted),bought=Math.round(storeTot()+mb.reduce((a,x)=>a+(x.price||0),0)),out=Math.round(moTot()),tot=C.med!=null?Math.round(C.med):bought-out;
@@ -4529,7 +4536,7 @@ function plan(){try{
    out.bird={start:flock.start,end:!!flock.end,day:L.day,lday:L.day,eat:L.f24,mort:L.m24,prev:P?P.m24:-1,alive:L.bRem,farmOk:!!fd&&dayDone(fd),supOk,date:today,ts};if(EB)out.bird=EB;
    const f=hist.filter(r=>r.f24>0).slice(-3),per=f.length?f.reduce((a,r)=>a+r.f24,0)/f.length:0;
    const fT=k=>{const l=(typeof feeds!=="undefined"?feeds:[]).filter(x=>x.kind===k&&x.date===today);return l.length?{b:Math.round(l.reduce((a,x)=>a+(+x.bags||0),0)*10)/10,n:[...new Set(l.map(x=>x.name).filter(Boolean))].join("، ")}:null};
-   out.feed={bags:L.fRem,per:Math.round(per*10)/10,tin:fT("in"),tout:fT("out"),date:today,ts}}
+   out.feed={bags:L.fRem,per:Math.round(per*10)/10,tin:fT("in"),tout:fT("out"),date:today,ts};if(EF)out.feed=EF}
   const all=spends.concat(sups).filter(x=>x.type!=="break"),onD=k=>Math.round(all.filter(x=>x.date===k).reduce((a,x)=>a+(+x.amount||0),0));
   const wk=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);wk.push(onD(iso(d)))}
   out.exp={date:today,today:wk[6],week:wk,total:Math.round(window.hpGrandExp!=null?window.hpGrandExp:all.reduce((a,x)=>a+(+x.amount||0),0)),cat:window.hpExpCat||null,ts}}
