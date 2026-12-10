@@ -1,11 +1,11 @@
 {
- "ver": "1.26.74",
- "note": "Balance (dealer khata): dealers, opening balance, bordered ledger, PDF; farm Sale > Balance when Main allows; Rates see / write permissions",
- "noteUr": "بیلنس کھاتا، ریٹ دیکھنے اور لکھنے کی الگ اجازت",
+ "ver": "1.26.75",
+ "note": "Fix: 2-house farms show the house bar again (houses setting restored)",
+ "noteUr": "دو ہاؤس والے فارم کی درستگی",
  "android": {
-  "zip": "android-1.26.74.zip",
+  "zip": "android-1.26.75.zip",
   "minBuild": 27,
-  "sha256": "bf1208b769f43e5be22c7a1f30095f583ee06e94d90c0c7151dc8885131fa89c"
+  "sha256": "34c63f0e94f0ef3e811b0d374ae5b34f12a8def6d2c99dd3b25a6f421f685e19"
  },
  "windows": {
   "files": [
