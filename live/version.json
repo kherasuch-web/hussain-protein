@@ -1,17 +1,18 @@
 {
- "ver": "1.26.81",
- "note": "Bagri salary extra entry named Salary (PDF include switch) + Eaten Feed line under In Feed total",
- "noteUr": "سیلری انٹری + ایٹن فیڈ",
+ "ver": "1.26.82",
+ "note": "Inside clean-up stage 2: all farm page styles moved into farm.css (no visible change)",
+ "noteUr": "اندرونی صفائی: CSS ایک جگہ",
  "android": {
-  "zip": "android-1.26.81.zip",
+  "zip": "android-1.26.82.zip",
   "minBuild": 27,
-  "sha256": "c9a16d8ded6a11c70e90f34241005f8629f81d7ee06199bc74ad14933c9ed5eb"
+  "sha256": "daadfdd11c2d18027194e8bed2f4d44e85807a15210f328b456d1e0ec802df1d"
  },
  "windows": {
   "files": [
    "index.html",
    "app.js",
    "farm.html",
+   "farm.css",
    "farm.js",
    "rates.html",
    "rates.js",
