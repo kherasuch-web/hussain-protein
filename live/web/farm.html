@@ -22,6 +22,43 @@
 @keyframes hbbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
 @keyframes hbsh{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.75);opacity:.6}}
 @keyframes hbd{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* v1.26.80 Feed Room */
+#fdrEd{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.fdrbox{background:var(--bg,#fff);border:1px solid var(--line,#e3e8ee);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.fdrhd{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#17324d}.fdrhd .en{font-size:12px;color:#6b7c8f}
+.fdrtot{font-size:17px;background:#17324d;color:#fff;border-radius:8px;padding:1px 10px;min-width:30px;text-align:center}.fdrtot:empty{display:none}
+.fdrl{display:flex;gap:6px;align-items:center}.fdrl>*{min-width:0}
+.fdrq{width:64px;flex:0 0 64px;text-align:center;font-weight:700}
+.fdrw{position:relative;flex:1;display:block;min-width:0}.fdrw input{width:100%}
+.fdrsel{flex:1;min-width:0}
+.fdrx{flex:0 0 32px;height:32px;border:1px solid var(--line,#cfd8e2);border-radius:8px;background:transparent;color:#b3261e;font-size:18px;padding:0}
+.fdrst{display:flex;align-items:center;flex:0 0 auto}.fdrst .fdrq{border-radius:0;width:54px;flex-basis:54px}
+.fdrm{width:32px;height:38px;border:1px solid var(--line,#cfd8e2);background:#f4f6f9;color:#17324d;font-size:18px;padding:0}
+.fdrst .fdrm:first-child{border-radius:8px 0 0 8px}.fdrst .fdrm:last-child{border-radius:0 8px 8px 0}
+.fdradd{border:1.5px dashed #9fb3c8;background:transparent;border-radius:10px;padding:6px;color:#17324d;font-weight:700}
+.fdrol{border:1px solid var(--line,#e3e8ee);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:6px}
+.fdrseg{display:flex;background:#e2e8ef;border-radius:9px;padding:3px;gap:3px}
+.fdrh{flex:1;border:0;background:transparent;border-radius:7px;padding:5px 0;color:#55687c;font-weight:700}.fdrh.on{background:#17324d;color:#fff}
+.fdrauto{display:flex;justify-content:space-between;align-items:center;background:#eef3f8;border:1px solid #d5e0eb;border-radius:10px;padding:6px 11px;color:#17324d}
+.fdropen{border:1.5px solid #17324d;background:transparent;border-radius:12px;padding:8px;color:#17324d;font-weight:700;font-size:17px}
+#fdrCard{display:flex;flex-direction:column;gap:10px}
+.fdrlb{display:flex;flex-direction:column;gap:4px;flex:1;font-size:13px;color:#55687c;font-weight:700}
+.fdrit{display:flex;align-items:center;gap:10px}.fdrit>b{width:48px;text-align:center;font-size:17px;color:#17324d}
+.fdrpill{flex:1;display:flex;flex-direction:column;background:#eef3f8;border:1px solid #d5e0eb;border-radius:10px;padding:5px 10px}.fdrpill i,.fdrnm i{font-style:normal;font-size:11px;color:#6b7c8f;display:block}.fdrpill b{color:#17324d}
+.fdrie{width:32px;height:32px;border:1px solid var(--line,#cfd8e2);border-radius:8px;background:transparent;color:#17324d;padding:0}
+.fdrsum{background:#17324d;color:#fff;border-radius:10px;padding:6px 12px;justify-content:space-between}.fdrsum>b{color:#fff;width:auto}
+.fdrchk{display:flex;justify-content:space-between;align-items:center;border:1px solid #e3c9a0;background:#fdf6ea;color:#8a5a12;border-radius:10px;padding:5px 12px}.fdrchk.ok{border-color:#bfe0cc;background:#eef8f2;color:#1f7a4d}
+.fdrtab{width:100%;border-collapse:collapse}.fdrtab th{font-size:13px;color:#17324d;border-bottom:2px solid #17324d;padding:6px 3px;white-space:nowrap}
+.fdrtab td{text-align:center;padding:6px 3px;border-bottom:1px solid #e8edf2;font-weight:700}.fdrtab td.fdrnm{text-align:left;white-space:nowrap}.fdrtab .fdrz{color:#b8c3ce;font-weight:400}
+.fdrtab .fdrbq span{background:#17324d;color:#fff;border-radius:7px;padding:2px 8px;display:inline-block;min-width:30px}
+.fdrtab tfoot td{border-top:2px solid #17324d;background:#eef3f8;color:#17324d}
+.fdrnone{color:#8a99a8;text-align:center}
+html.hpro .fdropen{display:none!important}
+#fdrEd .fdrst,#fdrEd .fdrsel,#fdrEd .fdrq,#fdrEd .fdrw input,#fdrCard .fdrw input,#fdrRq{direction:ltr}
+#fdrEd .fdrh{background:transparent!important;color:#55687c!important;border:0!important;box-shadow:none!important;min-height:0!important}
+#fdrEd .fdrh.on{background:#17324d!important;color:#fff!important}
+#fdrEd .fdradd,#fdrCard .fdropen{background:transparent!important;box-shadow:none!important}
 </style>
 <div id="hpboot" aria-hidden="true"><div class="hb-logo"><img src="img/logo-1024.png" alt=""></div><div class="hb-sh"></div><div class="hb-ur">حسین پروٹین</div><div class="hb-en">HUSSAIN PROTEIN</div><div class="hb-dots"><i></i><i></i><i></i></div><div class="hb-sub">لوڈ ہو رہا ہے…</div></div>
 <script>(function(){var b=document.getElementById("hpboot"),h=new Date().getHours(),done=false;if(h>=6&&h<18)b.className="day";
@@ -523,6 +560,7 @@ body.supview #hpLogoBtn{display:none}
           <label for="iFDay">دن کی فیڈ<input id="iFDay" inputmode="decimal" placeholder="0"></label>
           <label for="iFNight">رات کی فیڈ<input id="iFNight" inputmode="decimal" placeholder="0"></label>
         </div>
+        <div id="fdrEd" hidden></div>
         <div class="auto">
           <div><span>24 گھنٹے</span><b class="num" id="aF24"></b></div>
           <div><span>ٹوٹل</span><b class="num" id="aFTot"></b></div>
@@ -583,8 +621,10 @@ body.supview #hpLogoBtn{display:none}
         <button type="button" role="tab" id="tFeed" aria-selected="true">فیڈ</button>
         <button type="button" role="tab" id="tBird" aria-selected="false">برڈ</button>
         <button type="button" role="tab" id="tMed" aria-selected="false" class="en">Medicine</button>
+        <button type="button" role="tab" id="tRoom" aria-selected="false" hidden>فیڈ روم</button>
       </div>
       <div class="tablewrap"><table id="hist"></table></div>
+      <div id="fdrCard" hidden></div>
       <button class="save pdfbtn" id="dlyPdf" type="button">⬇ روزانہ رپورٹ کی پی ڈی ایف (فیڈ، برڈ، میڈیسن، FCR)</button>
       <div class="toast pdftoast" id="dlyPdfToast" role="status"></div>
       <button class="ghost" id="bsPdf" type="button">⬇ برڈ سیل کی پی ڈی ایف</button>
@@ -1217,7 +1257,7 @@ function hsfWatch(){try{const ids=[];if(nHouses>1&&db)for(let h=1;h<=nHouses;h++
     hsfU.push(ref.collection("days").onSnapshot(s=>{e.days=s.docs.map(x=>x.data()).filter(x=>x&&x.day&&!dayEmpty(x));hsfRedraw()},()=>{}))})}catch(e){console.log("hsfWatch",e&&e.message)}}
 let hsfT=0;function hsfRedraw(){clearTimeout(hsfT);hsfT=setTimeout(()=>{try{if(flock){render();if(view==="main"&&typeof renderMain==="function")renderMain()}}catch(e){}},150)}
 setInterval(hsfWatch,2000);
-function hsfOthers(){if(!(nHouses>1)||!flock||!flock.start)return null;const me=String((flock.raw&&flock.raw.house)||1),mine=HSF[me];
+function hsfOthers(){return null; /* v1.26.80: her rule - daily report feed store per house again (undo v1.26.73 joint store) */if(!(nHouses>1)||!flock||!flock.start)return null;const me=String((flock.raw&&flock.raw.house)||1),mine=HSF[me];
   if(!mine||mine.start!==flock.start||mine.placed!==(+flock.placed||0))return null; /* old flock or not live: own store only */
   const o=Object.entries(HSF).filter(([h,e])=>h!==me&&e.start);if(!o.length)return null;
   const by={};let open=0;for(const [,e] of o){open+=e.open;for(const d of e.days){const k=hsfIso(e.start,d.day),b=by[k]||(by[k]={i:0,o:0,f:0});b.i+=+d.in||0;b.o+=+d.out||0;b.f+=(+d.fd||0)+(+d.fn||0)}}
@@ -1227,18 +1267,19 @@ function compute(list){
   if(OH&&list.length){const d1=dayISO(list[0].day);for(const k in OH.by)if(k<d1){const b=OH.by[k];pre+=b.i-b.o-b.f}}
   let fStore=r2(flock.openFeed+(OH?OH.open+pre:0)),fTot=0,bStore=flock.placed,mTot=0;
   return list.map(r=>{
-    const ob=OH?(OH.by[dayISO(r.day)]||{i:0,o:0,f:0}):{i:0,o:0,f:0};
+    const ob=OH?(OH.by[dayISO(r.day)]||{i:0,o:0,f:0}):{i:fdrXin(dayISO(r.day)),o:+r.xo||0,f:0};
     const f24=r2(r.fd+r.fn); fTot=r2(fTot+f24); const fRem=r2(fStore+(+r.in||0)+ob.i-(+r.out||0)-ob.o-f24-ob.f);
     const m24=r.md+r.mn; mTot+=m24; const sold=soldOf(r), bRem=bStore-m24-sold;
-    const o={...r,sold,date:dateFor(r.day),inShow:r2((r.day===1?flock.openFeed+(OH?OH.open+pre:0):0)+(+r.in||0)+ob.i),outShow:r2((+r.out||0)+ob.o),oEat:r2(ob.f),fStore,f24,fTot,fRem,bStore,m24,mTot,bRem};
+    const o={...r,sold,date:dateFor(r.day),xi:r2(ob.i),inShow:r2((r.day===1?flock.openFeed+(OH?OH.open+pre:0):0)+(+r.in||0)+ob.i),outShow:r2((+r.out||0)+ob.o),oEat:r2(ob.f),fStore,f24,fTot,fRem,bStore,m24,mTot,bRem};
     fStore=fRem; bStore=bRem; return o;
   });
 }
-const entry=()=>({medD:$("iMedD").value.trim(),medN:$("iMedN").value.trim(),in:fNum($("iIn").value),out:fNum($("iOut").value),fd:bNum($("iFDay").value,fNum),fn:bNum($("iFNight").value,fNum),md:bNum($("iMDay").value,mNumZ),mn:bNum($("iMNight").value,mNumZ),zibD:zibOf($("iMDay").value),zibN:zibOf($("iMNight").value),water:bNum($("iWater").value,fNum),...saleEntry()});
+const entry=()=>fdrEntry(entry0());
+const entry0=()=>({medD:$("iMedD").value.trim(),medN:$("iMedN").value.trim(),in:fNum($("iIn").value),out:fNum($("iOut").value),fd:bNum($("iFDay").value,fNum),fn:bNum($("iFNight").value,fNum),md:bNum($("iMDay").value,mNumZ),mn:bNum($("iMNight").value,mNumZ),zibD:zibOf($("iMDay").value),zibN:zibOf($("iMNight").value),water:bNum($("iWater").value,fNum),...saleEntry()});
 // the sale box saves the average weight and the counted birds; without an average weight the old typed number stays
 const avgKg=()=>{const v=fNum($("iAvgW").value);return v>0?(v>=20?v/1000:v):0};
 // v1.26.30: a day with NOTHING written (blank form saved, e.g. by Enter key) is not a day: not shown, not saved
-const dayEmpty=e=>!e||(!e.in&&!e.out&&!e.sold&&!e.medD&&!e.medN&&["fd","fn","md","mn","water"].every(k=>e[k]==null));
+const dayEmpty=e=>!e||(!e.in&&!e.out&&!e.xo&&!e.sold&&!e.medD&&!e.medN&&["fd","fn","md","mn","water"].every(k=>e[k]==null));
 const saleEntry=()=>{const a=avgKg();if(a>0)return {avgW:a,sold:Math.round(saleKgOn(dayISO(editDay??nextDay()))/a)};return {avgW:null,sold:iNum($("iSold").value)}};
 const bNum=(v,f)=>String(v).trim()===""?null:f(v);
 const dayDone=d=>d.fd>0&&d.fn>0&&d.md!=null&&d.mn!=null;
@@ -1356,7 +1397,7 @@ function hsBlk(r,hist,l1,head,h){
   M.push("*House* = ("+String(h||curHouse).padStart(2,"0")+")","Date="+d[2]+"_"+d[1]+"_"+d[0],"Days="+String(r.day).padStart(2,"0"),
     "Day mortality ="+mo(r.md||0,r.zibD||0),"Night mortality="+mo(r.mn||0,r.zibN||0),"Mortality 24HR="+n(r.m24),"Totel mortality="+n(r.mTot)," Remaining bird="+n(r.bRem),
     "Day feed="+n(r.fd),"Night feed="+n(r.fn),"feed 24HR ="+n(r.f24),"Totel used feed="+n(r.fTot),
-    "Receive Feed="+n(rcv)+"("+n(rcv+(flock.openFeed||0))+"bag)","Out feed bags="+e(out),"*Remaining Feed="+n(r.fRem)+"bag","",
+    "Receive Feed="+n(rcv)+"("+n(rcv+(flock.openFeed||0))+"bag)","Out feed bags="+e(out),...fdrMsg(upto,h),"*Remaining Feed="+n(r.fRem)+"bag","",
     "Weight  = "+(wk?wk.wt:""),"FCR    = "+(wk&&wk.fcr?wk.fcr.toFixed(2):""));
   return M.join("\n");
 }
@@ -3612,7 +3653,8 @@ $("hist").addEventListener("click",ev=>{
 document.querySelectorAll("#main input").forEach(el=>el.addEventListener("input",()=>{toast("toast","");render()}));
 $("addSale").addEventListener("click",()=>{$("saleBox").hidden=false;$("addSale").hidden=true;$("iAvgW").focus()});
 $("iAvgW").addEventListener("input",()=>render());
-function setTab(t){tab=t;$("tFeed").setAttribute("aria-selected",t==="feed");$("tBird").setAttribute("aria-selected",t==="bird");$("tMed").setAttribute("aria-selected",t==="med");render()}
+function setTab(t){tab=t;$("tFeed").setAttribute("aria-selected",t==="feed");$("tBird").setAttribute("aria-selected",t==="bird");$("tMed").setAttribute("aria-selected",t==="med");$("tRoom").setAttribute("aria-selected",t==="room");render()}
+$("tRoom").addEventListener("click",()=>setTab("room"));
 $("tMed").addEventListener("click",()=>setTab("med"));
 [["spDesc","sgDesc"],["spCp","sgCp"],["fdType","sgType"],["fdName","sgName"],["fdLoc","sgLoc"],["suCp","sgSuCp"],["suVia","sgSuVia"],["saName","sgSaName"]].forEach(([iid,bid])=>attachSug($(iid),$(bid),iid));
 function attachSug(inp,box,iid){
@@ -3626,6 +3668,126 @@ function attachSug(inp,box,iid){
   box.addEventListener("mousedown",e=>e.preventDefault());
   box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;inp.value=b.dataset.v;hide();if(inp.tagName==="TEXTAREA")fitTA(inp);inp.focus()});
 }
+/* ===== v1.26.80 Feed Room (only farms with more than 1 house) ===== */
+const fdrMe=()=>String((flock&&flock.raw&&flock.raw.house)||1);
+const fdrLiveMine=()=>{const m=HSF[fdrMe()];return !!(m&&flock&&m.start===flock.start&&m.placed===(+flock.placed||0))};
+const fdrOn=()=>nHouses>1&&HPMODE!=="sup"&&!!flock&&!!flockId&&flockId===hsLive(+fdrMe());
+const fdrK=(n,t)=>String(n||"").trim()+" · "+String(t||"").trim();
+const fdrSum=a=>r2((a||[]).reduce((x,l)=>x+(+l.q||0),0));
+/* feed that came INTO this house from another house on a calendar date */
+function fdrXin(iso){try{if(!(nHouses>1)||!flock||!fdrLiveMine())return 0;const me=fdrMe();let t=0;
+  for(const h in HSF){if(h===me)continue;const e=HSF[h];if(!e.start)continue;for(const d of e.days){if(!d.outT||hsfIso(e.start,d.day)!==iso)continue;for(const l of d.outT)if(String(l.h)===me)t+=+l.q||0}}return r2(t)}catch(e){return 0}}
+function fdrXinLines(){const out=[];try{if(!(nHouses>1)||!flock||!fdrLiveMine())return out;const me=fdrMe();
+  for(const h in HSF){if(h===me)continue;const e=HSF[h];if(!e.start)continue;for(const d of e.days){if(!d.outT)continue;const iso=hsfIso(e.start,d.day);for(const l of d.outT)if(String(l.h)===me)out.push({iso,from:h,n:l.n,t:l.t,q:+l.q||0})}}}catch(e){}return out}
+function fdrMsg(upto,h){if(!(nHouses>1))return [];const xi=r2(upto.reduce((a,x)=>a+(x.xi||0),0)),xo=r2(upto.reduce((a,x)=>a+(+x.xo||0),0)),me=+(h||curHouse),o=nHouses===2?String(me===1?2:1).padStart(2,"0"):"";
+  const M=[];if(xi)M.push("Feed from House"+(o?" ("+o+")":"")+"="+String(xi)+"bag");if(xo)M.push("Feed to House"+(o?" ("+o+")":"")+"="+String(xo)+"bag");return M}
+
+let FDR={inT:[],outT:[],fdT:[],fnT:[]};
+const fdrClean=a=>(a||[]).filter(l=>(+l.q||0)>0).map(l=>{const o={n:String(l.n||"").trim(),t:String(l.t||"").trim(),q:r2(+l.q)};if(l.h!=null)o.h=+l.h||0;return o});
+function fdrEntry(e){if(!fdrOn())return e;const I=fdrClean(FDR.inT),O=fdrClean(FDR.outT),D=fdrClean(FDR.fdT),N=fdrClean(FDR.fnT);
+  e.inT=I;e.outT=O;e.fdT=D;e.fnT=N;e.in=fdrSum(I);e.out=fdrSum(O.filter(l=>!l.h));e.xo=fdrSum(O.filter(l=>l.h));
+  e.fd=D.length?fdrSum(D):null;e.fn=N.length?fdrSum(N):null;return e}
+function fdrLoad(r){const c=a=>(a||[]).map(l=>({...l}));
+  FDR={inT:c(r&&r.inT),outT:c(r&&r.outT),fdT:c(r&&r.fdT),fnT:c(r&&r.fnT)};
+  /* old day written without types: keep its numbers in a line with no type, user picks the type */
+  if(r){if(!FDR.inT.length&&r.in>0)FDR.inT=[{n:"",t:"",q:r.in}];if(!FDR.outT.length&&r.out>0)FDR.outT=[{n:"",t:"",q:r.out,h:0}];
+    if(!FDR.fdT.length&&r.fd>0)FDR.fdT=[{n:"",t:"",q:r.fd}];if(!FDR.fnT.length&&r.fn>0)FDR.fnT=[{n:"",t:"",q:r.fn}]}
+  if(!FDR.inT.length)FDR.inT=[{n:"",t:"",q:""}];if(!FDR.fdT.length)FDR.fdT=[{n:"",t:"",q:""}];if(!FDR.fnT.length)FDR.fnT=[{n:"",t:"",q:""}];
+  fdrDraw()}
+
+/* Feed Room of the open house: typed stock (room) + movements of days after room.day */
+function fdrRoom(){const room=(flock&&flock.raw&&flock.raw.room)||null,from=room?+room.day||0:0,M={},row=k=>M[k]||(M[k]={k,o:0,i:0,out:0,xi:0,xo:0,e:0});
+  if(room)for(const l of room.items||[])row(fdrK(l.n,l.t)).o+=+l.q||0;else if(+flock.openFeed>0)row(" · ").o+=+flock.openFeed;
+  for(const d of days){if(d.day<=from)continue;
+    const add=(arr,tot,f)=>{let s2=0;for(const l of arr||[]){row(fdrK(l.n,l.t))[f]+=+l.q||0;s2+=+l.q||0}const rest=r2((+tot||0)-s2);if(rest>0)row(" · ")[f]+=rest};
+    add(d.inT,d.in,"i");add((d.outT||[]).filter(l=>!l.h),d.out,"out");add((d.outT||[]).filter(l=>l.h),d.xo,"xo");add(d.fdT,d.fd,"e");add(d.fnT,d.fn,"e")}
+  const fromIso=room?dayISO(from):"";
+  for(const l of fdrXinLines()){if(fromIso&&l.iso<=fromIso)continue;row(fdrK(l.n,l.t)).xi+=l.q}
+  const rows=Object.values(M).map(x=>({...x,b:r2(x.o+x.i+x.xi-x.out-x.xo-x.e)}));
+  rows.sort((a,b)=>(a.k===" · ")-(b.k===" · ")||a.k.localeCompare(b.k));return {room,from,rows}}
+function fdrTypes(){const S=new Set();try{for(const x of fdrRoom().rows)if(x.k!==" · ")S.add(x.k)}catch(e){}
+  for(const l of FDR.inT)if(String(l.n||l.t||"").trim())S.add(fdrK(l.n,l.t));return [...S]}
+
+function fdrDraw(){const ed=$("fdrEd"),on=fdrOn();ed.hidden=!on;const g=ed.previousElementSibling;if(g&&g.classList.contains("grid"))g.hidden=on;if(!on){ed.innerHTML="";return}
+  const T=fdrTypes(),me=+fdrMe(),others=[];for(let h=1;h<=nHouses;h++)if(h!==me&&hsLive(h))others.push(h);
+  const opt=v=>`<option value="">— ٹائپ —</option>`+[...new Set([...T,...(v&&v!==" · "?[v]:[])])].map(k=>`<option${k===v?" selected":""}>${esc(k)}</option>`).join("");
+  const sel=(a,i,l)=>`<select class="fdrsel" data-a="${a}" data-i="${i}">${opt(l.n||l.t?fdrK(l.n,l.t):"")}</select>`;
+  const q=(a,i,l)=>`<input class="fdrq num" inputmode="decimal" data-a="${a}" data-i="${i}" value="${l.q===""||l.q==null?"":l.q}" placeholder="0">`;
+  const del=(a,i)=>`<button type="button" class="fdrx" data-a="${a}" data-i="${i}" aria-label="ہٹائیں">×</button>`;
+  const step=(a,i,l)=>`<span class="fdrst"><button type="button" class="fdrm" data-a="${a}" data-i="${i}" data-d="-1">−</button>${q(a,i,l)}<button type="button" class="fdrm" data-a="${a}" data-i="${i}" data-d="1">+</button></span>`;
+  let h=`<div class="fdrbox"><div class="fdrhd">ان فیڈ (نئی آئی)<span class="en">Bags</span></div>`;
+  FDR.inT.forEach((l,i)=>{h+=`<div class="fdrl">${q("inT",i,l)}<span class="fdrw"><input class="fdrn" data-a="inT" data-i="${i}" data-f="n" value="${esc(l.n||"")}" placeholder="Name" autocomplete="off"><div class="sug" hidden></div></span><span class="fdrw"><input class="fdrn" data-a="inT" data-i="${i}" data-f="t" value="${esc(l.t||"")}" placeholder="Type" autocomplete="off"><div class="sug" hidden></div></span>${del("inT",i)}</div>`});
+  const xi=fdrXin(dayISO(editDay??nextDay()));
+  h+=`<button type="button" class="fdradd" data-a="inT">+ Type</button>${xi?`<div class="fdrauto"><span>House ${nHouses===2?(me===1?2:1):""} سے آئی</span><b class="num">${xi}</b></div>`:""}</div>`;
+  h+=`<div class="fdrbox"><div class="fdrhd">آؤٹ فیڈ (باہر گئی)<span class="en">Bags</span></div>`;
+  FDR.outT.forEach((l,i)=>{const hh=+l.h||0;h+=`<div class="fdrol"><div class="fdrseg"><button type="button" class="fdrh${hh?"":" on"}" data-i="${i}" data-h="0">فارم سے باہر</button>${others.map(o=>`<button type="button" class="fdrh en${hh===o?" on":""}" data-i="${i}" data-h="${o}">House ${o}</button>`).join("")}</div><div class="fdrl">${q("outT",i,l)}${sel("outT",i,l)}${del("outT",i)}</div></div>`});
+  h+=`<button type="button" class="fdradd" data-a="outT">+ Out</button></div>`;
+  for(const [a,nm] of [["fdT","دن کی فیڈ"],["fnT","رات کی فیڈ"]]){h+=`<div class="fdrbox"><div class="fdrhd">${nm}<span class="fdrtot num">${fdrSum(FDR[a])||""}</span></div>`;
+    FDR[a].forEach((l,i)=>{h+=`<div class="fdrl">${sel(a,i,l)}${step(a,i,l)}${FDR[a].length>1?del(a,i):""}</div>`});h+=`<button type="button" class="fdradd" data-a="${a}">+ Type</button></div>`}
+  ed.innerHTML=h;fdrSync(!fdrUser);fdrUser=false;
+  ed.querySelectorAll(".fdrn").forEach(inp=>{const box=inp.nextElementSibling,id=inp.dataset.f==="n"?"fdName":"fdType";
+    try{const ex=new Set(sugData[id]);for(const x of fdrRoom().rows){const [n,t]=x.k.split(" · ");const v=id==="fdName"?n:t;if(v&&!ex.has(v)){sugData[id].push(v);ex.add(v)}}}catch(e){}
+    attachSug(inp,box,id)})}
+function fdrSync(quiet){try{if(!fdrOn())return;const e=fdrEntry({});$("iIn").value=e.in;$("iOut").value=e.out;$("iFDay").value=e.fd==null?"":e.fd;$("iFNight").value=e.fn==null?"":e.fn;if(!quiet)["iIn","iOut","iFDay","iFNight"].forEach(id=>$(id).dispatchEvent(new Event("input",{bubbles:true})))}catch(x){}}
+let fdrUser=false;
+function fdrSet(a,i,f,v){const l=FDR[a][i];if(!l)return;if(f==="k"){const [n,t]=String(v).split(" · ");l.n=v?n:"";l.t=v?(t||""):""}else l[f]=v}
+(function(){const ed=$("fdrEd");
+  ed.addEventListener("input",e=>{const t=e.target,a=t.dataset.a,i=+t.dataset.i;if(!a)return;
+    if(t.classList.contains("fdrq")){fdrSet(a,i,"q",t.value.trim()===""?"":fNum(t.value));const b=t.closest(".fdrbox").querySelector(".fdrtot");if(b)b.textContent=fdrSum(FDR[a])||""}
+    else if(t.classList.contains("fdrn"))fdrSet(a,i,t.dataset.f,t.value);fdrSync()});
+  ed.addEventListener("change",e=>{const t=e.target;if(t.classList.contains("fdrsel")){fdrSet(t.dataset.a,+t.dataset.i,"k",t.value);fdrSync()}
+    if(t.classList.contains("fdrn")){fdrSet(t.dataset.a,+t.dataset.i,t.dataset.f,t.value)}});
+  ed.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fdrUser=true;
+    if(b.classList.contains("fdradd")){const a=b.dataset.a;FDR[a].push(a==="outT"?{n:"",t:"",q:"",h:0}:{n:"",t:"",q:""});fdrDraw();return}
+    if(b.classList.contains("fdrx")){FDR[b.dataset.a].splice(+b.dataset.i,1);fdrDraw();return}
+    if(b.classList.contains("fdrh")){FDR.outT[+b.dataset.i].h=+b.dataset.h;fdrDraw();return}
+    if(b.classList.contains("fdrm")){const l=FDR[b.dataset.a][+b.dataset.i];l.q=Math.max(0,r2((+l.q||0)+(+b.dataset.d)));fdrDraw();return}});
+  /* the typed name/type of a suggestion click */
+  ed.addEventListener("focusout",e=>{const t=e.target;if(t.classList&&t.classList.contains("fdrn"))setTimeout(()=>fdrSet(t.dataset.a,+t.dataset.i,t.dataset.f,t.value),200)});
+})();
+
+/* Feed Room tab: table per house + "موجود فیڈ" */
+let fdrFormOpen=false,fdrEditK=null;
+function fdrCardDraw(){const c=$("fdrCard"),on=nHouses>1&&!!flock;$("tRoom").hidden=!on;if(!on&&tab==="room")tab="feed";
+  const show=on&&tab==="room";c.hidden=!show;const tw=$("hist").closest(".tablewrap");if(tw)tw.hidden=show;["dlyPdf","bsPdf"].forEach(id=>{const x=$(id);if(x)x.hidden=show});
+  const hm=$("histMore");if(hm&&show)hm.hidden=true;
+  if(!show){c.innerHTML="";return}
+  const R0=fdrRoom(),me=fdrMe(),L=compute(days),last=L.length?L[L.length-1]:null,rem=last?last.fRem:r2(flock.openFeed||0),items=(R0.room&&R0.room.items)||[];
+  const live=fdrOn();let h="";
+  if(live)h+=`<button type="button" class="fdropen" id="fdrOpenB">${fdrFormOpen?"▲":"+"} موجود فیڈ</button>`;
+  if(live&&fdrFormOpen){const ed=fdrEditK?items.find(l=>fdrK(l.n,l.t)===fdrEditK):null;
+    h+=`<div class="fdrbox"><div class="fdrhd">موجود فیڈ لکھیں<span class="en">${R0.room?"Day "+R0.from:""}</span></div>
+    <label class="fdrlb">Name<span class="fdrw"><input id="fdrRn" value="${esc(ed?ed.n:"")}" autocomplete="off"><div class="sug" hidden></div></span></label>
+    <div class="fdrl"><label class="fdrlb">Type<span class="fdrw"><input id="fdrRt" value="${esc(ed?ed.t:"")}" autocomplete="off"><div class="sug" hidden></div></span></label><label class="fdrlb">Bags<input id="fdrRq" class="num" inputmode="decimal" value="${ed?ed.q:""}"></label></div>
+    <button type="button" class="save" id="fdrRsave">محفوظ کریں</button><div class="toast" id="fdrRtoast" role="status"></div></div>`}
+  if(live&&items.length){h+=`<div class="fdrbox"><div class="fdrhd">موجود فیڈ · House ${me}<span class="en">Day ${R0.from}</span></div>`;
+    for(const l of items)h+=`<div class="fdrit"><span class="fdrpill"><i class="en">${esc(l.n||"")}</i><b class="en">${esc(l.t||"")}</b></span><b class="num">${l.q}</b><button type="button" class="fdrie" data-k="${esc(fdrK(l.n,l.t))}">✎</button></div>`;
+    const tot=fdrSum(items);let remAt=r2(flock.openFeed||0);for(const x of L)if(x.day<=R0.from)remAt=x.fRem;
+    h+=`<div class="fdrit fdrsum"><span>کل موجود</span><b class="num">${tot}</b></div><div class="fdrchk${Math.abs(tot-remAt)<0.01?" ok":""}"><span>روزانہ رپورٹ بقایا · Day ${R0.from}</span><b class="num">${remAt}${Math.abs(tot-remAt)<0.01?" ✓":""}</b></div></div>`}
+  const rows=R0.rows,T=k=>r2(rows.reduce((a,x)=>a+x[k],0));
+  h+=`<div class="fdrbox"><div class="fdrhd">فیڈ روم · House ${me}<span class="en">Bags</span></div>`;
+  if(!rows.length)h+=`<div class="fdrnone">—</div>`;
+  else{h+=`<div class="tablewrap"><table class="fdrtab"><thead><tr><th>Feed</th><th>شروع</th><th>آئی</th><th>گئی</th><th>ہاؤس سے</th><th>ہاؤس کو</th><th>کھائی</th><th>بقایا</th></tr></thead><tbody>`;
+    const z=v=>v?`<td class="num">${r2(v)}</td>`:`<td class="num fdrz">0</td>`;
+    for(const x of rows){const [n,t]=x.k.split(" · ");h+=`<tr><td class="fdrnm">${x.k===" · "?`<b>بغیر ٹائپ</b>`:`<i class="en">${esc(n)}</i><b class="en">${esc(t)}</b>`}</td>${z(x.o)}${z(x.i)}${z(x.out)}${z(x.xi)}${z(x.xo)}${z(x.e)}<td class="fdrbq"><span class="num">${x.b}</span></td></tr>`}
+    h+=`</tbody><tfoot><tr><td>کل</td><td class="num">${T("o")}</td><td class="num">${T("i")}</td><td class="num">${T("out")}</td><td class="num">${T("xi")}</td><td class="num">${T("xo")}</td><td class="num">${T("e")}</td><td class="num"><b>${T("b")}</b></td></tr></tfoot></table></div>`;
+    h+=`<div class="fdrchk${Math.abs(T("b")-rem)<0.01?" ok":""}"><span>روزانہ رپورٹ بقایا</span><b class="num">${rem}${Math.abs(T("b")-rem)<0.01?" ✓":""}</b></div>`}
+  h+=`</div>`;c.innerHTML=h;
+  if(live&&fdrFormOpen){attachSug($("fdrRn"),$("fdrRn").nextElementSibling,"fdName");attachSug($("fdrRt"),$("fdrRt").nextElementSibling,"fdType")}}
+$("fdrCard").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="fdrOpenB"){fdrFormOpen=!fdrFormOpen;fdrEditK=null;fdrCardDraw();return}
+  if(b.classList.contains("fdrie")){fdrFormOpen=true;fdrEditK=b.dataset.k;fdrCardDraw();$("fdrRq").focus();return}
+  if(b.id==="fdrRsave"){if(!db||!flockId||!fdrOn())return;if(oldView){toast("fdrRtoast","پرانا فلاک صرف دیکھنے کیلئے ہے۔",true);return}
+    const n=$("fdrRn").value.trim(),t=$("fdrRt").value.trim(),qv=$("fdrRq").value.trim(),q=qv===""?0:fNum(qv);
+    if(!n&&!t){toast("fdrRtoast","Name یا Type لکھیں۔",true);return}
+    const room=(flock.raw&&flock.raw.room)?JSON.parse(JSON.stringify(flock.raw.room)):{day:days.length?days[days.length-1].day:0,items:[]};
+    const k=fdrK(n,t);room.items=(room.items||[]).filter(l=>fdrK(l.n,l.t)!==k&&fdrK(l.n,l.t)!==fdrEditK);if(q>0)room.items.push({n,t,q:r2(q)});
+    b.disabled=true;let ok=true;try{const raw={...(flock.raw||{})};raw.room=room.items.length?room:null;ok=!!(await write(db.doc("flocks/"+flockId),raw))}catch(x){ok=false}b.disabled=false;
+    if(!ok){toast("fdrRtoast","محفوظ نہیں ہو سکا، دوبارہ کوشش کریں۔",true);return}
+    if(flock.raw)flock.raw.room=room.items.length?room:null;fdrEditK=null;fdrCardDraw();$("fdrRn")&&$("fdrRn").focus()}});
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{fdrCardDraw()}catch(e){console.log("fr",e&&e.message)}try{if(fdrOn()!==!$("fdrEd").hidden)fdrDraw()}catch(e){}return x}}
+{const _f=fillForm;fillForm=function(r){_f(r);try{fdrLoad(r)}catch(e){console.log("fdrLoad",e&&e.message)}}}
+
 function fitTA(t){if(!t.offsetParent)return;t.style.height="auto";t.style.height=t.scrollHeight+2+"px"}
 function fitMed(){["iMedD","iMedN"].forEach(id=>fitTA($(id)))}
 $("spDesc").addEventListener("input",()=>{const t=$("spDesc");if(t.value.includes("\n"))t.value=t.value.replace(/\n+/g," ");fitTA(t)});
