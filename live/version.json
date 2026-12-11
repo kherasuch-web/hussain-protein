@@ -1,11 +1,11 @@
 {
- "ver": "1.26.80",
- "note": "Two-house farms: each house own feed store again + Feed Room (feed by name/type, house-to-house feed)",
- "noteUr": "ڈبل ہاؤس: فیڈ روم",
+ "ver": "1.26.81",
+ "note": "Bagri salary extra entry named Salary (PDF include switch) + Eaten Feed line under In Feed total",
+ "noteUr": "سیلری انٹری + ایٹن فیڈ",
  "android": {
-  "zip": "android-1.26.80.zip",
+  "zip": "android-1.26.81.zip",
   "minBuild": 27,
-  "sha256": "9ee47c631dca06edf21adffe20fc4b55a3c843d8047f7c91119295bd9c51df4d"
+  "sha256": "c9a16d8ded6a11c70e90f34241005f8629f81d7ee06199bc74ad14933c9ed5eb"
  },
  "windows": {
   "files": [

@@ -59,6 +59,19 @@ html.hpro .fdropen{display:none!important}
 #fdrEd .fdrh{background:transparent!important;color:#55687c!important;border:0!important;box-shadow:none!important;min-height:0!important}
 #fdrEd .fdrh.on{background:#17324d!important;color:#fff!important}
 #fdrEd .fdradd,#fdrCard .fdropen{background:transparent!important;box-shadow:none!important}
+
+/* v1.26.81 salary extra */
+#sxCard .dayhead{display:flex;justify-content:space-between;align-items:center}#sxCard h2.ur{font-family:"Jameel Noori",serif}
+#sxTable tr[data-sx]{cursor:pointer}
+.sxsw .sxtg{width:100%;display:flex;justify-content:space-between;align-items:center;background:#f4f6f9!important;border:1px solid #dbe5ef!important;border-radius:12px;padding:8px 14px!important;color:#17324d!important;box-shadow:none!important;min-height:0!important}
+.sxsw .sxtg .ur{font-family:"Jameel Noori",serif;font-size:18px}
+.sxsw .sxtg i{width:44px;height:24px;border-radius:12px;background:#b8c3ce;position:relative;flex:0 0 44px}
+.sxsw .sxtg i:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.sxsw .sxtg.on i{background:#1f7a4d}.sxsw .sxtg.on i:after{left:23px}
+html.hpro #sxOpen,html.hpro #sxForm{display:none!important}
+
+/* v1.26.81 eaten feed row */
+tr.fdeat td{background:#eef6f3!important;color:#0f6b73!important}
 </style>
 <div id="hpboot" aria-hidden="true"><div class="hb-logo"><img src="img/logo-1024.png" alt=""></div><div class="hb-sh"></div><div class="hb-ur">حسین پروٹین</div><div class="hb-en">HUSSAIN PROTEIN</div><div class="hb-dots"><i></i><i></i><i></i></div><div class="hb-sub">لوڈ ہو رہا ہے…</div></div>
 <script>(function(){var b=document.getElementById("hpboot"),h=new Date().getHours(),done=false;if(h>=6&&h<18)b.className="day";
@@ -832,6 +845,16 @@ body.supview #hpLogoBtn{display:none}
         <button class="save" id="saXSave" type="button">Save Charges</button>
         <button class="ghost" id="saXClear" type="button">Clear Charges</button>
         <div class="toast" id="saXToast" role="status"></div>
+      </section>
+      <section class="card" id="sxCard" aria-label="Salary extra" hidden>
+        <div class="dayhead"><h2 class="ur">سیلری</h2><button type="button" class="ghost" id="sxOpen">+ سیلری</button></div>
+        <div id="sxForm" hidden style="display:flex;flex-direction:column;gap:8px">
+          <div class="row" style="gap:8px"><label for="sxDate" style="flex:1">Date<input id="sxDate" type="date" class="txt"></label><label for="sxAmt" style="flex:1">Amount (Rs)<input id="sxAmt" class="txt" inputmode="decimal"></label></div>
+          <label for="sxDesc">Description<input id="sxDesc" class="txt" maxlength="120" autocomplete="off"></label>
+          <div class="row"><button class="save" id="sxSave" type="button">محفوظ کریں</button><button class="ghost" id="sxCancel" type="button">Cancel</button><button class="ghost" id="sxDel" type="button" hidden style="color:#b42318">Delete</button></div>
+          <div class="toast" id="sxToast" role="status"></div>
+        </div>
+        <div class="tablewrap"><table id="sxTable" class="fdt"></table></div>
       </section>
       <section style="display:flex;flex-direction:column;gap:8px" aria-label="Final salary">
         <h2 class="en">Final Salary</h2>
@@ -2110,7 +2133,7 @@ function salaryPdf(toast){
   h+=people.map((x,i)=>{const d=saDays(x);return `<tr><td>${i+1}</td><td><span class="sp-${esc(x.post||"wk")}">${esc(x.name)}</span>${saOwn(x)?' <span class="septag">الگ</span>':""}${x.leave?" <b>(Left "+dmy(x.leave).slice(0,5)+")</b>":""}</td><td>${x.join?dmy(x.join).slice(0,5):"..."}</td><td class="r">${F(x.salary)}</td><td class="r">${d==null?"...":F(d)}</td><td class="r">${saEx(x)}</td><td class="r">${d==null&&!x.extra?"...":F(saTotal(x))}</td></tr>`}).join("");
   h+=`<tr class="bt"><td colspan="6">${own.length?"Total Salaries · Labour (Rs)":"Total Salaries (Rs)"}</td><td class="r">${F(tSal)}</td></tr>`;
   return billPdf({title:"Salary",info:[["Salary",saPayDate()?"Made with Salary Date "+dmy(saPayDate()):"Not made yet (counted till "+dmy(till)+")"],["Report Date",dmy(todayISO())]],
-    table:h+"</tbody>",sum:[["Total Salaries",F(tSal)],["Caching",F(cach)],["Feed"+(C.rate!=null?" ("+F(C.bags)+" bags × "+F(C.rate)+")":""),F(C.amt)],["Bird Fee",F(bird)],["Total",F(gross)],["Less: Advance (Supervisor)","− "+F(adv)],[own.length?"Net Salary (Labour)":"Net Salary","Rs "+F(Math.round(gross-adv))],...own.flatMap(x=>{const S=saTotal(x),A=saOwnAdv(x.id);return [[x.name+" · Salary"+(x.payDate?" ("+dmy(x.payDate)+")":" (till today)"),F(S)],[x.name+" · Less: Advance","− "+F(A)],[x.name+" · Net","Rs "+F(Math.round(S-A))]]}),...(own.length?[["Total Net Salary","Rs "+F(Math.round(gross-adv)+own.reduce((a,x)=>a+Math.round(saTotal(x)-saOwnAdv(x.id)),0))]]:[])],
+    table:h+"</tbody>",sum:[["Total Salaries",F(tSal)],["Caching",F(cach)],["Feed"+(C.rate!=null?" ("+F(C.bags)+" bags × "+F(C.rate)+")":""),F(C.amt)],["Bird Fee",F(bird)],["Total",F(gross)],["Less: Advance (Supervisor)","− "+F(adv)],[own.length?"Net Salary (Labour)":"Net Salary","Rs "+F(Math.round(gross-adv))],...sxPdfSum(Math.round(gross-adv)),...own.flatMap(x=>{const S=saTotal(x),A=saOwnAdv(x.id);return [[x.name+" · Salary"+(x.payDate?" ("+dmy(x.payDate)+")":" (till today)"),F(S)],[x.name+" · Less: Advance","− "+F(A)],[x.name+" · Net","Rs "+F(Math.round(S-A))]]}),...(own.length?[["Total Net Salary","Rs "+F(Math.round(gross-adv)+own.reduce((a,x)=>a+Math.round(saTotal(x)-saOwnAdv(x.id)),0))]]:[])],
     file:"Salary - "+dmy(till).replace(/\//g,"-")},toast);
 }
 const pbN=n=>"Page Break · "+n+" entr"+(n===1?"y":"ies");
@@ -2299,12 +2322,12 @@ function renderMain0(){
   const adv=sum(sups.filter(x=>x.type!=="break"),"amount");
   const X=saX(), people=sals.filter(x=>x.kind==="person");
   const pay=saPayDate()||todayISO(), sal=r2(people.reduce((a,x)=>a+saTotal(x,pay),0));
-  const lab=Math.round(sal+(X.caching||0)+saFeedCalc().amt+(X.birdfee||0)), net=Math.round(lab-adv);
+  const sxT=sxOn()?sxTot():0,lab=Math.round(sal+(X.caching||0)+saFeedCalc().amt+(X.birdfee||0)+sxT), net=Math.round(lab-adv);
   const grand=Math.round(gen+feedC+med+lab);
   $("mnExp").innerHTML="<tbody>"+row("General (incl. chicks)",F(gen),{go:"spend:gen"})+
     (fdW?row("Feed (written total)",F(feedC),{go:"feed"}):(FC.mode==="normal"?row("Feed (In − Out)",F(feedC),{go:"feed"})+row("In value",F(fdIn),{c:"sub",go:"feed"})+row("Out value","− "+F(fdOut),{c:"sub",go:"feed"}):row(FC.mode==="check"?"Feed (Check Cost · eaten)":"Feed (eaten · flock closed)",F(feedC),{go:"feed"})+FC.rows.filter(x=>x.eat||x.cost).map(x=>row(esc(x.t||"...")+" · "+F(x.eat)+" bags eaten",F(x.cost),{c:"sub",go:"feed"})).join("")+(FC.mode==="check"&&FC.storeB?row("Left · "+F(FC.storeB)+" bags (not in cost)",F(FC.storeV),{c:"sub",go:"feed"}):"")))+
     row(mdU?"Medicine (used · written)":mdW?"Medicine (written total)":"Medicine (store + dealers)",F(med),{go:"med"})+
-    row("Labour (salary till "+dmy(pay)+")",F(lab),{go:"spend:sal"})+
+    row("Labour (salary till "+dmy(pay)+")",F(lab),{go:"spend:sal"})+(sxT?row("incl. Salary",F(sxT),{c:"sub",go:"spend:sal"}):"")+
     row("Advance (paid)",F(adv),{c:"sub",go:"spend:sup"})+
     row("Net Salary (to pay)",F(net),{c:"sub",go:"spend:sal",neg:net<0})+
     row("Grand Total (Rs)",F(grand),{c:"tot big"})+"</tbody>";
@@ -2535,6 +2558,7 @@ function renderFeed(){
   h+=list.map(x=>`<tr data-fd="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="num amt">${F(x.bags)}</td><td class="w"><div>${dot(x.type)}</div></td><td class="w"><div>${dot(x.name)}</div></td><td class="w"><div>${dot(x.loc)}</div></td><td class="num amt">${x.rate?F(x.rate):"..."}</td><td class="num amt">${x.price?F(x.price):"..."}${x.priceManual?'<br><small class="mn">manual</small>':""}</td></tr>`).join("");
   if(list.length){const S=[...new Set(list.map(x=>(x.name||"").trim()))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b));h+=S.map(n=>{const l=list.filter(x=>(x.name||"").trim()===n),a=avR(l);return `<tr class="fdavg"><td colspan="3">${n?esc(n):"..."} · Avg</td><td class="num amt" colspan="2">${F(sum(l))} bags</td><td class="num amt"><b>${a?F(a):"..."}</b></td><td class="num amt">${F(val(l))}</td></tr>`}).join("")}
   h+=list.length?`<tr class="tot"><td>Total</td><td class="num amt">${F(sum(list))}</td><td colspan="3">bags · Avg Rate</td><td class="num amt">${avR(list)?F(avR(list)):"..."}</td><td class="num amt">${F(val(list))}</td></tr>`:`<tr><td colspan="7" class="empty">No ${isIn?"In":"Out"} Feed entries yet.</td></tr>`;
+  if(isIn&&list.length){const E=fdEaten(list);if(E)h+=`<tr class="tot fdeat"><td>Eaten Feed</td><td class="num amt">${F(E.b)}</td><td colspan="3">bags · Avg Rate</td><td class="num amt">${F(E.r)}</td><td class="num amt">${F(E.v)}</td></tr>`}
   return h+"</tbody>"};
   $("fdTable").innerHTML=recTable(true,ins);$("fdTableOut").innerHTML=recTable(false,outs);
   const types=[...new Set(all.map(x=>x.type||""))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b));
@@ -2556,10 +2580,15 @@ function fqFilter(){const all=fdSorted();
   const qq=($("fqQ").value||"").trim(),q=spNorm(qq);if(!q)return null;const h=all.filter(x=>[x.name,x.loc,x.type].some(v=>spNorm(v).includes(q)));
   return {inn:h.filter(x=>x.kind==="in"),out:h.filter(x=>x.kind==="out"),lab:'"'+qq+'"',q:qq,file:qq}}
 const fdBags=l=>r2(l.reduce((a,x)=>a+(x.bags||0),0)),fdRs=l=>r2(l.reduce((a,x)=>a+(x.price||0),0));
+function fdEaten(list){try{const q=list.filter(x=>x.rate>0),qb=q.reduce((a,x)=>a+(+x.bags||0),0),av=qb?q.reduce((a,x)=>a+x.rate*(+x.bags||0),0)/qb:0;
+  const hh=compute(days),ll=hh[hh.length-1],FCx=fdCost(ll);let b=ll?r2(ll.fTot):0,v;
+  if(FCx.mode!=="normal"){const b2=r2(FCx.rows.reduce((a,x)=>a+(x.eat||0),0));if(b2>0)b=b2;v=FCx.cost}else v=Math.round(b*Math.round(av));
+  return b>0?{b,v,r:Math.round(v/b)}:null}catch(e){return null}}
 function fdTab(list,isIn,pdf,empty){const dot=v=>v?esc(v):"...",R=pdf?' class="r"':' class="num amt"',n=l=>F(l.length)+(l.length===1?" entry":" entries");
   let h=`<thead><tr>${pdf?"<th>Sr</th>":""}<th>Date</th><th${R}>${isIn?"In Feed":"Out Feed"}</th><th>Type</th><th>${isIn?"C/S Name":"Name"}</th><th>${isIn?"C/S Location":"Location"}</th><th${R}>Rate</th><th${R}>TPrice</th></tr></thead><tbody>`;
   h+=list.map((x,i)=>`<tr${pdf?"":` data-fq="${esc(x.id)}"`}>${pdf?`<td>${i+1}</td>`:""}<td${pdf?"":' class="num"'}>${dmy(x.date)}</td><td${R}>${F(x.bags)}</td><td>${dot(x.type)}</td><td>${dot(x.name)}</td><td>${dot(x.loc)}</td><td${R}>${x.rate?F(x.rate):"..."}</td><td${R}>${x.price?F(x.price):"..."}</td></tr>`).join("");
   h+=list.length?`<tr class="${pdf?"bt":"tot"}"><td${pdf?' colspan="2"':""}>Total · ${n(list)}</td><td${R}>${F(fdBags(list))}</td><td colspan="4">bags</td><td${R}>${F(fdRs(list))}</td></tr>`:`<tr><td colspan="${pdf?8:7}" class="empty">${empty||"Nothing found."}</td></tr>`;
+  if(isIn&&pdf&&list.length&&window.__fdEat){const E=fdEaten(list);if(E)h+=`<tr class="bt"><td colspan="2">Eaten Feed</td><td class="r">${F(E.b)}</td><td colspan="3">bags · Avg Rate</td><td class="r">${F(E.r)}</td><td class="r">${F(E.v)}</td></tr>`}
   return h+"</tbody>"}
 function renderFq(){const f=fqFilter(),on=!!f;$("fqRes").style.display=on?"flex":"none";
   document.querySelectorAll('#vFeed>section.card[aria-label="Add feed entry"],#vFeed>section[aria-label="Feed record"],#vFeed>section[aria-label="Feed by type"]').forEach(e=>on?e.style.setProperty("display","none","important"):e.style.removeProperty("display"));
@@ -2572,7 +2601,7 @@ function fdTypeRows(ins,outs){const all=ins.concat(outs),types=[...new Set(all.m
   t+=types.map(ty=>{const fi=ins.filter(x=>(x.type||"")===ty),fo=outs.filter(x=>(x.type||"")===ty),i=fdBags(fi),o=fdBags(fo);return `<tr><td colspan="3">${ty?esc(ty):"..."}</td><td class="r">${F(i)}</td><td class="r">${F(o)}</td><td class="r">${F(r2(i-o))}</td><td class="r">${F(fdRs(fi))}</td><td class="r">${F(fdRs(fo))}</td></tr>`}).join("");
   t+=`<tr class="bt"><td colspan="3">Total</td><td class="r">${F(fdBags(ins))}</td><td class="r">${F(fdBags(outs))}</td><td class="r">${F(r2(fdBags(ins)-fdBags(outs)))}</td><td class="r">${F(fdRs(ins))}</td><td class="r">${F(fdRs(outs))}</td></tr>`;
   return t+"</tbody>"}
-function fdPdf(kind,tt,f,day){const t=typeof tt==="function"?tt:(m,e)=>toast(kind==="q"?"fqToast":"fdToast",m,e),all=fdSorted().filter(x=>!day||x.date===day);
+function fdPdf(kind,tt,f,day){window.__fdEat=kind!=="q"&&!day;const t=typeof tt==="function"?tt:(m,e)=>toast(kind==="q"?"fqToast":"fdToast",m,e),all=fdSorted().filter(x=>!day||x.date===day);
   if(day&&!all.length){t("No feed on "+dmy(day)+".",true);return}
   if(kind==="q"){f=f||fqFilter();if(!f){t("Write a name or pick dates first.",true);return}if(!f.inn.length&&!f.out.length){t("Nothing found.",true);return}}
   const ins=kind==="q"?f.inn:all.filter(x=>x.kind==="in"),outs=kind==="q"?f.out:all.filter(x=>x.kind==="out");
@@ -2710,13 +2739,43 @@ document.addEventListener("click",async e=>{const t=e.target.closest("#saOwnBox 
   if(t.dataset.oc){const {payDate:_p,...k2}=keep;const ok=await write(db.doc("salary/"+id),k2);toast("saPayToast",ok?x.name+" salary cleared.":"Could not clear. Please try again.",!ok);renderSal();return}
   if(t.dataset.ok){const pay=box.querySelector("input").value;if(!pay){toast("saPayToast","Please enter the Salary Date.",true);return}if(x.join&&x.join>pay){toast("saPayToast","Salary Date is before the Joining Date of "+x.name,true);return}
     const ok=await write(db.doc("salary/"+id),{...keep,payDate:pay});toast("saPayToast",ok?x.name+" salary made for "+dmy(pay)+".":"Could not save. Please try again.",!ok);renderSal()}});
+
+/* ===== v1.26.81 Salary Extra (Bagri only) ===== */
+const sxOn=()=>HPMODE!=="sup"&&/گڑیانوال|bagri/i.test(typeof shedNm!=="undefined"?shedNm:"");
+const sxList=()=>sals.filter(x=>x.kind==="xtra").sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.createdAt||"").localeCompare(b.createdAt||""));
+const sxTot=()=>Math.round(sxList().reduce((a,x)=>a+(+x.amt||0),0));
+const sxPdfOn=()=>{try{return localStorage.getItem("hp-sxpdf")!=="0"}catch(e){return true}};
+function sxPdfSum(net){if(!sxOn()||!sxPdfOn())return [];const L=sxList();if(!L.length)return [];
+  return [...L.map(x=>["Salary · "+(x.desc||"")+(x.date?" ("+dmy(x.date).slice(0,5)+")":""),F(Math.round(+x.amt||0))]),["Total Salary",F(sxTot())],["Total (with Salary)","Rs "+F(net+sxTot())]]}
+let sxEdit=null;
+function sxDraw(){const c=$("sxCard");if(!c)return;const on=sxOn();c.hidden=!on;if(!on)return;
+  const L=sxList();$("sxTable").innerHTML=L.length?`<thead><tr><th>Date</th><th>Description</th><th class="amt">Rs</th></tr></thead><tbody>`+L.map(x=>`<tr data-sx="${esc(x.id)}"><td class="num">${x.date?dmy(x.date).slice(0,5):"..."}</td><td class="w">${esc(x.desc||"")}</td><td class="num amt">${F(Math.round(+x.amt||0))}</td></tr>`).join("")+`<tr class="tot"><td colspan="2">Total Salary (Rs)</td><td class="num amt">${F(sxTot())}</td></tr></tbody>`:"";
+  $("sxOpen").hidden=!canWrite;}
+function sxForm(x){sxEdit=x?x.id:null;$("sxForm").hidden=false;$("sxOpen").hidden=true;$("sxDate").value=x?x.date||"":todayISO();$("sxAmt").value=x?x.amt??"":"";$("sxDesc").value=x?x.desc||"":"";$("sxDel").hidden=!x;$("sxDel").dataset.n="";toast("sxToast","");$("sxAmt").focus()}
+function sxClose(){sxEdit=null;$("sxForm").hidden=true;sxDraw()}
+$("sxOpen").addEventListener("click",()=>sxForm(null));$("sxCancel").addEventListener("click",sxClose);
+$("sxTable").addEventListener("dblclick",e=>{const r=e.target.closest("tr[data-sx]");if(!r||!canWrite)return;const x=sals.find(y=>y.id===r.dataset.sx);if(x)sxForm(x)});
+$("sxSave").addEventListener("click",async()=>{if(!db||!canWrite)return;const amt=fNum($("sxAmt").value),date=$("sxDate").value,desc=$("sxDesc").value.trim();
+  if(!(amt>0)){toast("sxToast","Amount لکھیں۔",true);return}if(!date){toast("sxToast","Date لکھیں۔",true);return}
+  const old=sxEdit?sals.find(y=>y.id===sxEdit):null,id=sxEdit||("xtra_"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+  $("sxSave").disabled=true;const ok=await write(db.doc("salary/"+id),{kind:"xtra",shed:"s1",flock:old&&old.flock||fwFlock(),date,desc,amt:Math.round(amt),createdAt:old&&old.createdAt||new Date().toISOString()});$("sxSave").disabled=false;
+  if(!ok){toast("sxToast","محفوظ نہیں ہو سکا، دوبارہ کوشش کریں۔",true);return}toast("saPayToast","سیلری محفوظ ہو گئی۔");sxClose()});
+$("sxDel").addEventListener("click",async()=>{const b=$("sxDel");if(!sxEdit||!db)return;if(b.dataset.n!=="1"){b.dataset.n="1";b.textContent="Delete? دوبارہ دبائیں";return}
+  let ok=true;try{await db.doc("salary/"+sxEdit).delete()}catch(e){ok=false}b.textContent="Delete";b.dataset.n="";if(!ok){toast("sxToast","ہٹایا نہیں جا سکا۔",true);return}sxClose()});
+/* logo sheet: switch under the Salary PDF card */
+new MutationObserver(()=>{try{const box=$("pdfList");if(!box||box.querySelector(".sxsw")||view!=="spend"||!sxOn()||!sxList().length)return;
+  const card=[...box.querySelectorAll(".it")].find(e=>/تنخواہ کی پوری شیٹ/.test(e.textContent));if(!card)return;
+  const w=document.createElement("div");w.className="it sxsw";const on=sxPdfOn();
+  w.innerHTML=`<button type="button" class="sxtg${on?" on":""}" aria-pressed="${on}"><span class="ur">سیلری شامل کریں</span><i></i></button>`;
+  w.querySelector("button").addEventListener("click",e=>{const b=e.currentTarget,n=!b.classList.contains("on");b.classList.toggle("on",n);b.setAttribute("aria-pressed",n);try{localStorage.setItem("hp-sxpdf",n?"1":"0")}catch(x){}});
+  card.after(w)}catch(e){}}).observe(document.getElementById("pdfList")||document.body,{childList:true});
 function renderSal(){
   const people=sals.filter(x=>x.kind==="person").sort((a,b)=>(a.seq||0)-(b.seq||0)||(a.createdAt||"").localeCompare(b.createdAt||""));
   const own=people.filter(saOwn),lab=people.filter(x=>!saOwn(x));
   const tSal=r2(lab.reduce((a,x)=>a+saTotal(x),0)), adv=saSupAdv();
   const X=saX(), cach=X.caching||0, feed=saFeedCalc().amt, bird=X.birdfee||0, gross=Math.round(tSal+cach+feed+bird), net=Math.round(gross-adv);
   const oS=x=>saTotal(x),oA=x=>saOwnAdv(x.id),oN=x=>Math.round(oS(x)-oA(x)),oNet=own.reduce((a,x)=>a+oN(x),0);
-  $("saTot").textContent=rs(r2(people.reduce((a,x)=>a+saTotal(x),0)));$("saAdv").textContent=rs(adv+own.reduce((a,x)=>a+oA(x),0));$("saNet").textContent=rs(net+oNet);
+  $("saTot").textContent=rs(r2(people.reduce((a,x)=>a+saTotal(x),0)));$("saAdv").textContent=rs(adv+own.reduce((a,x)=>a+oA(x),0));$("saNet").textContent=rs(net+oNet+(sxOn()?sxTot():0));try{sxDraw()}catch(e){}
   let h=`<thead><tr><th>Name</th><th>Joining Date</th><th class="amt">Salary</th><th class="amt d1">1 Day</th><th class="amt">Days</th><th class="amt">Extra</th><th class="amt">Total Salary</th>${own.length?'<th class="amt">Advance</th><th class="amt">Net</th>':""}</tr></thead><tbody>`;
   const d1=x=>x.salary?Math.round(x.salary/30):0,d1T=people.filter(x=>!x.leave).reduce((a,x)=>a+d1(x),0);
   const till=saPayDate()||todayISO();h=h.replace("<th class=\"amt\">Days</th>","<th class=\"amt\">Days<br><small style=\"font-weight:400\">till "+dmy(till).slice(0,5)+"</small></th>");
@@ -2724,7 +2783,7 @@ function renderSal(){
   h+=people.length?`<tr class="tot"><td colspan="3">Total Salaries (Rs)</td><td class="num amt d1" title="All working staff, one day">${F(d1T)}</td><td colspan="2"></td><td class="num amt">${F(r2(people.reduce((a,x)=>a+saTotal(x),0)))}</td>${own.length?`<td class="num amt">${F(own.reduce((a,x)=>a+oA(x),0))}</td><td class="num amt">${F(own.reduce((a,x)=>a+oN(x),0))}</td>`:""}</tr>`:`<tr><td colspan="7" class="empty">No salaries yet.</td></tr>`;
   const sqf=saQ();$("saTable").innerHTML=sqf?saQHtml(sqf):h+"</tbody>";$("sqPdf").hidden=!sqf;
   const row=(l,v,c)=>`<tr${c?` class="${c}"`:""}><td>${l}</td><td class="num amt">${v}</td></tr>`;
-  if(own.length)tSalLab=1;$("saFinal").innerHTML=`<thead><tr><th>Item</th><th class="amt">Rs</th></tr></thead><tbody>`+row(own.length?"Total Salaries (Labour)":"Total Salaries",F(tSal))+row("Caching",F(cach))+row("Feed",F(feed))+row("Bird Fee",F(bird))+row("Total",F(gross),"tot")+row("Less: Advance (Supervisor)","− "+F(adv))+row(own.length?"Net Salary (Labour)":"Net Salary",F(net),"tot")+saOwnRows(own)+(own.length?row("Total Net Salary",F(net+oNet),"tot"):"")+"</tbody>";
+  if(own.length)tSalLab=1;$("saFinal").innerHTML=`<thead><tr><th>Item</th><th class="amt">Rs</th></tr></thead><tbody>`+row(own.length?"Total Salaries (Labour)":"Total Salaries",F(tSal))+row("Caching",F(cach))+row("Feed",F(feed))+row("Bird Fee",F(bird))+row("Total",F(gross),"tot")+row("Less: Advance (Supervisor)","− "+F(adv))+row(own.length?"Net Salary (Labour)":"Net Salary",F(net),"tot")+(sxOn()&&sxTot()?row("Salary","+ "+F(sxTot()))+row("Total (with Salary)",F(net+sxTot()),"tot"):"")+saOwnRows(own)+(own.length?row("Total Net Salary",F(net+oNet+(sxOn()?sxTot():0)),"tot"):"")+"</tbody>";
   saOwnDraw(own);
   if(document.activeElement===null||!["saCach","saFRate","saBird","saFHand"].includes(document.activeElement.id)){$("saCach").value=X.caching??"";$("saFRate").value=X.feedrate??"";$("saBird").value=X.birdfee??"";$("saFHand").value=X.feedManual?(X.feed??""):""}
   saFeedShow();
