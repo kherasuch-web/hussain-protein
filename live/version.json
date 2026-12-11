@@ -1,11 +1,11 @@
 {
- "ver": "1.26.82",
- "note": "Inside clean-up stage 2: all farm page styles moved into farm.css (no visible change)",
- "noteUr": "اندرونی صفائی: CSS ایک جگہ",
+ "ver": "1.26.83",
+ "note": "Inside clean-up day 2: feed and medicine code moved into farm-feed.js and farm-med.js (no visible change)",
+ "noteUr": "اندرونی صفائی: فیڈ اور میڈیسن الگ",
  "android": {
-  "zip": "android-1.26.82.zip",
+  "zip": "android-1.26.83.zip",
   "minBuild": 27,
-  "sha256": "daadfdd11c2d18027194e8bed2f4d44e85807a15210f328b456d1e0ec802df1d"
+  "sha256": "64efee2f16dc9f225d7009608f7f29d662321934c43a1f0e5c4a0ff0a1668e54"
  },
  "windows": {
   "files": [
@@ -14,6 +14,8 @@
    "farm.html",
    "farm.css",
    "farm.js",
+   "farm-feed.js",
+   "farm-med.js",
    "rates.html",
    "rates.js",
    "rates-hist.json",
