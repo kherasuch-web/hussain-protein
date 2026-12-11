@@ -169,7 +169,7 @@ document.addEventListener("DOMContentLoaded",function(){var a=document.getElemen
       <div class="toast pdftoast" id="dlyPdfToast" role="status"></div>
       <button class="ghost" id="bsPdf" type="button">⬇ برڈ سیل کی پی ڈی ایف</button>
       <div class="toast pdftoast" id="bsPdfToast" role="status"></div>
-      <div class="legend">موٹے نمبر خود حساب ہوتے ہیں۔ کسی دن کو درست کرنا ہو تو اس لائن پر دو بار ٹیپ کریں۔<br>دن 1 کی ان فیڈ میں شروع کی سٹور فیڈ شامل ہے، حساب میں یہ ایک ہی بار گنی جاتی ہے۔</div>
+      <div class="legend hpHelp">موٹے نمبر خود حساب ہوتے ہیں۔ کسی دن کو درست کرنا ہو تو اس لائن پر دو بار ٹیپ کریں۔<br>دن 1 کی ان فیڈ میں شروع کی سٹور فیڈ شامل ہے، حساب میں یہ ایک ہی بار گنی جاتی ہے۔</div>
     </section>
 
     <section class="card" id="svFcr" hidden aria-label="سپروائزر کا ویکلی FCR"><h2>سپروائزر کا ویکلی FCR</h2>
@@ -212,7 +212,7 @@ document.addEventListener("DOMContentLoaded",function(){var a=document.getElemen
       <div class="toast" id="wToast" role="status"></div>
       </div>
       <div class="tablewrap"><table id="fcrTable"></table></div>
-      <div class="legend">کل وزن (کلو) = ایوریج وزن × بقایا برڈ ÷ 1000 + بکا ہوا وزن<br>FCR = کل وزن (کلو) ÷ Total Feed (بیگ)<span id="bagShow" hidden></span></div>
+      <div class="legend hpHelp">کل وزن (کلو) = ایوریج وزن × بقایا برڈ ÷ 1000 + بکا ہوا وزن<br>FCR = کل وزن (کلو) ÷ Total Feed (بیگ)<span id="bagShow" hidden></span></div>
       <div class="chk2"><label class="chk" for="fcrWk"><input type="checkbox" id="fcrWk" checked> ویکلی ایف سی آر</label>
       <label class="chk" for="fcrFin"><input type="checkbox" id="fcrFin"> فائنل ایف سی آر</label></div>
       <button class="save pdfbtn" id="fcrPdf" type="button">⬇ FCR PDF</button>
@@ -221,16 +221,16 @@ document.addEventListener("DOMContentLoaded",function(){var a=document.getElemen
 
     <section class="card" dir="ltr" aria-label="Final FCR">
       <h2 class="en">Final FCR (Complete Flock)</h2>
-      <div class="legend en">At the end of the flock, when all birds are sold.</div>
+      <div class="legend en hpHelp">At the end of the flock, when all birds are sold.</div>
       <label for="ffEnd" class="en">End Date<input id="ffEnd" type="date" class="txt"></label>
-      <div class="legend en" id="ffEndNote"></div>
+      <div class="legend en hpHelp" id="ffEndNote"></div>
       <button class="ghost en" id="ffSave" type="button">Save End Date</button>
       <div class="toast" id="ffToast" role="status"></div>
       <div id="fcSum" hidden></div>
       <div id="fcBox" hidden></div>
       <div class="tablewrap"><table id="ffTable" class="fdt mntab"></table></div>
       <div class="fcrbig en" id="ffCalc"></div>
-      <div class="legend en">Remaining Bird = Placed − Total Mortality · Total Weight = all sold weight (Vehicle Sale + Kanda) · Total Feed = feed eaten (bags) · Average Weight = Total Weight ÷ Remaining Bird</div>
+      <div class="legend en hpHelp">Remaining Bird = Placed − Total Mortality · Total Weight = all sold weight (Vehicle Sale + Kanda) · Total Feed = feed eaten (bags) · Average Weight = Total Weight ÷ Remaining Bird</div>
       <button class="save pdfbtn en" id="ffPdf" type="button">⬇ Download Final FCR PDF</button>
       <div class="toast pdftoast" id="ffPdfToast" role="status"></div>
       <button class="save pdfbtn en" id="ffJpg" type="button" style="background:#6b2fa0">🖼 Final FCR Poster (JPG)</button>
@@ -386,10 +386,10 @@ document.addEventListener("DOMContentLoaded",function(){var a=document.getElemen
       <section style="display:flex;flex-direction:column;gap:8px" aria-label="Final salary">
         <h2 class="en">Final Salary</h2>
         <div class="tablewrap"><table id="saFinal" class="fdt"></table></div>
-        <div class="legend">Advance comes automatically from the Supervisor Advance Section total.</div>
+        <div class="legend hpHelp">Advance comes automatically from the Supervisor Advance Section total.</div>
       </section>
       <section class="card" aria-label="Make salary">
-        <div class="legend" id="saPayShow">Salary not made yet. At the end of the flock press Salary and enter the date.</div>
+        <div class="legend hpHelp" id="saPayShow">Salary not made yet. At the end of the flock press Salary and enter the date.</div>
         <button class="save" id="saMake" type="button">Salary</button>
         <button class="ghost" id="saClear" type="button" hidden>Clear Salary</button>
         <div id="saOwnBox" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -572,7 +572,7 @@ document.addEventListener("DOMContentLoaded",function(){var a=document.getElemen
       <section style="display:flex;flex-direction:column;gap:8px" aria-label="General sale record">
         <h2 class="en">General Sale Record</h2>
         <div class="tablewrap"><table id="gsTable" class="fdt"></table></div>
-        <div class="legend">Double-tap a row to edit or delete it. This total also goes into Main › Income.</div>
+        <div class="legend hpHelp">Double-tap a row to edit or delete it. This total also goes into Main › Income.</div>
         <button class="save pdfbtn" id="gsPdf" type="button">⬇ Download General Sale PDF</button>
         <div class="toast pdftoast" id="gsPdfToast" role="status"></div>
       </section>
@@ -737,7 +737,7 @@ document.addEventListener("DOMContentLoaded",function(){var a=document.getElemen
       <div class="row"><button class="ghost" id="fiSave" type="button">فلاک کی معلومات محفوظ کریں</button></div>
       <div class="toast" id="fiToast" role="status"></div>
       </div>
-      <div class="legend">فلاک مکمل ہو گیا؟ نیا فلاک شروع کرنے سے پرانا ریکارڈ محفوظ رہتا ہے۔</div>
+      <div class="legend hpHelp">فلاک مکمل ہو گیا؟ نیا فلاک شروع کرنے سے پرانا ریکارڈ محفوظ رہتا ہے۔</div>
       <button class="ghost" id="newFlock" type="button">نیا فلاک شروع کریں</button>
       <div id="fcWarn" hidden></div>
       <div id="confirmBox" hidden class="row">
@@ -1079,7 +1079,7 @@ function fcrHtml(rows,supSet){
   let h=`<thead><tr><th>ہفتہ</th><th>Total Bird</th><th>Weekly Feed</th><th>Total Feed</th><th>Weekly Mortality</th><th>Total Mortality</th><th>Remaining Bird</th><th>Weekly Weight (گرام)</th>${B?`<th>${B.n} (گرام)</th><th>فرق</th>`:""}<th>Total Weight (کلو)</th><th>FCR<br><small>(کلو فی بوری)</small></th><th>FCR<br><small>(انٹرنیشنل)</small></th></tr></thead><tbody>`;
   h+=rows.map(r=>`<tr data-week="${r.w}" class="${r.full?"":"part"}"><td class="num">${r.w}${r.full?"":"*"}</td><td class="num">${F(r.placed)}</td><td class="num calc">${F(r.wFeed)}</td><td class="num calc">${F(r.tFeed)}${r.man?`<span class="sale" style="color:var(--feed)">خود لکھی</span>`:""}</td><td class="num calc">${F(r.wMort)}${r.mMan?`<span class="sale" style="color:var(--feed)">خود لکھی</span>`:""}</td><td class="num calc">${F(r.tMort)}</td><td class="num calc">${F(r.rem)}</td><td class="num">${d(r.wt)}${supSet&&supSet.has(r.w)?`<span class="sale" style="color:var(--feed)">سپروائزر</span>`:""}</td>${B?(()=>{const st=sd(r),df=r.wt&&st?Math.round((r.wt-st)/st*100):null;return `<td class="num calc">${F(st)}</td><td class="num calc" style="font-weight:700;color:${df==null?"inherit":df<0?"#c0392b":"#1f7a4d"}">${df==null?"—":(df>0?"+":"")+df+"%"}</td>`})():""}<td class="num calc">${d(r.totW)}</td><td class="num calc fcrv">${r.fcr==null?"—":r.fcr.toFixed(2)}</td><td class="num calc ifcv" style="font-weight:800">${r.tFeed&&r.totW?(r.tFeed*(flock.bagKg||50)/r.totW).toFixed(2):"—"}</td></tr>`).join("");
   if(!rows.length)h+=`<tr><td colspan="${B?13:11}" class="empty">ابھی کوئی ہفتہ نہیں۔</td></tr>`;
-  else if(rows.some(r=>!r.full))h+=`<tr><td colspan="${B?13:11}" class="empty" style="text-align:right">* یہ ہفتہ ابھی پورا نہیں ہوا، نمبر اب تک کے ہیں۔ فیڈ کالم بیگ میں ہیں۔</td></tr>`;
+  else if(rows.some(r=>!r.full))h+=`<tr class="hpHelp"><td colspan="${B?13:11}" class="empty" style="text-align:right">* یہ ہفتہ ابھی پورا نہیں ہوا، نمبر اب تک کے ہیں۔ فیڈ کالم بیگ میں ہیں۔</td></tr>`;
   return h+"</tbody>";
 }
 const supWk=w=>supw[flockId+"_w"+String(w).padStart(2,"0")]||null;
@@ -1827,7 +1827,7 @@ function renderMain0(){
   window.hpGrandExp=grand;{let pk=0;try{pk=costKg(alive,grand).cost||0}catch(e){}window.hpExpCat={feed:feedC,gen,med,lab,perKg:pk}}$("mnRes").innerHTML="<tbody>"+row("Total Sale"+(OV?" (all houses)":""),F(sRsP))+row("Grand Total Expenses","− "+F(grand))+(showPL?row(pl>=0?"Profit":"Loss",F(Math.abs(pl)),{c:"tot big",neg:pl<0}):row("Profit / Loss",dot,{c:"tot big"}))+
     (()=>{const al=window.__mn.alive,C=OV&&OV.C?{...OV.C,cost:OV.C.kg?r2(grand/OV.C.kg):0}:costKg(al,grand);const ts=(l,v)=>`<tr class="twsub"><td>${l}</td><td class="num amt">${v}</td></tr>`;const oN=(wExtra&&wExtra.finalEnd?0:al)+(window.__mn.soldB||0),oG=C.kg&&oN>0?Math.round(C.kg*1000/oN):0;return `<tr class="twrow"><td><span class="ckhd">Total Weight</span><span class="twar"> ${window.twOpen?"▾":"▸"}</span></td><td class="num amt">${C.kg?F(C.kg)+" kg":dot}</td></tr>`+ts("Overall Average (all birds)",oG?F(oG)+" g":dot)+ts("Average Weight"+(C.src?" ("+C.src+")":""),C.g?F(C.g)+" g":dot)+ts("Alive Birds"+(C.g?" ("+(C.g/1000).toFixed(3)+" × "+F(al)+")":""),C.aKg?F(Math.round(C.aKg))+" kg":dot)+ts("Sold (Vehicle + Kanda)",C.sKg?F(Math.round(C.sKg))+" kg":dot)+row("Cost per kg",C.cost?F(C.cost):dot,{c:"tot"})})()+
     row("Cost per Bird",window.__mn.fb>0?F(r2(grand/window.__mn.fb)):dot)+row("Cost per kg Sold",showPL&&sKgP?F(r2(grand/sKgP)):dot)+"</tbody>"+
-    (showPL?"":`<tbody><tr><td colspan="2" style="color:var(--muted);font-size:11px">Press "Calculate Profit" to count Profit / Loss.</td></tr></tbody>`);
+    (showPL?"":`<tbody class="hpHelp"><tr><td colspan="2" style="color:var(--muted);font-size:11px">Press "Calculate Profit" to count Profit / Loss.</td></tr></tbody>`);
   if(document.activeElement!==$("mnAvgW"))$("mnAvgW").value=wExtra.costAvgW||"";$("mnAvgSave").disabled=!canWrite;
   const pb=$("plBtn");if(pb){pb.textContent=showPL?"Hide Profit":"Calculate Profit";pb.className=showPL?"ghost":"save"}
   mnTiles();
@@ -3603,7 +3603,7 @@ function chartHTML(h){if(h.length<2)return "";
  f+=`<path class="fa" d="M${fp[0][0]},${H} L${fp.map(p=>p.join(",")).join(" L")} L${fp[fp.length-1][0]},${H} Z"/><path class="fl" d="M${fp.map(p=>p.join(",")).join(" L")}"/>${part?`<path class="fl fpart" d="M${pts[n-2].join(",")} L${pts[n-1].join(",")}"/>`:""}`;
  h.forEach((r,i)=>{f+=`<circle class="dot" data-day="${r.day}" cx="${pts[i][0]}" cy="${pts[i][1]}" r="${n>30?2.2:3}"><title>دن ${r.day}: ${N(r.f24)} بیگ</title></circle>${lab(i)}`});f+="</svg>";
  const last=h[h.length-1];
- return `<h3>روز کا حال</h3><div class="sub">کسی دن پر ٹیپ کریں تو اس دن کی تفصیل نیچے آئے گی</div>
+ return `<h3>روز کا حال</h3><div class="sub hpHelp">کسی دن پر ٹیپ کریں تو اس دن کی تفصیل نیچے آئے گی</div>
  <div class="gt"><span>روز کی مورٹیلٹی</span><b>آخری دن: <span style="font-family:"HPUS","Segoe UI",Roboto,Arial,sans-serif">${N(last.m24)}</span></b></div>${m}
  <div class="lg"><span><i style="background:#9cb8d3"></i>عام دن</span><span><i style="background:#d64545"></i>عام سے بہت زیادہ</span></div>
  <div id="hpChartInfo" hidden></div>
