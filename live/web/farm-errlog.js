@@ -40,3 +40,19 @@
     db.collection("errlog").onSnapshot(s=>{const lim=Date.now()-7*864e5;list=s.docs.map(d=>d.data()).filter(x=>Date.parse(x.at)>lim).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,100);upd()},()=>{})}
   watch();
 })();
+/* v1.26.87: Main phone - which farm the home-screen widgets show (end of logo sheet) */
+(function(){try{
+  if(typeof HPMODE==="undefined"||HPMODE==="farm"||HPMODE==="sup")return;
+  const $=i=>document.getElementById(i),me=new URLSearchParams(location.search).get("farm");if(!me)return;
+  const get=()=>{try{return localStorage.getItem("hp-wfarm")||""}catch(e){return ""}};
+  function btn(){const ps=$("pdfSheet"),pl=$("pdfList");if(!ps||!pl)return;let b=$("hpWfP");
+    if(matchMedia("(min-width:1000px)").matches){if(b)b.remove();return}
+    if(!b||!b.isConnected){b=document.createElement("button");b.type="button";b.id="hpWfP";b.className="x";
+      b.onclick=()=>{try{if(get()===me)localStorage.removeItem("hp-wfarm");else localStorage.setItem("hp-wfarm",me)}catch(e){}draw();try{window.hpWidgetPlan&&hpWidgetPlan()}catch(e){}};
+      const e=$("hpErrP");(e||pl).after(b)}
+    draw()}
+  function draw(){const b=$("hpWfP");if(!b)return;const on=get()===me;
+    b.style.cssText='display:flex;align-items:center;gap:8px;width:100%;margin:10px 0 0;border:1px solid '+(on?'#1f7a4d':'#c9d3dd')+';background:'+(on?'#e6f4ec':'#fff')+';border-radius:12px;padding:9px 12px;font:400 20px "Jameel Noori",serif;color:'+(on?'#1f7a4d':'#17324d')+';direction:rtl';
+    b.innerHTML='<span style="font-size:18px">📱</span><span>'+(on?'✓ ویجٹ میں یہی فارم':'ویجٹ میں یہ فارم دکھائیں')+'</span>'}
+  const ps=$("pdfSheet");if(ps)new MutationObserver(()=>{if(!ps.hidden)setTimeout(btn,0)}).observe(ps,{attributes:true,attributeFilter:["hidden"]});
+}catch(e){setTimeout(()=>{throw e})}})();

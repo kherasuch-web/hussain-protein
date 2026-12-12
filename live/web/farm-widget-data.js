@@ -22,7 +22,16 @@ function plan(){try{
    out.bird={start:flock.start,end:!!flock.end,day:L.day,lday:L.day,eat:L.f24,mort:L.m24,prev:P?P.m24:-1,alive:L.bRem,farmOk:!!fd&&dayDone(fd),supOk,date:today,ts};if(EB)out.bird=EB;
    const f=hist.filter(r=>r.f24>0).slice(-3),per=f.length?f.reduce((a,r)=>a+r.f24,0)/f.length:0;
    const fT=k=>{const l=(typeof feeds!=="undefined"?feeds:[]).filter(x=>x.kind===k&&x.date===today);return l.length?{b:Math.round(l.reduce((a,x)=>a+(+x.bags||0),0)*10)/10,n:[...new Set(l.map(x=>x.name).filter(Boolean))].join("، ")}:null};
-   out.feed={bags:L.fRem,per:Math.round(per*10)/10,tin:fT("in"),tout:fT("out"),date:today,ts};if(EF)out.feed=EF}
+   out.feed={bags:L.fRem,per:Math.round(per*10)/10,tin:fT("in"),tout:fT("out"),date:today,ts};
+   /* v1.26.87: 2-house farm - bird widget shows every house, feed widget the whole farm store */
+   if(!EB&&typeof nHouses!=="undefined"&&nHouses>1&&typeof mnH==="function"&&typeof withH==="function"){try{const hs=[];let fb=0,fp=0,ok=true;
+    for(let h=1;h<=nHouses;h++){const D=mnH(h);if(!D){ok=false;break}
+     withH(D,()=>{const H2=compute(days),L2=H2[H2.length-1],P2=H2[H2.length-2];if(!L2)return;const fd2=days.find(x=>x.day===y);let so=null;
+      try{if(supInfo&&supInfo.uid&&typeof supd!=="undefined"){const sd=supd[flockId+"_"+pad(y)];so=sd?!supMiss(sd).length:(Object.keys(supd).some(k=>k.indexOf(flockId+"_")===0)?false:null)}}catch(e){}
+      const f2=H2.filter(r=>r.f24>0).slice(-3);fp+=f2.length?f2.reduce((a,r)=>a+r.f24,0)/f2.length:0;fb+=L2.fRem||0;
+      hs.push({h,start:flock.start,end:!!(wExtra&&wExtra.finalEnd),day:L2.day,mort:L2.m24,prev:P2?P2.m24:-1,eat:L2.f24,alive:L2.bRem,farmOk:!!fd2&&dayDone(fd2),supOk:so})})}
+    if(ok&&hs.length>1){out.bird.hs=hs;out.bird.mort=hs.reduce((a,x)=>a+(x.mort||0),0);out.feed.bags=Math.round(fb*10)/10;out.feed.per=Math.round(fp*10)/10}}catch(e){}}
+   if(EF)out.feed=EF}
   const all=spends.concat(sups).filter(x=>x.type!=="break"),onD=k=>Math.round(all.filter(x=>x.date===k).reduce((a,x)=>a+(+x.amount||0),0));
   const wk=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);wk.push(onD(iso(d)))}
   out.exp={date:today,today:wk[6],week:wk,total:Math.round(window.hpGrandExp!=null?window.hpGrandExp:all.reduce((a,x)=>a+(+x.amount||0),0)),cat:window.hpExpCat||null,ts}}
@@ -33,6 +42,8 @@ function plan(){try{
   out.med={in:L.filter(x=>x.kind==="in").length,out:L.filter(x=>x.kind==="out").length,newN:HPMODE==="farm"?L.filter(x=>Date.parse(x.createdAt||0)>seen).length:0,
    last:z?(z.kind==="in"?"In · ":"Out · ")+[z.name,z.qty].filter(Boolean).join(" · "):"",items:L.slice().sort((a,b)=>Date.parse(b.createdAt||0)-Date.parse(a.createdAt||0)).slice(0,3).map(x=>({k:x.kind,t:[x.name,x.qty].filter(Boolean).join(" · "),d:x.date?x.date.slice(8,10)+"/"+x.date.slice(5,7):""})),est:(()=>{try{const e=estW();return e?{g:e.g,gain:e.gain}:null}catch(x){return null}})(),date:today,ts}}
  if(EM)out.med=EM;
+ {const FN=((document.getElementById("shedName")||{}).textContent||"").trim();if(FN)Object.keys(out).forEach(k=>{if(out[k]&&typeof out[k]==="object")out[k].fn=FN})}
+ if(HPMODE!=="farm"&&HPMODE!=="sup"){let wf="";try{wf=localStorage.getItem("hp-wfarm")||""}catch(e){}const me=new URLSearchParams(location.search).get("farm");if(wf&&me&&wf!==me)return}
  window.hpWidgetSet(out)}catch(e){}}
 setInterval(plan,30000);document.addEventListener("visibilitychange",()=>plan());setTimeout(plan,4000);window.hpWidgetPlan=plan;
 })();
