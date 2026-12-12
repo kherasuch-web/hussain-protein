@@ -1,11 +1,11 @@
 {
  "ver": "1.26.84",
- "note": "16 explanation lines removed from farm pages (daily, FCR, sale, Main, salary)",
+ "note": "16 explanation lines removed from farm pages (daily, FCR, sale, Main, salary) + no * on the running FCR week",
  "noteUr": "وضاحتی لائنیں ختم",
  "android": {
   "zip": "android-1.26.84.zip",
   "minBuild": 27,
-  "sha256": "04e378a727e50dfb11f2461841ef71764c5d0ad1058438c5990ec045a1d42406"
+  "sha256": "c38947e12eae279a6ea10e2aaf490db3cecea026fc454b4e264b017cf0bfc7bd"
  },
  "windows": {
   "files": [
