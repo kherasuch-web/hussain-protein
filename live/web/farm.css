@@ -1676,3 +1676,25 @@ html.d2k .dvcard.effd>h2{background:#1d2a38;border-color:#2c3e52}html.d2k .effol
 /* ---- 1.26.84: explanation lines removed (her OK 2026-12-12) ---- */
 .hpHelp{display:none!important}
 #ffCalc.going{display:none!important}
+
+/* v1.26.86: End Date / Lock note in the flock button row (phone Main), same look as the feed warning */
+#flRow.lkin>#flBar{flex:none!important}
+html body #flRow.lkin{display:flex!important}
+html body #flRow.lkin.lkin{background:#fff!important;border:1px solid #f0dcb4!important;border-right:5px solid #e08a1e!important;border-radius:16px!important;padding:6px 8px!important;box-shadow:0 1px 4px rgba(0,0,0,.05)!important;align-items:center!important;margin-bottom:10px!important}
+html body #flRow>#lkBar.inrow{direction:rtl!important;justify-content:flex-start!important;flex:1 1 auto;min-width:0;order:6;margin:0!important;padding:2px 4px!important;gap:8px;font-size:15px;line-height:1.45;border:0!important;background:transparent!important;box-shadow:none!important}
+#flRow>#lkBar.inrow::before{content:"🔒";font-size:20px;flex:none}
+
+/* v1.26.86 بقایا after out */
+.bqo{display:block;direction:rtl;font:14px "Jameel Noori",serif;color:#6b7a88;white-space:normal;min-width:70px}.bqo.red{color:#b42318}
+html body tr.bqover>td{background:#fde8e8!important}
+#lqTab td{vertical-align:middle}#lqTab .lqs{display:block;font-size:12.5px;color:#4a6782;margin-top:2px}
+#lqTab .lqb{font:15px "Jameel Noori",serif;border:1px solid #1c5d93;color:#1c5d93;background:#fff;border-radius:8px;padding:3px 9px;white-space:nowrap;cursor:pointer}
+#lqTab .lqv{font:600 15px Roboto,"Segoe UI",sans-serif;color:#1f7a4d;background:#e6f4ec;border:0;border-radius:8px;padding:3px 9px;white-space:nowrap;direction:ltr;cursor:pointer}
+#lqTab .lqsup{display:block;font:12px "Jameel Noori",serif;color:#6b7a88}
+#lqTab .lqed{display:inline-flex;gap:4px;align-items:center}#lqTab .lqed input{width:82px;padding:4px 6px}#lqTab .lqok{border:0;background:#1f7a4d;color:#fff;border-radius:8px;padding:4px 9px;cursor:pointer}
+html body #lqTab{table-layout:fixed;width:100%;min-width:0}html body #lqTab th:nth-child(2){width:104px}html body #lqTab th:nth-child(3){width:74px}html body #lqTab td{white-space:normal;overflow-wrap:anywhere}
+html body #lqTab button.lqb,html body #lqTab button.lqv,html body #lqTab button.lqok{min-height:0!important;min-width:0!important;height:auto!important;padding:3px 8px!important;border-radius:8px!important;box-shadow:none!important;width:auto!important}
+html body #lqTab button.lqv{background:#e6f4ec!important;color:#1f7a4d!important;border:0!important;font:600 14px Roboto,"Segoe UI",sans-serif!important}
+html body #lqTab button.lqb{background:#fff!important;color:#1c5d93!important;border:1px solid #1c5d93!important;font:15px "Jameel Noori",serif!important}
+html body #lqTab button.lqok{background:#1f7a4d!important;color:#fff!important;border:0!important}
+html body #lqTab td{padding-left:6px;padding-right:6px}html body #lqTab th:nth-child(2){width:92px}html body #lqTab th:nth-child(3){width:64px}

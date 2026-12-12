@@ -141,9 +141,14 @@ function estW(){const W=Object.values(weeks).filter(x=>x.weight>0&&x.week).sort(
   const day=todayDay();if(day<=28)return null;const ahead=Math.max(0,Math.min(14,day-b.week*7));
   return {g:Math.round(b.weight+gain*ahead),gain:Math.round(gain),day,from:b.week}}
 function soldKgTo(D){return r2(svehs.filter(x=>!D||!x.date||x.date<=D).reduce((a,x)=>a+slSaafi(x),0)+kvehs.filter(x=>!D||!x.date||x.date<=D).reduce((a,x)=>a+kdTot(x),0))}
+/* cost check: newest average weight (sale day or FCR week). From v1.26.15 (the older copy was never used) */
 function costKg(alive,grand){
   if(wExtra&&wExtra.finalEnd)alive=0; // v1.29: flock ended -> leftover birds count 0, only sold weight
-  const typed=wExtra&&wExtra.costAvgW>0?wExtra.costAvgW:null, wk=Object.values(weeks).filter(x=>x.weight>0).sort((a,b)=>b.week-a.week)[0]||null;
-  const g=typed||(wk?wk.weight:null), src=typed?"written":wk?"week "+wk.week:"";
-  const aKg=g&&alive>0?r2(g*alive/1000):0,sKg=soldKgTo(),kg=g||sKg?Math.round(aKg+sKg):0;return {g,src,aKg,sKg,kg,cost:kg?r2(grand/kg):0};
-}
+  const typed=wExtra.costAvgW>0?wExtra.costAvgW:null;
+  const wk=Object.values(weeks).filter(x=>x.weight>0).sort((a,b)=>b.week-a.week)[0]||null;
+  let sl=null;try{const h=compute(days).filter(r=>r.avgW>0);sl=h.length?h[h.length-1]:null}catch(e){}
+  let g=null,src="";
+  if(typed){g=typed;src="written"}
+  else if(sl&&(!wk||sl.day>=wk.week*7)){g=Math.round(sl.avgW*1000);src="sale · day "+sl.day}
+  else if(wk){g=wk.weight;src="week "+wk.week}
+  const aKg=g&&alive>0?r2(g*alive/1000):0,sKg=soldKgTo(),kg=g||sKg?Math.round(aKg+sKg):0;return {g,src,aKg,sKg,kg,cost:kg?r2(grand/kg):0}}

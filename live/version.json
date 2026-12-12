@@ -1,11 +1,11 @@
 {
- "ver": "1.26.85",
- "note": "Inside clean-up days 3+4: sale, spendings/salary, two-house, Main, PDF and widget code moved into own files (no visible change)",
- "noteUr": "اندرونی صفائی: سیل، اخراجات، ہاؤس، Main، PDF، ویجٹ الگ",
+ "ver": "1.26.86",
+ "note": "Clean-up part 2+3: page scripts in own files, error record for Main, End Date lock note beside flock buttons, Out Medicine/Feed after End Date reduce بقایا, farm بقایا list like supervisor",
+ "noteUr": "بقایا میڈیسن لسٹ، End Date کے بعد آؤٹ، خرابیوں کا ریکارڈ، اندرونی صفائی",
  "android": {
-  "zip": "android-1.26.85.zip",
+  "zip": "android-1.26.86.zip",
   "minBuild": 27,
-  "sha256": "03a2220ec96abc547bdc232966148161ab965185e66f9ad8217a88cd1b3417e7"
+  "sha256": "300bbe6db57f95ca26381da3c4fd28868fcaf800d5c4271962f5d7bafff4e0a3"
  },
  "windows": {
   "files": [
@@ -14,6 +14,15 @@
    "farm.html",
    "farm.css",
    "farm.js",
+   "farm-boot.js",
+   "farm-core.js",
+   "farm-late1.js",
+   "farm-late2.js",
+   "farm-late3.js",
+   "farm-late4.js",
+   "farm-late5.js",
+   "farm-late6.js",
+   "farm-errlog.js",
    "farm-feed.js",
    "farm-med.js",
    "farm-sale.js",
