@@ -9,9 +9,9 @@ function plan(){try{
   if(typeof view!=="undefined"&&view!=="main"&&(!window.__wEndT||ts-window.__wEndT>3e5)){window.__wEndT=ts;try{renderMain()}catch(e){}}
   const M=window.__mn||{},C=window.hpExpCat||{},G=Math.round(window.hpGrandExp||0),FF=finalFcr(),h2=compute(days),Lh=h2[h2.length-1];
   const endD=wExtra.finalEnd,mp=FF.placed?Math.round(FF.mort/FF.placed*1000)/10:null,fcr=FF.fcr!=null?Math.round(FF.fcr*100)/100:null;
-  try{EF={ended:1,endD,left:Lh?Lh.fRem:0,fin:Math.round(((flock.openFeed||0)+days.reduce((a,x)=>a+(x.in||0),0))*10)/10,eat:Lh?Lh.fTot:0,fout:Math.round(days.reduce((a,x)=>a+(x.out||0),0)*10)/10,cost:Math.round(C.feed||0),ts}}catch(e){}
+  try{const BQ=typeof baqBags==="function"?baqBags():0;EF={ended:1,endD,left:Math.round(((Lh?Lh.fRem:0)-BQ)*10)/10,fin:Math.round(((flock.openFeed||0)+days.reduce((a,x)=>a+(x.in||0),0))*10)/10,eat:Lh?Lh.fTot:0,fout:Math.round((days.reduce((a,x)=>a+(x.out||0),0)+BQ)*10)/10,cost:Math.round(C.feed||0),ts}}catch(e){}
   if(moneyOK()&&M.sRs!=null)EB={ended:1,money:true,endD,profit:Math.round(M.sRs-G),sale:Math.round(M.sRs),grand:G,feed:Math.round(C.feed||0),med:Math.round(C.med||0),gen:Math.round((C.gen||0)+(C.lab||0)),fcr,mp,ts};
-  else EB={ended:1,money:false,endD,days:Lh?Lh.day:null,sold:days.reduce((a,x)=>a+(x.sold||0),0),mort:FF.mort,mp,avg:FF.avg?Math.round(FF.avg*1000):null,fcr,left:Lh?Lh.fRem:null,ts};
+  else EB={ended:1,money:false,endD,days:Lh?Lh.day:null,sold:days.reduce((a,x)=>a+(x.sold||0),0),mort:FF.mort,mp,avg:FF.avg?Math.round(FF.avg*1000):null,fcr,left:Lh?Math.round((Lh.fRem-(typeof baqBags==="function"?baqBags():0))*10)/10:null,ts};
   if(HPMODE==="farm"){const mb=medbuys.filter(mbCounted),bought=Math.round(storeTot()+mb.reduce((a,x)=>a+(x.price||0),0)),out=Math.round(moTot()),tot=C.med!=null?Math.round(C.med):bought-out;
    EM={ended:1,endD,total:tot,bought,out,dealers:dealers.filter(x=>!x.nomed&&x.id!==MB_STORE.id&&x.id!==MB_WFN.id).length,entries:mb.length,expPct:G?Math.round(tot/G*1000)/10:null,ts}}
  }catch(e){EB=EM=null}}

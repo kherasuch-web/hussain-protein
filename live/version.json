@@ -1,11 +1,11 @@
 {
- "ver": "1.26.87",
- "note": "Widgets: Main chooses which farm widgets show (logo sheet), farm name on widgets, 2-house farms: bird widget per house + feed widget whole farm",
- "noteUr": "ویجٹ: فارم کا انتخاب، 2 ہاؤس",
+ "ver": "1.26.88",
+ "note": "Leftover (baqaya) feed out after End Date now reduces Feed in Store (Main + widget); Balance column names Credit/Debit swapped; Rates widget support (APK v1.32)",
+ "noteUr": "بقایا فیڈ سٹور سے کم، بیلنس Credit/Debit، ریٹ ویجٹ",
  "android": {
-  "zip": "android-1.26.87.zip",
+  "zip": "android-1.26.88.zip",
   "minBuild": 27,
-  "sha256": "601b715b2780d820b89d9b91abd42c1a50138c014244d25ca1611f12c6c557d1"
+  "sha256": "b0d897d6df66c98a9186e740dc5d1e135afe5d7d103481d3202d89ac84c28892"
  },
  "windows": {
   "files": [

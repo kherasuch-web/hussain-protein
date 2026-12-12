@@ -57,6 +57,8 @@ function mnLoad(h){const id=hsLive(h);if(!id||!db)return null;const c=mnHC[id];i
   return c&&c.d||null}
 function mnH(h){const id=hsLive(h);if(!id)return null;if(id===flockId)return {fid:flockId,flock,days,weeks,wExtra};return mnLoad(h)}
 function mnRefilter(){const g=k=>(RAW[k]||[]).filter(inF);svehs=g("salev");kvehs=g("kandav");krates=g("kandarate");gsales=(RAW.gensale||[]).filter(inFW);srates=g("salerate")}
+/* v1.26.88 بقایا feed (Out Feed baq rows after End Date) leaves the store */
+function baqBags(){try{return r2((typeof feeds!=="undefined"?feeds:[]).filter(x=>x.baq).reduce((a,x)=>a+(+x.bags||0),0))}catch(e){return 0}}
 function withH(d,fn){if(!d||d.fid===flockId)return fn();const sv={flock,days,weeks,wExtra,flockId};flock=d.flock;days=d.days;weeks=d.weeks;wExtra=d.wExtra;flockId=d.fid;mnRefilter();
   try{return fn()}finally{flock=sv.flock;days=sv.days;weeks=sv.weeks;wExtra=sv.wExtra;flockId=sv.flockId;mnRefilter()}}
 function mnStats(){const hist=compute(days),last=hist[hist.length-1]||null,sold=days.reduce((a,d)=>a+(d.sold||0),0),mort=last?last.mTot:0,end=!!(wExtra&&wExtra.finalEnd),aliveR=last?last.bRem:flock.placed;
@@ -84,12 +86,12 @@ function renderMain(){
       row("Total Mortality",F(mo)+(pl?" ("+(mo/pl*100).toFixed(2)+"%)":""))+row("Birds Sold",F(sumK("sold")))+row("Birds Alive",F(sumK("alive")),{c:"tot"})+(sumK("short")?row("Birds Short (کمی)",F(sumK("short")),{neg:true}):"")+
       (sumK("lw")?row("Live Weight",F(Math.round(sumK("lw")))+" kg"+`<div class="lwsub">${per(x=>x.lw?F(Math.round(x.lw))+" kg":"...")}</div>`):"")+(sumK("lwE")?row("Today Weight (estimate)",F(sumK("lwE"))+" kg"+`<div class="lwsub">${per(x=>x.lwE?F(x.lwE)+" kg":"...")}</div>`,{c:"tot"}):"")+
       row("FCR",per(x=>x.fcr!=null?x.fcr.toFixed(2):dot))+"</tbody>";
-    $("mnFeed").innerHTML="<tbody>"+row("Feed In (with opening store)",F(r2(sumK("fIn"))))+row("Feed Eaten",F(r2(sumK("eat"))))+row("Feed Out",F(r2(sumK("fOut"))))+row("Feed In Store",F(r2(sumK("fIn")-sumK("fOut")-sumK("eat"))),{c:"tot"})+"</tbody>"}
+    $("mnFeed").innerHTML="<tbody>"+row("Feed In (with opening store)",F(r2(sumK("fIn"))))+row("Feed Eaten",F(r2(sumK("eat"))))+row("Feed Out",F(r2(sumK("fOut")+baqBags())))+row("Feed In Store",F(r2(sumK("fIn")-sumK("fOut")-sumK("eat")-baqBags())),{c:"tot"})+"</tbody>"}
   else if(part.flock){$("mnFlock").innerHTML=part.flock;$("mnFeed").innerHTML=part.feed}
   if(ss==="all"){const bRs=sumK("bRs"),rKg=sumK("rKg");
     $("mnSale").innerHTML="<tbody>"+row("Vehicles",F(sumK("sN")),{go:"sale"})+row("Weight Sold (kg)",F(r2(sumK("sKg"))),{go:"sale"})+HS.map(h=>row("ہاؤس "+h+" · kg / Rs",F(S[h].sKg)+" kg · "+F(S[h].sRs),{c:"sub",go:"sale"})).join("")+row("Average Rate (Rs per kg)",rKg&&bRs?F(r2(bRs/rKg)):dot,{go:"sale"})+(GSf?row("General Sale (Rs) · farm",F(GSf),{c:"sub",go:"sale"}):"")+row("Total Sale (Rs)",F(sumK("sRs")+GSf),{c:"tot",go:"sale"})+"</tbody>"}
   else if(part.sale)$("mnSale").innerHTML=part.sale;
-  {const fsT=r2(sumK("fIn")-sumK("fOut")-sumK("eat"));for(const tr of document.querySelectorAll("#mnFeed tr")){const c=tr.querySelectorAll("td");if(c.length>=2&&c[0].textContent.trim().startsWith("Feed In Store"))c[c.length-1].textContent=F(fsT)}} /* one farm store in every house view */
+  {const fsT=r2(sumK("fIn")-sumK("fOut")-sumK("eat")-baqBags());for(const tr of document.querySelectorAll("#mnFeed tr")){const c=tr.querySelectorAll("td");if(c.length>=2&&c[0].textContent.trim().startsWith("Feed In Store"))c[c.length-1].textContent=F(fsT)}} /* one farm store in every house view */
   mnTiles();
 }
 function renderMain0(){
@@ -102,7 +104,7 @@ function renderMain0(){
     row("Total Mortality",F(mort)+(flock.placed?" ("+(mort/flock.placed*100).toFixed(2)+"%)":""))+row("Birds Sold",F(sold))+(wExtra&&wExtra.finalEnd?row("Birds Alive","0",{c:"tot"})+(alive?row("Birds Short (کمی)",F(alive),{neg:alive>0}):""):row("Birds Alive",F(alive),{c:"tot"}))+(()=>{if(!(alive>0)||(wExtra&&wExtra.finalEnd)||todayDay()<=28)return "";const w=costKg(alive,0);const e=typeof oldView!=="undefined"&&oldView?null:estW();return row("Live Weight",w.aKg?F(Math.round(w.aKg))+" kg"+`<div class="lwsub">avg ${F(w.g)} g · ${esc(w.src)}</div>`:"...")+(e?row("Today Weight (estimate)",F(Math.round(e.g*alive/1000))+" kg"+`<div class="lwsub">avg ${F(e.g)} g · day ${e.day} · +${F(e.gain)} g/day</div>`,{c:"tot"}):"")})()+
     row("FCR"+(wk?" (week "+wk.w+")":""),wk?wk.fcr.toFixed(2):dot)+row("FCR International",wk&&wk.totW?(wk.tFeed*(flock.bagKg||50)/wk.totW).toFixed(2):dot)+"</tbody>";
   const fIn=r2(flock.openFeed+days.reduce((a,d)=>a+(d.in||0),0)), fOut=r2(days.reduce((a,d)=>a+(d.out||0),0));
-  $("mnFeed").innerHTML="<tbody>"+row("Feed In (with opening store)",F(fIn),{go:"daily"})+row("Feed Eaten",F(last?last.fTot:0),{go:"daily"})+row("Feed Out",F(fOut),{go:"daily"})+row("Feed In Store",F(last?last.fRem:flock.openFeed),{c:"tot",go:"daily",neg:last&&last.fRem<0})+"</tbody>";
+  $("mnFeed").innerHTML="<tbody>"+row("Feed In (with opening store)",F(fIn),{go:"daily"})+row("Feed Eaten",F(last?last.fTot:0),{go:"daily"})+row("Feed Out",F(r2(fOut+baqBags())),{go:"daily"})+row("Feed In Store",F(r2((last?last.fRem:flock.openFeed)-baqBags())),{c:"tot",go:"daily",neg:last&&last.fRem-baqBags()<0})+"</tbody>";
   const SL=sdealers.map(d=>slTotals(d.id)), sRcv=Math.round(sdealers.reduce((a,d,i)=>a+(d.cash?SL[i].recv:0),0)), sCashRs=Math.round(sdealers.reduce((a,d,i)=>a+(d.cash?SL[i].price:0),0)), vKg=r2(SL.reduce((a,x)=>a+x.kg,0)), vRs=Math.round(SL.reduce((a,x)=>a+x.price,0)), KD=kdAllTot(), sKg=r2(vKg+KD.kg), GS=gsTotal(), bRs=Math.round(vRs+KD.price), sRs=Math.round(bRs+GS), sN=SL.reduce((a,x)=>a+x.n,0)+KD.n, rKg=r2(SL.reduce((a,x)=>a+(x.rkg||0),0)+(KD.rkg||0));
   $("mnSale").innerHTML="<tbody>"+row("Vehicles",F(sN),{go:"sale"})+row("Weight Sold (kg)",F(sKg),{go:"sale"})+(KD.n?row("Vehicle Sale (Saafi kg)",F(vKg),{c:"sub",go:"sale"})+row("Kanda Sale (kg)",F(KD.kg),{c:"sub",go:"sale"}):"")+row("Average Rate (Rs per kg)",rKg&&bRs?F(r2(bRs/rKg)):dot,{go:"sale"})+(KD.n||GS?row("Vehicle Sale (Rs)",F(vRs),{c:"sub",go:"sale"})+(KD.n?row("Kanda Sale (Rs)",F(KD.price),{c:"sub",go:"sale"}):""):"")+(GS?row("General Sale (Rs)",F(GS),{c:"sub",go:"sale"}):"")+row("Total Sale (Rs)",F(sRs),{c:"tot",go:"sale"})+(sdealers.some(d=>d.cash)?row("Cash Received",F(sRcv),{c:"sub",go:"sale"})+row("Cash Remaining",F(r2(sCashRs-sRcv)),{c:"sub",go:"sale"}):"")+"</tbody>";
   const sum=(l,k)=>Math.round(l.reduce((a,x)=>a+(x[k]||0),0));
