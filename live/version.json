@@ -1,11 +1,11 @@
 {
- "ver": "1.26.84",
- "note": "16 explanation lines removed from farm pages (daily, FCR, sale, Main, salary) + no * on the running FCR week",
- "noteUr": "وضاحتی لائنیں ختم",
+ "ver": "1.26.85",
+ "note": "Inside clean-up days 3+4: sale, spendings/salary, two-house, Main, PDF and widget code moved into own files (no visible change)",
+ "noteUr": "اندرونی صفائی: سیل، اخراجات، ہاؤس، Main، PDF، ویجٹ الگ",
  "android": {
-  "zip": "android-1.26.84.zip",
+  "zip": "android-1.26.85.zip",
   "minBuild": 27,
-  "sha256": "c38947e12eae279a6ea10e2aaf490db3cecea026fc454b4e264b017cf0bfc7bd"
+  "sha256": "03a2220ec96abc547bdc232966148161ab965185e66f9ad8217a88cd1b3417e7"
  },
  "windows": {
   "files": [
@@ -16,6 +16,13 @@
    "farm.js",
    "farm-feed.js",
    "farm-med.js",
+   "farm-sale.js",
+   "farm-spend.js",
+   "farm-house.js",
+   "farm-main.js",
+   "farm-pdf.js",
+   "farm-widget.js",
+   "farm-widget-data.js",
    "rates.html",
    "rates.js",
    "rates-hist.json",
