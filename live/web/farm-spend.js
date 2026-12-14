@@ -9,7 +9,7 @@ function salaryPdf(toast){
   h+=people.map((x,i)=>{const d=saDays(x);return `<tr><td>${i+1}</td><td><span class="sp-${esc(x.post||"wk")}">${esc(x.name)}</span>${saOwn(x)?' <span class="septag">الگ</span>':""}${x.leave?" <b>(Left "+dmy(x.leave).slice(0,5)+")</b>":""}</td><td>${x.join?dmy(x.join).slice(0,5):"..."}</td><td class="r">${F(x.salary)}</td><td class="r">${d==null?"...":F(d)}</td><td class="r">${saEx(x)}</td><td class="r">${d==null&&!x.extra?"...":F(saTotal(x))}</td></tr>`}).join("");
   h+=`<tr class="bt"><td colspan="6">${own.length?"Total Salaries · Labour (Rs)":"Total Salaries (Rs)"}</td><td class="r">${F(tSal)}</td></tr>`;
   return billPdf({title:"Salary",info:[["Salary",saPayDate()?"Made with Salary Date "+dmy(saPayDate()):"Not made yet (counted till "+dmy(till)+")"],["Report Date",dmy(todayISO())]],
-    table:h+"</tbody>",sum:[["Total Salaries",F(tSal)],["Caching",F(cach)],["Feed"+(C.rate!=null?" ("+F(C.bags)+" bags × "+F(C.rate)+")":""),F(C.amt)],["Bird Fee",F(bird)],["Total",F(gross)],["Less: Advance (Supervisor)","− "+F(adv)],[own.length?"Net Salary (Labour)":"Net Salary","Rs "+F(Math.round(gross-adv))],...sxPdfSum(Math.round(gross-adv)),...own.flatMap(x=>{const S=saTotal(x),A=saOwnAdv(x.id);return [[x.name+" · Salary"+(x.payDate?" ("+dmy(x.payDate)+")":" (till today)"),F(S)],[x.name+" · Less: Advance","− "+F(A)],[x.name+" · Net","Rs "+F(Math.round(S-A))]]}),...(own.length?[["Total Net Salary","Rs "+F(Math.round(gross-adv)+own.reduce((a,x)=>a+Math.round(saTotal(x)-saOwnAdv(x.id)),0))]]:[])],
+    table:h+"</tbody>",sum:[["Total Salaries",F(tSal)],["Caching",F(cach)],["Feed"+(C.rate!=null?" ("+F(C.bags)+" bags × "+F(C.rate)+")":""),F(C.amt)],["Bird Fee",F(bird)],["Total",F(gross)],["Less: Advance (Supervisor)","− "+F(adv)],[own.length?"Net Salary (Labour)":"Net Salary","Rs "+F(Math.round(gross-adv))],...sxPdfSum(Math.round(gross-adv)),...own.flatMap(x=>{const S=saTotal(x),A=saOwnAdv(x.id);return [[x.name+" · Salary"+(x.payDate?" ("+dmy(x.payDate)+")":" (till today)"),F(S)],[x.name+" · Less: Advance","− "+F(A)],[x.name+" · Net","Rs "+F(Math.round(S-A))]]}),...(own.length?[["Total Net Salary","Rs "+F(Math.round(gross-adv)+own.reduce((a,x)=>a+Math.round(saTotal(x)-saOwnAdv(x.id)),0))]]:[]),...(typeof spPdfSum==="function"?spPdfSum():[])],
     file:"Salary - "+dmy(till).replace(/\//g,"-")},toast);
 }
 function supPdf(toast){
@@ -174,7 +174,7 @@ function saFill(x){
 }
 function suFill(x){
   $("suDate").value=x?x.date:todayISO();$("suAmt").value=x&&x.amount?x.amount:"";$("suCp").value=x&&x.cp||"";$("suVia").value=x&&x.via||"";$("suDelBox").hidden=true;
-  const c=x?cpOf(x):null;suCpDraw(c?c.id:(x&&x.cp?"old":""));cks("suViaSeg",x&&x.via||"");$("suNc").hidden=true;
+  const c=x?cpOf(x):null;suCpDraw(c?c.id:(x&&x.cp?"old":""));cks("suViaSeg",x&&x.via||"");$("suNc").hidden=true;suNxOn=!!(x&&x.nextFl);try{nxDrawS()}catch(e){}
 }
 async function saSepSync(pid,name,sep,isSup){try{const mine=suCps.filter(c=>c.role==="person"&&c.person===pid);
   {const sc=suCps.filter(c=>c.role==="sup");const myS=sc.find(c=>c.person===pid);

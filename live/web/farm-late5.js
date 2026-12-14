@@ -71,6 +71,7 @@ const RK=new Set(["rate","price","priceManual","updatedAt","savedAt","feedrate",
 function allowed(p,d,del){if(!isClosed())return true;const a=String(p).split("/"),E=wExtra.finalEnd;
   /* v1.26.73: after End Date the whole flock stays editable till Lock flock; only dates after End Date are refused (except General Sale, Spendings, Supervisor Advance) */
   if(a[0]==="spendings"||a[0]==="supervisor"||a[0]==="gensale")return true;
+  if(d&&d.nextFl)return true; /* v1.26.89 next-flock entries are written after End Date */
   if(a[0]==="flocks"){if(a[1]!==flockId||a.length<4||a[2]!=="days"||del)return true;const di=dayISO(+a[3]);if(di>E){lkMsg("End Date ("+dmy(E)+") کے بعد کا دن نہیں لکھ سکتے۔");return false}return true}
   if(!FLOCKED.has(a[0])||a.length!==2)return true;
   const ex0=(RAW[a[0]]||[]).find(x=>x.id===a[1]);if(ex0&&ex0.flock&&ex0.flock!==flockId)return true;if(!ex0&&d&&d.flock&&d.flock!==flockId)return true;
@@ -296,7 +297,7 @@ let act=0;["pointerdown","keydown"].forEach(t=>document.addEventListener(t,()=>a
 function blocked(p,d){if(!full())return false;const a=String(p).split("/");
   if(a[0]==="flocks"){if(a[1]!==flockId)return false;if(a[2]==="weeks"&&a[3]==="extra"&&d&&!d.fullLock)return false;return true}
   if(!FLOCKED.has(a[0]))return false;
-  const ex=(RAW[a[0]]||[]).find(x=>x.id===a[1]);const fl=ex?ex.flock:(d&&d.flock);
+  const ex=(RAW[a[0]]||[]).find(x=>x.id===a[1]);if((d&&d.nextFl)||(!d&&ex&&ex.nextFl))return false;const fl=ex?ex.flock:(d&&d.flock);
   return !fl||fl===flockId}
 let mt=0;function msg(){if(Date.now()-act>2500)return;let e=$("lkMsg");if(!e){e=document.createElement("div");e.id="lkMsg";document.body.appendChild(e)}
   e.textContent="فلاک لاک ہے۔ کچھ بدلنا ہو تو Main میں Unlock کریں (فارم پاسورڈ)۔";e.hidden=false;clearTimeout(mt);mt=setTimeout(()=>e.hidden=true,3500)}

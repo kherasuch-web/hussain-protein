@@ -105,6 +105,7 @@ function fdFill(x){
   $("fdDate").value=x?x.date:todayISO();$("fdBags").value=x&&x.bags!=null?x.bags:"";
   $("fdType").value=x&&x.type||"";$("fdName").value=x&&x.name||"";$("fdLoc").value=x&&x.loc||"";
   $("fdRate").value=x&&x.rate?x.rate:"";$("fdTP").value=x&&x.priceManual&&x.price?x.price:"";fdTPhint();$("fdDelBox").hidden=true;
+  fdNxOn=!!(x&&x.nextFl);try{nxDrawF()}catch(e){}
 }
 function fqOpen(e){const r=e.target.closest("tr[data-fq]");if(!r)return;const x=feeds.find(y=>y.id===r.dataset.fq);if(!x)return;$("fqQ").value="";if(fqDateOn)$("fqCal").click();renderFq();
   const row=document.querySelector(`#vFeed tr[data-fd="${x.id}"]`);if(row){row.scrollIntoView({block:"center"});if(canWrite)row.click()}}

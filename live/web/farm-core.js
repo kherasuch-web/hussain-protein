@@ -1054,8 +1054,8 @@ $("suSave").addEventListener("click",async()=>{
   const date=$("suDate").value, amount=mNum($("suAmt").value), cpSel=$("suCpSel").value, cpD=suCps.find(c=>c.id===cpSel), cp=cpD?cpD.name:(cpSel==="old"?$("suCp").value.trim():"");$("suVia").value=$("suViaSeg").dataset.v||$("suVia").value;
   if(!date||!amount||!cp){toast("suToast","Date, Amount Given and Counterpart are required.",true);return}
   if(!db)return;
-  const id=suEdit||suId(), old=suEdit?sups.find(x=>x.id===suEdit):null;
-  const data={...(window.frSet?frSet("suFr"):{}),date,amount,cp,cpId:cpD?cpD.id:null,via:$("suVia").value.trim(),seq:old&&old.seq?old.seq:suSeq(),shed:"s1",flock:flockId,
+  const id=suEdit||suId(), old=suEdit?(sups.find(x=>x.id===suEdit)||suNx.find(x=>x.id===suEdit)):null;
+  const data={...(window.frSet?frSet("suFr"):{}),...(nfOn()?{nextFl:suNxOn}:{}),date,amount,cp,cpId:cpD?cpD.id:null,via:$("suVia").value.trim(),seq:old&&old.seq?old.seq:suSeq(),shed:"s1",flock:flockId,
     createdAt:old&&old.createdAt?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   $("suSave").disabled=true;const ok=await write(db.doc("supervisor/"+id),data);$("suSave").disabled=false;
   if(ok){toast("suToast",suEdit?"Updated.":"Saved: "+rs(amount)+" to "+cp);suEdit=null;suFill(null)}
@@ -1089,8 +1089,8 @@ $("fdSave").addEventListener("click",async()=>{
   if(!date||!(bags>0)){toast("fdToast","Date and number of bags are required.",true);return}
   if(!db)return;
   const id=fdEdit||("fd"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
-  const old=fdEdit?feeds.find(x=>x.id===fdEdit):null;
-  const data={kind:old?old.kind:fdKind,date,bags,type:$("fdType").value.trim(),name:$("fdName").value.trim(),loc:$("fdLoc").value.trim(),rate,price:tpIn||(rate?Math.round(bags*rate):null),priceManual:!!tpIn,
+  const old=fdEdit?(feeds.find(x=>x.id===fdEdit)||fdNx.find(x=>x.id===fdEdit)):null;
+  const data={...(nfOn()&&(old?old.kind:fdKind)==="in"?{nextFl:fdNxOn}:{}),kind:old?old.kind:fdKind,date,bags,type:$("fdType").value.trim(),name:$("fdName").value.trim(),loc:$("fdLoc").value.trim(),rate,price:tpIn||(rate?Math.round(bags*rate):null),priceManual:!!tpIn,
     seq:old&&old.seq?old.seq:feeds.reduce((m,x)=>Math.max(m,x.seq||0),0)+1,shed:"s1",flock:flockId,
     createdAt:old&&old.createdAt?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   $("fdSave").disabled=true;
@@ -1272,7 +1272,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
     if(view==="med")renderMed();if(view==="main")renderMain();
   },e=>{});
   db.collection("medbuy").onSnapshot(s=>{
-    RAW.medbuy=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");medbuys=RAW.medbuy.filter(inFW);hsFwMove();mbSrcMove();if(window.matMerge){matMerge();try{renderSpend()}catch(e){}}
+    RAW.medbuy=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");medbuys=RAW.medbuy.filter(inFW);nxM();hsFwMove();mbSrcMove();if(window.matMerge){matMerge();try{renderSpend()}catch(e){}}
     if(view==="med")renderMed();if(view==="main")renderMain();
   },e=>{});
   db.collection("medout").onSnapshot(s=>{
@@ -1284,7 +1284,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
     if(view==="spend")renderSal();if(view==="main")renderMain();
   },e=>{});
   db.collection("supervisor").onSnapshot(s=>{
-    RAW.supervisor=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");{const a=RAW.supervisor.filter(inFW);sups=a.filter(x=>x.kind!=="cp");suCps=a.filter(x=>x.kind==="cp")}hsFwMove();cpAuto();
+    RAW.supervisor=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");{const a=RAW.supervisor.filter(inFW);sups=a.filter(x=>x.kind!=="cp");suCps=a.filter(x=>x.kind==="cp");nxS()}hsFwMove();cpAuto();
     if(view==="spend")renderSup();if(view==="main")renderMain();
   },e=>{});
   db.collection("saledealers").onSnapshot(s=>{RAW.saledealers=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");sdealers=RAW.saledealers.filter(inFW);hsFwMove();if(view==="sale")renderSale();if(view==="main")renderMain()},e=>{});
@@ -1294,13 +1294,13 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
   db.collection("gensale").onSnapshot(s=>{RAW.gensale=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");gsales=RAW.gensale.filter(inFW);hsFwMove();if(view==="sale")renderSale();if(view==="main")renderMain()},e=>{});
   db.collection("salerate").onSnapshot(s=>{RAW.salerate=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");srates=RAW.salerate.filter(inF);if(view==="sale")renderSale();if(view==="main")renderMain()},e=>{});
   db.collection("feedlog").onSnapshot(s=>{
-    RAW.feedlog=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");feeds=RAW.feedlog.filter(inFW);hsFwMove();
+    RAW.feedlog=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");feeds=RAW.feedlog.filter(inFW);nxF();hsFwMove();
     if(view==="feed")renderFeed();if(view==="main")renderMain();renderSal();if(window.fcRender)fcRender();if(window.sfRender)sfRender();
   },e=>{});
   db.collection("flocks").onSnapshot(s=>{allFlocks=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.start).localeCompare(String(b.start))||String(a.createdAt).localeCompare(String(b.createdAt)));drawFlBar()},e=>{});
   db.doc("sheds/s1").onSnapshot(s=>{
     const n=s.exists&&s.data().name?s.data().name:"شیڈ 1";
-    shedNm=s.exists&&s.data().name?s.data().name:"";{const h=Math.max(1,+(s.exists&&s.data().houses)||1);if(h!==nHouses){nHouses=h;if(curHouse>nHouses)hsSet(1);else hsDraw()}}{const m=!!(s.exists&&s.data().money);if(m!==farmMoney){farmMoney=m;if(view==="main"&&flock)renderMain()}}{const r=!!(s.exists&&s.data().rates);if(r!==farmRates){farmRates=r;mkBar()}}{farmBal=!!(s.exists&&s.data().bal);balTab()}$("shedName").textContent=n; if(document.activeElement!==$("shedInput"))$("shedInput").value=s.exists&&s.data().name?n:"";
+    shedNm=s.exists&&s.data().name?s.data().name:"";try{window.hpLiveFarm&&hpLiveFarm(shedNm)}catch(e){}{const h=Math.max(1,+(s.exists&&s.data().houses)||1);if(h!==nHouses){nHouses=h;if(curHouse>nHouses)hsSet(1);else hsDraw()}}{const m=!!(s.exists&&s.data().money);if(m!==farmMoney){farmMoney=m;if(view==="main"&&flock)renderMain()}}{const r=!!(s.exists&&s.data().rates);if(r!==farmRates){farmRates=r;mkBar()}}{farmBal=!!(s.exists&&s.data().bal);balTab()}$("shedName").textContent=n; if(document.activeElement!==$("shedInput"))$("shedInput").value=s.exists&&s.data().name?n:"";
   },e=>{});
   db.doc("config/msg").onSnapshot(s=>{msgLine1=s.exists?(s.data().line1||""):""},e=>{});
   if(HPMODE==="farm"||HPMODE==="sup")db.collection("supnote").onSnapshot(s=>{supnotes=s.docs.map(d=>({id:d.id,...d.data()}));renderSupRem()},e=>{});
@@ -1324,8 +1324,8 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
 // ---------- v1.14: old flocks (view only) ----------
 function derive(){
   const g=k=>(RAW[k]||[]).filter(inF);
-  const gw=k=>(RAW[k]||[]).filter(inFW);spends=gw("spendings").filter(x=>x.type!=="recv");nfSplit();window.frRecv=gw("spendings").filter(x=>x.type==="recv");medbuys=gw("medbuy");medouts=gw("medout");sals=(RAW.salary||[]).filter(inFW);{const a=(RAW.supervisor||[]).filter(inFW);sups=a.filter(x=>x.kind!=="cp");suCps=a.filter(x=>x.kind==="cp")}sdealers=(RAW.saledealers||[]).filter(inFW);svehs=g("salev");
-  kvehs=g("kandav");krates=g("kandarate");gsales=(RAW.gensale||[]).filter(inFW);srates=g("salerate");feeds=gw("feedlog");window.matMerge&&matMerge();
+  const gw=k=>(RAW[k]||[]).filter(inFW);spends=gw("spendings").filter(x=>x.type!=="recv");nfSplit();window.frRecv=gw("spendings").filter(x=>x.type==="recv");medbuys=gw("medbuy");nxM();medouts=gw("medout");sals=(RAW.salary||[]).filter(inFW);{const a=(RAW.supervisor||[]).filter(inFW);sups=a.filter(x=>x.kind!=="cp");suCps=a.filter(x=>x.kind==="cp");nxS()}sdealers=(RAW.saledealers||[]).filter(inFW);svehs=g("salev");
+  kvehs=g("kandav");krates=g("kandarate");gsales=(RAW.gensale||[]).filter(inFW);srates=g("salerate");feeds=gw("feedlog");nxF();window.matMerge&&matMerge();
   const all=RAW.dealers||[];mbStore=all.find(x=>x.id===storeId())||null;dealers=all.filter(x=>x.shed==="s1"&&!/^prevstore/.test(x.id)&&inFW(x));
 }
 const flName=f=>"فلاک "+(f.no||(allFlocks.indexOf(f)+1));

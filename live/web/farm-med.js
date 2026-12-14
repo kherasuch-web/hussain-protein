@@ -102,16 +102,16 @@ function dealerSection(d){
       const id="sp"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),now=new Date().toISOString();b.disabled=true;
       const ok=await write(db.doc("spendings/"+id),{date,desc,qty:g("eqty").value.trim(),cp:d.name,amount,seq:nextSeq(),shed:"s1",flock:flockId,createdAt:now,updatedAt:now});b.disabled=false;
       if(ok){t("Saved: "+desc+(amount?" · "+rs(amount):""));["edesc","eqty","eamt"].forEach(f=>g(f).value="")}else t("Could not save. Please try again.",true);renderMed();return}
-    if(a==="delyes"&&db&&mbEdit[k]){try{await db.doc("medbuy/"+mbEdit[k]).delete();t("Deleted.");mbEdit[k]=null;fill(null)}catch(e){t("Could not delete.",true)}renderMed()}
+    if(a==="delyes"&&db&&mbEdit[k]){try{await db.doc("medbuy/"+mbEdit[k]).delete();t("Deleted.");mbEdit[k]=null;mbNxOn[k]=false;fill(null)}catch(e){t("Could not delete.",true)}renderMed()}
     if(a==="save"){
       const date=fld("date").value,name=fld("name").value.trim(),price=fld("price")?mNum(fld("price").value):0;
       if(!date||!name){t("Date and Medicine Name are required.",true);return}
       if(!db)return;
-      const id=mbEdit[k]||("mb"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)), old=mbEdit[k]?medbuys.find(x=>x.id===mbEdit[k]):null;
-      const data={dealer:k,date,name,trad:mbNoTrad(dealers.find(x=>x.id===k))||!fld("trad")?(old&&old.trad||""):fld("trad").value.trim(),qty:fld("qty").value.trim(),src:mbSelf(dealers.find(x=>x.id===k))?(fld("src").value.trim()||null):(old&&old.src||null),rate:fld("rate")?mNum(fld("rate").value)||null:null,price:price||null,mat:(q('[data-f="mat"]')&&q('[data-f="mat"]').checked)||null,
+      const id=mbEdit[k]||("mb"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)), old=mbEdit[k]?(medbuys.find(x=>x.id===mbEdit[k])||mbNx.find(x=>x.id===mbEdit[k])):null;
+      const data={...(nfOn()&&k!==MB_WFN.id&&k!==MB_STORE.id?{nextFl:!!mbNxOn[k]}:{}),dealer:k,date,name,trad:mbNoTrad(dealers.find(x=>x.id===k))||!fld("trad")?(old&&old.trad||""):fld("trad").value.trim(),qty:fld("qty").value.trim(),src:mbSelf(dealers.find(x=>x.id===k))?(fld("src").value.trim()||null):(old&&old.src||null),rate:fld("rate")?mNum(fld("rate").value)||null:null,price:price||null,mat:(q('[data-f="mat"]')&&q('[data-f="mat"]').checked)||null,
         seq:old&&old.seq?old.seq:medbuys.reduce((m,x)=>Math.max(m,x.seq||0),0)+1,shed:"s1",flock:flockId,createdAt:old&&old.createdAt?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
       b.disabled=true;const ok=await write(db.doc("medbuy/"+id),data);b.disabled=false;
-      if(ok){t(mbEdit[k]?"Updated.":"Saved: "+name+(price?" · "+rs(price):""));mbEdit[k]=null;fill(null)}else t("Could not save. Please try again.",true);
+      if(ok){t(mbEdit[k]?"Updated.":"Saved: "+name+(price?" · "+rs(price):""));mbEdit[k]=null;mbNxOn[k]=false;fill(null)}else t("Could not save. Please try again.",true);
       renderMed();
     }
   });

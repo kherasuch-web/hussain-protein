@@ -1698,3 +1698,15 @@ html body #lqTab button.lqv{background:#e6f4ec!important;color:#1f7a4d!important
 html body #lqTab button.lqb{background:#fff!important;color:#1c5d93!important;border:1px solid #1c5d93!important;font:15px "Jameel Noori",serif!important}
 html body #lqTab button.lqok{background:#1f7a4d!important;color:#fff!important;border:0!important}
 html body #lqTab td{padding-left:6px;padding-right:6px}html body #lqTab th:nth-child(2){width:92px}html body #lqTab th:nth-child(3){width:64px}
+/* v1.26.89 next flock boxes (feed / medicine / advance) + salary paid */
+.nxt{width:100%}.nxt .nxsub{display:block!important;font-size:12px;color:#667}.nxt td.w{white-space:normal}.nxt tr[data-nxid]{cursor:pointer}
+.mbnxbox{border-radius:12px;padding:10px;margin-top:8px}.mbnxbox h2,#fdNxBox h2,#suNxBox h2{font-size:16px;margin:0 0 6px}
+#spayBox{display:flex;flex-direction:column;gap:8px;margin-top:8px}.spay{display:flex;flex-direction:column;gap:6px}
+.spline{background:#e7f6ee;border:1px solid #9fd8b6;color:#1f7a4d;border-radius:12px;padding:8px 12px;font-weight:700;cursor:pointer}.spline .ur{font-size:19px;font-weight:400}
+.spleft{color:#b06a12;font-weight:700;padding:0 12px}.spleft .ur{font-size:18px;font-weight:400}
+.spbtn{border:2px dashed #1f7a4d!important;color:#1f7a4d!important;background:#fff!important}.spbtn .ur{font-size:19px}
+.spform{display:flex;flex-direction:column;gap:8px;border:1px solid #9fd8b6;border-radius:12px;padding:10px;background:#f6fcf8}
+#fdNxRow .ur,#suNxRow .ur,.mbnxrow .ur,.nxbox .ur,#spayBox .ur{font-family:"Jameel Noori",serif;font-weight:400}#fdNxRow .ur,#suNxRow .ur,.mbnxrow .ur{font-size:20px}
+#spayBox{direction:ltr}#spayBox bdi.ur{unicode-bidi:isolate;direction:rtl}
+section.nxbox.card,.mbnxbox{background:#eef6ff!important;border:1px solid #9cc2ea!important}
+#fdNxBox,#suNxBox,#spNxBox{background:#eef6ff!important;border:1px solid #9cc2ea!important}

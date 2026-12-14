@@ -1,11 +1,11 @@
 {
- "ver": "1.26.88",
- "note": "Leftover (baqaya) feed out after End Date now reduces Feed in Store (Main + widget); Balance column names Credit/Debit swapped; Rates widget support (APK v1.32)",
- "noteUr": "بقایا فیڈ سٹور سے کم، بیلنس Credit/Debit، ریٹ ویجٹ",
+ "ver": "1.26.89",
+ "note": "Next flock entries for In Feed, Medicine and Supervisor Advance (Bagri); Salary paid record under Final Salary; per-farm live updates (farms field)",
+ "noteUr": "اگلا فلاک (فیڈ، میڈیسن، ایڈوانس)، تنخواہ دی، فارم کے حساب سے اپڈیٹ",
  "android": {
-  "zip": "android-1.26.88.zip",
+  "zip": "android-1.26.89.zip",
   "minBuild": 27,
-  "sha256": "b0d897d6df66c98a9186e740dc5d1e135afe5d7d103481d3202d89ac84c28892"
+  "sha256": "f9eeafc934d3f8081fdfa451b9b7a415abeb4c7aa6aef48b9c7f8dd93aa5daab"
  },
  "windows": {
   "files": [
@@ -27,6 +27,7 @@
    "farm-med.js",
    "farm-sale.js",
    "farm-spend.js",
+   "farm-nx.js",
    "farm-house.js",
    "farm-main.js",
    "farm-pdf.js",
