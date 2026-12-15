@@ -115,15 +115,23 @@ function rowsInit(){if(lmRows&&(lmRows.length||baqMo().length||!(window.rmSupRow
 function medIn(){const mdW=flock&&flock.raw&&flock.raw.medTotal||0;return Math.round(mdW||storeTot()+medbuys.filter(mbCounted).reduce((a,x)=>a+(x.price||0),0))}
 function usedAuto(left){const out=r2(medouts.filter(x=>!x.baq).reduce((a,x)=>a+(x.price||0),0));return {inn:medIn(),out,left,used:Math.round(medIn()-out-left)}}
 let lmEd=null;
-function lmG(){try{return window.rmGroups?rmGroups():[]}catch(e){return []}}
-function lmRate(g){const b=medbuys.find(x=>x.id===g.last)||{};return b.rate||0}
-function lmList(){const G=lmG();if(!G.length)return "";let tot=0;
-  const rows=G.map(g=>{const r=lmRate(g),w=lmRows.find(x=>x.rk===g.k);let cell;
+function lmG(){try{const G=window.rmGroups?rmGroups():[];return G.concat(pmG(G))}catch(e){return []}}
+/* v1.26.90 (her 2026-12-15): medicine of the PREVIOUS flock (opened bottle / packet not counted) - farm can write بقایا for it too */
+function pmG(G,fid){try{fid=fid||flockId;const L=allFlocks.filter(f=>(+f.house||1)===1),i=L.findIndex(f=>f.id===fid);if(i<1)return [];const pid=L[i-1].id;
+  const fw=x=>x.flock||legacyFlock||h1Flock||liveFlock,have=new Set((G||[]).map(g=>nk(g.name))),by={};
+  const nmD=new Set((RAW.dealers||[]).filter(d=>d.nomed).map(d=>d.id));
+  (RAW.medbuy||[]).filter(x=>fw(x)===pid&&x.name&&String(x.name).trim()&&!x.mat&&!nmD.has(x.dealer)&&x.dealer!==MB_WFN.id).slice().sort(byDate).forEach(x=>{const u=bqU(x.qty).toLowerCase(),k=nk(x.name)+"|"+u;(by[k]=by[k]||[]).push(x)});
+  return Object.entries(by).filter(([k,L])=>!have.has(nk(L[0].name))).map(([k,L])=>{const last=L[L.length-1],d=(RAW.dealers||[]).find(y=>y.id===last.dealer);
+    return {k:"p:"+k,prev:true,name:String(last.name).trim(),trad:(L.find(x=>x.trad)||{}).trad||"",ut:bqU(last.qty),last:last.id,dealer:last.dealer,src:last.dealer==="prevstore"?"Previous Store":(d&&d.name)||"...",qd:String(last.qty||"..."),rate:last.rate||0}}).sort((a,b)=>a.name.localeCompare(b.name))}catch(e){return []}}
+window.pmG=pmG;
+function lmRate(g){const b=medbuys.find(x=>x.id===g.last)||(RAW.medbuy||[]).find(x=>x.id===g.last)||{};return b.rate||0}
+function lmList(){const G0=lmG();if(!G0.length)return "";let tot=0;const G=G0.filter(g=>!g.prev),PG=G0.filter(g=>g.prev);
+  const row=g=>{const r=lmRate(g),w=lmRows.find(x=>x.rk===g.k);let cell;
     if(lmEd===g.k)cell=`<span class="lqed"><input class="txt" id="lqIn" inputmode="decimal" value="${w?esc(w.qty):""}" placeholder="${esc(g.ut||"")}"><button type="button" class="lqok" data-lqok="${g.k}">✓</button></span>`;
     else if(w){tot+=w.price||0;cell=`<button type="button" class="lqv" data-lq="${g.k}">${esc(w.qty)}</button>${w.sup?'<small class="lqsup">سپروائزر</small>':""}`}
     else cell=`<button type="button" class="lqb" data-lq="${g.k}">بقایا لکھیں</button>`;
-    return `<tr><td>${esc(g.name)}<span class="lqs">${esc(g.src)} · ${esc(g.qd)} · Rate ${r?F(r):"..."}</span></td><td class="amt">${cell}</td><td class="num amt">${w&&w.price?F(w.price):"..."}</td></tr>`}).join("");
-  return `<div class="tablewrap"><table class="fdt" id="lqTab"><thead><tr><th>Medicine</th><th class="amt ur">بقایا</th><th class="amt">Value</th></tr></thead><tbody>${rows}<tr class="tot"><td colspan="2">Total Remaining Value (Rs)</td><td class="num amt">${F(Math.round(tot))}</td></tr></tbody></table></div>`}
+    return `<tr><td>${esc(g.name)}<span class="lqs">${esc(g.src)} · ${esc(g.qd)} · Rate ${r?F(r):"..."}</span></td><td class="amt">${cell}</td><td class="num amt">${w&&w.price?F(w.price):"..."}</td></tr>`};const rows=G.map(row).join(""),prows=PG.map(row).join("");
+  return `<div class="tablewrap"><table class="fdt" id="lqTab"><thead><tr><th>Medicine</th><th class="amt ur">بقایا</th><th class="amt">Value</th></tr></thead><tbody>${rows}${prows?`<tr class="lqph" data-lqtog="1"><td colspan="3"><span>${window.lqPOpen?"▼":"▶"}</span> <span class="ur">پچھلے فلاک کی میڈیسن</span> <b>${PG.length}</b></td></tr>${window.lqPOpen?prows:""}`:""}<tr class="tot"><td colspan="2">Total Remaining Value (Rs)</td><td class="num amt">${F(Math.round(tot))}</td></tr></tbody></table></div>`}
 function lmSet(k,v){const g=lmG().find(x=>x.k===k);const i=lmRows.findIndex(x=>x.rk===k);v=String(v||"").trim();
   if(!g){lmEd=null;lmBox();return}
   if(!v||!(parseFloat(v.replace(/,/g,""))>0)){if(i>=0)lmRows.splice(i,1);lmEd=null;lmBox();return}
@@ -131,7 +139,7 @@ function lmSet(k,v){const g=lmG().find(x=>x.k===k);const i=lmRows.findIndex(x=>x
   if(u&&gu){const c=bqC(n,u,gu);if(c==null){toast("fcToast","یونٹ نہیں ملا: "+gu+" میں لکھیں",true);return}n=c}
   n=Math.round(n*1000)/1000;const r=lmRate(g),row={rk:k,sup:false,name:g.name,trad:g.trad||"",qty:F(n)+(gu?" "+gu:""),rate:r,price:r?Math.round(r*n):0,src:g.last,dealer:g.dealer,rateAuto:true};
   if(i>=0)lmRows[i]=row;else lmRows.push(row);lmEd=null;lmBox()}
-function lmListBind(P){P.querySelectorAll("[data-lq]").forEach(b=>b.onclick=()=>{lmEd=b.dataset.lq;lmBox();const i=$("lqIn");if(i){i.focus();i.select()}});
+function lmListBind(P){{const t=P.querySelector("[data-lqtog]");if(t)t.onclick=()=>{window.lqPOpen=!window.lqPOpen;lmEd=null;lmBox()}}P.querySelectorAll("[data-lq]").forEach(b=>b.onclick=()=>{lmEd=b.dataset.lq;lmBox();const i=$("lqIn");if(i){i.focus();i.select()}});
   const ok=P.querySelector("[data-lqok]");if(ok){const i=$("lqIn");ok.onclick=()=>lmSet(ok.dataset.lqok,i.value);i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();lmSet(ok.dataset.lqok,i.value)}else if(e.key==="Escape"){lmEd=null;lmBox()}})}}
 window.lmBox=function(){const P=$("lmPart");if(!P)return;rowsInit();
   const left=Math.round(lmRows.reduce((a,x)=>a+(x.price||0),0)),U=usedAuto(left);
@@ -230,21 +238,49 @@ if(typeof renderMedOut==="function"){const _m=renderMedOut;renderMedOut=function
 const _rf=renderFeed;renderFeed=function(){const x=_rf.apply(this,arguments);autoRates();bqSync();try{bqTag()}catch(e){}lkBar();return x};
 const _rd=render;render=function(){const x=_rd.apply(this,arguments);try{lkBar()}catch(e){}return x};
 /* ---------- new flock: carry kept feed + leftover medicine ---------- */
-let prev=null;
+let prev=null,cyT=0;
 $("confirmNew").addEventListener("click",()=>{if(!flockId||HPMODE!=="farm")return;const keep=wExtra.feedLeftDone&&wExtra.feedLeftKeep!==false;
   const fb=keep?feeds.filter(x=>x.baq&&x.bags):[],mb=medouts.filter(x=>x.baq);
   prev={id:flockId,no:flock&&flock.raw&&flock.raw.no,feed:fb.map(x=>({...x})),med:mb.map(x=>({...x}))};
   const n=r2(fb.reduce((a,x)=>a+(x.bags||0),0));if(n&&!$("sFeed").value)$("sFeed").value=n});
 $("sGo").addEventListener("click",()=>{const P=prev;if(!P||(!P.feed.length&&!P.med.length))return;const t0=Date.now();
-  const iv=setInterval(async()=>{if(Date.now()-t0>20000){clearInterval(iv);return}if(!liveFlock||liveFlock===P.id)return;clearInterval(iv);prev=null;
+  const iv=setInterval(async()=>{if(Date.now()-t0>20000){clearInterval(iv);return}if(!liveFlock||liveFlock===P.id)return;clearInterval(iv);prev=null;cyT=Date.now();
     const nf=liveFlock,start=$("sStart").value||todayISO(),now=new Date().toISOString(),from="From previous Flock"+(P.no?" ("+P.no+")":"");let seq=Date.now()%100000;
     for(const x of P.feed){const id="fdcy"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
       try{await db.doc("feedlog/"+id).set({kind:"in",date:start,bags:x.bags,type:x.type||"",name:from,loc:x.loc||"",rate:x.rate||0,price:x.price||0,priceManual:false,carry:true,fromFlock:P.id,seq:++seq,shed:"s1",flock:nf,createdAt:now,updatedAt:now})}catch(e){}}
     if(P.med.length){const did="prevstore";
       try{await db.doc("dealers/prevstore_"+nf).set({kind:"store",total:null,manual:false,shed:"s0",flock:nf,updatedAt:now})}catch(e){}
       for(const x of P.med){const id="mbcy"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-        try{await db.doc("medbuy/"+id).set({dealer:did,date:start,name:x.name||"",trad:x.trad||"",qty:x.qty||"",rate:x.rate||0,price:x.price||0,carry:true,fromFlock:P.id,seq:++seq,shed:"s1",flock:nf,createdAt:now})}catch(e){}}}
+        try{await db.doc("medbuy/"+id).set({dealer:did,date:start,name:x.name||"",trad:x.trad||"",qty:x.qty||"",rate:x.rate||0,price:x.price||0,carry:true,fromFlock:P.id,fromKey:cyK(x),seq:++seq,shed:"s1",flock:nf,createdAt:now})}catch(e){}}}
   },400)});
+/* v1.26.90 (her 2026-12-15): the farm phone keeps the new flock's Previous Store Medicine in step with the previous flock's بقایا lines
+   (also when the 20-second carry above did not finish, or بقایا is written later). Each line comes once (fromKey); only carried lines are touched. */
+const cyK=x=>[nk(x.name),String(x.qty||"").replace(/\s+/g,"").toLowerCase(),+x.rate||0,nk(x.trad)].join("|");
+let cyBusy=false,cySig="";
+function cyPrev(id){const L=allFlocks.filter(f=>(+f.house||1)===1),i=L.findIndex(f=>f.id===id);return i>0?{lf:L[i],P:L[i-1]}:null}
+async function cyAuto(){if(cyBusy||prev||Date.now()-cyT<90000||HPMODE!=="farm"||!canWrite||!db||oldView)return;cyBusy=true;
+  try{const live=h1Flock||liveFlock;if(!live||!RAW.medout||!RAW.medbuy||!RAW.feedlog)return;
+    const pp=cyPrev(live);if(!pp)return;const {lf,P}=pp;if(String(lf.start||"")<"2026-12-01")return;
+    const fw=x=>x.flock||legacyFlock||h1Flock||liveFlock;
+    const med=RAW.medout.filter(x=>x.baq&&fw(x)===P.id),car=RAW.medbuy.filter(x=>x.carry&&fw(x)===live&&x.dealer==="prevstore"&&(!x.fromFlock||x.fromFlock===P.id));
+    let fd=RAW.feedlog.filter(x=>x.baq&&x.bags&&fw(x)===P.id);const fdDone=RAW.feedlog.some(x=>fw(x)===live&&(x.carry||/^From previous Flock/.test(x.name||"")));
+    const sig=live+"|"+med.map(cyK).sort().join(",")+"|"+car.map(x=>x.fromKey||cyK(x)).sort().join(",")+"|"+fd.length+fdDone;
+    if(sig!==cySig){cySig=sig;return} /* act only when the same twice in a row (a save on another phone rewrites the lines) */
+    const want={};med.forEach(x=>{const k=cyK(x);(want[k]=want[k]||[]).push(x)});const have={};car.forEach(x=>{const k=x.fromKey||cyK(x);(have[k]=have[k]||[]).push(x)});
+    const add=[],del=[];Object.keys(want).forEach(k=>{const n=want[k].length-(have[k]||[]).length;for(let i=0;i<n;i++)add.push(want[k][i])});
+    Object.keys(have).forEach(k=>{const n=have[k].length-(want[k]||[]).length;for(let i=0;i<n;i++)del.push(have[k][have[k].length-1-i])});
+    let doF=fd.length&&!fdDone;if(!add.length&&!del.length&&!doF)return;
+    if(doF){const ex=(await db.doc("flocks/"+P.id+"/weeks/extra").get()).data()||{};if(!(ex.feedLeftDone&&ex.feedLeftKeep!==false))doF=false}
+    const start=lf.start||todayISO(),now=new Date().toISOString(),pno=P.no||(P.raw&&P.raw.no),from="From previous Flock"+(pno?" ("+pno+")":"");let seq=Date.now()%100000;
+    if(doF)for(const x of fd){const id="fdcy"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      await db.doc("feedlog/"+id).set({kind:"in",date:start,bags:x.bags,type:x.type||"",name:from,loc:x.loc||"",rate:x.rate||0,price:x.price||0,priceManual:false,carry:true,fromFlock:P.id,seq:++seq,shed:"s1",flock:live,createdAt:now,updatedAt:now})}
+    if(add.length&&!(RAW.dealers||[]).some(y=>y.id==="prevstore_"+live))await db.doc("dealers/prevstore_"+live).set({kind:"store",total:null,manual:false,shed:"s0",flock:live,updatedAt:now});
+    for(const x of add){const id="mbcy"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      await db.doc("medbuy/"+id).set({dealer:"prevstore",date:start,name:x.name||"",trad:x.trad||"",qty:x.qty||"",rate:x.rate||0,price:x.price||0,carry:true,fromFlock:P.id,fromKey:cyK(x),seq:++seq,shed:"s1",flock:live,createdAt:now})}
+    for(const x of del)await db.doc("medbuy/"+x.id).delete();
+  }catch(e){console.log("cyAuto",e&&e.message)}finally{cyBusy=false}}
+setTimeout(()=>{cyAuto();setInterval(cyAuto,30000)},10000);
+
 /* ---------- supervisor: leftover medicine box when birds reach 0 ---------- */
 function supNeed(){if(HPMODE!=="sup"||!flock)return false;const h=compute(days),l=h[h.length-1];return !!(l&&flock.placed&&l.bRem<=0)||!!(wExtra&&wExtra.finalEnd)}
 function slBox(){if(HPMODE!=="sup")return;let b=$("slBox");if(!b){b=document.createElement("div");b.id="slBox";b.hidden=true;b.dir="ltr";const bn=document.querySelector(".hpsupb"),sr=$("srBox");if(sr&&sr.parentNode)sr.after(b);else if(bn)bn.after(b);else $("vDaily").prepend(b);

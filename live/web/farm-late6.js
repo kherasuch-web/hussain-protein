@@ -5,7 +5,9 @@ const $m=id=>document.getElementById(id);
 let MU=[], muDayN=null, muRows=[], muPickOpen=-1, muWipeSure=false, muDetail=null, muSub=false;
 const muTest=()=>HPMODE==="farm"&&!!flockId&&flockId!==liveFlock&&(f1=>!!f1&&flockId===f1.id)(allFlocks.find(f=>f.no==1)||allFlocks[0]);
 const muLive=()=>!!flock&&!!flockId&&((+((flock.raw||{}).no)||0)>=3||String(flock.start||"")>"2026-12-02");
-const muOn=()=>(HPMODE==="farm"||HPMODE==="sup")&&/گڑیانوال|bagri/i.test(typeof shedNm!=="undefined"?shedNm:"")&&(muLive()||muTest());
+const muBag=()=>/گڑیانوال|bagri/i.test(typeof shedNm!=="undefined"?shedNm:"");
+const muOld=()=>!!(typeof cfgApp!=="undefined"&&cfgApp&&cfgApp.medOld); /* v1.26.90 farm switch 'پرانی میڈیسن' */
+const muOn=()=>(HPMODE==="farm"||HPMODE==="sup")&&muBag()&&((muLive()&&!muOld())||muTest());
 let STK={b:[],o:[]},stkLast="";
 const UNITS=[[/^(l|ltr|ltrs|lt|liter|liters|litre|litres|لیٹر)$/,"Ltr"],[/^(ml|mls)$/,"ml"],[/^(kg|kgs|kilo|کلو)$/,"kg"],[/^(g|gm|gms|gram|grams|گرام)$/,"g"],[/^(bottle|bottles|btl|btls|bot|بوتل|بوتلیں)$/,"Bottle"],[/^(packet|packets|pkt|pkts|pckt|pckts|pkct|pack|packs|پیکٹ)$/,"Packet"],[/^(peti|petti|pети|پیٹی)$/,"Peti"],[/^(sachet|sachets|ساشے)$/,"Sachet"],[/^(box|boxes|ڈبہ|ڈبے|daby|dabay|dabba|dabbay|dabe)$/,"Daby"],[/^(vial|vials|vile|viles)$/,"Vial"],[/^(tab|tabs|tablet|tablets|tblt|tblts)$/,"Tab"],[/^(bag|bags|بوری)$/,"Bag"],[/^(cotton|cottons|carton|cartons|کاٹن)$/,"Cotton"],[/^(balty|balty|balti|bucket|buckets|بالٹی)$/,"Balty"],[/^(dose|doses)$/,"Dose"],[/^(pcs|pc|piece|pieces|عدد)$/,"Pcs"]];
 function pq(s){s=String(s||"").replace(/,/g,"").trim().replace(/(\d+(?:\.\d+)?)\s*k\s+(?=[a-z])/i,(m,n)=>String(parseFloat(n)*1000)+" ");const m=s.match(/(\d+(?:\.\d+)?)\s*([A-Za-z؀-ۿ]+)?/);if(!m)return null;
@@ -115,10 +117,17 @@ const nm=(d,tm)=>t=>{const a=[...new Set((d?d.items||[]:[]).filter(i=>(i.t==="n"
 const or=render;render=function(){const r=or.apply(this,arguments);if(tab==="tmed"){tb.setAttribute("aria-selected","true");const hist=dayList(),tm={};stock().l.forEach(x=>{const t=String(x.trad||"").split(",")[0].trim();if(t)tm[x.k]=t});
   $m("hist").innerHTML=`<thead><tr><th class="en">Date</th><th class="en">Day</th><th class="en">Day Medicine</th><th class="en">Night Medicine</th><th class="en">Water (Ltr)</th></tr></thead><tbody>`+hist.map(r=>{const d=muDoc(r.day),f=nm(d,tm),w=d&&d.water!=null?d.water:r.water;return `<tr data-mu="${r.day}"><td class="num">${r.date}</td><td class="num">${r.day}${HPMODE==="farm"&&d&&d.by==="sup"?'<i class="u musp">سپروائزر</i>':""}</td><td class="medt"><div class="en mu3">${f("d")}</div></td><td class="medt"><div class="en mu3">${f("n")}</div></td><td class="num">${w!=null?F(w):"—"}</td></tr>`}).join("")+"</tbody>";try{hpHistCut()}catch(e){}}else tb.setAttribute("aria-selected","false");return r};
 $m("hist").addEventListener("click",e=>{const t=e.target.closest("tr[data-mu]");if(!t||tab!=="tmed")return;e.stopPropagation();window.muOpenPage();goDay(+t.dataset.mu)},true);
-setInterval(()=>{const on=muOn();{const l=muTest()?"Test Medicine":"Med Usage";if(tb.textContent!==l)tb.textContent=l}
+setInterval(()=>{const on=muOn();
   if(on&&HPMODE==="farm"&&muLive()&&db&&typeof canWrite!=="undefined"&&canWrite){const nmD=new Set((typeof dealers!=="undefined"?dealers:[]).filter(d=>d.nomed).map(d=>d.id)),m=x=>({name:x.name||"",trad:x.trad||"",qty:x.qty||"",date:x.date||"",...(nmD.has(x.dealer)?{nm:1}:{})}),o={b:(medbuys||[]).map(m),o:(typeof medouts!=="undefined"?medouts:[]).map(m)},j=flockId+JSON.stringify(o);if(j!==stkLast){stkLast=j;db.doc("medusage/stk_"+flockId).set({kind:"stk",flock:flockId,shed:"s1",...o,updatedAt:new Date().toISOString()}).catch(()=>{stkLast=""})}}
   if(HPMODE==="sup"){const nv=$m("smNav");let u=$m("smNavU");if(nv&&!u){u=document.createElement("button");u.type="button";u.id="smNavU";u.innerHTML='<i>💉</i><span class="en">Usage</span>';u.addEventListener("click",()=>window.muOpenPage());nv.appendChild(u)}if(u&&u.hidden===on)u.hidden=!on}
-  if(btn.hidden===on)btn.hidden=!on;if(tb.hidden===on)tb.hidden=!on;if(!on&&tab==="tmed"){tab="med";try{setTab("med")}catch(e){}}if(on)sub();if(!on&&!$m("muPage").hidden)close()},700);
+  if(btn.hidden===on)btn.hidden=!on;if(tb.hidden===on)tb.hidden=!on;
+  /* v1.26.90 (her 2026-12-15): new way = Usage only (daily name section + old Medicine tab hidden, Usage tab named Medicine); 'پرانی میڈیسن' On = old way */
+  {const nw=on&&muLive()&&!muTest(),sec=document.querySelector(".sec.med"),tm=$m("tMed");if(sec&&(sec.style.display==="none")!==nw)sec.style.display=nw?"none":"";if(tm&&tm.hidden!==nw)tm.hidden=nw;
+   const l=nw?"Medicine":muTest()?"Test Medicine":"Med Usage";if(tb.textContent!==l)tb.textContent=l;if(nw&&tab==="med")tb.click();
+   let r=$m("muOldRow");const show=(HPMODE==="farm"||HPMODE==="ro")&&muBag()&&muLive()&&!muTest();
+   if(!r&&show&&$m("mbAll")){r=document.createElement("div");r.id="muOldRow";r.className="frow";r.innerHTML='<span class="ur">پرانی میڈیسن</span><button type="button" id="muOldB" style="min-width:110px">Off</button>';const sc=$m("mbAll").closest("section");(sc||$m("mbAll")).after(r);
+     $m("muOldB").addEventListener("click",async()=>{if(!(typeof canWrite!=="undefined"&&canWrite)||HPMODE!=="farm"||!db)return;const b=$m("muOldB");b.disabled=true;try{await db.doc("config/app").set({...cfgApp,medOld:!muOld()})}catch(e){}b.disabled=false})}
+   if(r){r.hidden=!show;const b=$m("muOldB"),o=muOld();b.textContent=o?"On":"Off";b.className=o?"save":"ghost";b.disabled=!(HPMODE==="farm"&&typeof canWrite!=="undefined"&&canWrite)}}if(!on&&tab==="tmed"){tab="med";try{setTab("med")}catch(e){}}if(on)sub();if(!on&&!$m("muPage").hidden)close()},700);
 $m("muBack").addEventListener("click",()=>{if(navGuard())close()});
 const ob=window.hpBack;window.hpBack=function(){if(!$m("muPage").hidden){if(navGuard())close();return true}return ob?ob():false};
 $m("muPrev").addEventListener("click",()=>{if(!navGuard())return;const dl=dayList(),i=dl.findIndex(r=>r.day===muDayN);if(i>0)goDay(dl[i-1].day)});

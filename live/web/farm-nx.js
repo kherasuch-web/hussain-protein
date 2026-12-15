@@ -89,3 +89,23 @@ document.addEventListener("click",async e=>{const bx=e.target.closest("#spayBox 
 /* salary PDF: paid lines after the totals */
 function spPdfSum(){try{const B=spBlocks(),many=B.length>1,out=[];B.forEach(b=>{const L=spPays(b.k);if(!L.length)return;const paid=Math.round(L.reduce((a,x)=>a+(+x.amount||0),0));
   L.forEach(x=>out.push(["Paid"+(many?" · "+b.nm:"")+" ("+dmy(x.date)+(x.via?" · "+x.via:"")+")","Rs "+F(x.amount)]));if(b.net-paid>0)out.push(["Remaining"+(many?" · "+b.nm:""),"Rs "+F(b.net-paid)])});return out}catch(e){return []}}
+/* v1.26.90 (her 2026-12-15): new flock Previous Store - list of the previous flock's medicine; farm adds an opened bottle / packet that was not counted */
+let pmEd=null;
+/* her 2026-12-15: only medicine that is not already in بقایا (this store, or the previous flock's بقایا lines) */
+function pmHave(){const L=allFlocks.filter(f=>(+f.house||1)===1),i=L.findIndex(f=>f.id===flockId),pid=i>0?L[i-1].id:null,fw=x=>x.flock||legacyFlock||h1Flock||liveFlock;
+  return medbuys.filter(x=>x.dealer==="prevstore").concat(pid?(RAW.medout||[]).filter(x=>x.baq&&fw(x)===pid):[])}
+function pmDraw(){const el=document.querySelector('#mbDealers .mbsec[data-dealer="prevstore"]');if(!el)return;let b=el.querySelector(".pmbox");
+  const ok=canWrite&&HPMODE==="farm"&&!oldView&&typeof pmG==="function";const G=ok?pmG(pmHave()):[];
+  if(!b){const tw=el.querySelector(".mbtab");if(!tw)return;b=document.createElement("div");b.className="pmbox";tw.closest(".tablewrap").after(b)}
+  b.hidden=!G.length;if(!G.length){b.innerHTML="";return}
+  const op=!!window.pmOpen;b.innerHTML=`<button type="button" class="pmhead" data-pmtog="1"><span>${op?"▼":"▶"}</span> <span class="ur">پچھلے فلاک کی میڈیسن</span> <b>${G.length}</b></button>`+(op?`<div class="tablewrap"><table class="fdt pmtab"><tbody>`+G.map(g=>`<tr><td>${esc(g.name)}<span class="lqs">${esc(g.src)} · ${esc(g.qd)} · Rate ${g.rate?F(g.rate):"..."}</span></td><td class="amt">${pmEd===g.k?`<span class="lqed"><input class="txt" id="pmIn" inputmode="decimal" placeholder="${esc(g.ut||"")}"><button type="button" class="lqok" data-pmok="${esc(g.k)}">✓</button></span>`:`<button type="button" class="lqb" data-pm="${esc(g.k)}">شامل کریں</button>`}</td></tr>`).join("")+`</tbody></table></div>`:"")+`<div class="toast" id="pmToast" role="status"></div>`;
+  const i=$("pmIn");if(i){i.focus();i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();b.querySelector("[data-pmok]").click()}else if(e.key==="Escape"){pmEd=null;pmDraw()}})}}
+document.addEventListener("click",async e=>{if(e.target.closest(".pmbox [data-pmtog]")){e.stopPropagation();window.pmOpen=!window.pmOpen;pmEd=null;pmDraw();return}
+  const a=e.target.closest("[data-pm],[data-pmok]");if(!a||!a.closest(".pmbox"))return;e.stopPropagation();
+  if(a.dataset.pm){pmEd=a.dataset.pm;pmDraw();return}
+  const g=pmG(pmHave()).find(x=>x.k===a.dataset.pmok),v=String(($("pmIn")||{}).value||"").trim();if(!g)return;
+  const m=v.replace(/,/g,"").match(/\d+(\.\d+)?/);if(!m||!(parseFloat(m[0])>0)){pmEd=null;pmDraw();return}
+  const n=parseFloat(m[0]),u=v.replace(/,/g,"").replace(/-?\d+(\.\d+)?/,"").trim()||g.ut||"",qty=F(n)+(u?" "+u:""),now=new Date().toISOString();a.disabled=true;
+  const ok=await write(db.doc("medbuy/mbpm"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)),{dealer:"prevstore",date:todayISO(),name:g.name,trad:g.trad||"",qty,rate:g.rate||null,price:g.rate&&u.toLowerCase()===String(g.ut||"").toLowerCase()?Math.round(g.rate*n):null,fromPrev:true,seq:Date.now()%1e7,shed:"s1",flock:flockId,createdAt:now,updatedAt:now});
+  pmEd=null;pmDraw();toast("pmToast",ok?"Saved: "+g.name+" · "+qty:"Could not save. Please try again.",!ok)},true);
+{const o=window.renderMed;if(typeof o==="function")window.renderMed=function(){const r=o.apply(this,arguments);try{pmDraw()}catch(e){console.log("pm",e&&e.message)}return r}}

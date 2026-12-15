@@ -1,11 +1,11 @@
 {
- "ver": "1.26.89",
- "note": "Next flock entries for In Feed, Medicine and Supervisor Advance (Bagri); Salary paid record under Final Salary; per-farm live updates (farms field)",
- "noteUr": "اگلا فلاک (فیڈ، میڈیسن، ایڈوانس)، تنخواہ دی، فارم کے حساب سے اپڈیٹ",
+ "ver": "1.26.90",
+ "note": "Old flock leftover medicine auto-carried into new flock; 'Old medicine' switch (Bagri); previous flock medicine list in leftover list and Previous Store",
+ "noteUr": "پرانے فلاک کی بقایا میڈیسن نئے فلاک میں، پرانی میڈیسن بٹن، پچھلے فلاک کی میڈیسن لسٹ",
  "android": {
-  "zip": "android-1.26.89.zip",
+  "zip": "android-1.26.90.zip",
   "minBuild": 27,
-  "sha256": "f9eeafc934d3f8081fdfa451b9b7a415abeb4c7aa6aef48b9c7f8dd93aa5daab"
+  "sha256": "d54ad6b4194cd71fbcb8f57f776838890b57513608648d97fe400ff11b7ed20c"
  },
  "windows": {
   "files": [
@@ -45,5 +45,9 @@
  "to": [
   "farm",
   "main"
+ ],
+ "farms": [
+  "bagri",
+  "گڑیانوال"
  ]
 }
