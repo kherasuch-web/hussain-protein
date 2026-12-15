@@ -70,7 +70,7 @@ let mt=0;function lkMsg(m){let e=$("lkMsg");if(!e){e=document.createElement("div
 const RK=new Set(["rate","price","priceManual","updatedAt","savedAt","feedrate","feed","feedManual","rateAuto"]);
 function allowed(p,d,del){if(!isClosed())return true;const a=String(p).split("/"),E=wExtra.finalEnd;
   /* v1.26.73: after End Date the whole flock stays editable till Lock flock; only dates after End Date are refused (except General Sale, Spendings, Supervisor Advance) */
-  if(a[0]==="spendings"||a[0]==="supervisor"||a[0]==="gensale")return true;
+  if(a[0]==="spendings"||a[0]==="supervisor"||a[0]==="gensale"||a[0]==="salary")return true; /* v1.26.92 (her 2026-12-15): salary is paid after flock end -> salary dates after End Date allowed till Lock */
   if(d&&d.nextFl)return true; /* v1.26.89 next-flock entries are written after End Date */
   if(a[0]==="flocks"){if(a[1]!==flockId||a.length<4||a[2]!=="days"||del)return true;const di=dayISO(+a[3]);if(di>E){lkMsg("End Date ("+dmy(E)+") کے بعد کا دن نہیں لکھ سکتے۔");return false}return true}
   if(!FLOCKED.has(a[0])||a.length!==2)return true;

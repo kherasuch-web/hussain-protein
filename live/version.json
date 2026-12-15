@@ -1,11 +1,11 @@
 {
- "ver": "1.26.91",
- "note": "Daily report: 'Write medicine' button opens Medicine Usage for that day, old-medicine switch beside Medicine heading; supervisor Labour Advance (Bagri)",
- "noteUr": "روزانہ رپورٹ میں میڈیسن لکھیں بٹن، پرانی میڈیسن بٹن سرخی کے سامنے، سپروائزر کا لیبر ایڈوانس",
+ "ver": "1.26.92",
+ "note": "Salary dates (Salary Date, salary paid, leaving) can be after End Date till Lock",
+ "noteUr": "فلاک ختم ہونے کے بعد کی تاریخ سے سیلری",
  "android": {
-  "zip": "android-1.26.91.zip",
+  "zip": "android-1.26.92.zip",
   "minBuild": 27,
-  "sha256": "7960e98fc9c5fb1a090a1287e2a68713fcc4c774dd6012cfd470a9923a682829"
+  "sha256": "5705b15e93381a7b68200a8b63d42d611591a983bb5b24bb0e84251d616b9a17"
  },
  "windows": {
   "files": [
