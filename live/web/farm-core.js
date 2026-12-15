@@ -1264,7 +1264,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
   {const _doc=db.doc.bind(db);db.doc=p=>{const r=_doc(p),c=String(p).split("/")[0];if(FLOCKED.has(c)&&r.set){const st=r.set.bind(r);r.set=d=>st(d&&typeof d==="object"&&flockId&&(d.flock===undefined||(FARMWIDE.has(c)&&d.flock===flockId))?{...d,flock:FARMWIDE.has(c)?fwFlock():flockId}:d)}return r}}
   try{const u=await window.claude.use("user");const w=u?await u.can("data.write"):null;if(w===false){canWrite=baseWrite=false;setStatus("آپ یہ ریکارڈ دیکھ سکتے ہیں مگر بدل نہیں سکتے۔",true)}}catch(e){}
   db.collection("spendings").onSnapshot(s=>{
-    RAW.spendings=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");window.frRecv=RAW.spendings.filter(x=>x.type==="recv"&&inFW(x));spends=RAW.spendings.filter(x=>x.type!=="recv"&&inFW(x));nfSplit();hsFwMove();window.matMerge&&matMerge();
+    RAW.spendings=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");window.frRecv=RAW.spendings.filter(x=>x.type==="recv"&&inFW(x));window.frAcc=RAW.spendings.filter(x=>x.type==="frx"&&inFW(x));spends=RAW.spendings.filter(x=>x.type!=="recv"&&x.type!=="frx"&&inFW(x));nfSplit();hsFwMove();window.matMerge&&matMerge();
     if(view==="spend")renderSpend();if(view==="main")renderMain();if(view==="med")try{renderMed()}catch(e){}
   },e=>{});
   db.collection("dealers").onSnapshot(s=>{
@@ -1324,7 +1324,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
 // ---------- v1.14: old flocks (view only) ----------
 function derive(){
   const g=k=>(RAW[k]||[]).filter(inF);
-  const gw=k=>(RAW[k]||[]).filter(inFW);spends=gw("spendings").filter(x=>x.type!=="recv");nfSplit();window.frRecv=gw("spendings").filter(x=>x.type==="recv");medbuys=gw("medbuy");nxM();medouts=gw("medout");sals=(RAW.salary||[]).filter(inFW);{const a=(RAW.supervisor||[]).filter(inFW);sups=a.filter(x=>x.kind!=="cp");suCps=a.filter(x=>x.kind==="cp");nxS()}sdealers=(RAW.saledealers||[]).filter(inFW);svehs=g("salev");
+  const gw=k=>(RAW[k]||[]).filter(inFW);spends=gw("spendings").filter(x=>x.type!=="recv"&&x.type!=="frx");nfSplit();window.frRecv=gw("spendings").filter(x=>x.type==="recv");window.frAcc=gw("spendings").filter(x=>x.type==="frx");medbuys=gw("medbuy");nxM();medouts=gw("medout");sals=(RAW.salary||[]).filter(inFW);{const a=(RAW.supervisor||[]).filter(inFW);sups=a.filter(x=>x.kind!=="cp");suCps=a.filter(x=>x.kind==="cp");nxS()}sdealers=(RAW.saledealers||[]).filter(inFW);svehs=g("salev");
   kvehs=g("kandav");krates=g("kandarate");gsales=(RAW.gensale||[]).filter(inFW);srates=g("salerate");feeds=gw("feedlog");nxF();window.matMerge&&matMerge();
   const all=RAW.dealers||[];mbStore=all.find(x=>x.id===storeId())||null;dealers=all.filter(x=>x.shed==="s1"&&!/^prevstore/.test(x.id)&&inFW(x));
 }

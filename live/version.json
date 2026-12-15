@@ -1,55 +1,54 @@
 {
- "ver": "1.26.92",
- "note": "Salary dates (Salary Date, salary paid, leaving) can be after End Date till Lock",
- "noteUr": "فلاک ختم ہونے کے بعد کی تاریخ سے سیلری",
- "android": {
-  "zip": "android-1.26.92.zip",
-  "minBuild": 27,
-  "sha256": "5705b15e93381a7b68200a8b63d42d611591a983bb5b24bb0e84251d616b9a17"
- },
- "windows": {
-  "files": [
-   "index.html",
-   "app.js",
-   "farm.html",
-   "farm.css",
-   "farm.js",
-   "farm-boot.js",
-   "farm-core.js",
-   "farm-late1.js",
-   "farm-late2.js",
-   "farm-late3.js",
-   "farm-late4.js",
-   "farm-late5.js",
-   "farm-late6.js",
-   "farm-ladv.js",
-   "farm-errlog.js",
-   "farm-feed.js",
-   "farm-med.js",
-   "farm-sale.js",
-   "farm-spend.js",
-   "farm-nx.js",
-   "farm-house.js",
-   "farm-main.js",
-   "farm-pdf.js",
-   "farm-widget.js",
-   "farm-widget-data.js",
-   "rates.html",
-   "rates.js",
-   "rates-hist.json",
-   "market.json",
-   "balance.html",
-   "balance.js"
+  "ver": "1.26.93",
+  "note": "Farhan Account: part amount, Account Entry, Received in account card (Source + Cash/EasyPaisa/Jazz Cash/Bank), plain General Spendings colours",
+  "noteUr": "فرحان اکاؤنٹ: جزوی رقم، اکاؤنٹ انٹری، اکاؤنٹ میں رسیوڈ (سورس + کیش/ایزی پیسہ/جاز کیش/بینک)، جنرل اخراجات سادہ رنگ",
+  "android": {
+    "zip": "android-1.26.93.zip",
+    "minBuild": 27,
+    "sha256": "40ac82bb29d40d06cf892b973394c802e04a2277526b4c70d9305dd9b2672665"
+  },
+  "windows": {
+    "files": [
+      "index.html",
+      "app.js",
+      "farm.html",
+      "farm.css",
+      "farm.js",
+      "farm-boot.js",
+      "farm-core.js",
+      "farm-late1.js",
+      "farm-late2.js",
+      "farm-late3.js",
+      "farm-late4.js",
+      "farm-late5.js",
+      "farm-late6.js",
+      "farm-ladv.js",
+      "farm-errlog.js",
+      "farm-feed.js",
+      "farm-med.js",
+      "farm-sale.js",
+      "farm-spend.js",
+      "farm-nx.js",
+      "farm-house.js",
+      "farm-main.js",
+      "farm-pdf.js",
+      "farm-widget.js",
+      "farm-widget-data.js",
+      "rates.html",
+      "rates.js",
+      "rates-hist.json",
+      "market.json",
+      "balance.html",
+      "balance.js"
+    ],
+    "minDesk": "1.26.0"
+  },
+  "to": [
+    "farm",
+    "main"
   ],
-  "minDesk": "1.26.0"
- },
- "to": [
-  "farm",
-  "main",
-  "sup"
- ],
- "farms": [
-  "bagri",
-  "گڑیانوال"
- ]
+  "farms": [
+    "bagri",
+    "گڑیانوال"
+  ]
 }
