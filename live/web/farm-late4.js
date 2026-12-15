@@ -239,7 +239,7 @@ function hl(){const bx=$("smBox");if(!bx||HPMODE!=="farm"||!flockId)return;
   if(!bx.querySelector(".hltx")){const w=document.createElement("div");w.className="hltx";bx.prepend(w);w.append(bx.querySelector("b"));const m=document.createElement("span");m.className="hlmed";w.append(m);w.append(bx.querySelector("small"))}
   const sn=seenD(),D=Object.values(supd).filter(d=>d.flock===flockId&&d.day&&ts(d.savedAt)>sn).sort((a,b)=>a.day-b.day);
   let sm=0;try{sm=+(localStorage.getItem("hp-smseen")||0)}catch(e){}
-  const M=supmeds.filter(x=>(!x.flock||x.flock===flockId)&&Date.parse(x.createdAt||0)>sm);
+  const M=supmeds.filter(x=>x.kind!=="ladv"&&(!x.flock||x.flock===flockId)&&Date.parse(x.createdAt||0)>sm);
   if(supView||(!D.length&&!M.length)){bx.hidden=true;return}
   const who=supInfo.name||"سپروائزر",b=bx.querySelector("b"),med=bx.querySelector(".hlmed"),sm2=bx.querySelector("small");
   const last=[...D.map(d=>ts(d.savedAt)),...M.map(x=>Date.parse(x.createdAt||0))].reduce((a,c)=>Math.max(a,c),0),dt=new Date(last);

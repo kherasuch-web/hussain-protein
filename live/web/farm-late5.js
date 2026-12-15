@@ -383,7 +383,7 @@ function make(){let b=$("supBtn");if(b)return b;const row=$("flRow");if(!row)ret
 function up(){const b=make();if(!b)return;
   const show=HPMODE==="farm"&&!!flockId&&!oldView&&!supView&&view==="daily"&&!!(supInfo&&supInfo.name);if(b.hidden!==!show)b.hidden=!show;if(!show)return;
   const D=Object.values(supd).filter(d=>d.flock===flockId&&d.day&&ts(d.savedAt)>ls("hp-sdseen",Date.now()-2*864e5)).length>0;
-  const M=supmeds.filter(x=>(!x.flock||x.flock===flockId)&&Date.parse(x.createdAt||0)>ls("hp-smseen",0)).length>0;
+  const M=supmeds.filter(x=>x.kind!=="ladv"&&(!x.flock||x.flock===flockId)&&Date.parse(x.createdAt||0)>ls("hp-smseen",0)).length>0;
   const c=D&&M?"sdm":D?"sd":M?"sm":"";if(b.className!==c)b.className=c;
   const t=D&&M?"Daily + Medicine":D?"Daily report":M?"Medicine":"Supervisor";if(b.title!==t)b.title=t}
 /* flock list beside the top chip */

@@ -205,7 +205,7 @@ function renderSupMed(){renderSupRem();try{
     const u=k=>[...new Set(supmeds.map(x=>x[k]).filter(Boolean))].sort();sugData.smName=u("name");sugData.smTrad=u("trad");sugData.smQty=u("qty");sugData.smParty=u("party");return}
   if(HPMODE!=="farm")return;
   $("svMedIn").innerHTML=smTable("in");$("svMedOut").innerHTML=smTable("out");
-  const seen=+(localStorage.getItem("hp-smseen")||0),nw=supmeds.filter(x=>(!x.flock||x.flock===flockId)&&Date.parse(x.createdAt||0)>seen),bx=$("smBox");
+  const seen=+(localStorage.getItem("hp-smseen")||0),nw=supmeds.filter(x=>x.kind!=="ladv"&&(!x.flock||x.flock===flockId)&&Date.parse(x.createdAt||0)>seen),bx=$("smBox");
   if(nw.length&&!supView){const last=nw.map(x=>x.createdAt).sort().pop(),d=new Date(last);bx.querySelector("b").textContent=(supInfo.name||"سپروائزر")+" نے میڈیسن کی "+nw.length+" نئی اینٹری"+(nw.length>1?"اں":"")+" بھیجی ہیں";
     bx.querySelector("small").textContent=dmy(last.slice(0,10))+" · "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});bx.hidden=false}else bx.hidden=true;
 }catch(e){}}

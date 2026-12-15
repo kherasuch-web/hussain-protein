@@ -1,11 +1,11 @@
 {
- "ver": "1.26.90",
- "note": "Old flock leftover medicine auto-carried into new flock; 'Old medicine' switch (Bagri); previous flock medicine list in leftover list and Previous Store",
- "noteUr": "پرانے فلاک کی بقایا میڈیسن نئے فلاک میں، پرانی میڈیسن بٹن، پچھلے فلاک کی میڈیسن لسٹ",
+ "ver": "1.26.91",
+ "note": "Daily report: 'Write medicine' button opens Medicine Usage for that day, old-medicine switch beside Medicine heading; supervisor Labour Advance (Bagri)",
+ "noteUr": "روزانہ رپورٹ میں میڈیسن لکھیں بٹن، پرانی میڈیسن بٹن سرخی کے سامنے، سپروائزر کا لیبر ایڈوانس",
  "android": {
-  "zip": "android-1.26.90.zip",
+  "zip": "android-1.26.91.zip",
   "minBuild": 27,
-  "sha256": "d54ad6b4194cd71fbcb8f57f776838890b57513608648d97fe400ff11b7ed20c"
+  "sha256": "7960e98fc9c5fb1a090a1287e2a68713fcc4c774dd6012cfd470a9923a682829"
  },
  "windows": {
   "files": [
@@ -22,6 +22,7 @@
    "farm-late4.js",
    "farm-late5.js",
    "farm-late6.js",
+   "farm-ladv.js",
    "farm-errlog.js",
    "farm-feed.js",
    "farm-med.js",

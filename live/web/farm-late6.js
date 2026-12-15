@@ -45,7 +45,7 @@ function stock(upTo){
 function muMatch(n,v){if(!v)return true;const z=t=>t.replace(/[^a-z0-9]/g,"");if(n.includes(v)||z(n).includes(z(v)))return true;const a=z(v);if(a.length<4)return false;return n.split(/[\s,·\/()-]+/).some(w=>z(w).startsWith(a.slice(0,4)))}
 function uq(it){let ik=String(it.k||""),q=Number(it.q)||0,iu=it.unit;if(/\|g$/.test(ik)){ik=ik.slice(0,-2)+"|kg";q/=1000;iu="kg"}else if(/\|ml$/.test(ik)){ik=ik.slice(0,-3)+"|Ltr";q/=1000;iu="Ltr"}{const x=normU(iu);if(x.f!==1){q*=x.f}iu=x.u}it={...it,k:ik,unit:iu};const k=resK(it.k);const c=(CFG.conv||{})[it.k]||(CFG.conv||{})[k];if(c&&it.unit&&it.unit!==c.u&&it.unit===String(it.k).split("|")[1])q*=c.n;return {k,q}}
 const cls=r=>r.rem<0?"out":(r.inn>0&&r.rem<=r.inn*0.2)?"low":"";
-const dayList=()=>{try{return compute(days)}catch(e){return []}};
+const dayList=()=>{let l=[];try{l=compute(days)}catch(e){}try{/* v1.26.91: today's not-yet-saved daily day can get its medicine first */const n=nextDay(),L=l.length?l[l.length-1].day:0;if(n>0&&n===L+1&&flock&&flock.start&&muLive())l=l.concat([{day:n,date:dateFor(n)}])}catch(e){}return l};
 const muDoc=n=>MU.find(d=>d.day===n);
 const remFor=(st,k)=>{k=resK(k);const r=st.l.find(x=>x.k===k);if(!r)return null;const own=(muDoc(muDayN)||{items:[]}).items.map(uq).filter(i=>i.k===k).reduce((a,i)=>a+i.q,0);return {rem:r.rem+own,unit:r.unit}};
 const ER=t=>({t,k:"",name:"",unit:"",u:"",q:""});
@@ -122,12 +122,16 @@ setInterval(()=>{const on=muOn();
   if(HPMODE==="sup"){const nv=$m("smNav");let u=$m("smNavU");if(nv&&!u){u=document.createElement("button");u.type="button";u.id="smNavU";u.innerHTML='<i>💉</i><span class="en">Usage</span>';u.addEventListener("click",()=>window.muOpenPage());nv.appendChild(u)}if(u&&u.hidden===on)u.hidden=!on}
   if(btn.hidden===on)btn.hidden=!on;if(tb.hidden===on)tb.hidden=!on;
   /* v1.26.90 (her 2026-12-15): new way = Usage only (daily name section + old Medicine tab hidden, Usage tab named Medicine); 'پرانی میڈیسن' On = old way */
-  {const nw=on&&muLive()&&!muTest(),sec=document.querySelector(".sec.med"),tm=$m("tMed");if(sec&&(sec.style.display==="none")!==nw)sec.style.display=nw?"none":"";if(tm&&tm.hidden!==nw)tm.hidden=nw;
+  {const nw=on&&muLive()&&!muTest(),sec=document.querySelector(".sec.med"),tm=$m("tMed");if(tm&&tm.hidden!==nw)tm.hidden=nw;
    const l=nw?"Medicine":muTest()?"Test Medicine":"Med Usage";if(tb.textContent!==l)tb.textContent=l;if(nw&&tab==="med")tb.click();
-   let r=$m("muOldRow");const show=(HPMODE==="farm"||HPMODE==="ro")&&muBag()&&muLive()&&!muTest();
-   if(!r&&show&&$m("mbAll")){r=document.createElement("div");r.id="muOldRow";r.className="frow";r.innerHTML='<span class="ur">پرانی میڈیسن</span><button type="button" id="muOldB" style="min-width:110px">Off</button>';const sc=$m("mbAll").closest("section");(sc||$m("mbAll")).after(r);
+   /* v1.26.91 (her): switch sits in daily report beside Medicine heading; new way = '💊 میڈیسن لکھیں' button opens Usage for the form's day */
+   const sm=document.querySelector(".sec.med"),h=sm&&sm.querySelector("h3");if(sm&&h&&!$m("muOldB")){const w=document.createElement("span");w.id="muOldW";w.className="muoldw";w.innerHTML='<span class="ur">پرانی میڈیسن</span><button type="button" id="muOldB">Off</button>';h.appendChild(w);
+     const d=document.createElement("div");d.className="mudy";d.innerHTML='<button type="button" class="addsale" id="muDayB"><span class="ur">💊 میڈیسن لکھیں</span></button><div id="muDayNm" class="mudnm"></div>';h.after(d);
+     $m("muDayB").addEventListener("click",()=>{const n=typeof editDay!=="undefined"&&editDay!=null?editDay:(typeof nextDay==="function"?nextDay():null);window.muOpenPage();if(n!=null&&dayList().some(r=>r.day===n))goDay(n)});
      $m("muOldB").addEventListener("click",async()=>{if(!(typeof canWrite!=="undefined"&&canWrite)||HPMODE!=="farm"||!db)return;const b=$m("muOldB");b.disabled=true;try{await db.doc("config/app").set({...cfgApp,medOld:!muOld()})}catch(e){}b.disabled=false})}
-   if(r){r.hidden=!show;const b=$m("muOldB"),o=muOld();b.textContent=o?"On":"Off";b.className=o?"save":"ghost";b.disabled=!(HPMODE==="farm"&&typeof canWrite!=="undefined"&&canWrite)}}if(!on&&tab==="tmed"){tab="med";try{setTab("med")}catch(e){}}if(on)sub();if(!on&&!$m("muPage").hidden)close()},700);
+   if(sm){if(sm.style.display==="none")sm.style.display="";sm.classList.toggle("munw",nw);const show=HPMODE==="farm"&&muBag()&&muLive()&&!muTest(),w=$m("muOldW");if(w&&w.hidden===show)w.hidden=!show;const b=$m("muOldB"),o=muOld();if(b){b.textContent=o?"On":"Off";b.className=o?"save":"ghost";b.disabled=!(typeof canWrite!=="undefined"&&canWrite)}
+     if(nw){const n=typeof editDay!=="undefined"&&editDay!=null?editDay:(typeof nextDay==="function"?nextDay():null),dc=n!=null?muDoc(n):null,g=t=>[...new Set((dc&&dc.items||[]).filter(i=>(i.t==="n"?"n":"d")===t).map(i=>String(i.name||"").trim()).filter(Boolean))].map(esc).join(", "),dd=g("d"),nn=g("n"),ht=dc?(dd?'<span class="ur">دن:</span> <bdi dir="ltr">'+dd+'</bdi>':"")+(nn?' &nbsp; <span class="ur">رات:</span> <bdi dir="ltr">'+nn+'</bdi>':"")+(dc.water!=null?' &nbsp; <span class="ur">پانی:</span> <bdi dir="ltr">'+F(dc.water)+'</bdi>':""):"",e=$m("muDayNm");if(e&&e.innerHTML!==ht)e.innerHTML=ht}}}
+  if(!on&&tab==="tmed"){tab="med";try{setTab("med")}catch(e){}}if(on)sub();if(!on&&!$m("muPage").hidden)close()},700);
 $m("muBack").addEventListener("click",()=>{if(navGuard())close()});
 const ob=window.hpBack;window.hpBack=function(){if(!$m("muPage").hidden){if(navGuard())close();return true}return ob?ob():false};
 $m("muPrev").addEventListener("click",()=>{if(!navGuard())return;const dl=dayList(),i=dl.findIndex(r=>r.day===muDayN);if(i>0)goDay(dl[i-1].day)});
