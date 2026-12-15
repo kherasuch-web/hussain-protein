@@ -390,7 +390,7 @@ body.supview .svbar{display:flex}
 .flold{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff3cd;border:2px solid #b7791f;border-radius:10px;padding:8px 12px;font-weight:700;color:#7a4b00}
 body.oldview #flockEnd,body.oldview #supCard,body.oldview #entryCard{display:none!important}
 body.supview #flockEnd,body.supview #svOpen,body.supview #histSec>*:not(.histhd):not(.tabs):not(.tablewrap){display:none!important}
-body.supview header,body.supview .topnav,body.supview #status,body.supview #vDaily>*:not(#histSec):not(#svBar):not(#svFcr):not(#svMed):not(#svRem){display:none!important}
+body.supview header,body.supview .topnav,body.supview #status,body.supview #vDaily>*:not(#histSec):not(#svBar):not(#svFcr):not(#svMed):not(#laSvCard):not(#svRem){display:none!important}
 .msgb{background:#14532d!important;color:#fff!important;font-weight:700}
 .supbox .legend{color:#3b2a1a}
 .msgbtns{display:flex;flex-direction:column;gap:8px}
@@ -1766,3 +1766,31 @@ label.frsw>span{margin:0!important}
 #frLed #fxTi{color:#5b2d91;font:700 15px Roboto,Arial,sans-serif}#frLed #fxForm label[hidden]{display:none!important}#frLed tr.frr{cursor:pointer}
 #frLed #fxSrcL{position:relative}#frLed #fxSrcL #fxSrc{padding-right:130px!important}
 #frLed #fxVia{position:absolute;right:10px;bottom:10px;z-index:2;width:auto!important;padding:6px 8px;border:1px solid #c9b4e6;border-radius:8px;background:#fff;color:#3d1f63;font:600 14px Roboto,Arial,sans-serif;min-height:0;height:auto}
+body:not(.supview) #laSvCard{display:none!important}
+/* v1.26.94 Windows Main redesign: full-width cards, rows in two columns, money band */
+@media (min-width:1000px){
+ #vMain.mnflow>.mncol:not([hidden]){grid-column:1/-1;display:flex;flex-direction:column;gap:16px}
+ #vMain>#mkBar{grid-column:1/-1}
+ #vMain.mnflow table.mntab:not(#weAccT){display:block}
+ #vMain.mnflow table.mntab:not(#weAccT)>tbody{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--r,6),auto);grid-template-columns:1fr 1fr;column-gap:40px}
+ #vMain.mnflow table.mntab:not(#weAccT) tr{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #e6ebf1}
+ #vMain.mnflow table.mntab:not(#weAccT) td{border:0!important;background:none!important}
+ #vMain.mnflow table.mntab:not(#weAccT) tr.tot{border-bottom:2px solid #17324d}
+ #vMain.mnflow #mnFeed>tbody{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(4,1fr);column-gap:12px}
+ #vMain.mnflow #mnFeed tr{flex-direction:column;align-items:flex-start;border:0;background:#f3f6fa;border-radius:10px;padding:8px 12px}
+ #vMain.mnflow #mnFeed td{padding:0!important}#vMain.mnflow #mnFeed td.num{font-size:22px;font-weight:700;color:#17324d}
+ #vMain.mnflow #mnResCard{display:grid;grid-template-columns:300px 1fr;column-gap:36px;align-items:start}
+ #vMain.mnflow #mnResCard>*{grid-column:1}#vMain.mnflow #mnResCard>.tablewrap{grid-column:2;grid-row:1/span 6}
+ #vMain.mnflow #mnResCard .ccrow{flex-direction:column}
+ #vMain.mnflow #mnResCard table.mntab>tbody{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:1fr}
+ #mnMoney{grid-column:1/-1;background:#17324d;color:#fff;border-radius:16px;padding:18px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px 24px}
+ #mnMoney small{display:block;color:#b9c7d6;font:500 13px Roboto,Arial,sans-serif}
+ #mnMoney b{font:700 26px Roboto,Arial,sans-serif;color:#fff}#mnMoney .pf b{color:#7be0a4}#mnMoney .ls b{color:#ff9b8a}
+ #mnMoney .bar{grid-column:1/-1;height:10px;border-radius:6px;background:#2c4a68;overflow:hidden;display:flex}
+ #mnMoney .bar i{display:block;height:100%}#mnMoney .bar .e{background:#9fb3c8}#mnMoney .bar .p{background:#3fbf7a}
+ #mnMoney .lg{grid-column:1/-1;display:flex;gap:18px;font:12.5px Roboto,Arial,sans-serif;color:#b9c7d6}
+}
+#mnMoney{display:none}@media (min-width:1000px){#vMain.mnflow #mnMoney{display:grid}}
+@media (min-width:1000px){#mnAvgToast:empty{display:none}}
+@media (min-width:1000px){#vMain.mnflow table.mntab tr[hidden],#vMain.mnflow table.mntab tr[style*="none"]{display:none!important}}
+@media (min-width:1000px){#vMain.mnflow #mnFlock:not(.ckopen) tr.cksub,#vMain.mnflow #mnRes:not(.twopen) tr.twsub{display:none!important}}

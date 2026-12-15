@@ -1,54 +1,54 @@
 {
-  "ver": "1.26.93",
-  "note": "Farhan Account: part amount, Account Entry, Received in account card (Source + Cash/EasyPaisa/Jazz Cash/Bank), plain General Spendings colours",
-  "noteUr": "فرحان اکاؤنٹ: جزوی رقم، اکاؤنٹ انٹری، اکاؤنٹ میں رسیوڈ (سورس + کیش/ایزی پیسہ/جاز کیش/بینک)، جنرل اخراجات سادہ رنگ",
-  "android": {
-    "zip": "android-1.26.93.zip",
-    "minBuild": 27,
-    "sha256": "40ac82bb29d40d06cf892b973394c802e04a2277526b4c70d9305dd9b2672665"
-  },
-  "windows": {
-    "files": [
-      "index.html",
-      "app.js",
-      "farm.html",
-      "farm.css",
-      "farm.js",
-      "farm-boot.js",
-      "farm-core.js",
-      "farm-late1.js",
-      "farm-late2.js",
-      "farm-late3.js",
-      "farm-late4.js",
-      "farm-late5.js",
-      "farm-late6.js",
-      "farm-ladv.js",
-      "farm-errlog.js",
-      "farm-feed.js",
-      "farm-med.js",
-      "farm-sale.js",
-      "farm-spend.js",
-      "farm-nx.js",
-      "farm-house.js",
-      "farm-main.js",
-      "farm-pdf.js",
-      "farm-widget.js",
-      "farm-widget-data.js",
-      "rates.html",
-      "rates.js",
-      "rates-hist.json",
-      "market.json",
-      "balance.html",
-      "balance.js"
-    ],
-    "minDesk": "1.26.0"
-  },
-  "to": [
-    "farm",
-    "main"
+ "ver": "1.26.94",
+ "note": "Windows Main redesign (full-width cards, money band), rates widget graph like the app, Labour Advance card only in Supervisor Data, widget farm list for APK v1.36",
+ "noteUr": "ونڈوز مین نیا ڈیزائن، ریٹ ویجٹ گراف ایپ جیسا، لیبر ایڈوانس کارڈ صرف سپروائزر ڈیٹا میں، ویجٹ پر فارم بدلنا (APK v1.36)",
+ "android": {
+  "zip": "android-1.26.94.zip",
+  "minBuild": 27,
+  "sha256": "063dc92cd5674162609c152703f99d19f170dd685dbcde6ac9689f56bd884313"
+ },
+ "windows": {
+  "files": [
+   "index.html",
+   "app.js",
+   "farm.html",
+   "farm.css",
+   "farm.js",
+   "farm-boot.js",
+   "farm-core.js",
+   "farm-late1.js",
+   "farm-late2.js",
+   "farm-late3.js",
+   "farm-late4.js",
+   "farm-late5.js",
+   "farm-late6.js",
+   "farm-ladv.js",
+   "farm-errlog.js",
+   "farm-feed.js",
+   "farm-med.js",
+   "farm-sale.js",
+   "farm-spend.js",
+   "farm-nx.js",
+   "farm-house.js",
+   "farm-main.js",
+   "farm-pdf.js",
+   "farm-widget.js",
+   "farm-widget-data.js",
+   "rates.html",
+   "rates.js",
+   "rates-hist.json",
+   "market.json",
+   "balance.html",
+   "balance.js"
   ],
-  "farms": [
-    "bagri",
-    "گڑیانوال"
-  ]
+  "minDesk": "1.26.0"
+ },
+ "to": [
+  "farm",
+  "main"
+ ],
+ "farms": [
+  "bagri",
+  "گڑیانوال"
+ ]
 }

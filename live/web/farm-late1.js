@@ -19,9 +19,10 @@ function lay(){const m=document.getElementById("vMain");if(!m||busy)return;busy=
   const ch=document.getElementById("hpChart");if(ch&&ch.nextElementSibling!==cols[0])m.insertBefore(ch,cols[0]);
   const RK=[["Flock",0],["Feed Summary",1],["Income",0],["Expenses",1],["Result",1]],rk=c=>{const t=(c.querySelector("h2")||{}).textContent||"";const i=RK.findIndex(x=>t.includes(x[0]));return i<0?[99,0]:[i,RK[i][1]]};
   const S=V.slice().sort((x,y)=>rk(x)[0]-rk(y)[0]),noInc=!S.some(c=>rk(c)[0]===2),side=c=>noInc&&rk(c)[0]===1?0:noInc&&rk(c)[0]===3?1:rk(c)[1];
-  [0,1].forEach(k=>{const want=S.filter(c=>side(c)===k),now=[...cols[k].children].filter(c=>S.includes(c));if(want.length!==now.length||want.some((c,i)=>now[i]!==c))want.forEach(c=>cols[k].appendChild(c))});
-  cols[1].hidden=false}
- else if(cols.length){for(const c of L)m.insertBefore(c,cols[0]);const ch=document.getElementById("hpChart"),t=document.getElementById("mnTiles");if(ch&&t)t.after(ch);cols.forEach(d=>d.remove())}
+  /* v1.26.94: cards flow like newspaper columns (CSS columns) - browser balances both sides, no empty gaps whatever the data */
+  {const want=S,now=[...cols[0].children].filter(c=>S.includes(c));if(want.length!==now.length||want.some((c,i)=>now[i]!==c))want.forEach(c=>cols[0].appendChild(c))}
+  m.classList.add("mnflow");cols[1].hidden=true}
+ else if(cols.length){m.classList.remove("mnflow");for(const c of L)m.insertBefore(c,cols[0]);const ch=document.getElementById("hpChart"),t=document.getElementById("mnTiles");if(ch&&t)t.after(ch);cols.forEach(d=>d.remove())}
  if(scrollY!==y0)scrollTo(0,y0);
  setTimeout(()=>{busy=false},0)}
 mq.addEventListener("change",lay);
@@ -121,3 +122,17 @@ function up(){document.querySelectorAll(".mbsec>.mbhead h2,.slsec>.mbhead h2,.kd
  document.querySelectorAll(".topnav button").forEach(b=>{const t=((b.querySelector(".tl")||{}).textContent||"").trim();if(t&&b.dataset.tip!==t)b.dataset.tip=t})}
 new MutationObserver(()=>{clearTimeout(up.t);up.t=setTimeout(up,60)}).observe(document.documentElement,{childList:true,subtree:true});if(document.readyState!=="loading")up();else document.addEventListener("DOMContentLoaded",up)})();
 }catch(e){setTimeout(()=>{throw e})}
+
+;try{(function(){/* SAMPLE money band + row split */
+const N=t=>+(String(t||"").replace(/[^0-9.\-−]/g,"").replace("−","-"))||0;
+function val(lbl){const r=[...document.querySelectorAll("#mnRes tr")].find(r=>(r.cells[0]||{}).textContent.trim().startsWith(lbl));return r?r.cells[r.cells.length-1].textContent.trim():""}
+function draw(){const m=document.getElementById("vMain");if(!m)return;
+ m.querySelectorAll("table.mntab:not(#weAccT)").forEach(t=>{const n=t.tBodies[0]?[...t.tBodies[0].rows].filter(r=>!r.hidden&&getComputedStyle(r).display!=="none").length:0;t.style.setProperty("--r",Math.ceil(n/2))});
+ let b=document.getElementById("mnMoney");const ch=document.getElementById("hpChart");if(!ch)return;
+ if(!b){b=document.createElement("div");b.id="mnMoney";}
+ if(b.previousElementSibling!==ch)ch.after(b);
+ const pv=val("Profit"),S=N(val("Total Sale")),E=Math.abs(N(val("Grand Total"))),P=S-E,pk=/\d/.test(pv),ck=val("Cost per kg"),F=v=>Math.round(v).toLocaleString("en-US");
+ const pe=S>0?Math.min(100,E/Math.max(S,E)*100):100;
+ const h=`<div><small>Total Sale (Rs)</small><b>${F(S)}</b></div><div><small>Expenses (Rs)</small><b>${F(E)}</b></div><div class="${!pk?"":P>=0?"pf":"ls"}"><small>Profit / Loss (Rs)</small><b>${pk?F(Math.abs(P)):"..."}</b></div><div><small>Cost per kg</small><b>${ck||"..."}</b></div>${pk?`<div class="bar"><i class="e" style="width:${pe}%"></i><i class="p" style="width:${Math.max(0,100-pe)}%"></i></div><div class="lg"><span>■ Expenses ${S?Math.round(E/S*100):0}% of sale</span>${pk?''+`<span style="color:#7be0a4">■ ${P>=0?"Profit":"Loss"} ${S?Math.abs(Math.round(P/S*100)):0}%</span>`:""}</div>`:""}`;
+ if(b.innerHTML!==h)b.innerHTML=h}
+setInterval(draw,1500)})()}catch(e){setTimeout(()=>{throw e})}
