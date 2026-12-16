@@ -622,7 +622,7 @@ let mbMoving=false;
 const mbNoTrad=d=>false; /* v1.26.14: Traditional Name in Self too (her ask, search) */
 const mbSelf=d=>!!d&&(d.src===true||(d.src==null&&/self|سیلف/i.test(d.name||"")));
 // ---------- v1.27 Out Medicine (medicine given out of this farm; value comes off the medicine total) ----------
-const moTot=()=>r2(medouts.reduce((a,x)=>a+(x.price||0),0));
+const moTot=()=>r2(medouts.filter(x=>!x.mat).reduce((a,x)=>a+(x.price||0),0)),moAllTot=()=>r2(medouts.reduce((a,x)=>a+(x.price||0),0));
 
 
 
@@ -800,7 +800,7 @@ $("moDelYes").addEventListener("click",async()=>{if(!db||!moEdit)return;try{awai
 $("moSave").addEventListener("click",async()=>{
   const date=$("moDate").value,name=$("moName").value.trim();if(!date||!name){toast("moToast","Date and Medicine Name are required.",true);return}if(!db)return;
   const id=moEdit||("mo"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),old=moEdit?medouts.find(x=>x.id===moEdit):null;
-  const data={date,name,trad:$("moTrad").value.trim(),qty:$("moQty").value.trim(),to:$("moTo").value.trim(),rate:mNum($("moRate").value)||null,price:mNum($("moPrice").value)||null,
+  const data={date,name,trad:$("moTrad").value.trim(),qty:$("moQty").value.trim(),to:$("moTo").value.trim(),rate:mNum($("moRate").value)||null,price:mNum($("moPrice").value)||null,...($("moMat").checked||old&&old.mat?{mat:$("moMat").checked}:{}),
     seq:old&&old.seq?old.seq:medouts.reduce((m,x)=>Math.max(m,x.seq||0),0)+1,shed:"s1",flock:flockId,createdAt:old&&old.createdAt?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   $("moSave").disabled=true;const ok=await write(db.doc("medout/"+id),data);$("moSave").disabled=false;
   if(ok){toast("moToast",(moEdit?"Updated: ":"Saved: ")+name);moEdit=null;moFill(null)}else toast("moToast","Could not save. Please try again.",true);renderMed()});
@@ -1149,7 +1149,7 @@ $("spDelYes").addEventListener("click",async()=>{
 });
 $("spTable").addEventListener("click",ev=>{
   const tr=ev.target.closest("tr[data-sp]");if(!tr)return;
-  const x=spends.find(y=>y.id===tr.dataset.sp);if(!x)return;if(x.virt){toast("spToast","یہ Material ہے۔ اسے میڈیسن میں ڈیلر کی انٹری سے بدلیں۔",true);return}
+  const x=spends.find(y=>y.id===tr.dataset.sp);if(!x)return;if(x.virt){toast("spToast",x.mo?"یہ Material Out ہے۔ اسے Out Medicine میں بدلیں۔":"یہ Material ہے۔ اسے میڈیسن میں ڈیلر کی انٹری سے بدلیں۔",true);return}
   spEdit=x.id;spFill(x.type==="break"?null:x);toast("spToast",x.type==="break"?"Delete this page break?":"Editing: change and Save, or Delete.");renderSpend();
   $("vSpend").scrollIntoView({behavior:"smooth"});
 });
@@ -1276,7 +1276,7 @@ spFill(null);fdFill(null);suFill(null);saFill(null);
     if(view==="med")renderMed();if(view==="main")renderMain();
   },e=>{});
   db.collection("medout").onSnapshot(s=>{
-    RAW.medout=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");medouts=RAW.medout.filter(inFW);hsFwMove();
+    RAW.medout=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.shed==="s1");medouts=RAW.medout.filter(inFW);hsFwMove();if(window.matMerge){matMerge();try{renderSpend()}catch(e){}}
     if(view==="med")renderMed();if(view==="main")renderMain();
   },e=>{});
   db.collection("salary").onSnapshot(s=>{

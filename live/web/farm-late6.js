@@ -85,7 +85,7 @@ function draw(){
     if(muDetail===x.k){const u=MU.slice().sort((a,b)=>a.day-b.day).map(d=>[d,(d.items||[]).map(uq).filter(i=>i.k===x.k).reduce((a,i)=>a+i.q,0)]).filter(p=>p[1]);
       const others=st.l.filter(y=>y.k!==x.k&&y.unit===x.unit);
       t+=`<tr class="det"><td colspan="${anyOut?5:4}">${u.length?u.map(([d,q])=>`Day ${d.day} (${esc(d.date||"")}): ${fqu(q,x.unit)}`).join("<br>"):'<span class="u">ابھی کوئی استعمال نہیں لکھا</span>'}
-      <div class="mucfg">${x.members.map(m=>`<div class="cv" data-m="${esc(m.k)}"><span dir="ltr"><b class="u" dir="rtl">${x.members.length>1?`<bdi dir="ltr">${esc(m.name)}</bdi>: `:""}1 <bdi dir="ltr">${esc(m.su)}</bdi> میں کتنے؟</b> <input inputmode="decimal" class="cvn" value="${m.conv?m.conv.n:""}" placeholder="100"> <select class="cvu">${[...new Set(["Pcs","Sachet","Bottle","Tab","Vial","Packet",...(m.conv&&m.conv.u?[m.conv.u]:[])])].map(u=>`<option${m.conv&&m.conv.u===u?" selected":""}>${esc(u)}</option>`).join("")}</select> <button type="button" class="cvs">Save</button>${m.conv?' <button type="button" class="cvx u">ہٹائیں</button>':""}</span></div>`).join("")}
+      <div class="mucfg">${x.members.map(m=>`<div class="cv" data-m="${esc(m.k)}"><span dir="ltr"><b class="u" dir="rtl">${x.members.length>1?`<bdi dir="ltr">${esc(m.name)}</bdi>: `:""}1 <bdi dir="ltr">${esc(m.su)}</bdi> میں کتنے؟</b> <input inputmode="decimal" class="cvn" value="${m.conv?m.conv.n:""}" placeholder="100"> <select class="cvu">${[...new Set(["Ltr","kg","Pcs","Bottle","Sachet","Tab","Vial","Packet",...(m.conv&&m.conv.u?[m.conv.u]:[])])].map(u=>`<option${m.conv&&m.conv.u===u?" selected":""}>${esc(u)}</option>`).join("")}</select> <button type="button" class="cvs">Save</button>${m.conv?' <button type="button" class="cvx u">ہٹائیں</button>':""}</span></div>`).join("")}
       <div class="mg" dir="rtl"><b class="u">اس دوائی کو ملائیں:</b> ${others.length?`<select class="mgs" dir="ltr"><option value="">— Medicine —</option>${others.map(y=>`<option value="${esc(y.k)}">${esc(y.name)} (${fqu(y.rem,y.unit)})</option>`).join("")}</select>`:'<small class="u">اسی پیمانے کی کوئی اور دوائی نہیں</small>'}</div>
       ${x.members.length>1?`<div class="mg">${x.members.filter(m=>m.k!==x.k).map(m=>`<button type="button" class="mgx" data-m="${esc(m.k)}">✕ <span class="u">الگ کریں:</span> ${esc(m.name)}</button>`).join(" ")}</div>`:""}
       <div class="mg"><button type="button" class="nmb" data-nm="${esc(x.k)}">📦 <span class="u">یہ دوائی نہیں، سامان ہے</span></button></div>
@@ -431,8 +431,8 @@ try{
 (function(){
 
 window.matMerge=function(){try{const nmd=id=>(dealers||[]).some(d=>d.id===id&&d.nomed),dn=id=>{const d=(dealers||[]).find(x=>x.id===id);return d?d.name:(id===MB_STORE.id?"Store":"")};
-  spends=spends.filter(x=>!x.virt).concat(medbuys.filter(x=>x.name&&x.mat&&!nmd(x.dealer)).map(x=>({id:"mat_"+x.id,virt:true,mb:x.id,date:x.date,desc:x.name,qty:x.qty||"",cp:(dn(x.dealer)||"Medicine")+" · Material",amount:x.price||0,seq:100000+(x.seq||0),shed:"s1",flock:x.flock,createdAt:x.createdAt})))}catch(e){console.log("matMerge",e.message)}};
-if(typeof renderSpend==="function"){const _r=renderSpend;renderSpend=function(){const x=_r.apply(this,arguments);try{document.querySelectorAll('#spTable tr[data-sp^="mat_"]').forEach(r=>r.classList.add("matrow"))}catch(e){}return x}}
+  spends=spends.filter(x=>!x.virt).concat(medbuys.filter(x=>x.name&&x.mat&&!nmd(x.dealer)).map(x=>({id:"mat_"+x.id,virt:true,mb:x.id,date:x.date,desc:x.name,qty:x.qty||"",cp:(dn(x.dealer)||"Medicine")+" · Material",amount:x.price||0,seq:100000+(x.seq||0),shed:"s1",flock:x.flock,createdAt:x.createdAt}))).concat((typeof medouts!=="undefined"?medouts:[]).filter(x=>x.name&&x.mat&&!x.baq&&x.price).map(x=>({id:"mato_"+x.id,virt:true,mo:x.id,date:x.date,desc:x.name,qty:x.qty||"",cp:"Material Out"+(x.to?" · "+x.to:""),amount:-x.price,seq:100000+(x.seq||0),shed:"s1",flock:x.flock,createdAt:x.createdAt})))}catch(e){console.log("matMerge",e.message)}};
+if(typeof renderSpend==="function"){const _r=renderSpend;renderSpend=function(){const x=_r.apply(this,arguments);try{document.querySelectorAll('#spTable tr[data-sp^="mat_"]').forEach(r=>r.classList.add("matrow"));document.querySelectorAll('#spTable tr[data-sp^="mato_"]').forEach(r=>r.classList.add("matout"))}catch(e){}return x}}
 })();
 
 }catch(e){setTimeout(()=>{throw e})}
@@ -515,7 +515,7 @@ try{
 const $f=id=>document.getElementById(id);
 window.frRecv=[];window.frAcc=[];
 const frNew=()=>!!flock&&!!flockId&&((+((flock.raw||{}).no)||0)>=3||String(flock.start||"")>"2026-12-02");
-const frOn=window.frOn=()=>HPMODE!=="sup"&&/گڑیانوال|bagri/i.test(typeof shedNm!=="undefined"?shedNm:"")&&frNew();
+const frOn=window.frOn=()=>HPMODE==="farm"&&/گڑیانوال|bagri/i.test(typeof shedNm!=="undefined"?shedNm:"")&&frNew();
 window.frSet=id=>{if(!frOn())return {};const c=!!$f(id).checked,a=$f(id+"A"),v=c&&a?Math.round(mNum(a.value)||0):0;return {fr:c,frAmt:v>0?v:null}}; /* v1.26.93 frAmt = Farhan part (empty = full amount) */
 let frMode=false,frEdit=null,frSure=false;
 function sw(id,before){const l=document.createElement("label");l.className="frsw";l.innerHTML=`<span>👤 Farhan</span><input type="checkbox" id="${id}" checked>`;before.before(l);
@@ -585,7 +585,7 @@ function ledger(){const L=[...frRecv.map(x=>({date:x.date,c:x.createdAt||"",d:"R
 window.frLedger=ledger;
 function post(){const on=frOn(),led=$f("frLed");led.hidden=!on;
   const tile=$f("spCount"),lab=tile&&tile.previousElementSibling;
-  if(!on){if(lab&&lab.dataset.fr){lab.textContent="Entries";delete lab.dataset.fr}return}
+  if(!on||!window.frUnlocked){if(lab&&lab.dataset.fr){lab.textContent="Entries";delete lab.dataset.fr}return}
   const L=ledger(),R=L.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0),X=0-L.filter(x=>x.k==="x").reduce((a,x)=>a+x.a,0)+0,S=-L.filter(x=>x.a<0&&x.k!=="x").reduce((a,x)=>a+x.a,0),B=R-S-X;
   $f("frAddR").parentNode.hidden=!canWrite||HPMODE==="ro";if(!canWrite||HPMODE==="ro")$f("fxForm").hidden=true;
   if(lab){lab.textContent="Farhan · Balance";lab.dataset.fr=1}tile.textContent=rs(B);

@@ -633,6 +633,7 @@
         <label for="moQty">Quantity<span class="sugw"><input id="moQty" class="txt" maxlength="40" autocomplete="off" placeholder="e.g. 5 Ltr, 2 Kg, 10 Pcs" data-sk="mbQty"><span class="sug" role="listbox" hidden></span></span></label>
         <label for="moTo">To (which farm / person)<span class="sugw"><input id="moTo" class="txt" maxlength="80" autocomplete="off" placeholder="e.g. Kunjah Farm" data-sk="moTo"><span class="sug" role="listbox" hidden></span></span></label>
         <label for="moRate">Rate (Rs)<input id="moRate" class="txt" inputmode="decimal" placeholder="Rate per unit"></label>
+        <label class="mbmatl" id="moMatL" hidden><input type="checkbox" id="moMat"> Material (not medicine)</label>
         <label for="moPrice">Total Price (Rs)<input id="moPrice" class="txt" inputmode="decimal" placeholder="Fills itself from Rate × Quantity"></label>
         <div class="row"><button class="save" id="moSave" type="button">Save</button><button class="ghost" id="moCancel" type="button" hidden>Cancel edit</button><button class="ghost" id="moDel" type="button" hidden>Delete</button></div>
         <div id="moDelBox" class="row" hidden><button class="danger" id="moDelYes" type="button">Yes, delete</button><button class="ghost" id="moDelNo" type="button">No</button></div>
@@ -799,6 +800,7 @@
 </div>
 <script src="farm-late6.js"></script>
 <script src="farm-ladv.js"></script>
+<script src="farm-small.js"></script>
 <script src="farm-errlog.js"></script>
 
 </body>

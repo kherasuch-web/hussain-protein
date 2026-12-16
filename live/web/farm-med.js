@@ -126,7 +126,7 @@ async function mbSrcMove(){if(mbMoving||HPMODE!=="farm"||!db||!RAW.dealers||!RAW
     if(ok){const {id,...r}=d;await put("dealers/"+id,{...r,src:true,srcMoved:true,updatedAt:new Date().toISOString()})}
     mbMoving=false}}
 function moFill(x){$("moDate").value=x?x.date:todayISO();$("moName").value=x&&x.name||"";$("moTrad").value=x&&x.trad||"";$("moQty").value=x&&x.qty||"";$("moTo").value=x&&x.to||"";
-  $("moRate").value=x&&x.rate?x.rate:"";$("moPrice").value=x&&x.price?x.price:"";$("moCancel").hidden=$("moDel").hidden=!x;$("moDelBox").hidden=true;$("moTitle").textContent=x?"Edit Out Medicine":"Out Medicine"}
+  $("moRate").value=x&&x.rate?x.rate:"";$("moPrice").value=x&&x.price?x.price:"";$("moCancel").hidden=$("moDel").hidden=!x;$("moDelBox").hidden=true;$("moTitle").textContent=x?"Edit Out Medicine":"Out Medicine";$("moMat").checked=!!(x&&x.mat);$("moMatL").hidden=!(nfOn()||x&&x.mat)}
 function moAuto(){const m=$("moQty").value.replace(/,/g,"").match(/\d+(\.\d+)?/),r=mNum($("moRate").value);if(m&&r)$("moPrice").value=String(Math.round(parseFloat(m[0])*r*100)/100)}
 function mbPartSet(k){mbPart=k;renderMed()}
 function mqFilter(){
@@ -164,7 +164,7 @@ function renderMedOut(){
   const dot=v=>v?esc(v):"...",list=medouts.slice().sort(byDate);
   let h="<thead><tr><th>Date</th><th>Medicine Name</th><th>Traditional Name</th><th>Quantity</th><th>To</th><th style='text-align:right'>Rate</th><th style='text-align:right'>Total Price</th></tr></thead><tbody>";
   h+=list.map(x=>`<tr data-mo="${esc(x.id)}"${moEdit===x.id?' class="editing"':""}><td class="num">${dmy(x.date)}</td><td>${dot(x.name)}</td><td>${dot(x.trad)}</td><td>${dot(x.qty)}</td><td>${dot(x.to)}</td><td class="num amt">${x.rate?F(x.rate):"..."}</td><td class="num amt">${x.price?F(x.price):"..."}</td></tr>`).join("");
-  h+=list.length?`<tr class="tot"><td colspan="6">Total (Rs) · ${F(list.length)} entr${list.length>1?"ies":"y"}</td><td class="num amt">${F(moTot())}</td></tr>`:`<tr><td colspan="7" class="empty">No out medicine yet.</td></tr>`;
+  h+=list.length?`<tr class="tot"><td colspan="6">Total (Rs) · ${F(list.length)} entr${list.length>1?"ies":"y"}</td><td class="num amt">${F(moAllTot())}</td></tr>`:`<tr><td colspan="7" class="empty">No out medicine yet.</td></tr>`;
   $("moTable").innerHTML=h+"</tbody>";$("moPdf").hidden=!list.length;
   renderMq();
 }
@@ -172,8 +172,8 @@ function moPdf(tt){const t=typeof tt==="function"?tt:(m,e)=>toast("moPdfToast",m
   const dot=v=>v?esc(v):"...",ds=list.map(x=>x.date).filter(Boolean).sort();
   let h=`<thead><tr><th>Sr</th><th>Date</th><th>Medicine Name</th><th>Traditional Name</th><th>Quantity</th><th>To</th><th class="r">Rate</th><th class="r">Total Price</th></tr></thead><tbody>`;
   h+=list.map((x,i)=>`<tr><td>${i+1}</td><td>${dmy(x.date)}</td><td>${dot(x.name)}</td><td>${dot(x.trad)}</td><td>${dot(x.qty)}</td><td>${dot(x.to)}</td><td class="r">${x.rate?F(x.rate):"..."}</td><td class="r">${x.price?F(x.price):"..."}</td></tr>`).join("");
-  h+=`<tr class="bt"><td colspan="7">Total (Rs)</td><td class="r">${F(moTot())}</td></tr>`;
-  return billPdf({title:"Out Medicine",info:[["Dates",ds.length?dmy(ds[0])+" to "+dmy(ds[ds.length-1]):"..."],["Report Date",dmy(todayISO())]],table:h+"</tbody>",sum:[["Entries",F(list.length)],["Total","Rs "+F(Math.round(moTot()))]],file:"Out Medicine - "+dmy(todayISO()).replace(/\//g,"-"),fit:1},t)}
+  h+=`<tr class="bt"><td colspan="7">Total (Rs)</td><td class="r">${F(moAllTot())}</td></tr>`;
+  return billPdf({title:"Out Medicine",info:[["Dates",ds.length?dmy(ds[0])+" to "+dmy(ds[ds.length-1]):"..."],["Report Date",dmy(todayISO())]],table:h+"</tbody>",sum:[["Entries",F(list.length)],["Total","Rs "+F(Math.round(moAllTot()))]],file:"Out Medicine - "+dmy(todayISO()).replace(/\//g,"-"),fit:1},t)}
 function smFill(x){$("smDate").value=x?x.date:todayISO();["Name","Trad","Qty","Party"].forEach(f=>$("sm"+f).value=x&&x[f.toLowerCase()]||"");$("smCancel").hidden=$("smDel").hidden=!x;$("smDelBox").hidden=true}
 function smTable(k,ed){const dot=v=>v?esc(v):"...",L=smList(k),seen=+(localStorage.getItem("hp-smseen")||0),nw=x=>HPMODE==="farm"&&Date.parse(x.createdAt||0)>seen;
   let h=`<thead><tr><th>Date</th><th>Medicine Name</th><th>Traditional Name</th><th>Quantity</th><th>${k==="in"?"From":"To"}</th></tr></thead><tbody>`;

@@ -5,20 +5,26 @@
 const $l=id=>document.getElementById(id),E=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const on=()=>/گڑیانوال|bagri/i.test(typeof shedNm!=="undefined"?shedNm:"");
 const VIA=["Cash","EasyPaisa","Jazz Cash","Bank"];
-let LA=[],laSub=false,NM=[],nmSub="",edit=null,pick=null,via="Cash",pubSig="";
+let SA=null,saSig="",LA=[],laSub=false,NM=[],nmSub="",edit=null,pick=null,via="Cash",pubSig="";
 const cur=()=>LA.filter(x=>x.flock===flockId).sort((a,b)=>String(a.date||"").localeCompare(String(b.date||""))||String(a.createdAt||"").localeCompare(String(b.createdAt||"")));
 const dm=d=>{d=String(d||"");return d.length>=10?d.slice(8,10)+"/"+d.slice(5,7):"..."};
 window.laOn=()=>on()&&cur().length>0;
 window.laSum=()=>{const m={};let t=0;cur().forEach(x=>{const a=Math.round(+x.amount||0);t+=a;if(x.pid)m[x.pid]=(m[x.pid]||0)+a});return {m,t}};
 function sub(){if(laSub||typeof db==="undefined"||!db)return;laSub=true;db.collection("supmed").onSnapshot(s=>{LA=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.kind==="ladv");redraw()},e=>{laSub=false})}
-function subNames(){const id="stk_lab_"+flockId;if(nmSub===id||!db||!flockId)return;nmSub=id;db.doc("medusage/"+id).onSnapshot(d=>{NM=(d.exists&&d.data().names)||[];if(!$l("laPage").hidden)draw()},e=>{nmSub=""})}
+function subNames(){const id="stk_lab_"+flockId;if(nmSub===id||!db||!flockId)return;nmSub=id;db.doc("medusage/"+id).onSnapshot(d=>{NM=(d.exists&&d.data().names)||[];if(!$l("laPage").hidden)draw()},e=>{nmSub=""});db.doc("medusage/stk_sadv_"+flockId).onSnapshot(d=>{SA=d.exists?(d.data().list||[]):[];if(!$l("laPage").hidden)draw()},e=>{})}
 function people(){return (typeof sals!=="undefined"?sals:[]).filter(x=>x.kind==="person"&&!x.leave&&x.post!=="sup"&&!(typeof saOwn==="function"&&saOwn(x))).sort((a,b)=>(a.seq||0)-(b.seq||0)||(a.createdAt||"").localeCompare(b.createdAt||""))}
 async function publish(){if(HPMODE!=="farm"||!(typeof canWrite!=="undefined"&&canWrite)||!db||!flockId||!on())return;if(typeof liveFlock!=="undefined"&&flockId!==liveFlock)return;
   const names=people().map(x=>({id:x.id,name:x.name||""})),sig=flockId+JSON.stringify(names);if(sig===pubSig)return;pubSig=sig;
   try{await db.doc("medusage/stk_lab_"+flockId).set({kind:"lab",flock:flockId,shed:"s1",names,updatedAt:new Date().toISOString()})}catch(e){pubSig=""}}
+/* v1.26.95: supervisor's OWN advance (farm Supervisor Advance entries) -> medusage/stk_sadv_<flock>, view-only on sup Advance page */
+function myAdv(){if(typeof sups==="undefined")return [];return sups.filter(x=>x.type!=="break"&&x.amount&&!x.nextFl).filter(x=>{const c=typeof cpOf==="function"?cpOf(x):null;return !(c&&c.role==="person"&&(typeof sals!=="undefined"?sals:[]).some(p=>p.id===c.person&&typeof saOwn==="function"&&saOwn(p)))}).map(x=>({date:x.date||"",via:x.via||"",amount:Math.round(+x.amount||0)})).sort((a,b)=>String(a.date).localeCompare(String(b.date)))}
+async function pubAdv(){if(HPMODE!=="farm"||!(typeof canWrite!=="undefined"&&canWrite)||!db||!flockId||!on())return;if(typeof liveFlock!=="undefined"&&flockId!==liveFlock)return;
+  const list=myAdv(),sig=flockId+JSON.stringify(list);if(sig===saSig)return;saSig=sig;
+  try{await db.doc("medusage/stk_sadv_"+flockId).set({kind:"sadv",flock:flockId,shed:"s1",list,updatedAt:new Date().toISOString()})}catch(e){saSig=""}}
 /* ---------- supervisor page ---------- */
 const pg=document.createElement("div");pg.id="laPage";pg.hidden=true;pg.setAttribute("role","dialog");
 pg.innerHTML=`<div class="mubar labar"><b class="en">💵 Labour Advance</b><button type="button" id="laBack" class="ur">‹ واپس</button></div>
+<section class="lacard lamine"><h3 class="ur">میرا ایڈوانس</h3><div class="tablewrap"><table id="laMine" class="fdt"></table></div><div class="tablewrap"><table id="laMineSum" class="fdt lasum"></table></div></section>
 <section class="lacard"><h3 class="en">New Entry</h3><div class="lalab ur">لیبر چُنیں</div><div id="laChips" class="lachips"></div>
 <div class="la2"><label><span class="lalab ur">رقم</span><input id="laAmt" class="txt" inputmode="numeric" placeholder="Rs"></label><label><span class="lalab ur">تاریخ</span><input id="laDate" class="txt" type="date"></label></div>
 <div class="lalab en" style="text-align:left">Via</div><span class="ckseg" id="laVia">${VIA.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join("")}</span>
@@ -34,7 +40,10 @@ function draw(){const L=cur();
   const names=NM.slice();L.forEach(x=>{if(x.pid&&!names.some(n=>n.id===x.pid)&&edit&&LA.find(y=>y.id===edit&&y.pid===x.pid))names.push({id:x.pid,name:x.name})});
   $l("laChips").innerHTML=names.length?names.map(n=>`<button type="button" class="lachip${pick&&pick.id===n.id?" on":""}" data-id="${E(n.id)}">${E(n.name)}</button>`).join(""):`<span class="ur lanone">فارم نے ابھی لیبر کے نام نہیں بھیجے</span>`;
   $l("laVia").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v===via));
-  $l("laRec").innerHTML=recHtml(L,true);$l("laPer").innerHTML=perHtml(L);$l("laEdBtns").hidden=!edit;$l("laSave").firstChild.textContent=edit?"تبدیلی محفوظ کریں":"محفوظ کریں"}
+  $l("laRec").innerHTML=recHtml(L,true);mineDraw(L);$l("laPer").innerHTML=perHtml(L);$l("laEdBtns").hidden=!edit;$l("laSave").firstChild.textContent=edit?"تبدیلی محفوظ کریں":"محفوظ کریں"}
+function mineDraw(L){const A=SA||[],got=A.reduce((a,x)=>a+(+x.amount||0),0),gave=L.reduce((a,x)=>a+Math.round(+x.amount||0),0);
+  $l("laMine").innerHTML=A.length?`<thead><tr><th>Date</th><th>Via</th><th class="amt">Amount (Rs)</th></tr></thead><tbody>`+A.map(x=>`<tr><td class="num">${dm(x.date)}</td><td>${E(x.via||"...")}</td><td class="num amt">${F(x.amount)}</td></tr>`).join("")+`<tr class="tot"><td colspan="2">Total</td><td class="num amt">${F(got)}</td></tr></tbody>`:`<tbody><tr><td class="empty ur" colspan="3">ابھی کوئی ایڈوانس نہیں</td></tr></tbody>`;
+  $l("laMineSum").innerHTML=`<tbody><tr><td class="ur">ملا</td><td class="num amt">${F(got)}</td></tr><tr><td class="ur">لیبر کو دیا</td><td class="num amt">${F(gave)}</td></tr><tr class="tot"><td class="ur">میرے پاس</td><td class="num amt">${F(got-gave)}</td></tr></tbody>`}
 function fill(x){edit=x?x.id:null;pick=x?{id:x.pid,name:x.name}:null;via=x&&x.via||"Cash";$l("laAmt").value=x?x.amount:"";$l("laDate").value=x?x.date:(typeof todayISO==="function"?todayISO():new Date().toISOString().slice(0,10));$l("laMsg").textContent="";$l("laDel").dataset.n="";draw()}
 function msg(t,bad){const m=$l("laMsg");m.textContent=t;m.classList.toggle("bad",!!bad)}
 window.laOpen=function(){sub();subNames();pg.hidden=false;fill(null);pg.scrollTop=0};
@@ -70,5 +79,5 @@ window.laPdf=function(pt){const L=cur();if(!L.length){pt&&pt("No labour advance 
 /* sup nav button + loops */
 setInterval(()=>{try{const ok=on();if(ok){sub();if(HPMODE==="sup")subNames()}
   if(HPMODE==="sup"){const nv=$l("smNav");let u=$l("smNavA");if(nv&&!u){u=document.createElement("button");u.type="button";u.id="smNavA";u.innerHTML='<i>💵</i><span class="en">Advance</span>';u.addEventListener("click",()=>window.laOpen());nv.appendChild(u)}if(u&&u.hidden===ok)u.hidden=!ok}
-  if(ok)publish();redraw()}catch(e){}},2000);
+  if(ok){publish();pubAdv()}redraw()}catch(e){}},2000);
 }catch(e){setTimeout(()=>{throw e})}})();

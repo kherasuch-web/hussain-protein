@@ -1088,7 +1088,7 @@ html body #ccSheet th{position:static!important;top:auto!important}
 #fcSheet{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:flex-end;justify-content:center}#fcSheet[hidden]{display:none}#fcSheet .ccp{background:#fff;width:100%;max-width:900px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px;box-sizing:border-box}@media (min-width:1000px){#fcSheet{align-items:center}#fcSheet .ccp{border-radius:20px}}#fcSheet .cchd{display:flex;align-items:center}#fcSheet h2{margin:0;font-size:22px}#fcX{margin-inline-start:auto;border:0;background:#eef3f8;border-radius:10px;padding:6px 12px;font-size:18px;cursor:pointer}#fcSheet svg{width:100%;height:auto}#fcSheet h4{margin:14px 0 2px}html body #fcSheet th{position:static!important;top:auto!important}#fcWait{color:#555;padding:18px 0;text-align:center}
 
 /* ---- block 41 ---- */
-#fcTop{display:none}@media (min-width:1000px){#vMain{position:relative}#vMain>#fcTop:not([hidden]){display:flex;align-items:center;gap:8px;position:absolute;top:0;right:0;margin:0!important;z-index:4;height:58px;padding:0 18px;border:0;border-radius:18px;background:#fff;color:#173f66;font-weight:700;font-size:16px;box-shadow:0 3px 10px rgba(23,63,102,.22);cursor:pointer}#vMain>#fcTop:not([hidden]):active{transform:scale(.95)}#vMain:has(>#fcTop:not([hidden]))>#hpFWMain{margin-inline-end:var(--fcw,200px)!important}#vMain#vMain:has(>#fcTop:not([hidden])):not(:has(>#hpFWMain:not([hidden])))>#mnTiles{margin-inline-end:var(--fcw,200px)!important}}
+#fcTop{display:none}@media (min-width:1000px){#vMain{position:relative}#vMain>#fcTop:not([hidden]){display:flex;align-items:center;gap:8px;position:absolute;top:0;right:0;margin:0!important;z-index:4;height:58px;width:58px;padding:0;justify-content:center;flex-direction:column;gap:0;line-height:1.1;border:0;border-radius:16px;background:#fff;color:#173f66;font-weight:700;font-size:22px;box-shadow:0 3px 10px rgba(23,63,102,.22);cursor:pointer}#vMain>#fcTop:not([hidden]):active{transform:scale(.95)}#vMain:has(>#fcTop:not([hidden]))>#hpFWMain{margin-inline-end:var(--fcw,200px)!important}#vMain#vMain:has(>#fcTop:not([hidden])):not(:has(>#hpFWMain:not([hidden])))>#mnTiles{margin-inline-end:var(--fcw,200px)!important}}
 
 /* ---- block 42 ---- */
 @media (min-width:1280px){html:not(.hpro) .wrap:has(#vDaily[style*="contents"]):has(#entryCard:not(.hpfolded)) #entryCard{grid-row:span 2!important}html:not(.hpro) .wrap:has(#vDaily[style*="contents"]):has(#entryCard:not(.hpfolded)) #flockEnd{grid-column:1!important;align-self:start}html:not(.hpro) .wrap:has(#vDaily[style*="contents"]):has(#entryCard:not(.hpfolded)){grid-auto-flow:row dense}}
@@ -1794,3 +1794,25 @@ body:not(.supview) #laSvCard{display:none!important}
 @media (min-width:1000px){#mnAvgToast:empty{display:none}}
 @media (min-width:1000px){#vMain.mnflow table.mntab tr[hidden],#vMain.mnflow table.mntab tr[style*="none"]{display:none!important}}
 @media (min-width:1000px){#vMain.mnflow #mnFlock:not(.ckopen) tr.cksub,#vMain.mnflow #mnRes:not(.twopen) tr.twsub{display:none!important}}
+
+@media (min-width:1000px){#fcTop small{font:700 10.5px/1 "Segoe UI",Roboto,Arial,sans-serif;margin-top:3px;letter-spacing:.2px}}
+#spTable tr.matout td{color:#1f7a4d}#spTable tr.matout td.amt,#spTable tr.matout td.num:last-child{font-weight:700}
+/* v1.26.95 Farhan Account lock */
+#frLockBtn{margin-inline-start:10px;padding:5px 12px;min-height:0;border:0;border-radius:999px;background:#5b2d91;color:#fff;font:700 13.5px Roboto,Arial,sans-serif;vertical-align:middle;box-shadow:0 2px 6px rgba(91,45,145,.3);cursor:pointer}#frLockBtn[hidden]{display:none}
+#frPage{color:#0f1d2b;color-scheme:light;position:fixed;inset:0;z-index:90;background:#f4effa;overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 60px}#frPage[hidden]{display:none}
+#frPage .frbar{position:sticky;top:0;z-index:2;background:#3d1a66;color:#fff;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;flex-wrap:wrap}
+#frPage .frbar b{flex:1;font-size:16px}#frPage .frst{background:#1f7a4d;border-radius:999px;padding:2px 10px;font-size:14px}
+#frPage .frbar button{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:4px 12px;min-height:0;font-size:15px;cursor:pointer}
+#frPage #frLogo{border:0;padding:0;width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}#frPage #frLogo img{width:30px;height:30px}
+#frPgBody{max-width:900px;margin:12px auto 0;padding:0 10px}#frPgBody #frLed{margin:0}#frPgBody #frLed .frhd h2{display:none}#frPgBody #frLed .frhd{justify-content:flex-end}
+#frSheet{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center}#frSheet[hidden]{display:none}
+#frSheet .frsbg{position:absolute;inset:0;background:rgba(25,10,45,.55)}
+#frSheet .frsbox{position:relative;width:min(340px,90vw);background:linear-gradient(160deg,#4a2180,#2b0f4f);color:#fff;border-radius:22px;padding:22px 20px 16px;box-shadow:0 18px 40px rgba(0,0,0,.4);text-align:center;display:flex;flex-direction:column;gap:10px}
+#frSheet .frsic{font-size:34px}#frSheet h3{margin:0;font-size:19px}#frSheet p{margin:0;font-size:17px;color:#e6d9f7}
+#frSheet input{background:#fff;color:#1d0f33;border-radius:12px;text-align:center;font-size:17px;padding:10px}#frSheet input[hidden]{display:none}
+#frSheet .frsm{min-height:1.2em;font-size:15px;color:#bff3d2}#frSheet .frsm.bad{color:#ffc4c4}
+#frSheet #frsGo{background:#fff;color:#4a2180;font-weight:700;border-radius:12px}
+#frSheet .frsl{display:flex;justify-content:space-between;gap:8px}#frSheet .frsl button,#frSheet .frsx{background:none;border:0;color:#e6d9f7;text-decoration:underline;font-size:15px;min-height:0;padding:4px;cursor:pointer}#frSheet .frsl button[hidden]{visibility:hidden;display:inline}
+#frSheet .frsx{text-decoration:none;opacity:.8}
+#laPage .lamine h3{margin:0 0 6px}
+html body #frSheet .frsbox h3{color:#fff!important}html body #frSheet .frsbox #frsGo{background:#fff!important;color:#4a2180!important;border:0!important;font-weight:700}html body #frSheet .frsbox .frsm.bad{color:#ffd0d0!important}html body #frSheet .frsbox p{color:#efe6fb!important}
