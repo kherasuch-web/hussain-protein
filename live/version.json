@@ -1,11 +1,11 @@
 {
- "ver": "1.26.97",
- "note": "New Daily Report design (Bagri + Main, phone) + Main daily charts on 4-week axis",
- "noteUr": "روزانہ رپورٹ کا نیا ڈیزائن + روز کا حال چارٹ",
+ "ver": "1.26.98",
+ "note": "Daily Report: slim navy summary strip + new Windows layout (Bagri + Main)",
+ "noteUr": "روزانہ رپورٹ: پتلی پٹی + ونڈوز کا نیا ڈیزائن",
  "android": {
-  "zip": "android-1.26.97.zip",
+  "zip": "android-1.26.98.zip",
   "minBuild": 27,
-  "sha256": "f9c78d63863f5d74e9a8881ec4f4e345995c5f588186ae1051bd823664a495e8"
+  "sha256": "77c0fa69a2e78ff62b07a1c6298cd83643bfea780f0644abca6e016f1e53a6ad"
  },
  "windows": {
   "files": [

@@ -1823,14 +1823,14 @@ html.dr2 #dr2 .n{direction:ltr;unicode-bidi:isolate;font-family:"HPUS","Segoe UI
 html.dr2 #dr2,html.dr2 #dr2 button{font-family:"Jameel Noori","HPU",serif;color:var(--ink)}
 html.dr2 #vDaily>section.flock,html.dr2 #vDaily>.hpfold,html.dr2 #muOpen,html.dr2 #svOpen,html.dr2 #histH .hpch{display:none!important}
 html.dr2 #histH{pointer-events:none}
-html.dr2:not([data-dr2=today]) #dr2Today,html.dr2:not([data-dr2=today]) #entryCard,html.dr2:not([data-dr2=today]) #hpFWDaily{display:none!important}
-html.dr2:not([data-dr2=rec]) #histSec{display:none!important}
-html.dr2:not([data-dr2=fcr]) #vDaily>section.fcr,html.dr2:not([data-dr2=fcr]) #vDaily>section[aria-label="Final FCR"]{display:none!important}
-html.dr2:not([data-dr2=flk]) #flockEnd{display:none!important}
-.dr2sum{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:16px}
-.dr2sum>div{padding:8px 8px 7px;min-width:0}.dr2sum>div+div{border-right:1px solid var(--line)}
-.dr2sum span{display:block;font-size:13px;color:var(--mut);line-height:1.6}
-.dr2sum b{font-size:19px;font-weight:600}.dr2sum .big b{font-size:21px}.dr2sum i{font-style:normal;font-size:11px;color:var(--mut);display:block}
+html.dr2:not(.dr2w):not([data-dr2=today]) #dr2Today,html.dr2:not(.dr2w):not([data-dr2=today]) #entryCard,html.dr2:not(.dr2w):not([data-dr2=today]) #hpFWDaily{display:none!important}
+html.dr2:not(.dr2w):not([data-dr2=rec]) #histSec{display:none!important}
+html.dr2:not(.dr2w):not([data-dr2=fcr]) #vDaily>section.fcr,html.dr2:not(.dr2w):not([data-dr2=fcr]) #vDaily>section[aria-label="Final FCR"]{display:none!important}
+html.dr2:not(.dr2w):not([data-dr2=flk]) #flockEnd{display:none!important}
+.dr2sum{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;background:#15304a;border-radius:12px;overflow:hidden;color:#fff}
+.dr2sum>div{padding:8px 9px;min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:5px}.dr2sum>div+div{border-right:1px solid rgba(255,255,255,.12)}
+.dr2sum span{font-size:15px;color:#9fb1c3;line-height:1;white-space:nowrap}
+.dr2sum b{font-size:17px;font-weight:600;color:#fff;line-height:1.2;white-space:nowrap}.dr2sum .big b{font-size:18px}
 .dr2seg{display:flex;background:#e6eaef;border-radius:12px;padding:3px}
 .dr2seg button{flex:1;border:0;background:none;font-weight:400;padding:6px 0 7px;font-size:17px;color:var(--ink2);border-radius:9px;line-height:1.4;min-height:0}
 .dr2seg button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(19,42,64,.14),0 0 0 .5px rgba(19,42,64,.06)}
@@ -1860,3 +1860,17 @@ html.dr2:not([data-dr2=flk]) #flockEnd{display:none!important}
 .dr2ch .bars{direction:ltr;display:grid;gap:2px;height:62px;align-items:end}
 .dr2ch .bars i{display:block;border-radius:2px 2px 0 0;background:#d9dfe6;min-height:3px}.dr2ch .bars i.d{background:var(--ink2)}.dr2ch .bars i.t{background:var(--amb)}
 .dr2ch .ax{display:grid;margin-top:4px}.dr2ch .ax span{font-size:10px;color:#a3aeb9;border-left:1px solid #dde2e8;padding-left:3px}
+
+/* v1.26.98 Daily Report on Windows (html.dr2w): slim strip + right column (today, entry, flock info) + left column (record, FCR) */
+html.dr2w #vDaily>.dr2seg,html.dr2w .dr2seg{display:none!important}
+html.dr2w .wrap.wrap.wrap.wrap{grid-template-columns:0 minmax(0,1fr)!important;column-gap:0!important}
+html.dr2w #dr2{grid-column:2!important}
+html.dr2w .dr2sum{grid-template-columns:1.3fr repeat(5,1fr)}
+html.dr2w .dr2sum>div{padding:11px 14px}html.dr2w .dr2sum span{font-size:15px}html.dr2w .dr2sum b{font-size:20px}html.dr2w .dr2sum .big b{font-size:21px}
+#dr2G{display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px;align-items:start}
+#dr2R,#dr2L{display:flex;flex-direction:column;gap:12px;min-width:0}
+#dr2R>*,#dr2L>*{grid-column:auto!important;grid-row:auto!important;margin:0!important;width:auto!important;max-width:none!important}
+html.dr2w #dr2R #entryCard:not(.hpfolded){grid-template-columns:1fr!important}
+html.dr2w #entryCard:not(.hpfolded)~#dr2Today,html.dr2w #dr2R:has(#entryCard:not(.hpfolded)) #dr2Today{display:none!important}
+html.dr2w #histH .hpch{display:none!important}
+html.dr2w .dr2sum{margin-left:72px}html.dr2w .dr2sum span{font-size:16px}

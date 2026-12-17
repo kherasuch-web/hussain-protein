@@ -1,17 +1,17 @@
-/* farm-dr2.js - v1.26.97: new Daily Report layout (Bagri farm + Main, phone only).
+/* farm-dr2.js - v1.26.97: new Daily Report layout (Bagri farm + Main). v1.26.98: slim navy summary strip; Windows = 2 columns (html.dr2w).
    Summary + 4 tabs (آج | ریکارڈ | FCR | فلاک); آج = 24-hour dial, yesterday strip, daily chart.
    Re-uses the existing sections; only moves visibility. */
 try{(function(){
 const $=id=>document.getElementById(id);
 const N=n=>n==null||isNaN(n)?"—":Math.round(n).toLocaleString("en-US");
-const mq=matchMedia("(max-width:999px)");
+const mq=matchMedia("(max-width:999px)");const wide=()=>!mq.matches;
 const H=document.documentElement;
 let tab=sessionStorage.getItem("hp-dr2tab")||"today",chartK="m",key="";
 const S=(p,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w||1.8}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',pill:'<g transform="rotate(-40 12 12)"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></g>'};
 const ic=k=>S(IC[k]);
 function bagri(){try{return /گڑیانوال|bagri/i.test(typeof shedNm!=="undefined"?shedNm:"")}catch(e){return false}}
-function onNow(){try{return mq.matches&&bagri()&&HPMODE!=="sup"&&typeof view!=="undefined"&&view==="daily"&&!document.body.classList.contains("supview")&&typeof flock!=="undefined"&&!!flock&&(typeof nHouses==="undefined"||nHouses<=1)}catch(e){return false}}
+function onNow(){try{return bagri()&&HPMODE!=="sup"&&typeof view!=="undefined"&&view==="daily"&&!document.body.classList.contains("supview")&&typeof flock!=="undefined"&&!!flock&&(typeof nHouses==="undefined"||nHouses<=1)}catch(e){return false}}
 function ro(){return H.classList.contains("hpro")||(typeof canWrite!=="undefined"&&!canWrite)}
 function build(){let w=$("dr2");if(w)return w;const v=$("vDaily");if(!v)return null;w=document.createElement("div");w.id="dr2";
  w.innerHTML=`<div class="dr2sum" id="dr2Sum"></div><div class="dr2seg" role="tablist">${[["today","آج"],["rec","ریکارڈ"],["fcr","FCR"],["flk","فلاک"]].map(([k,t])=>`<button type="button" role="tab" data-t="${k}">${t}</button>`).join("")}</div><div id="dr2Today"></div>`;
@@ -36,8 +36,10 @@ function draw(){const w=build();if(!w)return;
  const alive=last.bRem!=null?last.bRem:placed,store=last.fRem;
  const dOk=raw.fd!=null&&raw.md!=null,nOk=raw.fn!=null&&raw.mn!=null;
  const date=(typeof dateFor==="function"&&flock.start)?dateFor(n):"";
- const k=[flockId,n,JSON.stringify(raw),hist.length,last.bRem,last.fRem,chartK,ro(),wtr(n-1),!!($("svOpen")&&!$("svOpen").hidden),!!($("muOpen")&&!$("muOpen").hidden)].join("|");if(k===key)return;key=k;
- $("dr2Sum").innerHTML=`<div class="big"><span>زندہ برڈ</span><b class="n">${N(alive)}</b></div><div><span>موٹیلٹی</span><b class="n">${N(mt)}</b>${placed?` <i class="n">${(mt/placed*100).toFixed(2)}%</i>`:""}</div><div><span>فیڈ کھائی</span><b class="n">${N(ate)}</b></div><div><span>سٹور</span><b class="n">${N(store)}</b></div>`;
+ const k=[wide(),document.querySelector("#vDaily>section.fcr")?document.querySelector("#vDaily>section.fcr").textContent.length:0,flockId,n,JSON.stringify(raw),hist.length,last.bRem,last.fRem,chartK,ro(),wtr(n-1),!!($("svOpen")&&!$("svOpen").hidden),!!($("muOpen")&&!$("muOpen").hidden)].join("|");if(k===key)return;key=k;
+ let fcrV=null;try{const sec=document.querySelector("#vDaily>section.fcr");if(sec)[...sec.querySelectorAll("tbody tr")].forEach(tr=>{const c=tr.cells;if(!c||c.length<3)return;const t=(c[c.length-1].textContent||"").trim();if(/^[0-9.]+$/.test(t))fcrV=t})}catch(e){}
+ const cell=(l,v,c)=>`<div${c?` class="${c}"`:""}><span>${l}</span><b class="n">${v}</b></div>`;
+ $("dr2Sum").innerHTML=cell("زندہ",N(alive),"big")+(wide()?cell("آئے چوزے",N(placed)):"")+cell("موٹیلٹی",N(mt))+cell("فیڈ",N(ate))+cell("سٹور",N(store))+(wide()?cell("FCR",fcrV||"—"):"");
  const isToday=date===todayISO(),pill=dOk&&nOk?'<span class="dr2pill ok">مکمل</span>':!dOk?'<span class="dr2pill amb">دن باقی</span>':'<span class="dr2pill amb">رات باقی</span>';
  const cta=ro()?"":`<button type="button" class="dr2cta" data-go="entry">${ic("pen")}${!dOk?"دن کی اینٹری لکھیں":!nOk?"رات کی اینٹری لکھیں":"اینٹری دیکھیں"}</button>`;
  const sv=$("svOpen")&&!$("svOpen").hidden?`<button type="button" class="dr2o" data-go="sup">${ic("user")}سپروائزر</button>`:"";
@@ -55,9 +57,17 @@ function draw(){const w=build();if(!w)return;
  ${cta||sv||mb?`<div class="dr2bar">${cta}${sv}${mb}</div>`:""}</div>
  ${yr?`<div class="dr2card dr2cmp"><div><span>کل کی فیڈ</span><b class="n">${N(yr.f24)}</b> <small>بیگ</small></div><div><span>کل کی موٹیلٹی</span><b class="n">${N(yr.m24)}</b>${dm?` <em class="n ${dm>0?"up":"dn"}">${dm>0?"▲":"▼"} ${Math.abs(dm)}</em>`:""}</div><div><span>کل کا پانی</span><b class="n">${wtr(n-1)==null?"—":N(wtr(n-1))+" L"}</b></div></div>`:""}
  ${hist.length?`<div class="dr2card dr2ch"><div class="chh"><span>${chartK==="m"?"روزانہ موٹیلٹی":"روزانہ فیڈ"}</span><div class="chips"><button type="button" data-go="cm" class="${chartK==="m"?"on":""}">موٹیلٹی</button><button type="button" data-go="cf" class="${chartK==="f"?"on":""}">فیڈ</button></div></div><div class="bars" style="grid-template-columns:repeat(${slots},1fr)">${bars}</div><div class="ax n" style="grid-template-columns:repeat(${slots/7},1fr)">${ax}</div></div>`:""}`}
-function tick(){const on=onNow();if(on!==H.classList.contains("dr2")){H.classList.toggle("dr2",on);if(on)setTab(tab);else delete H.dataset.dr2}
+// Windows: move today/entry/flock info into a right column and record/FCR into a left column; put back when off
+const PL=[];
+function place(on){const w=$("dr2");if(!w)return;
+ if(on&&!$("dr2R")){const R=document.createElement("div"),L=document.createElement("div");R.id="dr2R";L.id="dr2L";const g=document.createElement("div");g.id="dr2G";g.append(R,L);w.append(g);
+  const mv=(el,to)=>{if(!el)return;const m=document.createComment("dr2");el.before(m);PL.push([el,m]);to.append(el)};
+  mv($("dr2Today"),R);mv($("entryCard"),R);mv($("flockEnd"),R);mv($("histSec"),L);mv(document.querySelector("#vDaily>section.fcr"),L);mv(document.querySelector('#vDaily>section[aria-label="Final FCR"]'),L)}
+ else if(!on&&$("dr2G")){while(PL.length){const[el,m]=PL.pop();m.replaceWith(el)}const T=$("dr2Today");if(T&&T.parentElement!==w)w.append(T);$("dr2G").remove()}}
+function tick(){const on=onNow(),ww=on&&wide();if(on!==H.classList.contains("dr2")){H.classList.toggle("dr2",on);if(on)setTab(tab);else delete H.dataset.dr2}
+ if(ww!==H.classList.contains("dr2w")){H.classList.toggle("dr2w",ww);if(on)build();place(ww);key=""}
  if(on){try{draw()}catch(e){}}}
 // an entry opened from anywhere (record row tap, heading) shows on the آج tab
-const obs=()=>{const ec=$("entryCard");if(!ec)return setTimeout(obs,600);new MutationObserver(()=>{if(H.classList.contains("dr2")&&!ec.classList.contains("hpfolded")&&tab!=="today")setTab("today")}).observe(ec,{attributes:true,attributeFilter:["class"]})};obs();
+const obs=()=>{const ec=$("entryCard");if(!ec)return setTimeout(obs,600);new MutationObserver(()=>{if(H.classList.contains("dr2")&&!H.classList.contains("dr2w")&&!ec.classList.contains("hpfolded")&&tab!=="today")setTab("today")}).observe(ec,{attributes:true,attributeFilter:["class"]})};obs();
 mq.addEventListener("change",tick);setInterval(tick,1000);setTimeout(tick,500);
 })()}catch(e){setTimeout(()=>{throw e})}
