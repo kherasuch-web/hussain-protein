@@ -78,7 +78,7 @@ const bNum=(v,f)=>String(v).trim()===""?null:f(v);
 const dayDone=d=>d.fd>0&&d.fn>0&&d.md!=null&&d.mn!=null;
 // v1.13 supervisor: today is day N, he sends day N-1 (yesterday); every box needed (0 is fine), a blank box keeps the next day closed
 const todayDay=()=>Math.floor((new Date(new Date().toDateString()+" 12:00")-new Date(flock.start+"T12:00:00"))/864e5)+1;
-const supMiss=d=>{const m=[];if(d.fd==null)m.push("دن کی فیڈ");if(d.fn==null)m.push("رات کی فیڈ");if(d.md==null)m.push("دن موٹیلٹی");if(d.mn==null)m.push("رات موٹیلٹی");if(!String(d.medD||"").trim())m.push("دن میڈیسن");if(!String(d.medN||"").trim())m.push("رات میڈیسن");if(d.water==null)m.push("پانی");return m};
+const supMiss=d=>{const m=[];if(d.fd==null)m.push("دن کی فیڈ");if(d.fn==null)m.push("رات کی فیڈ");if(d.md==null)m.push("دن موٹیلٹی");if(d.mn==null)m.push("رات موٹیلٹی");/* v1.26.96: new medicine way -> medicine + water written in Medicine Usage, not daily */let nw=false;try{nw=!!(window.hpMuNew&&window.hpMuNew())}catch(e){}if(!nw){if(!String(d.medD||"").trim())m.push("دن میڈیسن");if(!String(d.medN||"").trim())m.push("رات میڈیسن");if(d.water==null)m.push("پانی")}return m};
 const supNext=()=>{const t=Math.max(1,todayDay()),open=days.find(d=>d.by&&d.day<t&&supMiss(d).length);if(open)return open.day;const y=t-1;if(y>=1&&!days.some(d=>d.by&&d.day===y))return y;return t}; // v1.17: after yesterday is complete, today opens (day message at night)
 const nextDay=()=>{if(HPMODE==="sup"&&flock)return supNext();if(!days.length)return 1;const l=days[days.length-1];return dayDone(l)?l.day+1:l.day};
 const pendingDay=()=>days.find(d=>d.day===nextDay())||null;

@@ -8,6 +8,7 @@ const muLive=()=>!!flock&&!!flockId&&((+((flock.raw||{}).no)||0)>=3||String(floc
 const muBag=()=>/گڑیانوال|bagri/i.test(typeof shedNm!=="undefined"?shedNm:"");
 const muOld=()=>!!(typeof cfgApp!=="undefined"&&cfgApp&&cfgApp.medOld); /* v1.26.90 farm switch 'پرانی میڈیسن' */
 const muOn=()=>(HPMODE==="farm"||HPMODE==="sup")&&muBag()&&((muLive()&&!muOld())||muTest());
+window.hpMuNew=()=>muOn()&&muLive()&&!muTest();
 let STK={b:[],o:[]},stkLast="";
 const UNITS=[[/^(l|ltr|ltrs|lt|liter|liters|litre|litres|لیٹر)$/,"Ltr"],[/^(ml|mls)$/,"ml"],[/^(kg|kgs|kilo|کلو)$/,"kg"],[/^(g|gm|gms|gram|grams|گرام)$/,"g"],[/^(bottle|bottles|btl|btls|bot|بوتل|بوتلیں)$/,"Bottle"],[/^(packet|packets|pkt|pkts|pckt|pckts|pkct|pack|packs|پیکٹ)$/,"Packet"],[/^(peti|petti|pети|پیٹی)$/,"Peti"],[/^(sachet|sachets|ساشے)$/,"Sachet"],[/^(box|boxes|ڈبہ|ڈبے|daby|dabay|dabba|dabbay|dabe)$/,"Daby"],[/^(vial|vials|vile|viles)$/,"Vial"],[/^(tab|tabs|tablet|tablets|tblt|tblts)$/,"Tab"],[/^(bag|bags|بوری)$/,"Bag"],[/^(cotton|cottons|carton|cartons|کاٹن)$/,"Cotton"],[/^(balty|balty|balti|bucket|buckets|بالٹی)$/,"Balty"],[/^(dose|doses)$/,"Dose"],[/^(pcs|pc|piece|pieces|عدد)$/,"Pcs"]];
 function pq(s){s=String(s||"").replace(/,/g,"").trim().replace(/(\d+(?:\.\d+)?)\s*k\s+(?=[a-z])/i,(m,n)=>String(parseFloat(n)*1000)+" ");const m=s.match(/(\d+(?:\.\d+)?)\s*([A-Za-z؀-ۿ]+)?/);if(!m)return null;

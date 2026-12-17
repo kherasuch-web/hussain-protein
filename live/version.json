@@ -1,11 +1,11 @@
 {
- "ver": "1.26.95",
- "note": "Material Out minus from General, supervisor own advance list, Ltr/kg in usage units, Farhan Account with own password page (not on Main), rate from total (Bagri), small Compare button on Windows Main",
- "noteUr": "میٹریل آؤٹ جنرل سے منفی، سپروائزر کا اپنا ایڈوانس، یوز میں لیٹر اور کلو، فرحان اکاؤنٹ اپنے پاسورڈ کے ساتھ الگ صفحہ، ٹوٹل سے ریٹ خود، ونڈوز مین میں چھوٹا Compare بٹن",
+ "ver": "1.26.96",
+ "note": "Supervisor Medicine Usage: next day opens (daily day no longer needs old medicine/water boxes in new way)",
+ "noteUr": "سپروائزر میڈیسن یوز میں اگلا دن کھلنے کا مسئلہ ٹھیک",
  "android": {
-  "zip": "android-1.26.95.zip",
+  "zip": "android-1.26.96.zip",
   "minBuild": 27,
-  "sha256": "ba7324fa5a1ed2b1d14354001241a6b93af035b7a65ceebdbc23e703f0884ba0"
+  "sha256": "2c91f13cb114e0ed99ad24e0fc31fcbe88033f40a3bb0fb65c968d47526d07a6"
  },
  "windows": {
   "files": [
