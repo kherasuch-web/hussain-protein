@@ -1874,3 +1874,58 @@ html.dr2w #dr2R #entryCard:not(.hpfolded){grid-template-columns:1fr!important}
 html.dr2w #entryCard:not(.hpfolded)~#dr2Today,html.dr2w #dr2R:has(#entryCard:not(.hpfolded)) #dr2Today{display:none!important}
 html.dr2w #histH .hpch{display:none!important}
 html.dr2w .dr2sum{margin-left:72px}html.dr2w .dr2sum span{font-size:16px}
+
+/* v1.26.99 FCR weekly cards (phone FCR tab + Windows) + Windows daily: record full width, entry beside it, FCR buttons panel */
+html.dr2 #vDaily section.fcr .tablewrap{display:none!important}
+#fA{display:none}html.dr2 #fA{display:block;--ink:#132a40;--ink2:#3d5266;--mut:#7a8897;--line:#e3e8ee;--nv:#15304a;--mu:#9fb1c3;--amb:#e2ae4f;--ambd:#a86a12}
+#fA .n{direction:ltr;unicode-bidi:isolate;font-family:"HPUS","Segoe UI",Roboto,Arial,sans-serif;font-feature-settings:"tnum"}
+#fA .sum{display:grid;grid-template-columns:repeat(3,1fr);margin:2px 0 12px;background:var(--nv);border-radius:12px;color:#fff}
+#fA .sum>div{padding:7px 10px;display:flex;justify-content:space-between;align-items:baseline;min-width:0}#fA .sum>div+div{border-right:1px solid rgba(255,255,255,.12)}
+#fA .sum span{font-size:13px;color:var(--mu)}#fA .sum b{font-size:17px;font-weight:600}#fA .sum .a b{color:var(--amb)}
+#fA .node{display:grid;grid-template-columns:50px minmax(0,1fr);gap:3px;position:relative;padding-bottom:12px}
+#fA .node:before{content:"";position:absolute;right:24px;top:50px;bottom:0;width:1.5px;background:var(--nv)}
+#fA .node.cur:before{background:repeating-linear-gradient(#c3ccd6 0 4px,transparent 4px 8px)}#fA .node:last-child:before{display:none}
+#fA .rg{position:relative;width:50px;height:50px}#fA .rg svg{width:50px;height:50px;display:block}#fA .rg .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#fA .rg .c b{font-size:14px;font-weight:700;line-height:1.05;color:var(--ink)}#fA .rg .c span{font-size:9.5px;color:var(--mut);font-family:Roboto,Arial,sans-serif}
+#fA .nb{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;position:relative}
+#fA .nb:before{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--nv)}#fA .node.cur .nb{border-color:#ecd3a0}#fA .node.cur .nb:before{background:var(--amb)}
+#fA .nh{display:flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;white-space:nowrap}
+#fA .nh .h{font-size:16px;color:var(--ink)}
+#fA .pill{font-size:12px;color:var(--ambd);background:#fbf1de;border-radius:10px;padding:0 8px}
+#fA .brd{margin-right:auto;display:flex;align-items:baseline;gap:5px;font-size:11.5px;color:var(--mut);border:1px solid var(--line);border-radius:9px;padding:0 8px;font-family:Roboto,Arial,sans-serif}
+#fA .brd b{font-size:13px;color:var(--ink);font-weight:600}#fA .brd em{font-style:normal;font-size:12.5px;font-weight:700}#fA .brd em.dn{color:#b8433a}#fA .brd em.up{color:#2e7d55}
+#fA .chip{background:var(--nv);border-radius:9px;padding:1px 9px}#fA .chip b{font-size:15px;color:var(--amb);font-weight:600}
+#fA .c8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#fA .c8>div{padding:5px 7px;border-top:1px solid #eef1f4;min-width:0}#fA .c8>div:not(:nth-child(4n+1)){border-right:1px solid #eef1f4}
+#fA .c8 span{display:block;font:11px/1.25 Roboto,Arial,sans-serif;color:var(--mut);direction:ltr;unicode-bidi:isolate;min-height:2.5em}
+#fA .c8 b{font-size:15px;font-weight:600;color:var(--ink)}
+/* Windows */
+html.dr2w #histH{pointer-events:auto}html.dr2w #histH .hpch{display:inline-flex!important}
+html.dr2w #dr2Today{display:none!important}
+html.dr2w #dr2G{grid-template-columns:minmax(0,1fr)}html.dr2w #dr2G>#dr2R{display:none}
+html.dr2w #dr2G.eo{grid-template-columns:380px minmax(0,1fr)}html.dr2w #dr2G.eo>#dr2R{display:flex}
+#dr2B{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+#dr2B>*{margin:0!important;width:auto!important;max-width:none!important;min-width:0}
+#dr2B>section.fcr{grid-column:1/-1!important;grid-row:1}
+#dr2RC{display:none}#dr2B[data-p=w],#dr2B[data-p=i],#dr2B[data-p=f]{grid-template-columns:380px minmax(0,1fr)}
+#dr2B[data-p=w]>#dr2RC,#dr2B[data-p=i]>#dr2RC,#dr2B[data-p=f]>#dr2RC{display:block;grid-column:1!important;grid-row:1}
+#dr2B[data-p=w]>section.fcr,#dr2B[data-p=i]>section.fcr,#dr2B[data-p=f]>section.fcr{grid-column:2!important}
+#dr2RC>*{display:none!important;margin:0!important;width:auto!important;max-width:none!important}
+#dr2B[data-p=w] #dr2RC>#fcrForm,#dr2B[data-p=i] #dr2RC>#flockEnd,#dr2B[data-p=f] #dr2RC>section[aria-label="Final FCR"]{display:block!important}
+#dr2RC>#fcrForm{background:#fff;border-radius:18px;padding:16px;box-shadow:0 1px 3px rgba(20,40,60,.08)}
+html.dr2w #vDaily section.fcr>h2 .hpch{display:none!important}html.dr2w #vDaily section.fcr>h2{pointer-events:none}
+.fbar{display:flex;gap:10px;margin:4px 0 14px}
+html #vDaily .fbar button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;min-height:0;border:1px solid #d9e1ea!important;background:#f6f8fb!important;border-radius:12px;color:#15304a!important;font:400 16px/1.4 "Jameel Noori","HPU",serif;cursor:pointer;padding:0 10px}
+html #vDaily .fbar button svg{width:19px;height:19px;flex:0 0 19px;color:#5d7186}
+html #vDaily .fbar button.on{background:#15304a!important;border-color:#15304a!important;color:#fff!important}html #vDaily .fbar button.on svg{color:#e2ae4f}
+html.dr2w #dr2B:not([data-p=w]):not([data-p=i]):not([data-p=f]) #fA .c8{grid-template-columns:repeat(8,minmax(0,1fr))}
+html.dr2w #dr2B:not([data-p=w]):not([data-p=i]):not([data-p=f]) #fA .c8>div{border-right:1px solid #eef1f4}
+html.dr2w .dr2sum span.ic{display:flex;align-items:center;color:#9fb1c3}html.dr2w .dr2sum span.ic svg{width:22px;height:22px}
+html.dr2w body:has(#supBtn:not([hidden])) .dr2sum{margin-right:72px}
+#fA .c8 i{font-style:normal}#fA .c8 .ls{display:none}
+html.dr2:not(.dr2w) #fA .c8 .lf{display:none}html.dr2:not(.dr2w) #fA .c8 .ls{display:inline}html.dr2:not(.dr2w) #fA .c8 span{font-size:10.5px;min-height:2.5em}
+html.dr2:not(.dr2w) #fA .brd .bn{display:none}html.dr2:not(.dr2w) #fA .nh{padding:5px 8px 5px 6px;gap:5px}html.dr2:not(.dr2w) #fA .nh .h{font-size:15px}
+html.dr2:not(.dr2w) #fA .chip b{font-size:14px}html.dr2:not(.dr2w) #fA .c8 b{font-size:14px}html.dr2:not(.dr2w) #fA .c8>div{padding:4px 6px}
+html.dr2:not(.dr2w) #fA .sum b{font-size:16px}html.dr2:not(.dr2w) #fA .sum span{white-space:nowrap}html.dr2:not(.dr2w) #fA .sum>div{padding:7px 8px;gap:4px}
+html.hpro.dr2w #histH .hpch{display:none!important}html.hpro.dr2w #histH{pointer-events:none}
+#fA .rg .c b{background:rgba(255,255,255,.85);border-radius:4px;padding:0 2px}

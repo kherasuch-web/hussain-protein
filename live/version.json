@@ -1,11 +1,11 @@
 {
- "ver": "1.26.98",
- "note": "Daily Report: slim navy summary strip + new Windows layout (Bagri + Main)",
- "noteUr": "روزانہ رپورٹ: پتلی پٹی + ونڈوز کا نیا ڈیزائن",
+ "ver": "1.26.99",
+ "note": "Daily Report: FCR weekly cards (phone + Windows), Windows record full width + FCR buttons panel (Bagri + Main)",
+ "noteUr": "روزانہ رپورٹ: FCR کے نئے کارڈ، ونڈوز کا نیا ترتیب",
  "android": {
-  "zip": "android-1.26.98.zip",
+  "zip": "android-1.26.99.zip",
   "minBuild": 27,
-  "sha256": "77c0fa69a2e78ff62b07a1c6298cd83643bfea780f0644abca6e016f1e53a6ad"
+  "sha256": "af924298ecf4ec91cf95dfe7c6fce4f98e3b668c97941c07c8f88f9f5618fc4d"
  },
  "windows": {
   "files": [
