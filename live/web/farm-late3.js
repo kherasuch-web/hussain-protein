@@ -10,7 +10,7 @@ function warnHTML(h){if(!h.length)return "";const last=h[h.length-1],eat=h.filte
  const avg=eat.reduce((a,v)=>a+v,0)/eat.length,store=Math.max(0,last.fRem),left=store/avg;if(left>=LIMIT)return "";
  const lv=left<1?"red":left<2?"":"yel";return `<div class="hpFeedWarn ${lv}" role="alert"><i>⚠️</i><div class="fwt"><b>فیڈ منگوا لیں <small class="fwav">· اوسط <bdi>${N(avg)}</bdi> بیگ</small></b><span>اسٹور میں <bdi>${N(store)}</bdi> بیگ · تقریباً ${left<1?"<bdi>1</bdi> دن سے&nbsp;کم":"<bdi>"+Math.max(1,Math.round(left))+"</bdi>&nbsp;دن"}&nbsp;کی&nbsp;فیڈ</span></div></div>`}
 function chartHTML(h){if(h.length<2)return "";
- const W=640,H=120,P=22,n=h.length,bw=(W-P)/n,mx=Math.max(...h.map(r=>r.m24),1),fx=Math.max(...h.map(r=>r.f24),1);
+ const W=640,H=120,P=22,n=h.length,S=Math.max(28,Math.ceil(n/7)*7)/* v1.26.97: fixed 4-week axis, grows a week at a time */,bw=(W-P)/S,mx=Math.max(...h.map(r=>r.m24),1),fx=Math.max(...h.map(r=>r.f24),1);
  const hi=h.map((r,i)=>{const p=h.slice(Math.max(0,i-7),i).map(x=>x.m24);if(p.length<3)return false;const a=p.reduce((s,v)=>s+v,0)/p.length;return r.m24>=Math.max(10,a*1.8)});
  const lab=i=>(i===0||i===n-1||(n>14&&(i+1)%7===0)||(n<=14&&i%2===0))?`<text class="ax" x="${P+i*bw+bw/2}" y="${H+12}" text-anchor="middle">${h[i].day}</text>`:"";
  const grid=y=>`<line class="gl" x1="${P}" x2="${W}" y1="${y}" y2="${y}"/>`;

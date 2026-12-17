@@ -47,7 +47,7 @@ function muMatch(n,v){if(!v)return true;const z=t=>t.replace(/[^a-z0-9]/g,"");if
 function uq(it){let ik=String(it.k||""),q=Number(it.q)||0,iu=it.unit;if(/\|g$/.test(ik)){ik=ik.slice(0,-2)+"|kg";q/=1000;iu="kg"}else if(/\|ml$/.test(ik)){ik=ik.slice(0,-3)+"|Ltr";q/=1000;iu="Ltr"}{const x=normU(iu);if(x.f!==1){q*=x.f}iu=x.u}it={...it,k:ik,unit:iu};const k=resK(it.k);const c=(CFG.conv||{})[it.k]||(CFG.conv||{})[k];if(c&&it.unit&&it.unit!==c.u&&it.unit===String(it.k).split("|")[1])q*=c.n;return {k,q}}
 const cls=r=>r.rem<0?"out":(r.inn>0&&r.rem<=r.inn*0.2)?"low":"";
 const dayList=()=>{let l=[];try{l=compute(days)}catch(e){}try{/* v1.26.91: today's not-yet-saved daily day can get its medicine first */const n=nextDay(),L=l.length?l[l.length-1].day:0;if(n>0&&n===L+1&&flock&&flock.start&&muLive())l=l.concat([{day:n,date:dateFor(n)}])}catch(e){}return l};
-const muDoc=n=>MU.find(d=>d.day===n);
+const muDoc=n=>MU.find(d=>d.day===n);window.hpMuDoc=n=>{try{return muDoc(n)}catch(e){return null}};
 const remFor=(st,k)=>{k=resK(k);const r=st.l.find(x=>x.k===k);if(!r)return null;const own=(muDoc(muDayN)||{items:[]}).items.map(uq).filter(i=>i.k===k).reduce((a,i)=>a+i.q,0);return {rem:r.rem+own,unit:r.unit}};
 const ER=t=>({t,k:"",name:"",unit:"",u:"",q:""});
 function rowsFrom(n){const d=muDoc(n);return d?(d.items||[]).map(i=>{const x=uq(i);return {t:i.t==="n"?"n":"d",k:x.k,name:i.name,unit:i.unit,u:i.eu||"",q:String(i.eq!=null?i.eq:i.q)}}):[]}

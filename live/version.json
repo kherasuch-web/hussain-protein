@@ -1,11 +1,11 @@
 {
- "ver": "1.26.96",
- "note": "Supervisor Medicine Usage: next day opens (daily day no longer needs old medicine/water boxes in new way)",
- "noteUr": "سپروائزر میڈیسن یوز میں اگلا دن کھلنے کا مسئلہ ٹھیک",
+ "ver": "1.26.97",
+ "note": "New Daily Report design (Bagri + Main, phone) + Main daily charts on 4-week axis",
+ "noteUr": "روزانہ رپورٹ کا نیا ڈیزائن + روز کا حال چارٹ",
  "android": {
-  "zip": "android-1.26.96.zip",
+  "zip": "android-1.26.97.zip",
   "minBuild": 27,
-  "sha256": "2c91f13cb114e0ed99ad24e0fc31fcbe88033f40a3bb0fb65c968d47526d07a6"
+  "sha256": "f9c78d63863f5d74e9a8881ec4f4e345995c5f588186ae1051bd823664a495e8"
  },
  "windows": {
   "files": [
@@ -40,14 +40,14 @@
    "rates-hist.json",
    "market.json",
    "balance.html",
-   "balance.js"
+   "balance.js",
+   "farm-dr2.js"
   ],
   "minDesk": "1.26.0"
  },
  "to": [
   "farm",
-  "main",
-  "sup"
+  "main"
  ],
  "farms": [
   "bagri",
