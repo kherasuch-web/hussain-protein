@@ -1929,3 +1929,16 @@ html.dr2:not(.dr2w) #fA .chip b{font-size:14px}html.dr2:not(.dr2w) #fA .c8 b{fon
 html.dr2:not(.dr2w) #fA .sum b{font-size:16px}html.dr2:not(.dr2w) #fA .sum span{white-space:nowrap}html.dr2:not(.dr2w) #fA .sum>div{padding:7px 8px;gap:4px}
 html.hpro.dr2w #histH .hpch{display:none!important}html.hpro.dr2w #histH{pointer-events:none}
 #fA .rg .c b{background:rgba(255,255,255,.85);border-radius:4px;padding:0 2px}
+
+/* v1.27.00 day summary button back */
+.dr2day{cursor:pointer}
+
+/* v1.27.00 strip: phone 2nd row (آئے چوزے, شروع کی فیڈ, درج دن), Windows 8 cells; FCR card tags */
+.dr2sum{grid-template-columns:1.4fr 1fr 1fr 1fr}
+.dr2sum .dr2sum2{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr;border-right:0!important;border-top:1px solid rgba(255,255,255,.12);padding:0!important}
+.dr2sum .dr2sum2>div{padding:6px 9px;display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+.dr2sum .dr2sum2>div+div{border-right:1px solid rgba(255,255,255,.12)}
+.dr2sum .dr2sum2 span{font-size:13px}.dr2sum .dr2sum2 b{font-size:15px}
+.dr2sum .dr2day{cursor:pointer}.dr2sum .dr2day i{font-style:normal;color:#9fb1c3}
+html.dr2w .dr2sum{grid-template-columns:1.3fr repeat(7,1fr)}
+#fA .c8 .tg{display:block;font-style:normal;font-size:12px;color:var(--ambd,#a86a12);line-height:1.2}

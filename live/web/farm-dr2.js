@@ -36,11 +36,13 @@ function draw(){const w=build();if(!w)return;
  const alive=last.bRem!=null?last.bRem:placed,store=last.fRem;
  const dOk=raw.fd!=null&&raw.md!=null,nOk=raw.fn!=null&&raw.mn!=null;
  const date=(typeof dateFor==="function"&&flock.start)?dateFor(n):"";
- const k=[wide(),document.querySelector("#vDaily>section.fcr")?document.querySelector("#vDaily>section.fcr").textContent.length:0,flockId,n,JSON.stringify(raw),hist.length,last.bRem,last.fRem,chartK,ro(),wtr(n-1),!!($("svOpen")&&!$("svOpen").hidden),!!($("muOpen")&&!$("muOpen").hidden)].join("|");if(k===key)return;key=k;
- let fcrV=null;try{const sec=document.querySelector("#vDaily>section.fcr");if(sec)[...sec.querySelectorAll("tbody tr")].forEach(tr=>{const c=tr.cells;if(!c||c.length<3)return;const t=(c[c.length-1].textContent||"").trim();if(/^[0-9.]+$/.test(t))fcrV=t})}catch(e){}
+ const k=[wide(),days.length,flock.openFeed,flock.placed,document.querySelector("#vDaily section.fcr")?document.querySelector("#vDaily section.fcr").textContent.length:0,flockId,n,JSON.stringify(raw),hist.length,last.bRem,last.fRem,chartK,ro(),wtr(n-1),!!($("svOpen")&&!$("svOpen").hidden),!!($("muOpen")&&!$("muOpen").hidden)].join("|");if(k===key)return;key=k;
+ let fcrV=null;try{const sec=document.querySelector("#vDaily section.fcr");if(sec)[...sec.querySelectorAll("tbody tr")].forEach(tr=>{const x=tr.querySelector(".fcrv");if(!x)return;const t=(x.textContent||"").trim();if(/^[0-9.]+$/.test(t))fcrV=t})/* v1.27.00: kg/bag FCR like phone FCR tab (was Intl) */}catch(e){}
  const SI={"زندہ":'<path d="M16 7h.01M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20M20 7l2 .5-2 .5M10 18v3M14 17.75V21M7 18a6 6 0 0 0 3.84-10.61"/>',"آئے چوزے":'<path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z"/>',"موٹیلٹی":'<path d="M22 17l-8.5-8.5-5 5L2 7M16 17h6v-6"/>',"فیڈ":'<path d="M6 4h12l1 4-1 12H6L5 8z"/><path d="M5 8h14M9 12h6"/>',"سٹور":'<path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8M7 17h10"/>'};
  const cell=(l,v,c)=>`<div${c?` class="${c}"`:""} title="${l}"><span${wide()&&SI[l]?' class="ic"':""}>${wide()&&SI[l]?S(SI[l]):l}</span><b class="n">${v}</b></div>`;
- $("dr2Sum").innerHTML=cell("زندہ",N(alive),"big")+(wide()?cell("آئے چوزے",N(placed)):"")+cell("موٹیلٹی",N(mt))+cell("فیڈ",N(ate))+cell("سٹور",N(store))+(wide()?cell("FCR",fcrV||"—"):"");
+ const dn=days.length,of=+flock.openFeed||0,dc=(l,v)=>`<div class="dr2day" title="${l}"><span>${l}</span><b class="n">${v}</b>${wide()?"":" <i>›</i>"}</div>`;
+ $("dr2Sum").innerHTML=wide()?cell("زندہ",N(alive),"big")+cell("آئے چوزے",N(placed))+cell("موٹیلٹی",N(mt))+cell("فیڈ",N(ate))+cell("سٹور",N(store))+cell("FCR",fcrV||"—")+cell("شروع کی فیڈ",N(of))+dc("درج دن",N(dn))
+  :cell("زندہ",N(alive),"big")+cell("موٹیلٹی",N(mt))+cell("فیڈ",N(ate))+cell("سٹور",N(store))+`<div class="dr2sum2">${cell("آئے چوزے",N(placed))+cell("شروع کی فیڈ",N(of))+dc("درج دن",N(dn))}</div>`;/* v1.27.00: old flock strip cells back */
  const isToday=date===todayISO(),pill=dOk&&nOk?'<span class="dr2pill ok">مکمل</span>':!dOk?'<span class="dr2pill amb">دن باقی</span>':'<span class="dr2pill amb">رات باقی</span>';
  const cta=ro()?"":`<button type="button" class="dr2cta" data-go="entry">${ic("pen")}${!dOk?"دن کی اینٹری لکھیں":!nOk?"رات کی اینٹری لکھیں":"اینٹری دیکھیں"}</button>`;
  const sv=$("svOpen")&&!$("svOpen").hidden?`<button type="button" class="dr2o" data-go="sup">${ic("user")}سپروائزر</button>`:"";
@@ -51,7 +53,7 @@ function draw(){const w=build();if(!w)return;
  const slots=Math.max(28,Math.ceil(Math.max(hist.length,n)/7)*7),vals=hist.map(r=>chartK==="m"?r.m24||0:r.f24||0),mx=Math.max(1,...vals);
  let bars="";for(let i=1;i<=slots;i++){const r=hist.find(x=>x.day===i);bars+=r?`<i class="${i===n?"t":"d"}" style="height:${Math.max(3,Math.round((chartK==="m"?r.m24||0:r.f24||0)/mx*60))}px"></i>`:"<i></i>"}
  let ax="";for(let i=1;i<=slots/7;i++)ax+=`<span>W${i}</span>`;
- $("dr2Today").innerHTML=`<div class="dr2card dr2dial"><div class="dr2th"><span class="h">${isToday?"آج · ":""}دن <b class="n">${n}</b></span><span class="d n">${date}</span>${pill}</div>
+ $("dr2Today").innerHTML=`<div class="dr2card dr2dial"><div class="dr2th"><span class="h dr2day">${isToday?"آج · ":""}دن <b class="n">${n}</b> ›</span><span class="d n">${date}</span>${pill}</div>
  <div class="dr2dw"><div class="side"><div class="lb">${ic("sun")}دن</div><div class="v"><span>فیڈ</span>${v(raw.fd)}</div><div class="v"><span>موٹیلٹی</span>${v(raw.md)}</div></div>
  <div class="mid">${arc(dOk,nOk)}<div class="c"><span>${dOk&&nOk?"24 گھنٹے":"اب تک"}</span><b class="n">${N(sofar)}</b><span>بیگ</span></div></div>
  <div class="side"><div class="lb">${ic("moon")}رات</div><div class="v"><span>فیڈ</span>${v(raw.fn)}</div><div class="v"><span>موٹیلٹی</span>${v(raw.mn)}</div></div></div>
@@ -81,18 +83,18 @@ let faK="";
 function cards(){const sec=fcrSec();if(!sec)return;const tb=sec.querySelector("table");if(!tb)return;
  const th=[...tb.querySelectorAll("thead th")].map(x=>x.textContent.replace(/\s+/g," ").trim());
  const rows=[...tb.querySelectorAll("tbody tr[data-week]")];let ld=0;try{ld=Math.max(0,...days.map(d=>d.day))}catch(e){}
- const k=th.join("|")+tb.tBodies[0].textContent+ld;let A=$("fA");if(A&&k===faK&&A.parentElement===sec)return;faK=k;
+ const k=th.join("|")+tb.tBodies[0].innerHTML+ld;let A=$("fA");if(A&&k===faK&&A.parentElement===sec)return;faK=k;
  if(!A){A=document.createElement("div");A.id="fA"}const tw=tb.closest(".tablewrap")||tb;tw.after(A);
  const fc=th.map((t,i)=>/FCR/.test(t)?i:-1).filter(i=>i>=0),bi=th.findIndex(t=>/\(گرام\)$/.test(t)&&!/^Weekly/.test(t)),di=th.indexOf("فرق");
  const skip=new Set([0,...fc,bi,di].filter(i=>i>=0));
  const lb=t=>t.replace("(گرام)","(g)").replace("(کلو)","(kg)"),SL={"Total Bird":"Total Bird","Weekly Feed":"Wk Feed","Total Feed":"Total Feed","Weekly Mortality":"Wk Mort.","Total Mortality":"Total Mort.","Remaining Bird":"Remaining","Weekly Weight (g)":"Wk Wt (g)","Total Weight (kg)":"Total Wt (kg)"},sl=t=>SL[lb(t)]||lb(t);
  const ring=(p,col,t)=>`<div class="rg"><svg viewBox="0 0 58 58"><g fill="none" stroke="#c5cfda" stroke-width="1"><ellipse cx="29" cy="29" rx="10" ry="23.5"/><path d="M29 5.5v47M5.5 29h47M9 17h40M9 41h40"/></g><circle cx="29" cy="29" r="25" fill="none" stroke="#eef1f5" stroke-width="2.5"/>${p>0?`<circle cx="29" cy="29" r="25" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="${(p*157.1).toFixed(1)} 157.1" transform="rotate(-90 29 29)"/>`:""}</svg><div class="c"><b class="n">${t}</b></div></div>`;
  let last=null;
- const html=rows.map(tr=>{const c=[...tr.cells].map(x=>(x.childNodes[0]&&x.childNodes[0].nodeType===3?x.childNodes[0].textContent:x.textContent).trim());
+ const html=rows.map(tr=>{const c=[...tr.cells].map(x=>(x.childNodes[0]&&x.childNodes[0].nodeType===3?x.childNodes[0].textContent:x.textContent).trim());const tg=[...tr.cells].map(x=>{const t=x.querySelector(".sale");return t?t.textContent.trim():""});/* v1.27.00: خود لکھی / سپروائزر tags */
   const w=+c[0],cur=tr.classList.contains("part"),p=cur?Math.max(0,Math.min(7,ld-(w-1)*7))/7:1,f=fc[0]!=null?c[fc[0]]||"—":"—",it=fc[1]!=null?c[fc[1]]||"—":"—";
   if(!cur&&/\d/.test(f))last={f,it,tw:c[th.findIndex(t=>/^Total Weight/.test(t))]};
   const dv=di>=0?c[di]:"",brd=bi>=0?`<span class="brd"><span class="bn">${th[bi].replace(/\s*\(.*$/,"")}</span><b class="n">${c[bi]||"—"} g</b><em class="n ${/^-/.test(dv)?"dn":/^\+/.test(dv)?"up":""}">${dv||"—"}</em></span>`:"";
-  const cells=th.map((t,i)=>skip.has(i)?"":`<div><span><i class="lf">${lb(t)}</i><i class="ls">${sl(t)}</i></span><b class="n">${c[i]||"—"}</b></div>`).join("");
+  const cells=th.map((t,i)=>skip.has(i)?"":`<div><span><i class="lf">${lb(t)}</i><i class="ls">${sl(t)}</i></span><b class="n">${c[i]||"—"}</b>${tg[i]?`<em class="tg">${tg[i]}</em>`:""}</div>`).join("");
   return `<div class="node${cur?" cur":""}">${ring(p,cur?"#e2ae4f":"#15304a",it)}<div class="nb"><div class="nh"><span class="h">ہفتہ <span class="n">${w}</span></span><span class="chip"><b class="n">${f}</b></span>${cur&&p<1?`<span class="pill">دن <span class="n">${Math.round(p*7)}/7</span></span>`:""}${brd}</div><div class="c8">${cells}</div></div></div>`}).join("");
  A.innerHTML=rows.length?`<div class="sum"><div class="a"><span>FCR</span><b class="n">${last?last.f:"—"}</b></div><div class="a"><span>Intl</span><b class="n">${last?last.it:"—"}</b></div><div><span>کل وزن</span><b class="n">${last&&last.tw||"—"}</b></div></div><div class="tl">${html}</div>`:""}
 function tick(){const on=onNow(),ww=on&&wide();if(on!==H.classList.contains("dr2")){H.classList.toggle("dr2",on);if(on)setTab(tab);else delete H.dataset.dr2}
@@ -102,3 +104,5 @@ function tick(){const on=onNow(),ww=on&&wide();if(on!==H.classList.contains("dr2
 const obs=()=>{const ec=$("entryCard");if(!ec)return setTimeout(obs,600);new MutationObserver(()=>{if(H.classList.contains("dr2")&&!H.classList.contains("dr2w")&&!ec.classList.contains("hpfolded")&&tab!=="today")setTab("today")}).observe(ec,{attributes:true,attributeFilter:["class"]})};obs();
 mq.addEventListener("change",tick);setInterval(tick,1000);setTimeout(tick,500);
 })()}catch(e){setTimeout(()=>{throw e})}
+
+;try{document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".dr2day");if(!t||!window.hpDayOpen)return;const b=t.querySelector(".n");hpDayOpen(parseInt(((b||t).textContent||"").replace(/\D/g,""))||undefined)})}catch(e){}

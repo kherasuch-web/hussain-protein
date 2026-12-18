@@ -1,11 +1,11 @@
 {
- "ver": "1.26.99",
- "note": "Daily Report: FCR weekly cards (phone + Windows), Windows record full width + FCR buttons panel (Bagri + Main)",
- "noteUr": "روزانہ رپورٹ: FCR کے نئے کارڈ، ونڈوز کا نیا ترتیب",
+ "ver": "1.26.100",
+ "note": "Daily Report: strip back (chicks, start feed, days -> day summary), FCR card tags, Windows FCR value; Rates: graph higher, record close button; daily auto news",
+ "noteUr": "روزانہ رپورٹ: خلاصہ بٹن، پٹی میں آئے چوزے/شروع کی فیڈ/درج دن، FCR نشان؛ ریٹ: گراف اوپر، ریکارڈ بند کرنے کا بٹن، روز کی خبریں",
  "android": {
-  "zip": "android-1.26.99.zip",
+  "zip": "android-1.26.100.zip",
   "minBuild": 27,
-  "sha256": "af924298ecf4ec91cf95dfe7c6fce4f98e3b668c97941c07c8f88f9f5618fc4d"
+  "sha256": "3b64176620a86c3a2afa89e87287aa5bcb06bf06421dc8bcf779c6d46ae02c80"
  },
  "windows": {
   "files": [
