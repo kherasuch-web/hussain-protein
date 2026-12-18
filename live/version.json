@@ -1,11 +1,11 @@
 {
- "ver": "1.26.101",
- "note": "Daily Report CLASSIC design (Bagri + Main): navy top card, 4 tabs on phone and Windows, compact phone record, FCR buttons, flock info list, night colours; strip without FCR; menu Day/Night button",
- "noteUr": "روزانہ رپورٹ کلاسک ڈیزائن: اوپر نیوی کارڈ، فون اور Windows پر 4 ٹیب، فون ریکارڈ بغیر سرکائے، FCR بٹن، فلاک معلومات، رات کے رنگ؛ ☰ میں دن/رات بٹن",
+ "ver": "1.26.102",
+ "note": "Daily Report (Bagri): Medicine Stock chip beside record heading - used medicines in / used / left, in-use on top, vaccine finished after use, unit mismatch red; PDF in logo sheet",
+ "noteUr": "روزانہ رپورٹ: ریکارڈ میں 💊 اسٹاک بٹن، استعمال ہونے والی دوائیاں: آئی، استعمال، بچی؛ چل رہی اوپر، ویکسین ایک بار میں ختم، یونٹ نہ ملے تو لال؛ PDF لوگو میں",
  "android": {
-  "zip": "android-1.26.101.zip",
+  "zip": "android-1.26.102.zip",
   "minBuild": 27,
-  "sha256": "a22598350fe68af43075b82ffaf02053888786563486f3fce57b0a7b54656fb3"
+  "sha256": "5bb2ef437d6144ca5b078d1376913694817977e31022c41d875b13a987af8b4a"
  },
  "windows": {
   "files": [

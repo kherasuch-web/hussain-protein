@@ -2051,3 +2051,34 @@ html.d2k #fA .rg .c b{background:#182230!important;color:#e6edf5!important}
 html.d2k .dr2dw svg circle:first-of-type{stroke:#2a3d55}
 html.d2k #fA .brd{background:#22324a;border-color:#2a3d55}html.d2k #fA .brd .bn{color:#c9d6e5}
 html.d2k .dr2cmp>div,html.d2k.dr2 #fA .sum>div{border-color:#2a3d55!important}
+/* v1.26.102 Medicine Stock chip + sheet (daily record, farm) */
+html.dr2 #histSec .histhd{justify-content:flex-start!important}
+.dr2msb{display:inline-flex;align-items:center;gap:5px;margin-inline-start:10px;padding:4px 12px;border-radius:999px;border:1px solid #c9d3df;background:#fff;color:#17324d;font:600 15px/1.6 "Jameel Noori",serif;cursor:pointer}
+.dr2msb span{font-size:13px}.dr2msb[hidden]{display:none!important}
+#dr2Ms{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-end;justify-content:center}#dr2Ms[hidden]{display:none}
+#dr2Ms .bg{position:absolute;inset:0;background:rgba(15,25,40,.45)}
+#dr2Ms .pn{position:relative;width:100%;max-height:86vh;display:flex;flex-direction:column;background:#eef1f5;border-radius:18px 18px 0 0;overflow:hidden;direction:rtl}
+#dr2Ms .hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#17324d;color:#fff}
+#dr2Ms .hd b{font:700 19px/1.7 "Jameel Noori",serif}#dr2Ms .hd button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer}
+#dr2Ms .bd{overflow:auto;padding:12px}
+#dr2Ms .sm{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid #e4e8ee;border-radius:12px;margin-bottom:10px}
+#dr2Ms .sm div{display:flex;flex-direction:column;align-items:center;padding:8px 4px}#dr2Ms .sm div+div{border-inline-start:1px solid #e4e8ee}
+#dr2Ms .sm b{font:700 20px/1.2 Inter,system-ui,sans-serif;color:#17324d}#dr2Ms .sm span{font:13px/1.8 "Jameel Noori",serif;color:#5b6b7d}
+#dr2Ms table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #e4e8ee;border-radius:12px;overflow:hidden}
+#dr2Ms th{background:#f6f8fb;color:#5b6b7d;font:600 14px/1.8 "Jameel Noori",serif;padding:6px 8px;text-align:center;border-bottom:1px solid #e4e8ee}#dr2Ms th:first-child{text-align:right}
+#dr2Ms td{padding:8px;border-bottom:1px solid #eef1f5;text-align:center;vertical-align:middle}#dr2Ms tr:last-child td{border-bottom:0}
+#dr2Ms td:first-child{text-align:right}#dr2Ms td:first-child bdi{font:600 14px/1.4 Inter,system-ui,sans-serif;color:#17324d}
+#dr2Ms td:first-child small{display:block;font:12px/1.4 Inter,system-ui,sans-serif;color:#7a8898;text-align:right}
+#dr2Ms td.n{font:600 13.5px/1.3 Inter,system-ui,sans-serif;color:#22303f;white-space:nowrap;direction:ltr}#dr2Ms td.n:last-child{color:#17324d;font-weight:700}
+#dr2Ms .tg{display:inline-block;margin-inline-start:6px;padding:0 8px;border-radius:999px;font:600 11.5px/1.8 "Jameel Noori",serif;font-style:normal;vertical-align:middle}
+#dr2Ms .tg.on{background:#e3f3ea;color:#1f7a4d}#dr2Ms .tg.end{background:#eceff3;color:#5b6b7d}#dr2Ms .tg.bad{background:#fde8e8;color:#b42318}
+#dr2Ms tr.fin td{color:#8a96a3}#dr2Ms tr.fin td:first-child bdi{color:#5b6b7d}
+#dr2Ms tr.red td{background:#fff3f2}#dr2Ms tr.red td.n{color:#b42318}
+#dr2Ms .em{text-align:center;font:15px/2 "Jameel Noori",serif;color:#5b6b7d;padding:16px}
+@media (min-width:1000px){#dr2Ms{align-items:center}#dr2Ms .pn{width:620px;max-height:84vh;border-radius:18px}}
+html.d2k .dr2msb{background:#1b2a3c;border-color:#2a3d55;color:#dfe7f1}
+html.d2k #dr2Ms .pn{background:#0f1a27}html.d2k #dr2Ms .sm,html.d2k #dr2Ms table{background:#16273a;border-color:#2a3d55}
+html.d2k #dr2Ms .sm div+div,html.d2k #dr2Ms th,html.d2k #dr2Ms td{border-color:#2a3d55}html.d2k #dr2Ms th{background:#1b2f45;color:#a9b7c6}
+html.d2k #dr2Ms .sm b,html.d2k #dr2Ms td:first-child bdi,html.d2k #dr2Ms td.n,html.d2k #dr2Ms td.n:last-child{color:#e6edf5}html.d2k #dr2Ms .sm span,html.d2k #dr2Ms td:first-child small{color:#9aa9b9}
+html.d2k #dr2Ms tr.fin td,html.d2k #dr2Ms tr.fin td:first-child bdi{color:#7f8fa1}html.d2k #dr2Ms tr.red td{background:#3a1f22}html.d2k #dr2Ms tr.red td.n{color:#ff9b93}
+html.d2k #dr2Ms .tg.on{background:#173d2b;color:#7fd6a6}html.d2k #dr2Ms .tg.end{background:#25364a;color:#a9b7c6}html.d2k #dr2Ms .tg.bad{background:#4a2125;color:#ff9b93}

@@ -135,3 +135,34 @@ mq.addEventListener("change",tick);setInterval(tick,1000);setTimeout(tick,500);
 })()}catch(e){setTimeout(()=>{throw e})}
 
 ;try{document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".dr2day");if(!t||!window.hpDayOpen)return;const b=t.querySelector(".n");hpDayOpen(parseInt(((b||t).textContent||"").replace(/\D/g,""))||undefined)})}catch(e){}
+
+/* v1.26.102 (her 2026-12-18): '💊 اسٹاک' chip beside پچھلا ریکارڈ -> used medicines: آئی | استعمال | بچی. Farm only. Vaccine (name/trad has vac / ویکسین) = used once -> ختم. */
+;try{(function(){
+const $=id=>document.getElementById(id),E=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const isVac=x=>/vac|ویکسین|ویکسن/i.test((x.name||"")+" "+(x.trad||""));
+function rows(){const S=window.hpMuStock&&window.hpMuStock();if(!S)return null;
+ const R=S.l.filter(x=>x.use>0).map(x=>{const v=isVac(x),inn=x.inn-x.out,rem=Math.round((inn-x.use)*1000)/1000,lu=S.last[x.k]||0;
+  const st=v?"v":inn<=0?"bad":rem<0?"over":rem<=0?"end":lu>=S.L-1?"on":"used";return {...x,v,inn,rem,lu,st}});
+ const o={on:0,used:1,over:2,bad:2,end:3,v:4};R.sort((a,b)=>o[a.st]-o[b.st]||b.lu-a.lu||a.name.localeCompare(b.name));return {R,f:S.f}}
+const TG={on:["چل رہی","on"],end:["ختم","end"],v:["ویکسین · ختم","end"],bad:["یونٹ؟","bad"]};
+function draw(){const sh=$("dr2Ms");if(!sh||sh.hidden)return;const D=rows(),b=sh.querySelector(".bd");if(!D){b.innerHTML="";return}
+ const {R,f}=D,c=k=>R.filter(x=>k.includes(x.st)).length;
+ const h=`<div class="sm"><div><b class="n">${R.length}</b><span>استعمال ہوئیں</span></div><div><b class="n">${c(["on"])}</b><span>چل رہی</span></div><div><b class="n">${c(["end","v"])}</b><span>ختم</span></div></div>`+
+ (R.length?`<table><thead><tr><th>دوائی</th><th>آئی</th><th>استعمال</th><th>بچی</th></tr></thead><tbody>`+R.map(x=>{const t=TG[x.st];
+  return `<tr class="${x.st==="bad"||x.st==="over"?"red":""}${x.st==="end"||x.st==="v"?" fin":""}"><td><bdi class="en" dir="ltr">${E(x.name)}</bdi>${t?`<i class="tg ${t[1]}">${t[0]}</i>`:""}${x.trad&&x.trad.toLowerCase()!==x.name.toLowerCase()?`<small class="en" dir="ltr">${E(x.trad)}</small>`:""}</td><td class="n">${x.inn>0?f(x.inn,x.unit):"—"}</td><td class="n">${f(x.v&&x.inn>0?x.inn:x.use,x.unit)}</td><td class="n">${x.v?"—":f(x.rem,x.unit)}</td></tr>`}).join("")+`</tbody></table>`:`<p class="em">ابھی کوئی دوائی استعمال نہیں لکھی</p>`);
+ if(b.dataset.k!==h){b.dataset.k=h;b.innerHTML=h}}
+function open(){let sh=$("dr2Ms");if(!sh){sh=document.createElement("div");sh.id="dr2Ms";sh.hidden=true;sh.innerHTML=`<div class="bg" data-x="1"></div><div class="pn" role="dialog" aria-label="میڈیسن اسٹاک"><div class="hd"><b>میڈیسن اسٹاک</b><button type="button" data-x="1" aria-label="بند کریں">✕</button></div><div class="bd"></div></div>`;document.body.appendChild(sh);sh.addEventListener("click",e=>{if(e.target.closest("[data-x]"))sh.hidden=true})}
+ sh.hidden=false;draw()}
+window.hpMsOpen=open;
+{const ob=window.hpBack;window.hpBack=function(){const s=$("dr2Ms");if(s&&!s.hidden){s.hidden=true;return true}return ob?ob():false}}
+function tick(){const hh=document.querySelector("#histSec>.histhd");if(!hh)return;let b=$("dr2MsB");
+ const on=document.documentElement.classList.contains("dr2")&&!!(window.hpMuStock&&window.hpMuStock());
+ if(!b&&on){b=document.createElement("button");b.type="button";b.id="dr2MsB";b.className="dr2msb";b.innerHTML='<span>💊</span>اسٹاک';b.addEventListener("click",open);const h=$("histH");(h||hh.firstChild).after(b)}
+ if(b&&b.hidden===on)b.hidden=!on;if(!on){const s=$("dr2Ms");if(s)s.hidden=true}draw()}
+setInterval(tick,1000);setTimeout(tick,600);
+/* PDF in logo sheet (rule: all PDFs there) */
+const pdf=pt=>{const D=rows();if(!D||!D.R.length){pt&&pt("No medicine used yet.",true);return}const {R,f}=D,st={on:"In use",end:"Finished",v:"Vaccine · Finished",bad:"Unit?",over:"Over used"};
+ const h=`<thead><tr><th>Sr</th><th>Medicine</th><th>Traditional</th><th class="r">In</th><th class="r">Used</th><th class="r">Left</th><th>Status</th></tr></thead><tbody>`+R.map((x,i)=>`<tr><td>${i+1}</td><td>${E(x.name)}</td><td>${E(x.trad||"")}</td><td class="r">${x.inn>0?f(x.inn,x.unit):"—"}</td><td class="r">${f(x.v&&x.inn>0?x.inn:x.use,x.unit)}</td><td class="r">${x.v?"—":f(x.rem,x.unit)}</td><td>${st[x.st]||""}</td></tr>`).join("")+"</tbody>";
+ return billPdf({title:"Medicine Stock",info:[["Report Date",typeof dmy==="function"?dmy(todayISO()):""]],table:h,sum:[["Medicines used",String(R.length)],["In use",String(R.filter(x=>x.st==="on").length)],["Finished",String(R.filter(x=>x.st==="end"||x.st==="v").length)]],file:"Medicine Stock",fit:1},pt)};
+try{const o=pdfItems;pdfItems=function(){const L=o.apply(this,arguments);try{if(view==="daily"&&document.documentElement.classList.contains("dr2")&&window.hpMuStock&&window.hpMuStock()){const D=rows();if(D&&D.R.length)L.push({k:"m",c:"#0f6b73",t:"Medicine Stock",sub:"استعمال ہونے والی دوائیاں · آئی، استعمال، بچی",run:pdf})}}catch(e){}return L}}catch(e){}
+})()}catch(e){setTimeout(()=>{throw e})}
