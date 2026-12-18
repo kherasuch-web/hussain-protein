@@ -276,7 +276,15 @@ try{
 try{document.addEventListener("click",e=>{const r=e.target.closest("#mnRes tr.twrow");if(!r)return;window.twOpen=!window.twOpen;document.getElementById("mnRes").classList.toggle("twopen",window.twOpen);const a=r.querySelector(".twar");if(a)a.textContent=" "+(window.twOpen?"▾":"▸")});
 }catch(e){setTimeout(()=>{throw e})}
 ;
-try{/* v1.29 design D2: day = d2, night = d2k */(function(){const h=document.documentElement,m=matchMedia("(prefers-color-scheme:dark)"),u=()=>{const l=h.dataset.theme==="light"||!m.matches;h.classList.toggle("d2",l);h.classList.toggle("d2k",!l)};u();try{m.addEventListener("change",u)}catch(e){}})();
+try{/* v1.29 design D2: day = d2, night = d2k */(function(){const h=document.documentElement,m=matchMedia("(prefers-color-scheme:dark)"),u=()=>{let tm="";try{tm=localStorage.getItem("hp-theme")||""}catch(e){}const l=tm==="day"?true:tm==="night"?false:(h.dataset.theme==="light"||!m.matches);h.classList.toggle("d2",l);h.classList.toggle("d2k",!l)};u();try{m.addEventListener("change",u)}catch(e){}
+/* v1.26.101: ☰ menu item دن / رات (خودکار → دن → رات), saved on this phone */
+const TL={"":"خودکار","day":"دن","night":"رات"},TN={"":"day","day":"night","night":""};
+const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>';
+const item=()=>{const items=document.getElementById("hpItems"),out=document.getElementById("hpOut");if(!items||!out)return setTimeout(item,800);let it=document.getElementById("hpThemeI");
+ const lab=()=>{let tm="";try{tm=localStorage.getItem("hp-theme")||""}catch(e){}it.innerHTML=ico+`<span>دن / رات: ${TL[tm]||"خودکار"}</span>`};
+ if(!it){it=document.createElement("button");it.type="button";it.className="si";it.id="hpThemeI";items.insertBefore(it,out);
+  it.addEventListener("click",()=>{let tm="";try{tm=localStorage.getItem("hp-theme")||""}catch(e){}const nx=TN[tm]??"";try{nx?localStorage.setItem("hp-theme",nx):localStorage.removeItem("hp-theme")}catch(e){}u();lab()})}
+ lab()};item();})();
 }catch(e){setTimeout(()=>{throw e})}
 ;
 try{/* v1.30 swipe: finger swipe left/right moves to the next/previous tab of the nearest tab strip */
