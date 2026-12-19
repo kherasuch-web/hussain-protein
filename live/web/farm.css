@@ -2082,3 +2082,14 @@ html.d2k #dr2Ms .sm div+div,html.d2k #dr2Ms th,html.d2k #dr2Ms td{border-color:#
 html.d2k #dr2Ms .sm b,html.d2k #dr2Ms td:first-child bdi,html.d2k #dr2Ms td.n,html.d2k #dr2Ms td.n:last-child{color:#e6edf5}html.d2k #dr2Ms .sm span,html.d2k #dr2Ms td:first-child small{color:#9aa9b9}
 html.d2k #dr2Ms tr.fin td,html.d2k #dr2Ms tr.fin td:first-child bdi{color:#7f8fa1}html.d2k #dr2Ms tr.red td{background:#3a1f22}html.d2k #dr2Ms tr.red td.n{color:#ff9b93}
 html.d2k #dr2Ms .tg.on{background:#173d2b;color:#7fd6a6}html.d2k #dr2Ms .tg.end{background:#25364a;color:#a9b7c6}html.d2k #dr2Ms .tg.bad{background:#4a2125;color:#ff9b93}
+/* v1.26.103 medicine search (Usage page) */
+#muPage .list{max-height:min(340px,calc(100dvh - 120px))}
+#muPage .list .mugh{font:700 13.5px/1.9 "Jameel Noori",serif;color:#5b6b7d;background:#f6f8fb;padding:1px 12px;text-align:right;direction:rtl;border-bottom:1px solid var(--line,#c5d3e0)}
+#muPage .list .mugh[hidden],#muPage .list .mufin[hidden],#muPage .list .mufl[hidden]{display:none}
+#muPage .list button.rc{background:#f2fbf5}
+#muPage .list .mnm{font-weight:inherit}#muPage .list b.mnm{font-weight:600}
+#muPage .list mark{background:#fff1a8;color:inherit;border-radius:3px;padding:0 1px}
+#muPage .list .lq{display:inline-block;background:#17324d;color:#fff;border-radius:7px;padding:0 7px;font:700 12.5px/1.7 "Segoe UI",Roboto,Arial,sans-serif;margin-inline-start:4px}
+#muPage .list .mufin{justify-content:center!important;color:#1c5d93!important;font:600 14px/1.8 "Jameel Noori",serif!important;direction:rtl}
+html.d2k #muPage .list .mugh{background:#1b2f45;color:#a9b7c6}html.d2k #muPage .list button.rc{background:#173d2b}html.d2k #muPage .list mark{background:#6b5a12;color:#fff}html.d2k #muPage .list .lq{background:#dfe7f1;color:#0f1a27}
+#muPage .list{scroll-margin-top:84px}

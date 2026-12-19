@@ -1,11 +1,11 @@
 {
  "ver": "1.26.103",
- "note": "Supervisor: half-saved day now opens filled after reopening the app (no retyping, full message correct). Farm: supervisor data box no longer comes back big on another device after the day was saved.",
- "noteUr": "سپروائزر: آدھا محفوظ دن ایپ دوبارہ کھولنے پر بھرا ہوا آئے گا (دوبارہ لکھنا نہیں، پورا میسج ٹھیک)۔ فارم: دن محفوظ ہونے کے بعد دوسری ڈیوائس پر سپروائزر ڈیٹا کا بڑا ڈبہ دوبارہ نہیں آئے گا",
+ "note": "Supervisor: half-saved day now opens filled after reopening the app (no retyping, full message correct). Farm: supervisor data box no longer comes back big on another device after the day was saved. Medicine Usage: easier medicine search (last 3 days on top with last qty, finished folded, match marked).",
+ "noteUr": "سپروائزر: آدھا محفوظ دن ایپ دوبارہ کھولنے پر بھرا ہوا آئے گا (دوبارہ لکھنا نہیں، پورا میسج ٹھیک)۔ فارم: دن محفوظ ہونے کے بعد دوسری ڈیوائس پر سپروائزر ڈیٹا کا بڑا ڈبہ دوبارہ نہیں آئے گا؛ میڈیسن یوزیج: آسان سرچ (پچھلے 3 دن والی اوپر کل کی مقدار کے ساتھ، ختم والی نیچے بند)",
  "android": {
   "zip": "android-1.26.103.zip",
   "minBuild": 27,
-  "sha256": "ce815b50a4f09ac5fac60f5f7bb23d03cec24167dc1992839d977728184a736b"
+  "sha256": "029c5e26ada53bd0fb378d9c9451d53ee46012fd837a5c0c72378621c806fa7a"
  },
  "windows": {
   "files": [

@@ -72,7 +72,7 @@ function draw(){
   muRows.forEach((x,j)=>{if(x.t!==t)return;const rm=x.k?remFor(sd,x.k):null,gu=rm?rm.unit:x.unit,eu=x.u||gu;
     h+=`<div class="row"><button type="button" class="pick${x.k?"":" empty"}" data-p="${j}">${x.k?esc(x.name)+" ▼"+(rm?`<small dir="rtl">باقی <bdi dir="ltr">${fqu(rm.rem,rm.unit)}</bdi></small>`:""):"دوائی چُنیں ▼"}</button>
       <div class="q"><input inputmode="decimal" enterkeyhint="next" data-q="${j}" value="${esc(x.q)}" placeholder="Qty"></div>${SUB[gu]?`<div class="ut">${[gu,SUB[gu]].map(u=>`<button type="button" data-u="${j}" data-uv="${u}" class="${eu===u?"on":""}">${u}</button>`).join("")}</div>`:`<span class="ut1">${esc(gu||"")}</span>`}<button type="button" class="x" data-x="${j}" aria-label="ہٹائیں">✕</button>`;
-    if(muPickOpen===j)h+=`<div class="list"><input type="search" class="musq" placeholder="🔍 Medicine" autocomplete="off">${sd.l.filter(s=>s.inn>0||s.use>0).sort((a,b)=>(a.rem<=0)-(b.rem<=0)).map(s=>`<button type="button" class="${s.inn<=0&&!s.use?"na":cls(s)==="out"?"ov":cls(s)==="low"?"lo":""}" data-k="${esc(s.k)}" data-n="${esc(nk(s.name+" "+s.trad))}"><span>${esc(s.name)}${s.trad&&nk(s.trad)!==nk(s.name)?`<i class="mutr"> · ${esc(s.trad)}</i>`:""}</span><small dir="rtl">${s.inn<=0&&!s.use?"ابھی نہیں آئی":`باقی <bdi dir="ltr">${fqu(s.rem,s.unit)}</bdi>`}</small></button>`).join("")||'<button type="button" disabled>اس دن تک کوئی دوائی نہیں آئی تھی</button>'}</div>`;
+    if(muPickOpen===j)h+=pickList(sd,x.t);
     h+=`<div class="warn" data-w="${j}" hidden></div>`;
     h+=`</div>`});
   h+=`<button type="button" class="add" data-add="${t}">+ اور دوائی</button></div>`});
@@ -98,6 +98,19 @@ function draw(){
   $m("muStock").innerHTML=t+"</tbody></table>";
   $m("muNote").innerHTML=st.bad.length?`⚠ No Quantity in Medicine section: ${st.bad.map(esc).join(", ")}`:"";
 }
+/* v1.26.103 (her 2026-12-19): easier medicine search - recent (last 3 days, with last qty) on top, then in stock, finished folded; match marked */
+let muFinOpen=false;
+function lastQ(k){k=resK(k);let b=null;MU.forEach(d=>{if(muDayN&&d.day>=muDayN)return;(d.items||[]).forEach(i=>{if(resK(uq(i).k)===k&&(!b||d.day>b.day))b={day:d.day,q:i.eq!=null?i.eq:i.q,u:i.eu||i.unit||""}})});return b}
+function pickList(sd,t){const L=sd.l.filter(s=>s.inn>0||s.use>0),from=(muDayN||0)-3,rc=new Set();
+ MU.forEach(d=>{if(!muDayN||d.day>=muDayN||d.day<from)return;(d.items||[]).forEach(i=>rc.add(resK(uq(i).k)))});
+ const btn=(s,g)=>{const lq=g==="r"?lastQ(s.k):null;return `<button type="button" class="${g==="r"?"rc ":""}${s.inn<=0&&!s.use?"na":cls(s)==="out"?"ov":cls(s)==="low"?"lo":""}" data-k="${esc(s.k)}" data-g="${g}"${lq?` data-lq="${esc(String(lq.q))}" data-lu="${esc(lq.u)}"`:""} data-n="${esc(nk(s.name+" "+s.trad))}"><span><b class="mnm" data-raw="${esc(s.name)}">${esc(s.name)}</b>${s.trad&&nk(s.trad)!==nk(s.name)?`<i class="mutr"> · <span class="mnm" data-raw="${esc(s.trad)}">${esc(s.trad)}</span></i>`:""}</span><small dir="rtl">${lq?`کل دی <bdi dir="ltr" class="lq">${fq(lq.q)} ${esc(lq.u)}</bdi>`:s.inn<=0&&!s.use?"ابھی نہیں آئی":`باقی <bdi dir="ltr">${fqu(s.rem,s.unit)}</bdi>`}</small></button>`};
+ const R=L.filter(s=>rc.has(resK(s.k))&&s.rem>0),S=L.filter(s=>!rc.has(resK(s.k))&&s.rem>0),F=L.filter(s=>s.rem<=0);
+ if(!L.length)return '<div class="list"><button type="button" disabled>اس دن تک کوئی دوائی نہیں آئی تھی</button></div>';
+ return `<div class="list"><input type="search" class="musq" placeholder="🔍 Medicine" autocomplete="off" enterkeyhint="search">`+
+  (R.length?`<div class="mugh" data-gh="r">پچھلے 3 دن دی گئی</div>`+R.map(s=>btn(s,"r")).join(""):"")+
+  (S.length?`<div class="mugh" data-gh="s">اسٹاک میں</div>`+S.map(s=>btn(s,"s")).join(""):"")+
+  (F.length?`<button type="button" class="mufin" data-fin="1">${muFinOpen?"▾":"▸"} ختم ہو چکی (${F.length})</button><div class="mufl"${muFinOpen?"":" hidden"}>`+F.map(s=>btn(s,"f")).join("")+`</div>`:"")+`</div>`}
+function muMark(list,v){list.querySelectorAll(".mnm").forEach(el=>{const r=el.dataset.raw||"";if(!v){el.textContent=r;return}const z=r.toLowerCase(),i=z.indexOf(v);el.innerHTML=i<0?esc(r):esc(r.slice(0,i))+"<mark>"+esc(r.slice(i,i+v.length))+"</mark>"+esc(r.slice(i+v.length))})}
 function warnRow(j,st){const el=document.querySelector(`#muRows [data-w="${j}"]`),x=muRows[j];if(!el||!x)return;const q=qn(x.q);let t="";
   if(q!==null&&!(q>0))t="⚠ مقدار صرف نمبر میں لکھیں، جیسے 2 یا 0.5";
   else if(x.k&&muRows.findIndex(y=>y.k&&y.t===x.t&&resK(y.k)===resK(x.k))!==j)t="⚠ یہ دوائی اوپر بھی چُنی ہوئی ہے، ایک ہی لائن میں ٹوٹل لکھیں";
@@ -148,12 +161,13 @@ function recent(t){const sd=stock(muDayN),have=new Set(muRows.filter(x=>x.t===t&
 const lastU=k=>{k=resK(k);let best=null;MU.forEach(d=>(d.items||[]).forEach(i=>{if(i.eu&&resK(uq(i).k)===k&&(!best||d.day>best.day||(d.day===best.day)))best={day:d.day,u:i.eu}}));return best?best.u:""};
 const addRow=t=>{muRows.push(ER(t));return muRows.length-1};
 $m("muRows").addEventListener("click",e=>{const p=e.target.closest("[data-p]"),k=e.target.closest("[data-k]"),x=e.target.closest("[data-x]"),ad=e.target.closest("[data-add]"),ut=e.target.closest("[data-uv]"),ch=e.target.closest("[data-ch]");
-  if(ad){muPickOpen=addRow(ad.dataset.add);draw();const q=document.querySelector("#muRows .musq");if(q)q.focus();return}
+  if(ad){muPickOpen=addRow(ad.dataset.add);draw();const q=document.querySelector("#muRows .musq");if(q){q.focus();setTimeout(()=>{try{q.parentNode.scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}},350)}return}
   if(ut){const j=+ut.dataset.u;muRows[j].u=ut.dataset.uv;muDirty=true;ut.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===ut));warnRow(j);return}
   const rk=e.target.closest("[data-rk]");if(rk){const t=rk.dataset.t,s=stock().l.find(y=>y.k===rk.dataset.rk);if(!s)return;let j=muRows.findIndex(y=>y.t===t&&!y.k);if(j<0)j=addRow(t);Object.assign(muRows[j],{k:s.k,name:s.name,unit:s.unit,u:lastU(s.k)||SUB[remFor(stock(muDayN),s.k)?remFor(stock(muDayN),s.k).unit:s.unit]||""});muDirty=true;muPickOpen=-1;draw();const i=document.querySelector(`#muRows [data-q="${j}"]`);if(i)i.focus();return}
   if(ch){const t=ch.dataset.t;let j=muRows.findIndex(y=>y.t===t&&!y.k);if(j<0)j=addRow(t);muPickOpen=j;draw();const q=document.querySelector("#muRows .musq");if(q){q.value=ch.dataset.ch;q.dispatchEvent(new Event("input",{bubbles:true}));q.scrollIntoView({block:"center"})}return}
-  if(p){const j=+p.dataset.p;muPickOpen=muPickOpen===j?-1:j;draw();const q=document.querySelector("#muRows .musq");if(q)q.focus();return}
-  if(k&&muPickOpen>=0){const s=stock().l.find(y=>y.k===k.dataset.k);if(s){Object.assign(muRows[muPickOpen],{k:s.k,name:s.name,unit:s.unit,u:lastU(s.k)||SUB[remFor(stock(muDayN),s.k)?remFor(stock(muDayN),s.k).unit:s.unit]||""});muDirty=true;const j=muPickOpen;muPickOpen=-1;draw();const i=document.querySelector(`#muRows [data-q="${j}"]`);if(i)i.focus()}return}
+  if(p){const j=+p.dataset.p;muPickOpen=muPickOpen===j?-1:j;draw();const q=document.querySelector("#muRows .musq");if(q){q.focus();setTimeout(()=>{try{q.parentNode.scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}},350)}return}
+  {const fb=e.target.closest("[data-fin]");if(fb){muFinOpen=!muFinOpen;const fl=fb.nextElementSibling;if(fl)fl.hidden=!muFinOpen;fb.textContent=(muFinOpen?"▾":"▸")+fb.textContent.slice(1);return}}
+  if(k&&muPickOpen>=0){const s=stock().l.find(y=>y.k===k.dataset.k);if(s){Object.assign(muRows[muPickOpen],{k:s.k,name:s.name,unit:s.unit,u:lastU(s.k)||SUB[remFor(stock(muDayN),s.k)?remFor(stock(muDayN),s.k).unit:s.unit]||""});if(k.dataset.lq!=null&&!muRows[muPickOpen].q){muRows[muPickOpen].q=k.dataset.lq;if(k.dataset.lu)muRows[muPickOpen].u=k.dataset.lu}muDirty=true;const j=muPickOpen;muPickOpen=-1;draw();const i=document.querySelector(`#muRows [data-q="${j}"]`);if(i)i.focus()}return}
   if(x){muDirty=true;muRows.splice(+x.dataset.x,1);muRows=fill(muRows);muPickOpen=-1;draw()}});
 {const Q=sel=>document.querySelector("#muRows "+sel),rowsOf=t=>muRows.map((x,j)=>x.t===t?j:-1).filter(j=>j>=0),
  fp=j=>{const b=Q(`[data-p="${j}"]`);if(b)b.focus()},fq=j=>{const i=Q(`[data-q="${j}"]`);if(i){i.focus();i.select()}},
@@ -177,7 +191,7 @@ $m("muRows").addEventListener("click",e=>{const p=e.target.closest("[data-p]"),k
 $m("muSum").addEventListener("click",e=>{if(!e.target.closest("#muEdit"))return;muEdit=true;muRows=fill(rowsFrom(muDayN));msg("");draw()});
 $m("muWater").addEventListener("input",()=>{muWDirty=true;muDirty=true});
 $m("muSQ").addEventListener("input",()=>draw());$m("muSQx").addEventListener("click",()=>{$m("muSQ").value="";draw()});
-$m("muRows").addEventListener("input",e=>{const sq=e.target.closest(".musq");if(sq){const v=nk(sq.value);let n=0;sq.parentNode.querySelectorAll("button[data-n]").forEach(b=>{const ok=muMatch(b.dataset.n,v);b.hidden=!ok;if(ok)n++});let em=sq.parentNode.querySelector(".muem");if(!n&&!em){em=document.createElement("div");em.className="muem u";em.textContent="اس نام کی کوئی دوائی نہیں";sq.after(em)}if(em)em.hidden=!!n;return}
+$m("muRows").addEventListener("input",e=>{const sq=e.target.closest(".musq");if(sq){const v=nk(sq.value);let n=0;sq.parentNode.querySelectorAll("button[data-n]").forEach(b=>{const ok=muMatch(b.dataset.n,v);b.hidden=!ok;if(ok)n++});{const P=sq.parentNode,fl=P.querySelector(".mufl"),fb=P.querySelector(".mufin");if(fl)fl.hidden=!(v||muFinOpen);if(fb)fb.hidden=!!v;P.querySelectorAll(".mugh").forEach(g=>{g.hidden=!!v&&!P.querySelector(`button[data-g="${g.dataset.gh}"]:not([hidden])`)});muMark(P,v)}let em=sq.parentNode.querySelector(".muem");if(!n&&!em){em=document.createElement("div");em.className="muem u";em.textContent="اس نام کی کوئی دوائی نہیں";sq.after(em)}if(em)em.hidden=!!n;return}
   const q=e.target.closest("[data-q]");if(!q)return;muRows[+q.dataset.q].q=q.value;muDirty=true;warnRow(+q.dataset.q)});
 $m("muSave").addEventListener("click",async()=>{const r=dayList().find(x=>x.day===muDayN);if(!r||!db)return;
   if(muRows.some(x=>{const q=qn(x.q);return q!==null&&!(q>0)})){msg("کسی لائن میں مقدار ٹھیک نہیں، صرف نمبر لکھیں (جیسے 2 یا 0.5)۔",true);return}
