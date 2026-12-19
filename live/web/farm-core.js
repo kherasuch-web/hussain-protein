@@ -83,7 +83,8 @@ const supNext=()=>{const t=Math.max(1,todayDay()),open=days.find(d=>d.by&&d.day<
 const nextDay=()=>{if(HPMODE==="sup"&&flock)return supNext();if(!days.length)return 1;const l=days[days.length-1];return dayDone(l)?l.day+1:l.day};
 const pendingDay=()=>days.find(d=>d.day===nextDay())||null;
 let loadedFor=null;
-function loadEntry(){const nd=nextDay();if(editDay||loadedFor===nd)return;fillForm(pendingDay());loadedFor=nd}
+/* v1.26.103: wait for the days list (sup reopen showed a half-saved day empty -> retyped) */let daysIn=false;
+function loadEntry(){if(!daysIn)return;const nd=nextDay();if(editDay||loadedFor===nd)return;fillForm(pendingDay());loadedFor=nd}
 
 function setStatus(msg,warn){if(msg&&msg.indexOf("بدل نہیں سکتے")<0&&window.hpBootDone)hpBootDone();const s=$("status");s.hidden=!msg;s.textContent=msg||"";s.classList.toggle("warn",!!warn)}
 function toast(id,msg,err){$(id).textContent=msg;$(id).classList.toggle("err",!!err)}
@@ -669,7 +670,7 @@ document.addEventListener("click",e=>{const tr=e.target.closest("#spNxT tr[data-
 
 function watchFlock(id){
   if(unFlock)unFlock(); if(unDays)unDays(); if(unWeeks)unWeeks();
-  flockId=id; flock=null; days=[]; weeks={}; editDay=null; loadedFor=null;
+  flockId=id; flock=null; days=[]; weeks={}; editDay=null; loadedFor=null; daysIn=false;
   const ref=db.doc("flocks/"+id);
   unFlock=ref.onSnapshot(s=>{
     if(!s.exists)return;
@@ -679,7 +680,7 @@ function watchFlock(id){
     setStatus(""); showMain(); loadEntry(); render();
   },e=>setStatus("ریکارڈ لوڈ نہیں ہو سکا۔ صفحہ دوبارہ کھولیں۔",true));
   unDays=ref.collection("days").onSnapshot(s=>{
-    days=s.docs.map(d=>d.data()).filter(d=>d&&d.day&&!dayEmpty(d)).sort((a,b)=>a.day-b.day);
+    days=s.docs.map(d=>d.data()).filter(d=>d&&d.day&&!dayEmpty(d)).sort((a,b)=>a.day-b.day);daysIn=true;
     if(flock){loadEntry();render();if(view==="main")renderMain()}
   },e=>setStatus("ریکارڈ لوڈ نہیں ہو سکا۔ صفحہ دوبارہ کھولیں۔",true));
   unWeeks=ref.collection("weeks").onSnapshot(s=>{

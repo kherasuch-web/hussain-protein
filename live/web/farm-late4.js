@@ -267,7 +267,7 @@ try{
 const ts=v=>typeof v==="number"?v:(Date.parse(v||0)||0);
 const _rb=renderSupBox;renderSupBox=function(day){const x=_rb.apply(this,arguments);try{const box=$("supBox");box.classList.remove("thin");if(box.hidden)return x;
   const sd=supd[flockId+"_"+pad(day)];let seen=0;try{seen=+(localStorage.getItem("hp-sdseen")||0)}catch(e){}
-  if(sd&&ts(sd.savedAt)<=seen){box.classList.add("thin");$("supTxt").textContent="سپروائزر کا دن "+day;
+  /* v1.26.103: already saved on ANY farm device after the sup sent it -> small line (not big box) on other devices too */const own=(typeof days!=="undefined"?days:[]).find(d=>d.day===day);if(sd&&(ts(sd.savedAt)<=seen||(own&&own.savedAt&&ts(own.savedAt)>=ts(sd.savedAt)))){box.classList.add("thin");$("supTxt").textContent="سپروائزر کا دن "+day;
     const f=(sd.fd||0)+(sd.fn||0),m=(sd.md||0)+(sd.mn||0);$("supSum").textContent="Feed "+F(f)+" · Mortality "+F(m)}}catch(e){}return x};
 $("supLoad").addEventListener("click",()=>setTimeout(()=>{try{const sd=supd[flockId+"_"+pad(editDay??nextDay())];if(sd&&ts(sd.savedAt)>+(localStorage.getItem("hp-sdseen")||0))localStorage.setItem("hp-sdseen",String(ts(sd.savedAt)));renderSupBox(editDay??nextDay());window.hpSupHl&&hpSupHl()}catch(e){}},50));
 try{render()}catch(e){}

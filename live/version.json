@@ -1,11 +1,11 @@
 {
- "ver": "1.26.102",
- "note": "Daily Report (Bagri): Medicine Stock chip beside record heading - used medicines in / used / left, in-use on top, vaccine finished after use, unit mismatch red; PDF in logo sheet",
- "noteUr": "روزانہ رپورٹ: ریکارڈ میں 💊 اسٹاک بٹن، استعمال ہونے والی دوائیاں: آئی، استعمال، بچی؛ چل رہی اوپر، ویکسین ایک بار میں ختم، یونٹ نہ ملے تو لال؛ PDF لوگو میں",
+ "ver": "1.26.103",
+ "note": "Supervisor: half-saved day now opens filled after reopening the app (no retyping, full message correct). Farm: supervisor data box no longer comes back big on another device after the day was saved.",
+ "noteUr": "سپروائزر: آدھا محفوظ دن ایپ دوبارہ کھولنے پر بھرا ہوا آئے گا (دوبارہ لکھنا نہیں، پورا میسج ٹھیک)۔ فارم: دن محفوظ ہونے کے بعد دوسری ڈیوائس پر سپروائزر ڈیٹا کا بڑا ڈبہ دوبارہ نہیں آئے گا",
  "android": {
-  "zip": "android-1.26.102.zip",
+  "zip": "android-1.26.103.zip",
   "minBuild": 27,
-  "sha256": "5bb2ef437d6144ca5b078d1376913694817977e31022c41d875b13a987af8b4a"
+  "sha256": "ce815b50a4f09ac5fac60f5f7bb23d03cec24167dc1992839d977728184a736b"
  },
  "windows": {
   "files": [
@@ -47,7 +47,8 @@
  },
  "to": [
   "farm",
-  "main"
+  "main",
+  "sup"
  ],
  "farms": [
   "bagri",
