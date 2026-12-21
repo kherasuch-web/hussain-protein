@@ -49,7 +49,7 @@ const cls=r=>r.rem<0?"out":(r.inn>0&&r.rem<=r.inn*0.2)?"low":"";
 const dayList=()=>{let l=[];try{l=compute(days)}catch(e){}try{/* v1.26.91: today's not-yet-saved daily day can get its medicine first */const n=nextDay(),L=l.length?l[l.length-1].day:0;if(n>0&&n===L+1&&flock&&flock.start&&muLive())l=l.concat([{day:n,date:dateFor(n)}])}catch(e){}return l};
 const muDoc=n=>MU.find(d=>d.day===n);window.hpMuDoc=n=>{try{return muDoc(n)}catch(e){return null}};
 /* v1.26.102 (her 2026-12-18): 💊 Medicine Stock sheet in daily record (farm only) - used medicines: in / used / left */
-window.hpMuStock=()=>{try{if(!(HPMODE==="farm"&&muOn()&&muLive()&&!muTest()))return null;sub();const st=stock(),last={};let L=0;MU.forEach(d=>{L=Math.max(L,d.day||0);(d.items||[]).forEach(i=>{const k=uq(i).k;if(!last[k]||d.day>last[k])last[k]=d.day})});return {l:st.l,last,L,ready:muSub,f:fqu}}catch(e){return null}};
+window.hpMuStock=()=>{try{if(!(HPMODE==="farm"&&muOn()&&muLive()&&!muTest()))return null;sub();const st=stock(),last={};let L=0;const H={};MU.forEach(d=>{L=Math.max(L,d.day||0);(d.items||[]).forEach(i=>{const u=uq(i),k=u.k;if(!last[k]||d.day>last[k])last[k]=d.day;const h=(H[k]=H[k]||{});const r=(h[d.day]=h[d.day]||{day:d.day,d:0,n:0});r[i.t==="n"?"n":"d"]+=u.q})});const hist=k=>Object.values(H[k]||{}).sort((a,b)=>b.day-a.day);const iso=n=>{try{return isoFor(n)}catch(e){return ""}};return {l:st.l,last,L,ready:muSub,f:fqu,hist,iso}}catch(e){return null}};
 const remFor=(st,k)=>{k=resK(k);const r=st.l.find(x=>x.k===k);if(!r)return null;const own=(muDoc(muDayN)||{items:[]}).items.map(uq).filter(i=>i.k===k).reduce((a,i)=>a+i.q,0);return {rem:r.rem+own,unit:r.unit}};
 const ER=t=>({t,k:"",name:"",unit:"",u:"",q:""});
 function rowsFrom(n){const d=muDoc(n);return d?(d.items||[]).map(i=>{const x=uq(i);return {t:i.t==="n"?"n":"d",k:x.k,name:i.name,unit:i.unit,u:i.eu||"",q:String(i.eq!=null?i.eq:i.q)}}):[]}
@@ -669,3 +669,6 @@ function hpEndFold(){try{const end=typeof HPMODE!=="undefined"&&HPMODE!=="sup"&&
     b.hidden=false;const o=!!EFO[c];const tx="("+n+") "+(o?"▾":"▸");if(b.textContent!==tx)b.textContent=tx;C.classList.add("effd");C.classList.toggle("efopen",o);C.classList.toggle("efnone",!n)})}catch(e){}}
 setInterval(hpEndFold,600);
 
+
+/* v1.26.104: Usage unit = switch; tapping anywhere on it switches to the other unit */
+;try{document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#muPage .ut");if(!t)return;const bs=[...t.querySelectorAll("button")];if(bs.length<2)return;const o=bs.find(x=>!x.classList.contains("on"));if(!o||e.target.closest("button")===o)return;e.stopPropagation();e.preventDefault();o.click()},true)}catch(e){}

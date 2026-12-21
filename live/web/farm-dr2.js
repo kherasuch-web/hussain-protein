@@ -144,21 +144,37 @@ function rows(){const S=window.hpMuStock&&window.hpMuStock();if(!S)return null;
  const R=S.l.filter(x=>x.use>0).map(x=>{const v=isVac(x),inn=x.inn-x.out,rem=Math.round((inn-x.use)*1000)/1000,lu=S.last[x.k]||0;
   const st=v?"v":inn<=0?"bad":rem<0?"over":rem<=0?"end":lu>=S.L-1?"on":"used";return {...x,v,inn,rem,lu,st}});
  const o={on:0,used:1,over:2,bad:2,end:3,v:4};R.sort((a,b)=>o[a.st]-o[b.st]||b.lu-a.lu||a.name.localeCompare(b.name));return {R,f:S.f}}
-const TG={on:["چل رہی","on"],end:["ختم","end"],v:["ویکسین · ختم","end"],bad:["یونٹ؟","bad"]};
+const TG={on:["چل رہی","on"],end:["ختم","end"],bad:["یونٹ؟","bad"]};
+let DK="";function hist(x,f){const S=window.hpMuStock();if(!S||!S.hist)return "";const H=S.hist(x.k),dm=n=>{const i=S.iso(n);return i&&typeof dmy==="function"?dmy(i):""};let td=0,tn=0;H.forEach(r=>{td+=r.d;tn+=r.n});const q=v=>v>0?f(v,x.unit):"—";
+ return `<div class="rc"><div class="rh"><span>دن</span><span>تاریخ</span><span>دن</span><span>رات</span><span>کل</span></div><div class="rl">`+H.map(r=>`<div class="rr"><b class="en">${r.day}</b><span class="en">${dm(r.day).slice(0,5)}</span><span class="en">${q(r.d)}</span><span class="en">${q(r.n)}</span><b class="en">${q(r.d+r.n)}</b></div>`).join("")+`</div><div class="rt"><span>ٹوٹل · ${H.length} دن</span><span class="en">${q(td)}</span><span class="en">${q(tn)}</span><b class="en">${q(td+tn)}</b></div></div>`}
 function draw(){const sh=$("dr2Ms");if(!sh||sh.hidden)return;const D=rows(),b=sh.querySelector(".bd");if(!D){b.innerHTML="";return}
- const {R,f}=D,c=k=>R.filter(x=>k.includes(x.st)).length;
+ const {R,f}=D,c=k=>R.filter(x=>k.includes(x.st)).length,inn=x=>x.inn>0?f(x.inn,x.unit):"—";
+ const row=x=>{const p=x.inn>0?Math.max(0,Math.min(1,x.rem/x.inn)):0;return `<div class="ar${x.k===DK?" op":""}${x.st==="bad"||x.st==="over"?" red":""}" data-k="${E(x.k)}"><div class="an"><b class="en">${E(x.name)}</b>${x.st==="on"?'<i class="dt"></i>':""}${x.st==="bad"?'<i class="tg bad">یونٹ؟</i>':""}${x.trad&&x.trad.toLowerCase()!==x.name.toLowerCase()?`<small class="en">${E(x.trad)}</small>`:""}<i class="msm"><i style="width:${Math.round(p*100)}%"></i></i></div><span class="c en">${inn(x)}</span><span class="c en">${f(x.use,x.unit)}</span><b class="c en">${f(x.rem,x.unit)}</b></div>`+(x.k===DK?hist(x,f):"")};
+ const grp=(t,L)=>L.length?`<div class="ag"><div class="agh"><span>${t} <i class="en">${L.length}</i></span><span class="c">آئی</span><span class="c">استعمال</span><span class="c">بچی</span></div>${L.map(row).join("")}</div>`:"";
+ const V=R.filter(x=>x.st==="v"),vk=V.find(x=>x.k===DK);
  const h=`<div class="sm"><div><b class="n">${R.length}</b><span>استعمال ہوئیں</span></div><div><b class="n">${c(["on"])}</b><span>چل رہی</span></div><div><b class="n">${c(["end","v"])}</b><span>ختم</span></div></div>`+
- (R.length?`<table><thead><tr><th>دوائی</th><th>آئی</th><th>استعمال</th><th>بچی</th></tr></thead><tbody>`+R.map(x=>{const t=TG[x.st];
-  return `<tr class="${x.st==="bad"||x.st==="over"?"red":""}${x.st==="end"||x.st==="v"?" fin":""}"><td><bdi class="en" dir="ltr">${E(x.name)}</bdi>${t?`<i class="tg ${t[1]}">${t[0]}</i>`:""}${x.trad&&x.trad.toLowerCase()!==x.name.toLowerCase()?`<small class="en" dir="ltr">${E(x.trad)}</small>`:""}</td><td class="n">${x.inn>0?f(x.inn,x.unit):"—"}</td><td class="n">${f(x.v&&x.inn>0?x.inn:x.use,x.unit)}</td><td class="n">${x.v?"—":f(x.rem,x.unit)}</td></tr>`}).join("")+`</tbody></table>`:`<p class="em">ابھی کوئی دوائی استعمال نہیں لکھی</p>`);
+ (R.length?grp("چل رہی",R.filter(x=>x.st==="on"))+grp("باقی",R.filter(x=>["used","over","bad"].includes(x.st)))+grp("ختم",R.filter(x=>x.st==="end"))+
+  (V.length?`<div class="vg"><span class="vh">ویکسین</span>${V.map(x=>`<span class="vc${x.k===DK?" op":""}" data-k="${E(x.k)}"><b class="en">${E(x.name)}</b><small class="en">${f(x.inn>0?x.inn:x.use,x.unit)}</small><em>ڈن</em></span>`).join("")}</div>${vk?`<div class="ag vr">${hist(vk,f)}</div>`:""}`:"")
+  :`<p class="em">ابھی کوئی دوائی استعمال نہیں لکھی</p>`);
  if(b.dataset.k!==h){b.dataset.k=h;b.innerHTML=h}}
-function open(){let sh=$("dr2Ms");if(!sh){sh=document.createElement("div");sh.id="dr2Ms";sh.hidden=true;sh.innerHTML=`<div class="bg" data-x="1"></div><div class="pn" role="dialog" aria-label="میڈیسن اسٹاک"><div class="hd"><b>میڈیسن اسٹاک</b><button type="button" data-x="1" aria-label="بند کریں">✕</button></div><div class="bd"></div></div>`;document.body.appendChild(sh);sh.addEventListener("click",e=>{if(e.target.closest("[data-x]"))sh.hidden=true})}
- sh.hidden=false;draw()}
+function open(){let sh=$("dr2Ms");if(!sh){sh=document.createElement("div");sh.id="dr2Ms";sh.hidden=true;sh.innerHTML=`<div class="bg" data-x="1"></div><div class="pn" role="dialog" aria-label="میڈیسن اسٹاک"><div class="hd"><b>میڈیسن اسٹاک</b><button type="button" data-x="1" aria-label="بند کریں">✕</button></div><div class="bd"></div></div>`;document.body.appendChild(sh);sh.addEventListener("click",e=>{if(e.target.closest("[data-x]")){sh.hidden=true;return}const r=e.target.closest("[data-k]");if(r){DK=DK===r.dataset.k?"":r.dataset.k;draw()}})}
+ DK="";sh.hidden=false;draw()}
 window.hpMsOpen=open;
-{const ob=window.hpBack;window.hpBack=function(){const s=$("dr2Ms");if(s&&!s.hidden){s.hidden=true;return true}return ob?ob():false}}
+{const ob=window.hpBack;window.hpBack=function(){const s=$("dr2Ms");if(s&&!s.hidden){if(DK){DK="";draw();return true}s.hidden=true;return true}return ob?ob():false}}
 function tick(){const hh=document.querySelector("#histSec>.histhd");if(!hh)return;let b=$("dr2MsB");
  const on=document.documentElement.classList.contains("dr2")&&!!(window.hpMuStock&&window.hpMuStock());
  if(!b&&on){b=document.createElement("button");b.type="button";b.id="dr2MsB";b.className="dr2msb";b.innerHTML='<span>💊</span>اسٹاک';b.addEventListener("click",open);const h=$("histH");(h||hh.firstChild).after(b)}
- if(b&&b.hidden===on)b.hidden=!on;if(!on){const s=$("dr2Ms");if(s)s.hidden=true}draw()}
+ if(b&&b.hidden===on)b.hidden=!on;if(!on){const s=$("dr2Ms");if(s)s.hidden=true}draw();wl(hh)}
+/* v1.26.104 (her): feed warning / End Date-Lock note = thin strip coming out of the stock chip, same heading row */
+const IC={r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18v.5"/></svg>',l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
+function wl(hh){let w=$("dr2Wl");const H=document.documentElement,on=H.classList.contains("dr2");let k="",t="",h="";
+ if(on){const fw=document.querySelector("#hpFWDaily:not([hidden]) .hpFeedWarn"),lk=$("lkBar");
+  if(fw){const sp=fw.querySelector(".fwt span"),bd=sp?[...sp.querySelectorAll("bdi")].map(x=>x.textContent):[];if(bd.length){k=fw.classList.contains("red")?"r":"a";h=`فیڈ منگوا لیں · <bdi>${E(bd[0])}</bdi> بیگ · <bdi>${E(bd[1]||"")}</bdi> دن${/سے/.test(sp.textContent)?" سے کم":""}`}}
+  else if(lk&&!lk.hidden){const m=(lk.textContent||"").match(/\d{1,2}[-\/]\d{1,2}[-\/]\d{4}/);if(m){k="l";h=`فلاک ختم <bdi>${E(m[0])}</bdi> · لاک نہیں`}}}
+ if(!h){if(w)w.remove();return}
+ const x=k+"|"+h;if(!w){w=document.createElement("span");w.id="dr2Wl";w.setAttribute("role","status")}
+ const after=$("dr2MsB")&&!$("dr2MsB").hidden?$("dr2MsB"):$("histH");if(after&&w.previousElementSibling!==after)after.after(w);
+ if(w.dataset.k!==x){w.dataset.k=x;w.className="dr2wl "+(k==="r"?"r":"l");w.innerHTML=(k==="r"||k==="a"?IC.r:IC.l)+`<span>${h}</span>`}}
 setInterval(tick,1000);setTimeout(tick,600);
 /* PDF in logo sheet (rule: all PDFs there) */
 const pdf=pt=>{const D=rows();if(!D||!D.R.length){pt&&pt("No medicine used yet.",true);return}const {R,f}=D,st={on:"In use",end:"Finished",v:"Vaccine · Finished",bad:"Unit?",over:"Over used"};
@@ -166,3 +182,8 @@ const pdf=pt=>{const D=rows();if(!D||!D.R.length){pt&&pt("No medicine used yet."
  return billPdf({title:"Medicine Stock",info:[["Report Date",typeof dmy==="function"?dmy(todayISO()):""]],table:h,sum:[["Medicines used",String(R.length)],["In use",String(R.filter(x=>x.st==="on").length)],["Finished",String(R.filter(x=>x.st==="end"||x.st==="v").length)]],file:"Medicine Stock",fit:1},pt)};
 try{const o=pdfItems;pdfItems=function(){const L=o.apply(this,arguments);try{if(view==="daily"&&document.documentElement.classList.contains("dr2")&&window.hpMuStock&&window.hpMuStock()){const D=rows();if(D&&D.R.length)L.push({k:"m",c:"#0f6b73",t:"Medicine Stock",sub:"استعمال ہونے والی دوائیاں · آئی، استعمال، بچی",run:pdf})}}catch(e){}return L}}catch(e){}
 })()}catch(e){setTimeout(()=>{throw e})}
+/* v1.26.104: Windows - supervisor button sits inside the navy top card beside the logo */
+(function(){const $=i=>document.getElementById(i),H=document.documentElement;
+function mv(){const b=$("supBtn"),t=$("dr2Top");if(!b)return;const inT=b.parentNode===t;
+  if(t&&H.classList.contains("dr2x")){if(!inT)t.appendChild(b)}else if(inT){const r=$("flRow");if(r)r.appendChild(b)}}
+setInterval(mv,1000);setTimeout(mv,700);})();

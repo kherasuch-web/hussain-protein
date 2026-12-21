@@ -1,11 +1,11 @@
 {
- "ver": "1.26.103",
- "note": "Supervisor: half-saved day now opens filled after reopening the app (no retyping, full message correct). Farm: supervisor data box no longer comes back big on another device after the day was saved. Medicine Usage: easier medicine search (last 3 days on top with last qty, finished folded, match marked).",
- "noteUr": "سپروائزر: آدھا محفوظ دن ایپ دوبارہ کھولنے پر بھرا ہوا آئے گا (دوبارہ لکھنا نہیں، پورا میسج ٹھیک)۔ فارم: دن محفوظ ہونے کے بعد دوسری ڈیوائس پر سپروائزر ڈیٹا کا بڑا ڈبہ دوبارہ نہیں آئے گا؛ میڈیسن یوزیج: آسان سرچ (پچھلے 3 دن والی اوپر کل کی مقدار کے ساتھ، ختم والی نیچے بند)",
+ "ver": "1.26.104",
+ "note": "Windows daily: supervisor button inside the navy top card. Medicine Stock: new grouped design, vaccine shows Done, tap a medicine to see its usage record. Record heading: feed warning / End Date-Lock note as a strip from the stock button. Medicine Usage: Ltr/ml switch works with long names.",
+ "noteUr": "ونڈوز روزانہ رپورٹ: سپروائزر بٹن نیلی پٹی کے اندر؛ میڈیسن اسٹاک نیا ڈیزائن، ویکسین ڈن، دوائی پر کلک سے ریکارڈ؛ ریکارڈ ہیڈنگ میں فیڈ وارننگ/فلاک ختم کی پٹی؛ میڈیسن یوزیج میں Ltr/ml سوئچ",
  "android": {
-  "zip": "android-1.26.103.zip",
+  "zip": "android-1.26.104.zip",
   "minBuild": 27,
-  "sha256": "029c5e26ada53bd0fb378d9c9451d53ee46012fd837a5c0c72378621c806fa7a"
+  "sha256": "44284e8f72d458682721a38d757c79536852550b295f0f2da2e5d9e824d50d4d"
  },
  "windows": {
   "files": [
@@ -47,8 +47,7 @@
  },
  "to": [
   "farm",
-  "main",
-  "sup"
+  "main"
  ],
  "farms": [
   "bagri",
