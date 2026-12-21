@@ -47,7 +47,8 @@
  },
  "to": [
   "farm",
-  "main"
+  "main",
+  "sup"
  ],
  "farms": [
   "bagri",
