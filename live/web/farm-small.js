@@ -1,6 +1,6 @@
 // v1.26.95 small changes (Bagri): Total typed with Rate empty -> Rate = Total / quantity (whole rupees, editable, saved)
 (()=>{try{
-const on=()=>typeof nfOn==="function"&&nfOn();
+const on=()=>HPMODE!=="sup"&&/گڑیانوال|bagri/i.test(typeof shedNm!=="undefined"?shedNm:"");
 const num=s=>{const m=String(s||"").replace(/,/g,"").match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):0};
 const FIX=[["moQty","moRate","moPrice"],["gsQty","gsRate","gsPrice"],["fdBags","fdRate","fdTP"]];
 function trio(t){

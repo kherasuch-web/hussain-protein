@@ -2171,3 +2171,110 @@ html.dr2 #hpFWDaily,html.dr2 #lkBar{display:none!important}
 html.d2k.dr2 #histSec>.histhd #histH{background:#2a4766}
 html.d2k .dr2wl.r{background:linear-gradient(270deg,#4a2226,#3a1f22);color:#ffb4ab;box-shadow:inset 0 0 0 1px #6b2c30}
 html.d2k .dr2wl.l{background:linear-gradient(270deg,#4a3420,#3a2a1c);color:#ffcf8f;box-shadow:inset 0 0 0 1px #6b4a26}
+/* v1.26.105 med stock day/night */
+#dr2Ms .msf{display:flex!important;margin-top:8px;background:#fff;border:1px solid #e3e8ee;border-radius:12px;padding:3px}
+#dr2Ms .msf button{flex:1 1 0!important;display:flex!important;align-items:center;justify-content:center;gap:4px;border:0;border-radius:9px;padding:3px 0;font:14px/1.7 "Jameel Noori",serif;cursor:pointer;min-height:0;box-shadow:none!important}
+#dr2Ms .msf button i{font:700 11px Inter,sans-serif;font-style:normal}
+#dr2Ms .msf button.on{background:#17324d!important;color:#fff!important}#dr2Ms .msf button:not(.on){background:transparent!important;color:#5b6b7d!important}
+#dr2Ms .dn2{display:block!important;white-space:nowrap;font:10.5px/1.35 Inter,sans-serif;color:#8a96a3;margin-top:1px}#dr2Ms .dn2 i{font:10.5px "Jameel Noori",serif;font-style:normal;color:#6b7a8b}
+html.d2k #dr2Ms .msf{background:#182230;border-color:#2a3d55}html.d2k #dr2Ms .msf button:not(.on){color:#9fb1c3!important}html.d2k #dr2Ms .msf button.on{background:#4a8fd6!important}
+#dr2Ms .vg{margin-top:8px;margin-bottom:0}
+/* v1.26.105 Spendings new design (پرانا | نیا) */
+.spnSw{display:inline-flex;border:1px solid #c9d2dc;border-radius:16px;overflow:hidden;direction:rtl;background:#fff;flex:none;vertical-align:middle}
+h2>.spnSw{float:right;margin:3px 0 0 10px}
+.spnSw button{border:0;background:none;padding:2px 11px;font:15px "Jameel Noori",serif;color:#4a5a6b;min-height:0;min-width:0;line-height:1.5;cursor:pointer;box-shadow:none}
+.spnSw button.on{background:#17324d;color:#fff}
+.spnL{display:none}
+.spnL .dt,.spnL .hdt{display:none}
+html.spn #spTable,html.spn #suTable,html.spn #saTable,html.spn #spNxT{display:none}
+html.spn #spTable,html.spn #suTable,html.spn #saTable{display:none}
+html.spn .spnL{display:block;background:#fff;border:1px solid #e1e6ec;border-radius:12px;overflow:hidden;direction:ltr}
+html.spn .spnL:empty{display:none}
+.spnL .kh,.spnL .kr,.spnL .kpb{display:grid;grid-template-columns:minmax(0,1fr) 96px 78px}
+.spnL .kh{background:#f6f8fa;border-bottom:1px solid #e6eaef;font:600 11.5px Inter,system-ui,sans-serif;color:#6b7a8b}
+.spnL .kh>span{padding:6px 8px;line-height:1.25}.spnL .kh>span:last-child{text-align:right}
+.spnL .kr{border-bottom:1px solid #edf0f3;cursor:pointer}
+.spnL .kr>div{padding:5px 8px;min-width:0}
+.spnL .kr .t{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:1px}
+.spnL .kr .t b{font:500 13.5px Inter,system-ui,sans-serif;color:#15304a;overflow-wrap:anywhere;min-width:0}
+.spnL .spst{display:none;font:11px Inter,system-ui,sans-serif;color:#7b8794;white-space:nowrap}
+.spnL .kr.op .spst{display:inline-flex}
+.spnL .spst span{padding:0 6px}.spnL .spst span:first-child{padding-left:0}.spnL .spst span+span{border-left:1px solid #d5dce4}
+.spnL .cpk{background:#f4f6f9;font:12.5px/1.35 Inter,system-ui,sans-serif;color:#2b3b4d;overflow-wrap:anywhere}
+.spnL .amk{text-align:right;font:600 13.5px Inter,system-ui,sans-serif;color:#15304a;white-space:nowrap}
+.spnL .nil{color:#c3cad2!important;font-weight:400}
+.spnL .kpb{background:#17324d;color:#fff;font:600 11.5px Inter,system-ui,sans-serif;cursor:pointer}.spnL .kpb>span{padding:5px 8px}.spnL .kpb>span+span{text-align:right}
+.spnL .kpb.c{background:#e9eef4;color:#15304a}
+.spnL .kft{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:#f6f8fa;border-top:1px solid #e1e6ec;font:600 12.5px Inter,system-ui,sans-serif;color:#15304a}
+.spnL .kft em{font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+.spnL .kem{padding:14px;text-align:center;color:#8a96a3;font:13px Inter,system-ui,sans-serif}
+.spnL .kr.matrow b,.spnL .kr.matout b{color:#1f7a4d}.spnL .kr.matout .amk{color:#1f7a4d}
+/* Advance: Via column plain */
+#spnA .cpk{background:none;color:#4a5a6b;font-size:12px}
+/* Salary */
+.spnL .ks{display:grid}.spnL .kh.ks>span{text-align:right}.spnL .kh.ks>span:first-child{text-align:left}.spnL .kh.ks small{font-weight:400}
+.spnL .kr.ks .num{text-align:right;font:12.5px Inter,system-ui,sans-serif;color:#2b3b4d;padding:6px 5px}
+.spnL .kr.ks .num:last-child{font-weight:600;color:#15304a}.spnL .kr.ks .num.adv{color:#b3261e}
+.spnL .kr.ks.left b{color:#8a96a3}
+.spnL .kft.ks{display:grid;padding:0}.spnL .kft.ks>*{padding:7px 5px;text-align:right}.spnL .kft.ks>span{text-align:left;padding-left:8px}
+.spnL .kft.ks small{display:block;font:400 11px Inter,system-ui,sans-serif;color:#7b8794}
+.spnL .kft.ks em{font-size:12.5px}.spnL .kft.lt{background:#fff;font-weight:400}
+#spnN{margin-top:0}
+@media(min-width:1000px){
+  .spnL .kh,.spnL .kr,.spnL .kpb{grid-template-columns:minmax(0,1fr) 280px 150px}
+  .spnL .kr .t b{white-space:normal}
+  .spnL .spst{display:inline-flex}.spnL .spst .sd{display:none}.spnL .spst span:not(.sd){padding-left:0;border-left:0}
+  .spnL .kh:not(.ks),.spnL .kr:not(.ks){grid-template-columns:70px minmax(0,1fr) 280px 150px}
+  .spnL .kpb{grid-template-columns:minmax(0,1fr) 280px 150px}
+  .spnL .kr:not(.ks) .dt,.spnL .kh:not(.ks) .hdt{display:block}.spnL .kr .dt{font:12.5px Inter,system-ui,sans-serif;color:#6b7a8b}
+  .spnL .kr{cursor:pointer}
+    }
+/* v1.26.105 night mode fixes (things that could not be seen at night) */
+html.d2k{background:#0f1722}
+html.d2k #hpChart span{color:#a9bccf!important}
+html.d2k .ckhd,html.d2k .ckar,html.d2k .twhd,html.d2k .twar{color:#74b3ec!important}
+html.d2k .dr2pill.amb{background:#4a3a1a!important;color:#ffd28a!important}
+html.d2k #dr2 .lb{color:#8ea4ba!important}
+html.d2k .dr2two .dr2o,html.d2k .dr2two .dr2o *{color:#e6edf5!important}
+html.d2k i.z{color:#6f86a0!important}
+html.d2k tr.fdavg td,html.d2k tr.fdavg td *{color:#8dbaf2!important}
+html.d2k #frLed .frt div{background:#2a2140}html.d2k #frLed .frt small{color:#cdbde9}html.d2k #frLed .frt b{color:#f1ebfb}
+html.d2k #frLed .frbt button{background:#2a2140;color:#e3d6f7;border-color:#5b4a80}
+/* new Spendings lists */
+html.d2k .spnSw{background:#182230;border-color:#2e3d50}html.d2k .spnSw button{color:#bccbdb}html.d2k .spnSw button.on{background:#74b3ec;color:#0f1722}
+html.d2k .spnL{background:#182230;border-color:#2e3d50}
+html.d2k .spnL .kh,html.d2k .spnL .kft{background:#1e2b3b;border-color:#2e3d50;color:#bccbdb}
+html.d2k .spnL .kr{border-color:#26364a}
+html.d2k .spnL .kr .t b,html.d2k .spnL .amk,html.d2k .spnL .kft em,html.d2k .spnL .kr.ks .num:last-child{color:#eef3f9}
+html.d2k .spnL .cpk{background:#1e2b3b;color:#d3deea}html.d2k #spnA .cpk{background:none;color:#bccbdb}
+html.d2k .spnL .kr.ks .num,html.d2k .spnL .dt{color:#bccbdb}
+html.d2k .spnL .spst{color:#93a7bd}html.d2k .spnL .spst span+span{border-color:#3a4c62}
+html.d2k .spnL .nil{color:#4d6178!important}
+html.d2k .spnL .kpb.c{background:#26364a;color:#e6edf5}html.d2k .spnL .kft.lt{background:#182230}
+html.d2k .spnL .kr.ks .num.adv{color:#ff9a9a}
+/* Medicine Usage page */
+html.d2k #muPage{--bg:#0f1722;--surface:#182230;--fg:#eef3f9;--line:#2e3d50;--accent:#74b3ec;--head:#1e3652;color:#eef3f9;color-scheme:dark}
+html.d2k #muPage .mucard.g{background:#14241c;border-color:#2e7d4f}
+html.d2k #muPage h3{color:#8fd3a8}
+html.d2k #muPage .daysel .d,html.d2k #muPage .ro,html.d2k #muPage .mbtn,html.d2k #muPage .pick,html.d2k #muPage .q,html.d2k #muPage .list,html.d2k #muPage .wipe,html.d2k #muPage .mucfg button,html.d2k #muPage .msq{background:#182230;color:#eef3f9}
+html.d2k #muPage .daysel .d small,html.d2k #muPage .ro b,html.d2k #muPage .q span,html.d2k #muPage .pick.empty{color:#bccbdb}
+html.d2k #muPage .mbtn,html.d2k #muPage .pick small{color:#8fd3a8}
+html.d2k #muPage .wat{background:#13263a;color:#cfe3f3}html.d2k #muPage .wat *{color:#cfe3f3}
+html.d2k #muPage td{color:#e6edf5}html.d2k #muPage tr.det td{background:#1e2b3b}
+html.d2k #muPage .mucard:not(.g) h3{color:#bccbdb}
+html.d2k #muPage .part.d{background:#2a2414;border-color:#6b5a2a}html.d2k #muPage .part.n{background:#1a2036;border-color:#3d4a7a}
+html.d2k #muPage .daysel button{background:#1e3652;color:#fff}
+html.d2k #muPage .note{color:#bccbdb}
+html.d2k .spnL .nil{color:#5f7690!important}
+html.d2k td.fdav{color:#8dbaf2!important}
+html.d2k .tlive span{color:#a9bccf}
+html.d2k #muPage input{background:#182230;color:#eef3f9;border-color:#2e3d50}html.d2k #muPage .x{color:#ff8a80}
+.fcseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 10px;border:1px solid #e1e6ec;border-radius:12px;background:#fff;direction:rtl}
+.fcseg button{border:0;background:none;border-radius:9px;padding:5px 0;font:16px "Jameel Noori",serif;color:#4a5a6b;cursor:pointer;min-height:0;box-shadow:none}
+.fcseg button[aria-selected="true"]{background:#17324d;color:#fff}
+html.d2k .fcseg{background:#182230;border-color:#2e3d50}html.d2k .fcseg button{color:#bccbdb}html.d2k .fcseg button[aria-selected="true"]{background:#74b3ec;color:#0f1722}
+/* v1.26.105 night: typed numbers in entry inputs were dark on dark */
+html.d2k body input:not([type=checkbox]):not([type=radio]):not([type=range]),html.d2k body textarea,html.d2k body select{color:#eef3f9!important;-webkit-text-fill-color:#eef3f9!important;background-color:#121c28!important;border-color:#34465b!important}
+html.d2k body input::placeholder,html.d2k body textarea::placeholder{color:#7d8da0!important;-webkit-text-fill-color:#7d8da0!important}
+html.d2k body input[type=date]{color-scheme:dark}
+html.d2k body .frsw{background:#221a33!important;border-color:#4a3a68!important;color:#d6c3f5!important}html.d2k body .frsw input[type=checkbox]{background-color:#4a4458!important}html.d2k body .frsw input[type=checkbox]:checked{background-color:#7b4cc2!important}

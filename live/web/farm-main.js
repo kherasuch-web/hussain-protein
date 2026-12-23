@@ -12,12 +12,23 @@ async function flockCmpData(prog){
       for(let k=0;k<60&&!(flock&&flockId===f.id&&(days.length||k>25));k++)await wait(100);
       await wait(900);renderMain();
       const h=compute(days),last=h[h.length-1]||null,placed=flock.placed||0,mort=last?last.mTot:0,wk=weekRows(h).filter(r=>r.fcr!=null).pop(),M=window.__mn||{},C=costKg(M.alive||0,M.grand||0);
-      res.push({no:f.no||(i+1),live:f.id===liveFlock,start:f.start,end:last?dateFor(last.day):"",day:last?last.day:0,placed,mort,mp:placed?mort/placed*100:0,
+      {let cs=0;const sd={};days.forEach(d=>{sd[d.day]=(sd[d.day]||0)+(d.sold||0)});var _arr=h.map(r=>{cs+=sd[r.day]||0;return {day:r.day,m:r.mTot,f:r2(r.fTot),s:cs}}),_wr=weekRows(h).map(w=>({to:w.to,fcr:w.fcr,wt:w.wt,totW:w.totW,tFeed:w.tFeed})),_bag=f.bagKg||flock.bagKg||50}
+      res.push({arr:_arr,wr:_wr,bag:_bag,no:f.no||(i+1),live:f.id===liveFlock,start:f.start,end:last?dateFor(last.day):"",day:last?last.day:0,placed,mort,mp:placed?mort/placed*100:0,
         sold:days.reduce((a,d)=>a+(d.sold||0),0),eat:last?r2(last.fTot):0,wt:C.g||null,fcr:wk?wk.fcr:null,ifc:wk&&wk.totW?wk.tFeed*(f.bagKg||50)/wk.totW:null,kg:num(val("mnSale",/^Weight Sold/)),sale:M.sRs||0,grand:M.grand||0,ck:C.cost||null,co:f.company||"",br:f.breed||"",gr:f.grade||"",dow:f.dow??null});
     }
   }finally{if(flockId!==back)openFlock(back);await wait(400);try{renderMain()}catch(e){}}
   return res}
-function flockCmpHtml(res,cw){const money=moneyOK();
+/* v1.26.105: compare every flock up to the same day as the running flock (her ask: full comparison AND same day) */
+function flockCmpDay(res){const lv=res.find(r=>r.live);return lv&&lv.day?lv.day:0}
+function flockCmpCut(r,N){const a=(r.arr||[]).filter(x=>x.day<=N),l=a[a.length-1]||null,w=(r.wr||[]).filter(x=>x.to<=N&&x.fcr!=null).pop()||null,wtw=(r.wr||[]).filter(x=>x.to<=N&&x.wt).pop()||null;
+  return {...r,day:l?l.day:0,mort:l?l.m:0,mp:r.placed&&l?l.m/r.placed*100:0,sold:l?l.s:0,eat:l?l.f:0,wt:wtw?wtw.wt:null,fcr:w?w.fcr:null,ifc:w&&w.totW?w.tFeed*(r.bag||50)/w.totW:null}}
+function flockCmpHtml(res,cw,mode){const money=moneyOK();
+  if(mode==="day"){const N=flockCmpDay(res);if(!N)return {tables:"",charts:""};const R=res.map(r=>flockCmpCut(r,N));
+    const D=[["Up to Day",r=>r.day?"Day "+r.day+(r.day<N?" (flock ended)":""):"..."],["Chicks Placed",r=>F(r.placed)],["Chick Company",r=>r.co?esc(r.co):"..."],["Breed",r=>BREEDS[r.br]?BREEDS[r.br].n:"..."],["Chick Type",r=>CKGR[r.gr]||"..."],["Day-old Weight (g)",r=>r.dow!=null?F(r.dow):"..."],["Total Mortality",r=>F(r.mort)],["Mortality %",r=>r.mp.toFixed(2)+"%"],["Birds Sold",r=>F(r.sold)],["Feed Eaten (bags)",r=>F(r.eat)],["Weekly Weight (g)",r=>r.wt?F(r.wt):"..."],["FCR",r=>r.fcr==null?"...":r.fcr.toFixed(2)],["FCR International",r=>r.ifc==null?"...":r.ifc.toFixed(2)]];
+    const cols2=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o};
+    const tb=g=>`<table class="fdt"><thead><tr><th>Same day · Day ${N}</th>${g.map(r=>`<th class="num">Flock ${esc(String(r.no))}${r.live?" (running)":""}</th>`).join("")}</tr></thead><tbody>${D.map(([l,fn])=>`<tr><td>${l}</td>${g.map(r=>`<td class="num">${fn(r)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    const L2=r=>"Flock "+r.no;
+    return {tables:cols2(R,5).map(tb).join("<div style='height:10px'></div>"),charts:rptBars("Mortality % · up to Day "+N,"%",R.map(r=>({l:L2(r),v:r2(r.mp)})),"#d64545",1,cw)+rptBars("FCR · up to Day "+N,"",R.filter(r=>r.fcr!=null).map(r=>({l:L2(r),v:r2(r.fcr)})),"#1c5d93",1,cw)}}
   const cols=(a,n)=>{const o=[];for(let i=0;i<a.length;i+=n)o.push(a.slice(i,i+n));return o};
   const rowsDef=[["Flock Start",r=>dmy(r.start).replace(/\//g,"-")],["Last Day",r=>r.end?r.end+" · Day "+r.day:"..."],["Chicks Placed",r=>F(r.placed)],["Chick Company",r=>r.co?esc(r.co):"..."],["Breed",r=>BREEDS[r.br]?BREEDS[r.br].n:"..."],["Chick Type",r=>CKGR[r.gr]||"..."],["Day-old Weight (g)",r=>r.dow!=null?F(r.dow):"..."],["Total Mortality",r=>F(r.mort)],["Mortality %",r=>r.mp.toFixed(2)+"%"],["Birds Sold",r=>F(r.sold)],["Feed Eaten (bags)",r=>F(r.eat)],["Average Weight (g)",r=>r.wt?F(r.wt):"..."],["FCR",r=>r.fcr==null?"...":r.fcr.toFixed(2)],["FCR International",r=>r.ifc==null?"...":r.ifc.toFixed(2)]]
     .concat(money?[["Weight Sold (kg)",r=>r.kg?F(r.kg):"..."],["Total Sale (Rs)",r=>F(r.sale)],["Total Expenses (Rs)",r=>F(r.grand)],["Cost per kg",r=>r.ck?F(r.ck):"..."],["Profit / Loss (Rs)",r=>{const p=Math.round(r.sale-r.grand);return (p<0?"− ":"")+F(Math.abs(p))},1]]:[["Total Expenses (Rs)",r=>F(r.grand)],["Cost per kg",r=>r.ck?F(r.ck):"..."]]);
@@ -31,9 +42,9 @@ async function flockCmpPdf(toast){
   if(!dl){toast("PDF download is not available here.",true);return}
   if(!allFlocks.length){toast("No flock yet.",true);return}
   try{await pdfLibs()}catch(e){toast("Could not load the PDF maker. Please close and open the app again.",true);return}
-  const res=await flockCmpData((i,n)=>toast("Flock "+i+" of "+n+"…")),H=flockCmpHtml(res);
+  const res=await flockCmpData((i,n)=>toast("Flock "+i+" of "+n+"…")),H=flockCmpHtml(res),H2=flockCmpHtml(res,undefined,"day");
   const inner=`<div class="rh"><span class="rlogo"><img src="img/logo-1024.png" alt=""><b>HUSSAIN PROTEIN GROUP</b></span><div><div class="u">${esc(shedNm)}</div><small>Flock Comparison · ${res.length} flocks · Report ${dmy(todayISO()).replace(/\//g,"-")}</small></div></div>
-    <h3>Flock Comparison</h3>${H.tables}${H.charts}
+    <h3>Flock Comparison · Full Flock</h3>${H.tables}${H.charts}${H2.tables?`<h3>Flock Comparison · Same Day (Day ${flockCmpDay(res)})</h3>${H2.tables}${H2.charts}`:""}
     <div class="rfoot">Hussain Protein · Report made on ${dmy(todayISO())}</div>`;
   return rptPdf(inner,"Flock Comparison - "+dmy(todayISO()).replace(/\//g,"-"),dl,toast);
 }

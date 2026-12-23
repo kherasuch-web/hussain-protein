@@ -1,11 +1,11 @@
 {
- "ver": "1.26.104",
- "note": "Windows daily: supervisor button inside the navy top card. Medicine Stock: new grouped design, vaccine shows Done, tap a medicine to see its usage record. Record heading: feed warning / End Date-Lock note as a strip from the stock button. Medicine Usage: Ltr/ml switch works with long names.",
- "noteUr": "ونڈوز روزانہ رپورٹ: سپروائزر بٹن نیلی پٹی کے اندر؛ میڈیسن اسٹاک نیا ڈیزائن، ویکسین ڈن، دوائی پر کلک سے ریکارڈ؛ ریکارڈ ہیڈنگ میں فیڈ وارننگ/فلاک ختم کی پٹی؛ میڈیسن یوزیج میں Ltr/ml سوئچ",
+ "ver": "1.26.105",
+ "note": "Spendings new design (Old/New switch, Windows date+qty columns). Night mode: all inputs, dates and many items readable. Main page no longer jumps up. Flock comparison: full flock and same day. Main per-farm Next Flock switch. Farhan account: next flock entries, previous balance carried, settle button. Medicine stock day/night.",
+ "noteUr": "اخراجات کا نیا ڈیزائن (پرانا/نیا بٹن)؛ نائٹ موڈ میں سب خانے اور تاریخیں واضح؛ مین پیج اوپر نہیں جاتا؛ فلاک موازنہ پورا اور اسی دن تک؛ مین میں اگلا فلاک سوئچ؛ فرحان اکاؤنٹ میں اگلا فلاک، پچھلا بیلنس، حساب برابر",
  "android": {
-  "zip": "android-1.26.104.zip",
+  "zip": "android-1.26.105.zip",
   "minBuild": 27,
-  "sha256": "44284e8f72d458682721a38d757c79536852550b295f0f2da2e5d9e824d50d4d"
+  "sha256": "f88a944bfcf0e88ea1378a1bf4875cf9261ba7d2767ff68f6aa57206053f5927"
  },
  "windows": {
   "files": [
@@ -41,14 +41,14 @@
    "market.json",
    "balance.html",
    "balance.js",
-   "farm-dr2.js"
+   "farm-dr2.js",
+   "farm-spnew.js"
   ],
   "minDesk": "1.26.0"
  },
  "to": [
   "farm",
-  "main",
-  "sup"
+  "main"
  ],
  "farms": [
   "bagri",

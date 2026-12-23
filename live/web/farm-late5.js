@@ -26,7 +26,9 @@ $("ccBtn").addEventListener("click",e=>{e.stopPropagation();if(!flock)return;if(
 $("fcX").addEventListener("click",()=>{$("fcSheet").hidden=true});
 $("fcSheet").addEventListener("click",e=>{if(e.target.id==="fcSheet")$("fcSheet").hidden=true});
 $("fcBtn").addEventListener("click",async()=>{const b=$("fcBtn"),bd=$("fcBody");if(b.disabled)return;b.disabled=true;$("fcSheet").hidden=false;bd.innerHTML='<div id="fcWait">Flock …</div>';
-  try{const res=await flockCmpData((i,n)=>{const w=$("fcWait");if(w)w.textContent="Flock "+i+" of "+n+"…"});const H=flockCmpHtml(res,Math.max(320,Math.min(860,bd.clientWidth)));bd.innerHTML='<div class="tablewrap">'+H.tables+"</div>"+H.charts}
+  try{const res=await flockCmpData((i,n)=>{const w=$("fcWait");if(w)w.textContent="Flock "+i+" of "+n+"…"});const cw=Math.max(320,Math.min(860,bd.clientWidth)),N=flockCmpDay(res);let md=window.__fcMode||"full";if(!N)md="full";
+    const show=()=>{const H=flockCmpHtml(res,cw,md);bd.innerHTML=(N?`<div class="fcseg" role="tablist"><button type="button" data-m="full" aria-selected="${md==="full"}">پورا فلاک</button><button type="button" data-m="day" aria-selected="${md==="day"}">دن ${N} تک</button></div>`:"")+'<div class="tablewrap">'+H.tables+"</div>"+H.charts;
+      bd.querySelectorAll(".fcseg button").forEach(x=>x.addEventListener("click",()=>{md=window.__fcMode=x.dataset.m;show()}))};show()}
   catch(e){bd.innerHTML='<div id="fcWait">Could not make the comparison. Please try again.</div>'}finally{b.disabled=false}});
 $("ccX").addEventListener("click",()=>{$("ccSheet").hidden=true});
 $("ccSheet").addEventListener("click",e=>{if(e.target.id==="ccSheet")$("ccSheet").hidden=true});

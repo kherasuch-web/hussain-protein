@@ -195,7 +195,8 @@ function spFill(x){
   $("spCp").value=x?x.cp||"":"";$("spAmt").value=x&&x.amount?x.amount:"";$("spDelBox").hidden=true;
   spNxOn=!!(x&&x.nextFl);nfDraw();
 }
-function nfOn(){return HPMODE!=="sup"&&/گڑیانوال|bagri/i.test(typeof shedNm!=="undefined"?shedNm:"")}
+/* v1.26.105: Main switch "اگلا فلاک" per farm (farms/{id}.nextFl); not set yet = as before (Bagri on) */
+function nfOn(){return HPMODE!=="sup"&&(typeof window.hpNfFlag==="boolean"?window.hpNfFlag:/گڑیانوال|bagri/i.test(typeof shedNm!=="undefined"?shedNm:""))}
 function nfSplit(){spNx=spends.filter(x=>x.nextFl);spends=spends.filter(x=>!x.nextFl);nfMove()}
 function nfDraw(){const r=$("spNxRow");if(!r)return;r.hidden=!nfOn()||!canWrite;const b=$("spNx");b.textContent=spNxOn?"On":"Off";b.className=spNxOn?"save":"ghost";b.setAttribute("aria-pressed",spNxOn);
   const box=$("spNxBox");if(!box)return;const L=dateOrder(spNx).filter(x=>x.type!=="break");box.hidden=!nfOn()||!L.length;if(box.hidden)return;

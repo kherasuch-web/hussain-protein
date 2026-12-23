@@ -130,7 +130,7 @@ function draw(){const m=document.getElementById("vMain");if(!m)return;
  m.querySelectorAll("table.mntab:not(#weAccT)").forEach(t=>{const n=t.tBodies[0]?[...t.tBodies[0].rows].filter(r=>!r.hidden&&getComputedStyle(r).display!=="none").length:0;t.style.setProperty("--r",Math.ceil(n/2))});
  let b=document.getElementById("mnMoney");const ch=document.getElementById("hpChart");if(!ch)return;
  if(!b){b=document.createElement("div");b.id="mnMoney";}
- if(b.previousElementSibling!==ch)ch.after(b);
+ if(b.previousElementSibling!==ch&&b.nextElementSibling!==ch)ch.after(b);/* v1.26.105: Windows keeps band above chart (lay) - no ping-pong that moved the page up */
  const pv=val("Profit"),S=N(val("Total Sale")),E=Math.abs(N(val("Grand Total"))),P=S-E,pk=/\d/.test(pv),ck=val("Cost per kg"),F=v=>Math.round(v).toLocaleString("en-US");
  const pe=S>0?Math.min(100,E/Math.max(S,E)*100):100;
  const h=`<div><small>Total Sale (Rs)</small><b>${F(S)}</b></div><div><small>Expenses (Rs)</small><b>${F(E)}</b></div><div class="${!pk?"":P>=0?"pf":"ls"}"><small>Profit / Loss (Rs)</small><b>${pk?F(Math.abs(P)):"..."}</b></div><div><small>Cost per kg</small><b>${ck||"..."}</b></div>${pk?`<div class="bar"><i class="e" style="width:${pe}%"></i><i class="p" style="width:${Math.max(0,100-pe)}%"></i></div><div class="lg"><span>■ Expenses ${S?Math.round(E/S*100):0}% of sale</span>${pk?''+`<span style="color:#7be0a4">■ ${P>=0?"Profit":"Loss"} ${S?Math.abs(Math.round(P/S*100)):0}%</span>`:""}</div>`:""}`;
