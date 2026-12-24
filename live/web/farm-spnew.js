@@ -37,10 +37,10 @@ function genList(tab,o){/* o:{key, date,desc,qty,cp,amt idx} */
     if(c.length===1){h+=`<div class="kem">${E(c[0].textContent)}</div>`;return}
     const g=i=>c[i]?c[i].textContent.trim():"";const dk=o.ds,val=tr.dataset[dk]!==undefined?tr.dataset[dk]:(tr.dataset.fr||"");const key=tr.dataset[dk]!==undefined?o.key:"fr";
     const cls=[...tr.classList].join(" ");
-    h+=kRow(key,val,cls,E(g(o.d1)),strip(o.st.map(i=>i===o.date?dd(g(i)):g(i)),true),`<div class="cpk">${emp(g(o.cp))?'<span class="nil">…</span>':E(g(o.cp))}</div><div class="amk${emp(g(o.amt))?" nil":""}">${emp(g(o.amt))?"…":E(g(o.amt))}</div>`,dd(g(o.date)))});
+    h+=kRow(key,val,cls,E(g(o.d1)),strip(o.st.map(i=>i===o.date?dd(g(i)):g(i)),true),(o.qc!==undefined?`<div class="qk${emp(g(o.qc))?" nil":""}">${emp(g(o.qc))?"…":E(g(o.qc))}</div>`:"")+`<div class="cpk">${emp(g(o.cp))?'<span class="nil">…</span>':E(g(o.cp))}</div><div class="amk${emp(g(o.amt))?" nil":""}">${emp(g(o.amt))?"…":E(g(o.amt))}</div>`,dd(g(o.date)))});
   return h}
 function drawGen(){const el=$("spnG");if(!el)return;
-  el.innerHTML=`<div class="kh"><span class="hdt">Date</span><span>Entry</span><span>Counterpart</span><span>Spendings</span></div>`+genList($("spTable"),{key:"sp",ds:"sp",date:0,d1:1,st:[0,2],cp:3,amt:4})}
+  el.innerHTML=`<div class="kh"><span class="hdt">Date</span><span>Entry</span><span class="hq">Qty</span><span>Counterpart</span><span>Spendings</span></div>`+genList($("spTable"),{key:"sp",ds:"sp",date:0,d1:1,st:[0,2],qc:2,cp:3,amt:4})}
 function drawSup(){const el=$("spnA");if(!el)return;
   el.innerHTML=`<div class="kh"><span class="hdt">Date</span><span>Counterpart</span><span>Via</span><span>Amount Given</span></div>`+genList($("suTable"),{key:"su",ds:"su",date:0,d1:2,st:[0],cp:3,amt:1})}
 function drawNx(){const el=$("spnN"),box=$("spNxBox");if(!el||!box)return;const L=typeof spNx!=="undefined"?dateOrder(spNx).filter(x=>x.type!=="break"):[];

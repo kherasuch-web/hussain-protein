@@ -1,11 +1,11 @@
 {
- "ver": "1.26.106",
- "note": "Daily record sub-headings stay on top. Farm menu: Next Flock on/off. Waiting medicine Move: total gives unit rate. Salary: thin total line with 1 Day total, Extra column on Windows only when used, Labour Advance boxes removed (detail stays with supervisor). Farhan account search.",
- "noteUr": "روزانہ ریکارڈ کی ہیڈنگز اوپر رکتی ہیں؛ فارم مینو میں اگلا فلاک آن/آف؛ ویٹنگ میڈیسن موو میں ٹوٹل سے یونٹ قیمت؛ سیلری میں پتلی ٹوٹل لائن (ایک دن کی سیلری)، Extra کالم صرف انٹری ہو تو، لیبر ایڈوانس ڈبے ہٹ گئے؛ فرحان اکاؤنٹ میں سرچ",
+ "ver": "1.26.107",
+ "note": "Spendings: Waiting Amount (money given before the description; used later by General Spendings entries), glass look on Spendings, Windows General Spendings columns Date | Entry | Qty | Counterpart. Rates: old-dated messages keep their own date (date box), change vs last saved day, today + next-morning hints.",
+ "noteUr": "اخراجات: ویٹنگ اماؤنٹ، گلاس ڈیزائن، ونڈوز میں تاریخ/انٹری/مقدار/کاؤنٹر پارٹ؛ ریٹ: پرانی تاریخ اپنی تاریخ پر، آج اور کل صبح کا اشارہ",
  "android": {
-  "zip": "android-1.26.106.zip",
+  "zip": "android-1.26.107.zip",
   "minBuild": 27,
-  "sha256": "cda3691239badc794ff3a9cb1ede3cb58a983b956bb61855007db3ee02bba955"
+  "sha256": "91f763a460eeb1ae308402103608c45bafdae3b49199471234f073bf48e8c293"
  },
  "windows": {
   "files": [
@@ -42,7 +42,8 @@
    "balance.html",
    "balance.js",
    "farm-dr2.js",
-   "farm-spnew.js"
+   "farm-spnew.js",
+   "farm-wait.js"
   ],
   "minDesk": "1.26.0"
  },
