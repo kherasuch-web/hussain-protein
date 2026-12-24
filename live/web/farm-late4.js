@@ -7,12 +7,16 @@ window.wfnMove=function(id){const x=medbuys.find(y=>y.id===id);if(!x||!canWrite)
   $("wfnT").textContent=x.name+(x.qty?" · "+x.qty:"");$("wfnS").textContent=dmy(x.date)+" · Which dealer is it from?";
   const ds=dealers.slice().sort((a,b)=>(a.seq||0)-(b.seq||0));
   $("wfnList").innerHTML=ds.map(d=>`<button type="button" data-d="${esc(d.id)}">${esc(d.name)}</button>`).join("")+`<button type="button" class="nw" data-d="__new">+ New Dealer</button>`;
-  $("wfnNewRow").hidden=true;$("wfnNew").value="";$("wfnRate").value=x.rate||"";$("wfnPrice").value=x.price||"";$("wfnToast").textContent="";$("wfnGo").textContent="↪ Move";sh.hidden=false};
+  $("wfnNewRow").hidden=true;$("wfnNew").value="";$("wfnRate").value=x.rate||"";delete $("wfnRate").dataset.rc;$("wfnPrice").value=x.price||"";$("wfnToast").textContent="";$("wfnGo").textContent="↪ Move";sh.hidden=false};
 $("wfnList").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;pick=b.dataset.d;$("wfnList").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x===b));
   $("wfnNewRow").hidden=pick!=="__new";if(pick==="__new")setTimeout(()=>$("wfnNew").focus(),50);
   $("wfnGo").textContent="↪ Move to "+(pick==="__new"?"new dealer":b.textContent)});
 const autoT=()=>{const m=String(cur&&cur.qty||"").replace(/,/g,"").match(/\d+(\.\d+)?/),r=mNum($("wfnRate").value);if(m&&r)$("wfnPrice").value=String(Math.round(parseFloat(m[0])*r*100)/100)};
-$("wfnRate").addEventListener("input",autoT);
+$("wfnRate").addEventListener("input",()=>{delete $("wfnRate").dataset.rc;autoT()});
+/* v1.26.106: Total typed (Rate empty or auto) -> Rate = Total / quantity number (whole rupees), same as other medicine forms (Bagri) */
+$("wfnPrice").addEventListener("input",()=>{const R=$("wfnRate");if(HPMODE==="sup"||!/گڑیانوال|bagri/i.test(typeof shedNm!=="undefined"?shedNm:""))return;if(R.value.trim()&&R.dataset.rc!=="1")return;
+  const m=String(cur&&cur.qty||"").replace(/,/g,"").match(/\d+(\.\d+)?/),p=mNum($("wfnPrice").value);
+  if(m&&parseFloat(m[0])>0&&p>0){R.value=String(Math.round(p/parseFloat(m[0])));R.dataset.rc="1"}else if(R.dataset.rc==="1")R.value=""});
 sh.addEventListener("click",e=>{if(e.target.closest("[data-wclose]"))close()});
 $("wfnGo").addEventListener("click",async()=>{const t=(m,er)=>{$("wfnToast").textContent=m;$("wfnToast").classList.toggle("err",!!er)};
   if(!cur||!db)return;if(!pick){t("Please choose the dealer.",true);return}

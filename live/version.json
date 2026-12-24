@@ -1,11 +1,11 @@
 {
- "ver": "1.26.105",
- "note": "Spendings new design (Old/New switch, Windows date+qty columns). Night mode: all inputs, dates and many items readable. Main page no longer jumps up. Flock comparison: full flock and same day. Main per-farm Next Flock switch. Farhan account: next flock entries, previous balance carried, settle button. Medicine stock day/night.",
- "noteUr": "اخراجات کا نیا ڈیزائن (پرانا/نیا بٹن)؛ نائٹ موڈ میں سب خانے اور تاریخیں واضح؛ مین پیج اوپر نہیں جاتا؛ فلاک موازنہ پورا اور اسی دن تک؛ مین میں اگلا فلاک سوئچ؛ فرحان اکاؤنٹ میں اگلا فلاک، پچھلا بیلنس، حساب برابر",
+ "ver": "1.26.106",
+ "note": "Daily record sub-headings stay on top. Farm menu: Next Flock on/off. Waiting medicine Move: total gives unit rate. Salary: thin total line with 1 Day total, Extra column on Windows only when used, Labour Advance boxes removed (detail stays with supervisor). Farhan account search.",
+ "noteUr": "روزانہ ریکارڈ کی ہیڈنگز اوپر رکتی ہیں؛ فارم مینو میں اگلا فلاک آن/آف؛ ویٹنگ میڈیسن موو میں ٹوٹل سے یونٹ قیمت؛ سیلری میں پتلی ٹوٹل لائن (ایک دن کی سیلری)، Extra کالم صرف انٹری ہو تو، لیبر ایڈوانس ڈبے ہٹ گئے؛ فرحان اکاؤنٹ میں سرچ",
  "android": {
-  "zip": "android-1.26.105.zip",
+  "zip": "android-1.26.106.zip",
   "minBuild": 27,
-  "sha256": "f88a944bfcf0e88ea1378a1bf4875cf9261ba7d2767ff68f6aa57206053f5927"
+  "sha256": "cda3691239badc794ff3a9cb1ede3cb58a983b956bb61855007db3ee02bba955"
  },
  "windows": {
   "files": [

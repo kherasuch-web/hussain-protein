@@ -2278,3 +2278,22 @@ html.d2k body input:not([type=checkbox]):not([type=radio]):not([type=range]),htm
 html.d2k body input::placeholder,html.d2k body textarea::placeholder{color:#7d8da0!important;-webkit-text-fill-color:#7d8da0!important}
 html.d2k body input[type=date]{color-scheme:dark}
 html.d2k body .frsw{background:#221a33!important;border-color:#4a3a68!important;color:#d6c3f5!important}html.d2k body .frsw input[type=checkbox]{background-color:#4a4458!important}html.d2k body .frsw input[type=checkbox]:checked{background-color:#7b4cc2!important}
+/* v1.26.106 daily record: sticky sub-headings */
+#dr2RT thead th{position:sticky!important;top:0;z-index:3;background:#fff;box-shadow:0 1px 0 #d0d5dd}
+html.d2k #dr2RT thead th{background:#182230;box-shadow:0 1px 0 #2a3d55}
+/* v1.26.106 salary total row: one thin line (1 Day beside the label) */
+html.spn .spnL .kft.sln{padding-top:7px;padding-bottom:7px;align-items:center}
+html.spn .spnL .kft.sln>span{display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:visible}
+html.spn .spnL .kft.sln>span small{display:inline;margin:0;font-size:11px;opacity:.75;white-space:nowrap}
+/* v1.26.106 Farhan account search */
+.frqbar{margin:8px 0 6px}.frqs{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:#475467;padding:6px 10px;margin:0 0 6px;background:#f5f2fa;border:1px solid #e4dcf0;border-radius:10px}
+.frqs .pl{color:#1e7a4c}.frqs .mi{color:#b0533c}.frqs b{margin-left:auto;color:#3d2466}
+html.d2k .frqs{background:#1f1a2b;border-color:#3a2f52;color:#b8c4d2}html.d2k .frqs b{color:#d9c9f5}html.d2k .frqs .pl{color:#6fd3a0}html.d2k .frqs .mi{color:#ff9a85}
+html.d2k body #frLed tr.frx>td{background:#241c33!important;color:#e6edf5!important}html.d2k #frLed .fxtag{background:#3a2f52;color:#d9c9f5}
+html.d2k body #frLed tr.frx>td.mi{color:#ff9a85!important}html.d2k body #frLed tr.frx>td.pl{color:#6fd3a0!important}
+/* v1.26.106 Windows salary: Extra column only when someone has Extra */
+@media (min-width:1000px){#saTable.noex .sax{display:none!important}}
+/* v1.26.106 salary total row: room between the two totals */
+html.spn .spnL .kft.sln>em{font-size:11.5px;letter-spacing:-.3px;white-space:nowrap}
+html.spn .spnL .kft.sln>em.adv{color:#c0392b}
+html.d2k.spn .spnL .kft.sln>em.adv{color:#ff9a85}

@@ -63,7 +63,7 @@ function viewHtml(){const L=cur(),adv=typeof saSupAdv==="function"?saSupAdv():0,
   return `<h3 class="en lah">Supervisor · Labour Advance <span class="smro">View only</span></h3><div class="tablewrap"><table class="fdt">${recHtml(L,false)}</table></div>
   <div class="tablewrap"><table class="fdt lasum"><tbody><tr><td>Advance given to Supervisor</td><td class="num amt">${F(adv)}</td></tr><tr><td>Supervisor gave to Labour</td><td class="num amt">− ${F(t)}</td></tr><tr class="tot"><td>Supervisor kept</td><td class="num amt">${F(adv-t)}</td></tr></tbody></table></div>`}
 function redraw(){try{if(!pg.hidden)draw()}catch(e){}
-  try{const show=on()&&HPMODE!=="sup"&&cur().length>0;let c=$l("laSalCard");const fin=$l("saTable");if(!c&&fin){c=document.createElement("div");c.id="laSalCard";c.className="lasal";fin.closest(".tablewrap").after(c)}
+  try{const show=false;/* v1.26.106 her: date-wise detail stays on supervisor phone only */let c=$l("laSalCard");const fin=$l("saTable");if(!c&&fin){c=document.createElement("div");c.id="laSalCard";c.className="lasal";fin.closest(".tablewrap").after(c)}
     if(c){c.hidden=!show;if(show){const h=viewHtml();if(c.innerHTML!==h)c.innerHTML=h}}
     let s=$l("laSvCard");const sv=$l("svMed");if(!s&&sv){s=document.createElement("section");s.id="laSvCard";s.className="card";s.setAttribute("dir","ltr");sv.after(s)}
     if(s){s.hidden=!(show&&HPMODE==="farm");if(!s.hidden){const h=viewHtml();if(s.innerHTML!==h)s.innerHTML=h}}}catch(e){}
@@ -75,7 +75,7 @@ window.laPdf=function(pt){const L=cur();if(!L.length){pt&&pt("No labour advance 
   const h=`<thead><tr><th>Sr</th><th>Date</th><th>Name</th><th>Via</th><th class="r">Amount (Rs)</th></tr></thead><tbody>`+L.map((x,i)=>`<tr><td>${i+1}</td><td>${typeof dmy==="function"?dmy(x.date):x.date}</td><td>${E(x.name)}</td><td>${E(x.via||"")}</td><td class="r">${F(Math.round(+x.amount||0))}</td></tr>`).join("")+`<tr class="bt"><td colspan="4">Total</td><td class="r">${F(t)}</td></tr></tbody>`;
   const m={};L.forEach(x=>{m[x.name]=(m[x.name]||0)+Math.round(+x.amount||0)});
   return billPdf({title:"Labour Advance (Supervisor)",info:[["Report Date",dmy(todayISO())]],table:h,sum:[...Object.keys(m).map(n=>[n,F(m[n])]),["Advance given to Supervisor",F(adv)],["Supervisor gave to Labour",F(t)],["Supervisor kept","Rs "+F(adv-t)]],file:"Labour Advance",fit:1},pt)};
-{const o=pdfItems;pdfItems=function(){const L=o.apply(this,arguments);try{if(view==="spend"&&on()&&cur().length)L.push({k:"l",c:"#8a5a12",t:"Labour Advance",sub:"سپروائزر کا لیبر کو دیا گیا ایڈوانس",run:window.laPdf})}catch(e){}return L}}
+{const o=pdfItems;pdfItems=function(){const L=o.apply(this,arguments);try{if(false&&view==="spend"&&on()&&cur().length)L.push({k:"l",c:"#8a5a12",t:"Labour Advance",sub:"سپروائزر کا لیبر کو دیا گیا ایڈوانس",run:window.laPdf})}catch(e){}return L}}
 /* sup nav button + loops */
 setInterval(()=>{try{const ok=on();if(ok){sub();if(HPMODE==="sup")subNames()}
   if(HPMODE==="sup"){const nv=$l("smNav");let u=$l("smNavA");if(nv&&!u){u=document.createElement("button");u.type="button";u.id="smNavA";u.innerHTML='<i>💵</i><span class="en">Advance</span>';u.addEventListener("click",()=>window.laOpen());nv.appendChild(u)}if(u&&u.hidden===ok)u.hidden=!ok}

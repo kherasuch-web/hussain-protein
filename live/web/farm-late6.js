@@ -301,6 +301,20 @@ const item=()=>{const items=document.getElementById("hpItems"),out=document.getE
  if(!it){it=document.createElement("button");it.type="button";it.className="si";it.id="hpThemeI";items.insertBefore(it,out);
   it.addEventListener("click",()=>{let tm="";try{tm=localStorage.getItem("hp-theme")||""}catch(e){}const nx=TN[tm]??"";try{nx?localStorage.setItem("hp-theme",nx):localStorage.removeItem("hp-theme")}catch(e){}u();lab()})}
  lab()};item();})();
+/* v1.26.106: ☰ menu item اگلا فلاک: آن/آف on the FARM phone -> farms/{id}/cfg/nf {nextFl}; when it exists it wins over Main's farm-doc switch (all phones read it) */
+(function(){if(window.hpMode==="sup")return;
+const apply=v=>{window.hpNfCfg=v;const d=window.hpNfDoc,nv=typeof v==="boolean"?v:(typeof d==="boolean"?d:null);if(nv===window.hpNfFlag)return;window.hpNfFlag=nv;
+ try{if(view==="spend"){renderSpend();renderSup()}if(view==="feed")renderFeed();if(view==="med")renderMed()}catch(e){}};
+const sub=()=>{if(typeof db==="undefined"||!db)return setTimeout(sub,800);db.doc("cfg/nf").onSnapshot(s=>{const d=s.exists?s.data():null;apply(d&&typeof d.nextFl==="boolean"?d.nextFl:undefined)},()=>{})};sub();
+if(window.hpMode!=="farm")return;
+const ico='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
+const cur=()=>typeof nfOn==="function"?!!nfOn():!!window.hpNfFlag;
+const go=()=>{const items=document.getElementById("hpItems"),th=document.getElementById("hpThemeI");if(!items||!th)return setTimeout(go,800);let it=document.getElementById("hpNfI");
+ const lab=()=>{it.innerHTML=ico+`<span>اگلا فلاک: ${cur()?"آن":"آف"}</span>`};
+ if(!it){it=document.createElement("button");it.type="button";it.className="si";it.id="hpNfI";th.after(it);
+  it.addEventListener("click",()=>{const v=!cur();apply(v);lab();db.doc("cfg/nf").set({nextFl:v,at:new Date().toISOString()}).catch(()=>{})});
+  setInterval(lab,1500)}
+ lab()};go();})();
 }catch(e){setTimeout(()=>{throw e})}
 ;
 try{/* v1.30 swipe: finger swipe left/right moves to the next/previous tab of the nearest tab strip */
@@ -563,7 +577,7 @@ function init(){
   led.innerHTML='<div class="frhd"><h2 class="en">👤 Farhan · Account</h2><span class="frbt"><button type="button" class="ghost" id="frAddR">+ Received</button><button type="button" class="ghost" id="frAddX">+ Account Entry</button><button type="button" class="ghost ur" id="frSet" hidden>حساب برابر</button></span></div>'+
   '<div id="fxForm" hidden><b id="fxTi"></b><label for="fxDate">Date<input id="fxDate" type="date" class="txt"></label><label for="fxDesc">Description<span class="sugw"><input id="fxDesc" class="txt" maxlength="120" autocomplete="off"><span class="sug" id="sgFxDesc" role="listbox" hidden></span></span></label><label for="fxSrc" id="fxSrcL">Source<span class="sugw"><input id="fxSrc" class="txt" maxlength="80" autocomplete="off" placeholder="Name"><span class="sug" id="sgFxSrc" role="listbox" hidden></span></span><select id="fxVia" aria-label="Via"><option>Cash</option><option>EasyPaisa</option><option>Jazz Cash</option><option>Bank</option></select></label><label for="fxAmt">Amount (Rs)<input id="fxAmt" class="txt" inputmode="decimal"></label><div class="frow" id="fxNxRow" hidden><span class="ur">اگلا فلاک</span><button class="ghost" id="fxNx" type="button" aria-pressed="false" style="min-width:110px">Off</button></div>'+
   '<div class="row"><button class="save" id="fxSave" type="button">Save</button><button class="ghost" id="fxCancel" type="button">Cancel</button><button class="ghost" id="fxDel" type="button" hidden>Delete</button></div><p class="toast" id="fxToast" role="status"></p></div>'+
-  '<div class="frt"><div><small>Received</small><b class="num pl" id="frR">0</b></div><div><small>Farm Spent</small><b class="num mi" id="frS">0</b></div><div><small>Account Spent</small><b class="num mi" id="frX">0</b></div><div><small>Balance</small><b class="num" id="frB">0</b></div></div><div class="tablewrap"><table id="frTab" class="fdt"></table></div><section id="frNxBox" class="card nxbox" hidden><h2 class="en">Next Flock · <span class="ur">اگلا فلاک</span></h2><div class="tablewrap"><table id="frNxT" class="fdt"></table></div></section>';
+  '<div class="frt"><div><small>Received</small><b class="num pl" id="frR">0</b></div><div><small>Farm Spent</small><b class="num mi" id="frS">0</b></div><div><small>Account Spent</small><b class="num mi" id="frX">0</b></div><div><small>Balance</small><b class="num" id="frB">0</b></div></div><div class="row spbar frqbar" style="gap:6px;align-items:center"><input id="frQ" class="txt" type="search" autocomplete="off" placeholder="Search (description, source, via, amount)" style="flex:1"><span id="frDR" hidden><small>From</small><input id="frD1" type="date"><small>To</small><input id="frD2" type="date"></span><button class="spcal" id="frCal" type="button" aria-pressed="false" aria-label="Search by dates">📅</button></div><div class="frqs" id="frQS" hidden></div><div class="tablewrap"><table id="frTab" class="fdt"></table></div><button class="save pdfbtn" id="frQPdf" type="button" hidden>⬇ Download Search PDF</button><div class="toast pdftoast" id="frQToast" role="status"></div><section id="frNxBox" class="card nxbox" hidden><h2 class="en">Next Flock · <span class="ur">اگلا فلاک</span></h2><div class="tablewrap"><table id="frNxT" class="fdt"></table></div></section>';
   $f("spTable").closest("section").after(led);
   const setMode=m=>{frMode=m;spCard.classList.toggle("frrecv",m);$f("frSegS").setAttribute("aria-pressed",!m);$f("frSegR").setAttribute("aria-pressed",m);if(m&&!frEdit)rFill(null)};
   $f("frSegS").onclick=()=>{frEdit=null;setMode(false)};$f("frSegR").onclick=()=>{if(spEdit){spEdit=null;spFill(null);renderSpend()}setMode(true)};
@@ -621,14 +635,14 @@ function frOpen(){if(!flockId||typeof allFlocks==="undefined")return null;const 
 window.frLedger=ledger;
 function nxBox(){const b=$f("frNxBox");if(!b)return;const L=[...frRecv,...frAcc].filter(x=>x.nextFl).sort((a,c)=>(a.date||"").localeCompare(c.date||""));b.hidden=!L.length||!(typeof nfOn==="function"&&nfOn());if(b.hidden)return;
   $f("frNxT").innerHTML='<thead><tr><th>Date</th><th>Detail</th><th class="amt">Amount</th></tr></thead><tbody>'+L.map(x=>{const r=x.type==="recv";return `<tr data-nf="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="w"><div>${esc(r?"Received":x.desc||"")}${r&&(x.src||x.via)?`<small>${esc([x.src,x.via].filter(Boolean).join(" · "))}</small>`:""}</div></td><td class="num amt ${r?"pl":"mi"}">${(r?"+":"−")+F(x.amount||0)}</td></tr>`}).join("")+"</tbody>"}
-function post(){const on=frOn(),led=$f("frLed");led.hidden=!on;try{nxBox()}catch(e){}
+function post(){const on=frOn(),led=$f("frLed");led.hidden=!on;try{window.frQBind&&frQBind()}catch(e){}try{nxBox()}catch(e){}
   const tile=$f("spCount"),lab=tile&&tile.previousElementSibling;
   if(!on||!window.frUnlocked){if(lab&&lab.dataset.fr){lab.textContent="Entries";delete lab.dataset.fr}return}
   const L=ledger(),O=L.filter(x=>x.k==="o").reduce((a,x)=>a+x.a,0),R=L.filter(x=>x.a>0&&x.k!=="o").reduce((a,x)=>a+x.a,0),X=0-L.filter(x=>x.k==="x").reduce((a,x)=>a+x.a,0)+0,S=-L.filter(x=>x.a<0&&x.k!=="x"&&x.k!=="o").reduce((a,x)=>a+x.a,0)+0,B=O+R-S-X;
   $f("frAddR").parentNode.hidden=!canWrite||HPMODE==="ro";window.frBal=B;$f("frSet").hidden=!Math.round(B);if(!canWrite||HPMODE==="ro")$f("fxForm").hidden=true;
   if(lab){lab.textContent="Farhan · Balance";lab.dataset.fr=1}tile.textContent=rs(B);
   $f("frR").textContent=F(R);$f("frS").textContent=F(S);$f("frX").textContent=F(X);$f("frB").textContent=F(B);
-  $f("frTab").innerHTML='<thead><tr><th>Date</th><th>Detail</th><th class="amt">Amount</th><th class="amt">Balance</th></tr></thead><tbody>'+(L.length?L.map(x=>`<tr${x.k==="x"?` class="frx" data-fx="${x.id}"`:x.k==="r"?` class="frr" data-fr="${x.id}"`:""}><td class="num">${dmy(x.date)}</td><td class="w"><div>${esc(x.d)}${x.k==="x"?' <span class="fxtag">Account</span>':""}${x.sub?`<small>${esc(x.sub)}</small>`:""}</div></td><td class="num amt ${x.a>0?"pl":"mi"}">${x.na?"...":(x.a>0?"+":"−")+F(Math.abs(x.a))}</td><td class="num amt">${F(x.bal)}</td></tr>`).join(""):'<tr><td colspan="4" class="empty">No entries yet.</td></tr>')+"</tbody>";
+  const FQ=frQOn()?L.filter(frMatch):null;frQSum(FQ);$f("frTab").innerHTML='<thead><tr><th>Date</th><th>Detail</th><th class="amt">Amount</th><th class="amt">Balance</th></tr></thead><tbody>'+((FQ||L).length?(FQ||L).map(x=>`<tr${x.k==="x"?` class="frx" data-fx="${x.id}"`:x.k==="r"?` class="frr" data-fr="${x.id}"`:""}><td class="num">${dmy(x.date)}</td><td class="w"><div>${esc(x.d)}${x.k==="x"?' <span class="fxtag">Account</span>':""}${x.sub?`<small>${esc(x.sub)}</small>`:""}</div></td><td class="num amt ${x.a>0?"pl":"mi"}">${x.na?"...":(x.a>0?"+":"−")+F(Math.abs(x.a))}</td><td class="num amt">${F(x.bal)}</td></tr>`).join(""):(FQ?'<tr><td colspan="4" class="empty">No matching entries.</td></tr>':'<tr><td colspan="4" class="empty">No entries yet.</td></tr>'))+"</tbody>";
   // colour Farhan rows + show Received rows in the General list (not counted in spendings)
   const tb=$f("spTable").tBodies[0];if(!tb)return;
   tb.querySelectorAll("tr[data-sp]").forEach(r=>{const x=spends.find(y=>y.id===r.dataset.sp);r.classList.remove("frrow")});
@@ -640,6 +654,26 @@ function post(){const on=frOn(),led=$f("frLed");led.hidden=!on;try{nxBox()}catch
     if(nx)nx.before(tr);else{const t=tb.querySelector("tr.tot")||null;const tp=tb.querySelector("tr.tp");tb.insertBefore(tr,tp||t)}});
   sugData.frSrc=[...new Set(frRecv.map(x=>x.src).filter(Boolean))].sort();sugData.fxDesc=[...new Set(frAcc.map(x=>x.desc).filter(Boolean))].sort()}
 function postSu(){const tb=$f("suTable").tBodies[0];if(!tb)return;tb.querySelectorAll("tr[data-su]").forEach(r=>{const x=sups.find(y=>y.id===r.dataset.su);r.classList.remove("frrow")});if(view==="spend")try{post()}catch(e){}}
+/* v1.26.106 Farhan account search (her ask: like spendings search) */
+let frDOn=false;const frQv=()=>{const q=$f("frQ");return q?q.value.trim().toLowerCase():""};
+function frQOn(){return !!frQv()||(frDOn&&!!($f("frD1").value||$f("frD2").value))}
+function frMatch(x){if(x.k==="o")return false;const q=frQv(),d1=frDOn?$f("frD1").value:"",d2=frDOn?$f("frD2").value:"";
+  if(d1&&(x.date||"")<d1)return false;if(d2&&(x.date||"")>d2)return false;if(!q)return true;
+  const amt=String(Math.abs(Math.round(x.a||0))),qn=q.replace(/,/g,"");
+  return [x.d,x.sub,x.k==="x"?"account":"",x.k==="r"?"received":""].join(" ").toLowerCase().includes(q)||(/^\d+$/.test(qn)&&amt.includes(qn))}
+function frQLab(){const q=$f("frQ").value.trim(),d1=frDOn?$f("frD1").value:"",d2=frDOn?$f("frD2").value:"";return [q,d1||d2?(d1?dmy(d1):"…")+" – "+(d2?dmy(d2):"…"):""].filter(Boolean).join(" · ")}
+function frQSum(FQ){const el=$f("frQS"),pb=$f("frQPdf");if(!el)return;el.hidden=!FQ;pb.hidden=!FQ||!FQ.length;if(!FQ)return;
+  const R=FQ.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0),S=-FQ.filter(x=>x.a<0).reduce((a,x)=>a+x.a,0)+0;
+  el.innerHTML=`<span>${F(FQ.length)} entr${FQ.length===1?"y":"ies"}</span><span class="pl">Received ${F(R)}</span><span class="mi">Spent ${F(S)}</span><b>Net ${(R-S<0?"− ":"")+F(Math.abs(R-S))}</b>`}
+window.frQPdf=function(toast){const L=ledger().filter(frMatch);if(!L.length){toast&&toast("No matching entries.",true);return}const R=L.filter(x=>x.a>0).reduce((a,x)=>a+x.a,0),S=-L.filter(x=>x.a<0).reduce((a,x)=>a+x.a,0)+0;
+  return billPdf({title:"Farhan · "+frQLab(),fit:1,info:[["Search",frQLab()],["Bill Date",dmy(todayISO())]],
+    table:'<thead><tr><th>Sr</th><th>Date</th><th>Detail</th><th>Source / Counterpart</th><th class="r">Amount</th></tr></thead><tbody>'+L.map((x,i)=>`<tr><td>${i+1}</td><td>${dmy(x.date)}</td><td>${esc(x.d)}${x.k==="x"?" (Account)":""}</td><td>${esc(x.sub||"...")}</td><td class="r">${x.na?"...":(x.a>0?"+":"-")+F(Math.abs(x.a))}</td></tr>`).join("")+"</tbody>",
+    sum:[["Entries",F(L.length)],["Received","Rs "+F(R)],["Spent","Rs "+F(S)],["Net",(R-S<0?"− ":"")+"Rs "+F(Math.abs(R-S))]],file:"Farhan - search"},toast)};
+window.frQBind=function(){if(!$f("frQ")||$f("frQ").dataset.b)return;$f("frQ").dataset.b=1;const re=()=>{try{post()}catch(e){}};
+  ["frQ","frD1","frD2"].forEach(i=>$f(i).addEventListener("input",re));
+  $f("frCal").addEventListener("click",()=>{frDOn=!frDOn;const b=$f("frCal");b.setAttribute("aria-pressed",frDOn);b.classList.toggle("on",frDOn);$f("frQ").hidden=frDOn;$f("frDR").hidden=!frDOn;if(!frDOn){$f("frD1").value="";$f("frD2").value=""}re()});
+  $f("frQPdf").addEventListener("click",()=>window.frQPdf((m,e)=>{const t=$f("frQToast");t.textContent=m;t.classList.toggle("err",!!e)}))};
+{const o=pdfItems;pdfItems=function(){const L=o.apply(this,arguments);try{if(view==="spend"&&window.frUnlocked&&frQOn())L.push({k:"f",c:"#6b3fa0",t:"Farhan · "+frQLab(),sub:"فرحان اکاؤنٹ · سرچ",run:window.frQPdf})}catch(e){}return L}}
 window.frPdf=function(toast){const L=ledger(),O=L.filter(x=>x.k==="o").reduce((a,x)=>a+x.a,0),R=L.filter(x=>x.a>0&&x.k!=="o").reduce((a,x)=>a+x.a,0),X=0-L.filter(x=>x.k==="x").reduce((a,x)=>a+x.a,0)+0,S=-L.filter(x=>x.a<0&&x.k!=="x"&&x.k!=="o").reduce((a,x)=>a+x.a,0)+0;
   return billPdf({title:"Farhan · Account",fit:1,info:[["Account","Farhan · whole flock"],["Bill Date",dmy(todayISO())]],
     table:'<thead><tr><th>Sr</th><th>Date</th><th>Detail</th><th>Source / Counterpart</th><th class="r">Amount</th><th class="r">Balance</th></tr></thead><tbody>'+L.map((x,i)=>`<tr><td>${i+1}</td><td>${dmy(x.date)}</td><td>${esc(x.d)}${x.k==="x"?" (Account)":""}</td><td>${esc(x.sub||"...")}</td><td class="r">${x.na?"...":(x.a>0?"+":"-")+F(Math.abs(x.a))}</td><td class="r">${F(x.bal)}</td></tr>`).join("")+"</tbody>",

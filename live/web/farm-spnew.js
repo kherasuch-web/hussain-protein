@@ -54,8 +54,10 @@ function drawSal(){const el=$("spnS"),t=$("saTable");if(!el||!t||!t.tHead)return
   let h=`<div class="kh ks" style="${gt}"><span>${ths[0].innerHTML}</span>${keep.map(i=>`<span>${ths[i].innerHTML.replace("Total Salary","Total")}</span>`).join("")}</div>`;
   [...t.tBodies[0].rows].forEach(tr=>{const a=cellsOf(tr);
     if(tr.cells.length===1){h+=`<div class="kem">${E(tr.cells[0].textContent)}</div>`;return}
-    if(!tr.dataset.sa){/* total rows */const lab=a[0].td.innerHTML,extra=sIdx.filter(i=>a[i]&&a[i].start&&/\d/.test(a[i].td.textContent)).map(i=>`<small>${E(heads[i])} ${E(a[i].td.textContent.trim())}</small>`).join("");
-      h+=`<div class="kft ks${tr.classList.contains("tot")?"":" lt"}" style="${gt}"><span>${lab}${extra}</span>${keep.map(i=>`<em>${a[i]&&a[i].start&&i>0?a[i].td.innerHTML:""}</em>`).join("")}</div>`;return}
+    if(!tr.dataset.sa){/* total rows (v1.26.106: one thin line; phone short label) */const lab=wide()?a[0].td.innerHTML:a[0].td.innerHTML.replace(/Total Salaries( · Labour)? \(Rs\)/,"Total$1"),extra=sIdx.filter(i=>a[i]&&a[i].start&&/\d/.test(a[i].td.textContent)).map(i=>`<small>${E(heads[i])} ${E(a[i].td.textContent.trim())}</small>`).join("");
+      /* v1.26.106 her: total row shows 1 Day total in the Total column */const iD=heads.findIndex(x=>/^1 Day/.test(x)),iT=heads.findIndex(x=>/^Total Salary/.test(x)),dv=iD>=0&&a[iD]&&a[iD].start?a[iD].td.textContent.trim():"",tEmp=iT>=0&&a[iT]&&a[iT].start&&!/\d/.test(a[iT].td.textContent);
+      if(tEmp&&/\d/.test(dv)){const lb=wide()?"Total Salaries · 1 Day (Rs)":"1 Day Total";h+=`<div class="kft ks sln${tr.classList.contains("tot")?"":" lt"}" style="${gt}"><span>${lb}</span>${keep.map(i=>`<em${/^Advance/.test(heads[i])?' class="adv"':""}>${i===iT?E(dv):(a[i]&&a[i].start&&i>0?a[i].td.innerHTML:"")}</em>`).join("")}</div>`;return}
+      h+=`<div class="kft ks sln${tr.classList.contains("tot")?"":" lt"}" style="${gt}"><span>${lab}${extra}</span>${keep.map(i=>`<em${/^Advance/.test(heads[i])?' class="adv"':""}>${a[i]&&a[i].start&&i>0?a[i].td.innerHTML:""}</em>`).join("")}</div>`;return}
     const g=i=>a[i]&&a[i].start?a[i].td.textContent.trim():"";
     const st=sIdx.map(i=>{const v=g(i);if(emp(v))return "";return /^Joining/i.test(heads[i])?dd(v):heads[i].split(/\s*\n|\s{2,}/)[0]+" "+v});
     const id="sa:"+tr.dataset.sa,op=open.has(id);
