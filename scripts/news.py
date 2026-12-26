@@ -1,14 +1,18 @@
-# Daily poultry news for the Rates page (market.json "news"). Free RSS: Google News (Urdu + English) + Dawn + Business Recorder.
+# Daily poultry news for the Rates page (market.json "news"). Free RSS: Google News (Urdu + English) + Dawn + Business Recorder + Urdu papers.
+# Rule (her 2026-12-26): only news that can move the BROILER rate (feed, chicks, disease, supply, transport, govt rate) - no eggs.
 # Keeps old items, adds new ones marked "a":1 (auto), max 2 a day, dedupe by link/title, auto items kept 120 days.
 import json, re, sys, urllib.request, urllib.parse, xml.etree.ElementTree as ET, datetime as D, email.utils as EU
 Q_EN = ['poultry Pakistan', 'broiler chicken price Pakistan', 'chicken rate Punjab', 'poultry feed price Pakistan', 'day old chicks Pakistan', 'bird flu Pakistan']
 Q_UR = ['مرغی ریٹ', 'برائلر', 'پولٹری', 'چوزہ قیمت', 'پولٹری فیڈ']
 FEEDS = [('https://news.google.com/rss/search?q=' + urllib.parse.quote(q + ' when:3d') + '&hl=en-PK&gl=PK&ceid=PK:en', 'en') for q in Q_EN] + \
         [('https://news.google.com/rss/search?q=' + urllib.parse.quote(q + ' when:3d') + '&hl=ur&gl=PK&ceid=PK:ur', 'ur') for q in Q_UR] + \
-        [('https://www.dawn.com/feeds/business', 'en'), ('https://www.brecorder.com/feeds/latest-news', 'en')]
-KEY = re.compile(r'poultry|broiler|chicken|chick|hatcher|egg price|bird flu|avian|poultry feed|soybean|maize|مرغی|برائلر|پولٹری|چوز|فیڈ|انڈ|برڈ فلو', re.I)
-BAD = re.compile(r'recipe|cricket|KFC|restaurant|video:|horoscope|share price|IPO|stock|PSX|dividend|profit after tax|quarter', re.I)
+        [('https://www.dawn.com/feeds/business', 'en'), ('https://www.brecorder.com/feeds/latest-news', 'en'),
+         ('https://www.express.pk/feed/', 'ur'), ('https://www.dawnnews.tv/feeds/home', 'ur'), ('https://www.urdupoint.com/rss/business.rss', 'ur')]
+KEY = re.compile(r'poultry|broiler|chicken|chick|hatcher|bird flu|avian|feed mill|soybean|soya|maize|corn price|مرغی|برائلر|پولٹری|چوز|فیڈ(?!ر)|سویابین|مکئی|برڈ فلو', re.I)
+BAD = re.compile(r'\begg|chickpea|انڈ[ےا]|recipe|cricket|KFC|restaurant|video:|horoscope|share price|IPO|stock|PSX|dividend|profit after tax|quarter', re.I)
 PAK = re.compile(r'Pakistan|Punjab|Sindh|Lahore|Karachi|Rawalpindi|Islamabad|Faisalabad|Multan|Peshawar|KP\b|Khyber|Balochistan|Quetta|Gujranwala|Sargodha|PPA|[\u0600-\u06FF]', re.I)
+PKSRC = re.compile(r'^(ProPakistani|Daily Times|UrduPoint|Aaj( English TV| News)?|The Express Tribune|Express Tribune|The News International|Geo( News|TV)?|Daily Jang|The Nation|Pakistan Today|ARY News|SAMAA( TV)?|Dunya News|Nawa-i-Waqt|Pakistan Observer|Daily Pakistan)$', re.I)
+FOR = re.compile(r'India|Indian|Kerala|Jharkhand|Chhattisgarh|France|China|Chinese|\bUS\b|U\.S\.|America|Canada|\bUK\b|England|Britain|Australia|Turk|Russia|Ukrain|Malaysia|Bangladesh|Nepal|Dakota|County|Europe|EU\b|Saudi|UAE|Dubai|Afghan(?!.*Pakistan)', re.I)
 PK = D.timezone(D.timedelta(hours=5))
 def get(u):
     r = urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0 (rates-news-bot)'})
@@ -33,7 +37,7 @@ def main(paths):
             if ' - ' in t and 'news.google' in u: t, src2 = t.rsplit(' - ', 1); src = src or src2
             if not src: src = 'Dawn' if 'dawn' in u else 'Business Recorder' if 'brecorder' in u else 'News'
             t = re.sub(r'\s+[|\-–]\s+[^|\-–]{2,40}$', '', t) if '|' in t else t
-            if not t or not KEY.search(t) or BAD.search(t) or not PAK.search(t): continue
+            if not t or not KEY.search(t) or BAD.search(t) or FOR.search(t) or not (PAK.search(t) or PKSRC.search(src) or lang == 'ur' and 'news.google' not in u): continue
             try: d = EU.parsedate_to_datetime(pd).astimezone(PK).date()
             except Exception: d = today
             if (today - d).days > 3 or d > today: continue

@@ -2370,3 +2370,26 @@ html.d2k .wapk{background:rgba(227,178,60,.06);border-color:rgba(227,178,60,.5)}
 html.hpro .waIn,html.hpro .wapk{display:none!important}
 label.frsw.hasWa{flex-wrap:nowrap!important;gap:6px!important}label.frsw.hasWa>span:first-child{white-space:nowrap}
 label.frsw.hasWa .fram{width:64px!important;min-width:0!important;flex:0 1 64px!important}
+/* v1.26.108 glass toned down: plain calm background, solid readable cards */
+html.gl body::before{background:#eef1f5!important}
+html.gl body section.card,html.gl body .sumrow>div,html.gl body .spnL,html.gl body .tabs:not(.topnav){background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid #dfe5ec!important;box-shadow:0 1px 2px rgba(23,50,77,.06)!important;border-radius:14px!important}
+html.gl body input:not([type=checkbox]):not([type=radio]),html.gl body select,html.gl body textarea{background:#fff!important;border:1px solid #cdd6e1!important;border-radius:10px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.gl body .tabs.topnav,html.gl body .bnav,html.gl body nav.bottom,html.gl body #bottomNav{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:1px solid #dfe5ec!important;box-shadow:none!important}
+html.gl.d2k body::before{background:#0e1622!important}
+html.gl.d2k body section.card,html.gl.d2k body .sumrow>div,html.gl.d2k body .spnL,html.gl.d2k body .tabs:not(.topnav){background:#172231!important;border:1px solid #263447!important;box-shadow:none!important}
+html.gl.d2k body input:not([type=checkbox]):not([type=radio]),html.gl.d2k body select,html.gl.d2k body textarea{background:#121c28!important;border-color:#2c3b50!important}
+html.gl.d2k body .tabs.topnav,html.gl.d2k body .bnav{background:#121a26!important;border-top:1px solid #263447!important}
+#waBtn{background:#fff!important;border:1px solid #17324d!important;color:#17324d!important}
+html.d2k #waBtn{background:transparent!important;border-color:#8fa3ba!important;color:#e6edf5!important}
+html.gl #vSpend .tabs:not(.topnav){padding:4px!important;gap:4px}
+html.gl #vSpend .tabs:not(.topnav) button{border:0!important;border-bottom:0!important;box-shadow:none!important;background:transparent!important;border-radius:10px!important;color:#17324d!important}
+html.gl #vSpend .tabs:not(.topnav) button::after,html.gl #vSpend .tabs:not(.topnav) button::before{display:none!important}
+html.gl #vSpend .tabs:not(.topnav) button[aria-selected=true]{background:#17324d!important;color:#fff!important}
+html.gl.d2k #vSpend .tabs:not(.topnav) button{color:#c9d6e5!important}
+html.gl.d2k #vSpend .tabs:not(.topnav) button[aria-selected=true]{background:#4a8fd6!important;color:#fff!important}
+/* v1.26.108 medicine stock: running split into today / yesterday + since line */
+#dr2Ms .sm{grid-template-columns:repeat(4,1fr)!important}
+#dr2Ms .an small.mrn{display:block;font:12px "Jameel Noori",serif;color:#5a6b7d;direction:rtl;margin-top:1px}
+html.d2k #dr2Ms .an small.mrn{color:#9fb0c3}
+#dr2Ms .an small.mrn{flex-basis:100%;width:100%;order:9}
+#dr2Ms .an small.mrn bdi{font:600 11.5px Inter,sans-serif;color:inherit}
