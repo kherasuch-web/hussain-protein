@@ -2393,3 +2393,47 @@ html.gl.d2k #vSpend .tabs:not(.topnav) button[aria-selected=true]{background:#4a
 html.d2k #dr2Ms .an small.mrn{color:#9fb0c3}
 #dr2Ms .an small.mrn{flex-basis:100%;width:100%;order:9}
 #dr2Ms .an small.mrn bdi{font:600 11.5px Inter,sans-serif;color:inherit}
+/* v1.26.109 Spendings forms: fields back to the app's normal look (no white box inside the grey field box) */
+html.gl body label input.txt:not([type=checkbox]),html.gl body label textarea.txt,html.gl body label select,html.gl.d2k body label input.txt:not([type=checkbox]),html.gl.d2k body label textarea.txt,html.gl.d2k body label select{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#vSpend .waOwn{display:flex;justify-content:flex-end;margin:6px 0!important;padding:0!important;background:none!important;border:0!important}
+/* v1.26.109 Salary keeps the old table design even when Spendings new design is on */
+html.spn.spnosal #saTable{display:table!important}html.spn.spnosal #spnS{display:none!important}
+.spnSw[hidden]{display:none!important}
+/* v1.26.109 Entry forms: pairs, small switches/chips inside boxes, one switch style for اگلا فلاک */
+.fpair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.fpair>label{margin:0!important;min-width:0}
+.fpair>label input,.fpair>label select{min-width:0;width:100%}
+label.wain{position:relative}
+label.wain>.waIn{position:absolute!important;top:6px;right:8px;margin:0!important;transform:scale(.85);transform-origin:top right;z-index:2}
+.matw{position:relative}
+.matw>.matchip:not([hidden]){position:absolute;top:6px;right:8px;z-index:2;display:inline-flex!important;align-items:center;gap:4px;margin:0!important;font-size:11px!important;line-height:1.4;padding:2px 8px!important;border-radius:10px;background:#fff;border:1px solid #d5dbe3;color:#17324d;min-height:0!important}
+.matw>.matchip input{width:13px!important;height:13px!important;margin:0!important}
+[id$=NxRow],.mbnxrow{display:flex;align-items:center;justify-content:space-between}
+html :is(#hpZ,body) [id$=NxRow]>button,html :is(#hpZ,body) .mbnxrow>button{all:unset;flex:none;box-sizing:border-box;width:44px!important;min-width:44px!important;height:24px;border-radius:12px;background:#cfd6df!important;position:relative;min-height:0!important;max-height:24px;border-radius:12px!important;font-size:0!important;color:transparent!important;cursor:pointer;border:0!important;box-shadow:none!important;padding:0!important}
+[id$=NxRow]>button::after,.mbnxrow>button::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:left .15s}
+html :is(#hpZ,body) [id$=NxRow]>button.save,html :is(#hpZ,body) .mbnxrow>button.save{background:#17324d!important}
+[id$=NxRow]>button.save::after,.mbnxrow>button.save::after{left:23px}
+[id$=NxRow]>button:disabled,.mbnxrow>button:disabled{opacity:.5}
+[id^=suVia] button,#suVia button{white-space:nowrap}
+html.d2k :is(#hpZ,body) [id$=NxRow]>button,html.d2k :is(#hpZ,body) .mbnxrow>button{background:#3a4654!important}
+html.d2k :is(#hpZ,body) [id$=NxRow]>button.save,html.d2k :is(#hpZ,body) .mbnxrow>button.save{background:#6f9fd0!important}
+html.d2k .matw>.matchip:not([hidden]){background:#1f2a36;border-color:#3a4654;color:#dfe6ee}
+html.d2k :is(#vSpend,#vFeed,#vMed,#vSale) label input.txt:not([type=checkbox]),html.d2k :is(#vSpend,#vFeed,#vMed,#vSale) label textarea.txt,html.d2k :is(#vSpend,#vFeed,#vMed,#vSale) label select{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important}
+/* v1.26.109 Waiting + Farhan account forms: same field boxes as the other entry forms */
+:is(#hpZ,body) :is(.wafm,#fxForm) label:has(>.txt),:is(#hpZ,body) :is(.wafm,#fxForm) label:has(.txt){background:#f4f5f7;border:1px solid #e4e7ec;border-radius:10px;padding:5px 11px 0;font-size:11.5px;font-weight:600;color:#34485c}
+:is(#hpZ,body) :is(.wafm,#fxForm) label .txt{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:1px 0 6px!important;margin-top:1px!important;min-height:0!important;font-size:16px;width:100%}
+html.d2k :is(#hpZ,body) :is(.wafm,#fxForm) label:has(.txt){background:#121c28;border-color:#34465b;color:#9fb0c3}
+/* v1.26.109 weekly FCR: smaller globe (more room for the table) + clearer cell headings (Jameel, darker) */
+#fA .node{grid-template-columns:36px minmax(0,1fr)!important}
+#fA .node:before{right:17.5px!important;top:36px!important}
+#fA .rg,#fA .rg svg{width:36px!important;height:36px!important}
+#fA .rg .c b{font-size:10.5px!important;padding:0 1px!important}
+#fA .rg .c span{display:none}
+html.dr2 #fA .c8 span{font-family:"Jameel Noori",serif!important;font-size:16px!important;line-height:1.3!important;color:#475467!important;min-height:0!important}
+html.dr2.dr2x #fA .c8 span{font-size:17px!important}
+html.d2k.dr2 #fA .c8 span{color:#b4c3d3!important}
+html.dr2 #fA .c8 span{text-align:center!important;direction:rtl!important}
+html.dr2 #fA .c8>div{text-align:center!important}html.dr2 #fA .c8 b{display:block;text-align:center!important}
+html.dr2 #fA .c8 span bdi{margin-right:5px;font:12px Roboto,Arial,sans-serif;color:#667085}
+/* v1.26.109 Spendings: Windows sidebar same dark colour as other pages */
+@media(min-width:1000px){html.gl body .tabs.topnav.topnav{background:radial-gradient(130% 45% at 100% 0%,rgba(52,140,210,.55),transparent 70%),radial-gradient(90% 40% at 0% 100%,rgba(52,194,126,.22),transparent 70%),linear-gradient(180deg,#14385c,#0e2740)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important}}

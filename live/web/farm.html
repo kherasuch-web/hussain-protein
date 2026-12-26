@@ -255,9 +255,9 @@
         <div class="dayhead"><h2 class="en" id="spTitle">General Spendings</h2></div>
         <label for="spDate">Date<input id="spDate" type="date" class="txt"></label>
         <label for="spDesc">Description<span class="sugw"><textarea id="spDesc" class="txt" rows="1" maxlength="300" autocomplete="off" placeholder="Where was the money spent?"></textarea><span class="sug" id="sgDesc" role="listbox" hidden></span></span></label>
-        <label for="spQty">If Quantity<input id="spQty" class="txt" maxlength="40" placeholder="e.g. 3 Bottle, 1,100 Ltr (optional)"></label>
-        <label for="spCp">If Counterpart<span class="sugw"><input id="spCp" class="txt" maxlength="80" autocomplete="off" placeholder="Person or company (optional)"><span class="sug" id="sgCp" role="listbox" hidden></span></span></label>
-        <label for="spAmt">Spendings (Rs)<input id="spAmt" class="txt" inputmode="decimal" placeholder="e.g. 25000 (leave empty if not known yet)"></label>
+        <label for="spQty">Quantity<input id="spQty" class="txt" maxlength="40" placeholder="e.g. 3 Bottle"></label>
+        <label for="spCp">Counterpart<span class="sugw"><input id="spCp" class="txt" maxlength="80" autocomplete="off" placeholder="Person or company"><span class="sug" id="sgCp" role="listbox" hidden></span></span></label>
+        <label for="spAmt">Spendings (Rs)<input id="spAmt" class="txt" inputmode="decimal" placeholder="e.g. 25000"></label>
         <div class="frow" id="spNxRow" hidden><span class="ur">اگلا فلاک</span><button class="ghost" id="spNx" type="button" aria-pressed="false" style="min-width:110px">Off</button></div>
         <div class="row">
           <button class="save" id="spSave" type="button">Save</button>
@@ -555,7 +555,7 @@
         <label for="gsMat">Material<span class="sugw"><input id="gsMat" class="txt" maxlength="80" autocomplete="off" placeholder="e.g. Khaad, Empty Bags, Old Iron" data-sk="gsMat"><span class="sug" role="listbox" hidden></span></span></label>
         <label for="gsQty">Quantity<input id="gsQty" class="txt" maxlength="40" placeholder="e.g. 3 Trolley, 200 Bori, 300 kg"></label>
         <label for="gsRate">Rate (Rs)<input id="gsRate" class="txt" inputmode="decimal" placeholder="Rate for one"></label>
-        <label for="gsPrice">Total Price (Rs)<input id="gsPrice" class="txt" inputmode="decimal" placeholder="Fills itself: Quantity × Rate"></label>
+        <label for="gsPrice">Total Price (Rs)<input id="gsPrice" class="txt" inputmode="decimal" placeholder="Qty × Rate"></label>
         <div class="row">
           <button class="save" id="gsSave" type="button">Save</button>
           <button class="ghost" id="gsCancel" type="button" hidden>Cancel edit</button>
@@ -591,7 +591,7 @@
         <label for="smDate">Date<input id="smDate" type="date" class="txt"></label>
         <label for="smName">Medicine Name<span class="sugw"><input id="smName" class="txt" maxlength="100" autocomplete="off" placeholder="Name written on the medicine" data-sk="smName"><span class="sug" role="listbox" hidden></span></span></label>
         <label for="smTrad">Traditional Name<span class="sugw"><input id="smTrad" class="txt" maxlength="100" autocomplete="off" placeholder="Formula / common name" data-sk="smTrad"><span class="sug" role="listbox" hidden></span></span></label>
-        <label for="smQty">Quantity<span class="sugw"><input id="smQty" class="txt" maxlength="40" autocomplete="off" placeholder="e.g. 5 Ltr, 2 Kg, 10 Pcs" data-sk="smQty"><span class="sug" role="listbox" hidden></span></span></label>
+        <label for="smQty">Quantity<span class="sugw"><input id="smQty" class="txt" maxlength="40" autocomplete="off" placeholder="e.g. 5 Ltr" data-sk="smQty"><span class="sug" role="listbox" hidden></span></span></label>
         <label for="smParty"><span id="smPartyL">From (dealer / farm)</span><span class="sugw"><input id="smParty" class="txt" maxlength="80" autocomplete="off" placeholder="e.g. Dr Umair" data-sk="smParty"><span class="sug" role="listbox" hidden></span></span></label>
         <div class="row"><button class="save" id="smSave" type="button">Save &amp; Send to Farm</button><button class="ghost" id="smCancel" type="button" hidden>Cancel edit</button><button class="ghost" id="smDel" type="button" hidden>Delete</button></div>
         <div id="smDelBox" class="row" hidden><button class="danger" id="smDelYes" type="button">Yes, delete</button><button class="ghost" id="smDelNo" type="button">No</button></div>
@@ -630,11 +630,11 @@
         <label for="moDate">Date<input id="moDate" type="date" class="txt"></label>
         <label for="moName">Medicine Name<span class="sugw"><input id="moName" class="txt" maxlength="100" autocomplete="off" placeholder="Name written on the medicine" data-sk="mbName"><span class="sug" role="listbox" hidden></span></span></label>
         <label for="moTrad">Traditional Name<span class="sugw"><input id="moTrad" class="txt" maxlength="100" autocomplete="off" placeholder="Formula / common name" data-sk="mbTrad"><span class="sug" role="listbox" hidden></span></span></label>
-        <label for="moQty">Quantity<span class="sugw"><input id="moQty" class="txt" maxlength="40" autocomplete="off" placeholder="e.g. 5 Ltr, 2 Kg, 10 Pcs" data-sk="mbQty"><span class="sug" role="listbox" hidden></span></span></label>
-        <label for="moTo">To (which farm / person)<span class="sugw"><input id="moTo" class="txt" maxlength="80" autocomplete="off" placeholder="e.g. Kunjah Farm" data-sk="moTo"><span class="sug" role="listbox" hidden></span></span></label>
+        <label for="moQty">Quantity<span class="sugw"><input id="moQty" class="txt" maxlength="40" autocomplete="off" placeholder="e.g. 5 Ltr" data-sk="mbQty"><span class="sug" role="listbox" hidden></span></span></label>
+        <label for="moTo">Given To<span class="sugw"><input id="moTo" class="txt" maxlength="80" autocomplete="off" placeholder="e.g. Kunjah Farm" data-sk="moTo"><span class="sug" role="listbox" hidden></span></span></label>
         <label for="moRate">Rate (Rs)<input id="moRate" class="txt" inputmode="decimal" placeholder="Rate per unit"></label>
         <label class="mbmatl" id="moMatL" hidden><input type="checkbox" id="moMat"> Material (not medicine)</label>
-        <label for="moPrice">Total Price (Rs)<input id="moPrice" class="txt" inputmode="decimal" placeholder="Fills itself from Rate × Quantity"></label>
+        <label for="moPrice">Total Price (Rs)<input id="moPrice" class="txt" inputmode="decimal" placeholder="Qty × Rate"></label>
         <div class="row"><button class="save" id="moSave" type="button">Save</button><button class="ghost" id="moCancel" type="button" hidden>Cancel edit</button><button class="ghost" id="moDel" type="button" hidden>Delete</button></div>
         <div id="moDelBox" class="row" hidden><button class="danger" id="moDelYes" type="button">Yes, delete</button><button class="ghost" id="moDelNo" type="button">No</button></div>
         <div class="toast" id="moToast" role="status"></div>
@@ -693,11 +693,10 @@
         <label for="fdDate">Date<input id="fdDate" type="date" class="txt"></label>
         <label for="fdBags"><span id="lfBags">In Feed (bags)</span><input id="fdBags" class="txt" inputmode="decimal" placeholder="Number of bags"></label>
         <label for="fdType">Type<span class="sugw"><input id="fdType" class="txt" maxlength="60" autocomplete="off" placeholder="Feed type"><span class="sug" id="sgType" role="listbox" hidden></span></span></label>
-        <label for="fdName"><span id="lfName">C/S Name</span><span class="sugw"><input id="fdName" class="txt" maxlength="80" autocomplete="off" placeholder="Company or source name"><span class="sug" id="sgName" role="listbox" hidden></span></span></label>
-        <label for="fdLoc"><span id="lfLoc">C/S Location</span><span class="sugw"><input id="fdLoc" class="txt" maxlength="80" autocomplete="off" placeholder="Place it came from"><span class="sug" id="sgLoc" role="listbox" hidden></span></span></label>
+        <label for="fdName"><span id="lfName">Company / Source</span><span class="sugw"><input id="fdName" class="txt" maxlength="80" autocomplete="off" placeholder="Company or source name"><span class="sug" id="sgName" role="listbox" hidden></span></span></label>
+        <label for="fdLoc"><span id="lfLoc">Location</span><span class="sugw"><input id="fdLoc" class="txt" maxlength="80" autocomplete="off" placeholder="Place it came from"><span class="sug" id="sgLoc" role="listbox" hidden></span></span></label>
         <label for="fdRate">Rate (Rs per bag)<input id="fdRate" class="txt" inputmode="decimal" placeholder="e.g. 3500"></label>
-        <label for="fdTP">TPrice (Rs)<input id="fdTP" class="txt" inputmode="decimal" placeholder="Auto: bags × Rate"></label>
-        <div class="legend" id="fdTPnote">TPrice is calculated automatically (bags × Rate). Type your own amount only if it is different.</div>
+        <label for="fdTP">Total Price (Rs)<input id="fdTP" class="txt" inputmode="decimal" placeholder="Bags × Rate"></label>
         <div class="row">
           <button class="save" id="fdSave" type="button">Save</button>
           <button class="ghost" id="fdCancel" type="button" hidden>Cancel edit</button>
@@ -804,6 +803,7 @@
 <script src="farm-wait.js"></script>
 <script src="farm-dr2.js"></script>
 <script src="farm-spnew.js"></script>
+<script src="farm-forms.js"></script>
 <script src="farm-errlog.js"></script>
 
 </body>

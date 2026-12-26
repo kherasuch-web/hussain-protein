@@ -38,7 +38,7 @@ function spSearchPdf(toast){
   const dot=v=>v===null||v===undefined||v===""?"...":esc(v),tot=r2(hit.reduce((a,x)=>a+(x.amount||0),0)),ds=hit.map(x=>x.date).filter(Boolean).sort();
   /* v1.26.3: bill of one person (all rows have that Counterpart) -> no Counterpart column */
   const cq=f.q?spNorm(f.q):"",noCp=!!cq&&hit.every(x=>spNorm(x.cp)===cq||String(x.cp||"").split(",").some(p=>spNorm(p)===cq));
-  let h=`<thead><tr><th>Sr</th><th>Date</th><th>Description</th><th>If Quantity</th>${noCp?"":"<th>If Counterpart</th>"}<th class="r">Spendings</th></tr></thead><tbody>`;
+  let h=`<thead><tr><th>Sr</th><th>Date</th><th>Description</th><th>Quantity</th>${noCp?"":"<th>Counterpart</th>"}<th class="r">Spendings</th></tr></thead><tbody>`;
   h+=hit.map((x,i)=>`<tr><td>${i+1}</td><td>${dmy(x.date)}</td><td style="white-space:normal">${esc(x.desc).replace(/,(?=\S)/g,",\u200B")}</td><td>${dot(x.qty)}</td>${noCp?"":`<td style="white-space:normal">${dot(x.cp)}</td>`}<td class="r">${x.amount?F(x.amount):"..."}</td></tr>`).join("");
   h+=`<tr class="bt"><td colspan="${noCp?4:5}">Total (Rs)</td><td class="r">${F(tot)}</td></tr>`;
   /* v1.26.3: a name bill is headed with that person's name (as saved), a date list stays "Spendings" */
@@ -52,7 +52,7 @@ function renderSpend(){try{nfDraw()}catch(e){}
   const tot=items.reduce((a,x)=>a+(x.amount||0),0), mk=todayISO().slice(0,7);
   $("spTotal").textContent=rs(tot);$("spMonth").textContent=rs(items.filter(x=>(x.date||"").slice(0,7)===mk).reduce((a,x)=>a+(x.amount||0),0));$("spCount").textContent=F(items.length);
   const dot=v=>v===null||v===undefined||v===""?"...":v;
-  let h="<thead><tr><th>Date</th><th>Description</th><th>If Quantity</th><th>If Counterpart</th><th style='text-align:right'>Spendings</th></tr></thead><tbody>";
+  let h="<thead><tr><th>Date</th><th>Description</th><th>Quantity</th><th>Counterpart</th><th style='text-align:right'>Spendings</th></tr></thead><tbody>";
   const f=spFilter();$("spQPdf").hidden=!f;
   if(f){
     const hit=f.hit,qt=r2(hit.reduce((a,x)=>a+(x.amount||0),0));

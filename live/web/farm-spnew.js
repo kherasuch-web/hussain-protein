@@ -14,7 +14,7 @@ const top=document.createElement("div");top.id="spnTop";
 top.className="spnSw";top.setAttribute("role","group");top.setAttribute("aria-label","Design");
 top.innerHTML=`<button type="button" data-v="old">پرانا</button><button type="button" data-v="new">نیا</button>`;
 /* the switch sits beside the record heading of the open part; the top of the page stays as it was */
-function place(){const p=typeof spPart!=="undefined"?spPart:"gen",t=$({gen:"spTable",sup:"suTable",sal:"saTable"}[p]||"spTable");const sec=t&&t.closest("section");const h=sec&&sec.querySelector("h2");if(h&&top.parentNode!==h)h.appendChild(top)}
+function place(){const p=typeof spPart!=="undefined"?spPart:"gen",t=$({gen:"spTable",sup:"suTable",sal:"saTable"}[p]||"spTable");const ns=!/گڑیانوال|bagri/i.test(typeof shedNm!=="undefined"?shedNm:"");H.classList.toggle("spnosal",ns);top.hidden=ns&&p==="sal";const sec=t&&t.closest("section");const h=sec&&sec.querySelector("h2");if(h&&top.parentNode!==h)h.appendChild(top)}
 top.addEventListener("click",e=>{e.stopPropagation();const b=e.target.closest("button[data-v]");if(!b)return;try{localStorage.setItem(KEY,b.dataset.v==="new"?"new":"")}catch(x){}apply()});
 const LAB={gen:["کل خرچ","اس ماہ","اندراج"],sup:["کل دیا","اس ماہ","اندراج"],sal:["کل سیلریاں","ایڈوانس","نیٹ سیلری"]};
 const IDS={gen:["spTotal","spMonth","spCount"],sup:["suTotal","suMonth","suCount"],sal:["saTot","saAdv","saNet"]};
@@ -65,7 +65,7 @@ function drawSal(){const el=$("spnS"),t=$("saTable");if(!el||!t||!t.tHead)return
   el.innerHTML=h}
 /* ---------- containers ---------- */
 function mk(id,tableId){let el=$(id);if(el)return el;const t=$(tableId);if(!t)return null;const w=t.closest(".tablewrap")||t;el=document.createElement("div");el.id=id;el.className="spnL";w.after(el);return el}
-let raf=0;function draw(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;place();if(!isNew())return;try{mk("spnG","spTable");mk("spnA","suTable");mk("spnS","saTable");mk("spnN","spNxT");sum();drawGen();drawSup();drawSal();drawNx()}catch(e){console.log("spnew",e&&e.message)}})}
+let raf=0;function draw(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;place();if(!isNew())return;try{mk("spnG","spTable");mk("spnA","suTable");mk("spnN","spNxT");if(!H.classList.contains("spnosal")){mk("spnS","saTable");drawSal()}sum();drawGen();drawSup();drawNx()}catch(e){console.log("spnew",e&&e.message)}})}
 function apply(){place();const on=isNew();H.classList.toggle("spn",on);top.querySelectorAll(".spnSw button").forEach(b=>b.classList.toggle("on",(b.dataset.v==="new")===on));if(on)draw()}
 /* tap: name/description shows the date strip (phone); any other place works like the old row (edit) */
 V.addEventListener("click",e=>{const r=e.target.closest(".spnL [data-k]");if(!r||e.target.closest(".lefttag"))return;

@@ -7,7 +7,7 @@ Q_UR = ['مرغی ریٹ', 'برائلر', 'پولٹری', 'چوزہ قیمت', 
 FEEDS = [('https://news.google.com/rss/search?q=' + urllib.parse.quote(q + ' when:3d') + '&hl=en-PK&gl=PK&ceid=PK:en', 'en') for q in Q_EN] + \
         [('https://news.google.com/rss/search?q=' + urllib.parse.quote(q + ' when:3d') + '&hl=ur&gl=PK&ceid=PK:ur', 'ur') for q in Q_UR] + \
         [('https://www.dawn.com/feeds/business', 'en'), ('https://www.brecorder.com/feeds/latest-news', 'en'),
-         ('https://www.express.pk/feed/', 'ur'), ('https://www.dawnnews.tv/feeds/home', 'ur'), ('https://www.urdupoint.com/rss/business.rss', 'ur')]
+         ('https://www.express.pk/feed/', 'ur')]
 KEY = re.compile(r'poultry|broiler|chicken|chick|hatcher|bird flu|avian|feed mill|soybean|soya|maize|corn price|مرغی|برائلر|پولٹری|چوز|فیڈ(?!ر)|سویابین|مکئی|برڈ فلو', re.I)
 BAD = re.compile(r'\begg|chickpea|انڈ[ےا]|recipe|cricket|KFC|restaurant|video:|horoscope|share price|IPO|stock|PSX|dividend|profit after tax|quarter', re.I)
 PAK = re.compile(r'Pakistan|Punjab|Sindh|Lahore|Karachi|Rawalpindi|Islamabad|Faisalabad|Multan|Peshawar|KP\b|Khyber|Balochistan|Quetta|Gujranwala|Sargodha|PPA|[\u0600-\u06FF]', re.I)

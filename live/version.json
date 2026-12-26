@@ -1,11 +1,11 @@
 {
- "ver": "1.26.108",
- "note": "Spendings: calm solid look, filled active tab. Medicine stock: today / till yesterday groups. Rates: tap a city for last 6 weeks (floating box), star as own button; news shows broiler and chick change; news filter broiler-only.",
- "noteUr": "اخراجات سادہ ڈیزائن؛ میڈیسن اسٹاک آج چل رہی / کل تک چلی؛ ریٹ: شہر کے 6 ہفتے، خبروں پر برائلر اور چوزہ",
+ "ver": "1.26.109",
+ "note": "Entry forms: clear names, no inner box line, pill switches, small Waiting/Material chips. Waiting in Supervisor Advance. Salary: old design on other farms (Bagri keeps switch). Weekly FCR: smaller globe, centred headings/numbers, units. Spendings Windows sidebar dark.",
+ "noteUr": "انٹری فارم صاف؛ سپروائزر ایڈوانس میں ویٹنگ؛ سیلری پرانا ڈیزائن (باگڑیانوالہ میں سوئچ)؛ ویکلی FCR بہتر؛ ونڈوز سائیڈ پٹی گہری",
  "android": {
-  "zip": "android-1.26.108.zip",
+  "zip": "android-1.26.109.zip",
   "minBuild": 27,
-  "sha256": "f285f7f6582efaa2c71e5fa602f47008230ed1e02831158517a46fec0910e09f"
+  "sha256": "4519b3f0befcae5ca37e65f295ecb90086f67eca0162c660c1a4488752c93980"
  },
  "windows": {
   "files": [
@@ -43,7 +43,8 @@
    "balance.js",
    "farm-dr2.js",
    "farm-spnew.js",
-   "farm-wait.js"
+   "farm-wait.js",
+   "farm-forms.js"
   ],
   "minDesk": "1.26.0"
  },

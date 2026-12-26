@@ -20,12 +20,12 @@ function renderFeed(){
   const isIn=fdKind==="in", list=isIn?ins:outs, dot=v=>v?esc(v):"...";
   $("fdTabIn").setAttribute("aria-selected",isIn);$("fdTabOut").setAttribute("aria-selected",!isIn);
   {const wI=$("fdTable").parentElement,wO=$("fdTableOut").parentElement,hI=wI.previousElementSibling,hO=wO.previousElementSibling,sc=wI.parentElement;if(sc&&hI&&hO&&(isIn?sc.firstElementChild!==hI:sc.firstElementChild!==hO)){if(isIn){sc.prepend(hI,wI);wI.after(hO,wO)}else{sc.prepend(hO,wO);wO.after(hI,wI)}const a=isIn?hI:hO,c=isIn?hO:hI;a.style.marginTop="0";c.style.marginTop="8px"}}
-  $("lfBags").textContent=isIn?"In Feed (bags)":"Out Feed (bags)";$("lfName").textContent=isIn?"C/S Name":"Name";$("lfLoc").textContent=isIn?"C/S Location":"Location";
+  $("lfBags").textContent=isIn?"In Feed (bags)":"Out Feed (bags)";$("lfName").textContent=isIn?"Company / Source":"Name";$("lfLoc").textContent="Location";
   $("fdName").placeholder=isIn?"Company or source name":"Which feed / sent to whom";$("fdLoc").placeholder=isIn?"Place it came from":"Place it went to";
   $("fdTitle").textContent=(fdEdit?"Edit ":"")+(isIn?"In Feed":"Out Feed");
   const avR=l=>{const q=l.filter(x=>x.rate>0),b=q.reduce((a,x)=>a+(+x.bags||0),0);return b?Math.round(q.reduce((a,x)=>a+x.rate*(+x.bags||0),0)/b):0};
   const recTable=(isIn,list)=>{
-  let h=`<thead><tr><th>Date</th><th class="amt">${isIn?"In Feed":"Out Feed"}</th><th>Type</th><th>${isIn?"C/S Name":"Name"}</th><th>${isIn?"C/S Location":"Location"}</th><th class="amt">Rate</th><th class="amt">TPrice</th></tr></thead><tbody>`;
+  let h=`<thead><tr><th>Date</th><th class="amt">${isIn?"In Feed":"Out Feed"}</th><th>Type</th><th>${isIn?"Company / Source":"Name"}</th><th>${isIn?"Location":"Location"}</th><th class="amt">Rate</th><th class="amt">Total Price</th></tr></thead><tbody>`;
   h+=list.map(x=>`<tr data-fd="${esc(x.id)}"><td class="num">${dmy(x.date)}</td><td class="num amt">${F(x.bags)}</td><td class="w"><div>${dot(x.type)}</div></td><td class="w"><div>${dot(x.name)}</div></td><td class="w"><div>${dot(x.loc)}</div></td><td class="num amt">${x.rate?F(x.rate):"..."}</td><td class="num amt">${x.price?F(x.price):"..."}${x.priceManual?'<br><small class="mn">manual</small>':""}</td></tr>`).join("");
   if(list.length){const S=[...new Set(list.map(x=>(x.name||"").trim()))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b));h+=S.map(n=>{const l=list.filter(x=>(x.name||"").trim()===n),a=avR(l);return `<tr class="fdavg"><td colspan="3">${n?esc(n):"..."} · Avg</td><td class="num amt" colspan="2">${F(sum(l))} bags</td><td class="num amt"><b>${a?F(a):"..."}</b></td><td class="num amt">${F(val(l))}</td></tr>`}).join("")}
   h+=list.length?`<tr class="tot"><td>Total</td><td class="num amt">${F(sum(list))}</td><td colspan="3">bags · Avg Rate</td><td class="num amt">${avR(list)?F(avR(list)):"..."}</td><td class="num amt">${F(val(list))}</td></tr>`:`<tr><td colspan="7" class="empty">No ${isIn?"In":"Out"} Feed entries yet.</td></tr>`;
@@ -52,7 +52,7 @@ function fdEaten(list){try{const q=list.filter(x=>x.rate>0),qb=q.reduce((a,x)=>a
   if(FCx.mode!=="normal"){const b2=r2(FCx.rows.reduce((a,x)=>a+(x.eat||0),0));if(b2>0)b=b2;v=FCx.cost}else v=Math.round(b*Math.round(av));
   return b>0?{b,v,r:Math.round(v/b)}:null}catch(e){return null}}
 function fdTab(list,isIn,pdf,empty){const dot=v=>v?esc(v):"...",R=pdf?' class="r"':' class="num amt"',n=l=>F(l.length)+(l.length===1?" entry":" entries");
-  let h=`<thead><tr>${pdf?"<th>Sr</th>":""}<th>Date</th><th${R}>${isIn?"In Feed":"Out Feed"}</th><th>Type</th><th>${isIn?"C/S Name":"Name"}</th><th>${isIn?"C/S Location":"Location"}</th><th${R}>Rate</th><th${R}>TPrice</th></tr></thead><tbody>`;
+  let h=`<thead><tr>${pdf?"<th>Sr</th>":""}<th>Date</th><th${R}>${isIn?"In Feed":"Out Feed"}</th><th>Type</th><th>${isIn?"Company / Source":"Name"}</th><th>${isIn?"Location":"Location"}</th><th${R}>Rate</th><th${R}>Total Price</th></tr></thead><tbody>`;
   h+=list.map((x,i)=>`<tr${pdf?"":` data-fq="${esc(x.id)}"`}>${pdf?`<td>${i+1}</td>`:""}<td${pdf?"":' class="num"'}>${dmy(x.date)}</td><td${R}>${F(x.bags)}</td><td>${dot(x.type)}</td><td>${dot(x.name)}</td><td>${dot(x.loc)}</td><td${R}>${x.rate?F(x.rate):"..."}</td><td${R}>${x.price?F(x.price):"..."}</td></tr>`).join("");
   h+=list.length?`<tr class="${pdf?"bt":"tot"}"><td${pdf?' colspan="2"':""}>Total · ${n(list)}</td><td${R}>${F(fdBags(list))}</td><td colspan="4">bags</td><td${R}>${F(fdRs(list))}</td></tr>`:`<tr><td colspan="${pdf?8:7}" class="empty">${empty||"Nothing found."}</td></tr>`;
   if(isIn&&pdf&&list.length&&window.__fdEat){const E=fdEaten(list);if(E)h+=`<tr class="bt"><td colspan="2">Eaten Feed</td><td class="r">${F(E.b)}</td><td colspan="3">bags · Avg Rate</td><td class="r">${F(E.r)}</td><td class="r">${F(E.v)}</td></tr>`}
@@ -109,7 +109,7 @@ function fdFill(x){
 }
 function fqOpen(e){const r=e.target.closest("tr[data-fq]");if(!r)return;const x=feeds.find(y=>y.id===r.dataset.fq);if(!x)return;$("fqQ").value="";if(fqDateOn)$("fqCal").click();renderFq();
   const row=document.querySelector(`#vFeed tr[data-fd="${x.id}"]`);if(row){row.scrollIntoView({block:"center"});if(canWrite)row.click()}}
-function fdTPhint(){const b=fNum($("fdBags").value),r=mNum($("fdRate").value);$("fdTP").placeholder=b&&r?"Auto: Rs "+F(Math.round(b*r)):"Auto: bags × Rate"}
+function fdTPhint(){const b=fNum($("fdBags").value),r=mNum($("fdRate").value);$("fdTP").placeholder=b&&r?"Rs "+F(Math.round(b*r)):"Bags × Rate"}
 /* feed that came INTO this house from another house on a calendar date */
 function fdrXin(iso){try{if(!(nHouses>1)||!flock||!fdrLiveMine())return 0;const me=fdrMe();let t=0;
   for(const h in HSF){if(h===me)continue;const e=HSF[h];if(!e.start)continue;for(const d of e.days){if(!d.outT||hsfIso(e.start,d.day)!==iso)continue;for(const l of d.outT)if(String(l.h)===me)t+=+l.q||0}}return r2(t)}catch(e){return 0}}
