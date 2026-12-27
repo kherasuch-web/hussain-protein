@@ -1,0 +1,2 @@
+/* (c) Hussain Protein. All rights reserved. */
+(function(){const n=new WeakMap;window.hpAfter=function(t,o){const e=window[t];if(typeof e!=="function")throw new TypeError("hpAfter: "+t+" is not a function");let i=n.get(e);if(!i){i=[];const o=e;const f=function(){const n=o.apply(this,arguments);for(let n=0;n<i.length;n++)i[n].apply(this,arguments);return n};n.set(f,i);window[t]=f}i.push(o)}})();

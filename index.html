@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hussain Protein</title><meta name="description" content="Hussain Protein - broiler farm management app"><link rel="icon" href="img/logo-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap"><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><img src="img/logo-192.png" alt="Hussain Protein logo"><h1>Hussain Protein</h1><p>Broiler Farm App</p><p class="ur">حسین پروٹین · برائلر فارم ایپ</p></header>
+<main>
+<section class="card dl"><h2>Download the app</h2>
+<p class="ur">حسین پروٹین ایپ ڈاؤن لوڈ کریں</p>
+<a class="btn" href="#" data-f="HussainProtein.apk">📥 Download App (Android)</a>
+<p class="mut">Version 1.31 · 14 MB</p>
+<a class="btn win" href="#" data-f="HussainProtein-Setup.exe">💻 Download for Windows</a>
+<p class="mut">Windows 10 / 11 · 8 MB</p><div id="pwBox" hidden><p class="ur">پاس ورڈ لکھیں</p><input id="pwIn" type="password" autocomplete="off" placeholder="Password"><button id="pwGo" class="btn sm">Download</button><p id="pwErr" class="ur err"></p></div>
+<script>(function(){var f="";document.querySelectorAll(".dl [data-f]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();f=a.dataset.f;var b=document.getElementById("pwBox");b.hidden=false;a.after(b);document.getElementById("pwErr").textContent="";document.getElementById("pwIn").focus()})});
+async function go(){var p=document.getElementById("pwIn").value,er=document.getElementById("pwErr");if(!p)return;er.textContent="ڈاؤن لوڈ ہو رہا ہے…";
+try{var r=await fetch("dl/"+f+".hpe",{cache:"no-store"});if(!r.ok)throw 1;var b=new Uint8Array(await r.arrayBuffer());
+var km=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]);
+var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b.slice(4,20),iterations:250000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+var d;try{d=await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(20,32)},k,b.slice(32))}catch(e){er.textContent="غلط پاس ورڈ";return}
+var u=URL.createObjectURL(new Blob([d],{type:"application/octet-stream"}));er.textContent="";var a=document.createElement("a");a.href=u;a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}catch(e){er.textContent="انٹرنیٹ چیک کریں"}}
+document.getElementById("pwGo").addEventListener("click",go);document.getElementById("pwIn").addEventListener("keydown",function(e){if(e.key==="Enter")go()})})();</script>
+</section>
+<section class="card"><h2>Screenshots</h2><h3 class="sh3">Phone</h3><div class="shots"><figure><img src="img/shots/main.jpg" alt="Main summary" loading="lazy"><figcaption><span class="ur">مین خلاصہ</span></figcaption></figure><figure><img src="img/shots/daily.jpg" alt="Daily report" loading="lazy"><figcaption><span class="ur">روزانہ رپورٹ</span></figcaption></figure><figure><img src="img/shots/feed.jpg" alt="Feed" loading="lazy"><figcaption><span class="ur">فیڈ</span></figcaption></figure><figure><img src="img/shots/medicine.jpg" alt="Medicine" loading="lazy"><figcaption><span class="ur">میڈیسن</span></figcaption></figure><figure><img src="img/shots/sale.jpg" alt="Sale" loading="lazy"><figcaption><span class="ur">سیل</span></figcaption></figure><figure><img src="img/shots/spendings.jpg" alt="Spendings" loading="lazy"><figcaption><span class="ur">خرچ</span></figcaption></figure><figure><img src="img/shots/rates.jpg" alt="Rates" loading="lazy"><figcaption><span class="ur">ریٹ</span></figcaption></figure></div><h3 class="sh3">Windows</h3><div class="shots win"><figure><img src="img/shots/win-main.jpg" alt="Windows Main" loading="lazy"><figcaption><span class="ur">مین خلاصہ</span></figcaption></figure><figure><img src="img/shots/win-daily.jpg" alt="Windows Daily" loading="lazy"><figcaption><span class="ur">روزانہ رپورٹ</span></figcaption></figure><figure><img src="img/shots/win-feed.jpg" alt="Windows Feed" loading="lazy"><figcaption><span class="ur">فیڈ</span></figcaption></figure><figure><img src="img/shots/win-sale.jpg" alt="Windows Sale" loading="lazy"><figcaption><span class="ur">سیل</span></figcaption></figure><figure><img src="img/shots/win-rates.jpg" alt="Windows Rates" loading="lazy"><figcaption><span class="ur">ریٹ</span></figcaption></figure></div></section>
+<section class="card"><h2>What is this app?</h2>
+<p>Hussain Protein is a private app for our own broiler farms. The farm staff write the daily farm record in it, and every farm can be seen from anywhere on a phone or computer.</p>
+<p class="ur">یہ ہمارے اپنے برائلر فارموں کی ایپ ہے۔ فارم کا عملہ روزانہ کا ریکارڈ لکھتا ہے، اور ہر فارم فون یا کمپیوٹر پر کہیں سے بھی دیکھا جا سکتا ہے۔</p></section>
+<section class="card"><h2>What it does</h2><div class="feat">
+<div><b>Daily report</b><br>Feed, mortality, medicine and water every day, weekly FCR.</div>
+<div><b>Feed and medicine</b><br>Feed in store, feed eaten, medicine bought from each dealer.</div>
+<div><b>Sale and spendings</b><br>Bird sale bills, expenses and labour salary.</div>
+<div><b>Reports</b><br>PDF reports and bills, shared on WhatsApp.</div>
+<div><b>Supervisor</b><br>The supervisor sends his daily data to the farm.</div>
+<div><b>Backup</b><br>A daily backup goes to your own Google Drive.</div></div></section>
+<section class="card"><h2>Who can use it</h2>
+<p>Only people who are given a username and password by the farm can log in. There is no public sign up.</p></section>
+<section class="card"><h2>Privacy</h2><p>Read how we keep your data: <a href="privacy.html">Privacy Policy</a></p>
+<p class="mut">Contact: <a href="mailto:kherasuch@gmail.com">kherasuch@gmail.com</a></p></section>
+</main><footer>© 2026 Hussain Protein Group · <a href="privacy.html">Privacy Policy</a></footer></body></html>

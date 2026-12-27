@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173f66">
+<link rel="stylesheet" href="farm.css">
+</head>
+<body>
+<div id="hpboot" aria-hidden="true"><div class="hb-logo"><img src="img/logo-1024.png" alt=""></div><div class="hb-sh"></div><div class="hb-ur">حسین پروٹین</div><div class="hb-en">HUSSAIN PROTEIN</div><div class="hb-dots"><i></i><i></i><i></i></div><div class="hb-sub">لوڈ ہو رہا ہے…</div></div>
+<script src="farm-boot.js"></script>
+<div class="hpbar"><img src="img/logo-192.png" alt=""><div class="t"><b id="hpFarm"></b><span class="hpsync" id="hpSync"></span><span class="hpinfo" id="hpInfo"></span></div><button type="button" id="hpMenu" aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button></div>
+<div class="hppend" id="hpPend" hidden role="status"></div>
+<div class="hpsheet" id="hpSheet" hidden><div class="sb" id="hpSheetBg"></div><div class="sp" role="dialog" aria-label="Menu"><div class="sh"><b id="hpSheetName"></b><small id="hpSheetSub"></small></div><div id="hpItems"><button type="button" class="si out" id="hpOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Log out</span></button></div><button type="button" class="sc" id="hpSheetX">Close</button></div></div>
+<div class="hpmsg" id="hpMsg" hidden role="status"></div>
+<div class="hpwarn" id="hpWarn" hidden role="dialog" aria-modal="true"><div><b>Some entries are not uploaded yet.</b><p>If you log out now they may be lost. Connect to internet and wait for "All uploaded ✓" first.</p><button class="n" id="hpWarnNo" type="button">Stay logged in</button><button class="y" id="hpWarnYes" type="button">Log out anyway</button></div></div>
+<script src="farm.js"></script>
+<title>Hussain Protein</title>
+
+<div class="wrap">
+  <header>
+    <div class="brand">Hussain Protein</div>
+    <h1>روزانہ فلاک رپورٹ</h1>
+    <div class="shedline"><span class="shedname" id="shedName">شیڈ 1</span><button type="button" class="linkbtn" id="shedEdit" hidden>نام بدلیں</button></div>
+    <div class="row" id="shedBox" hidden style="margin-top:6px">
+      <label for="shedInput" style="flex:3">شیڈ کا نام<input id="shedInput" style="font-family:var(--f-body);direction:rtl" maxlength="40" placeholder="مثلاً شیڈ 1"></label>
+      <button class="save" id="shedSave" type="button" style="align-self:flex-end">محفوظ</button>
+    </div>
+    <div class="legend" id="sub"></div>
+  </header>
+
+  <div id="hsBar" class="hsbar" hidden></div>
+  <div class="note" id="status" role="status">ریکارڈ لوڈ ہو رہا ہے…</div>
+
+  
+  <section class="card" id="setup" hidden aria-label="نیا فلاک">
+    <h2>نیا فلاک شروع کریں</h2>
+    <div class="legend">یہ صرف فلاک کے پہلے دن ایک بار بھرنا ہے۔</div>
+    <label for="sStart">فلاک شروع ہونے کی تاریخ<input id="sStart" type="date"></label>
+    <div class="grid">
+      <label for="sPlaced">آئے چوزے<input id="sPlaced" inputmode="numeric" placeholder="مثلاً 5000"></label>
+      <label for="sFeed">سٹور میں فیڈ (بیگ)<input id="sFeed" inputmode="decimal" placeholder="مثلاً 100"></label>
+      <label for="sNo">فلاک نمبر<input id="sNo" inputmode="numeric" placeholder="مثلاً 2"></label>
+      <label for="sCo">چوزوں کی کمپنی<input id="sCo" class="txt" maxlength="40" placeholder="مثلاً Sultan"></label>
+      <label for="sBr">نسل (چوزہ)<select id="sBr"><option value="">—</option><option value="ross">Ross 308</option><option value="cobb">Cobb 500</option><option value="aa">Arbor Acres Plus</option></select></label>
+      <label for="sDow">اوسط وزن (گرام)<input id="sDow" inputmode="decimal" placeholder="مثلاً 38"></label>
+      <label class="ckl">قسم<span class="ckseg en" id="sGr" data-v=""><button type="button" data-v="a">A Grade</button><button type="button" data-v="s">Starter</button></span></label>
+    </div>
+    <div class="row">
+      <button class="save" id="sGo" type="button">فلاک شروع کریں</button>
+      <button class="ghost" id="sCancel" type="button" hidden>واپس</button>
+    </div>
+    <div class="toast" id="sToast" role="status"></div>
+  </section>
+
+  <div id="main" hidden style="display:contents">
+    <div id="flRow"><button type="button" id="hpLogoBtn" aria-label="اس صفحے کی رپورٹس"><img src="img/logo-192.png" alt=""></button>
+    <div id="flBar" class="flbar" hidden>
+      <button type="button" id="flBtn" class="flbtn"></button>
+      <div id="flList" class="fllist" hidden></div>
+      <div id="flOld" class="flold" hidden><span id="flOldT"></span><button type="button" id="flBack" class="flbtn"></button></div>
+    </div></div>
+    <div id="pdfSheet" hidden><div class="sb" id="pdfBg"></div><div class="sp" role="dialog" aria-label="اس صفحے کی رپورٹس"><div class="hd"><img src="img/logo-192.png" alt=""><div><b>اس صفحے کی رپورٹس</b><small id="pdfSub"></small></div><button type="button" class="x" id="pdfX" aria-label="بند کریں">✕</button></div><div id="pdfList"></div></div></div>
+    <nav class="tabs topnav" role="tablist" aria-label="حصے">
+      <button type="button" role="tab" id="navMain" aria-selected="false" class="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span class="tl">Main</span></button>
+      <button type="button" role="tab" id="navDaily" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h6"/></svg><span class="tl">روزانہ رپورٹ</span></button>
+      <button type="button" role="tab" id="navSpend" aria-selected="false" class="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg><span class="tl">Spendings</span></button>
+      <button type="button" role="tab" id="navFeed" aria-selected="false" class="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l-1 3c2 1 3 3 3 6v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5c0-3 1-5 3-6z"/><path d="M9 12h6"/></svg><span class="tl">Feed</span></button>
+      <button type="button" role="tab" id="navMed" aria-selected="false" class="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M9.5 8.5l5 7"/></svg><span class="tl">Medicine</span></button>
+      <button type="button" role="tab" id="navSale" aria-selected="false" class="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span class="tl">Sale</span></button>
+    </nav>
+    <div id="vDaily" style="display:contents">
+    <section class="flock" aria-label="فلاک کی معلومات">
+      <div><small>آئے چوزے</small><b class="num" id="fPlaced"></b></div>
+      <div><small>شروع کی فیڈ (بیگ)</small><b class="num" id="fOpen"></b></div>
+      <div><small>درج دن</small><b class="num" id="fDays"></b></div>
+    </section>
+
+    <section class="card" aria-label="اندراج" id="entryCard">
+      <div class="dayhead">
+        <h2 id="eTitle">آج کا اندراج</h2>
+        <span class="daybadge" id="eBadge">دن <span class="num" id="eDay"></span> · <span class="num" id="eDate"></span></span>
+      </div>
+      <div class="pendnote" id="ePend" hidden></div>
+      <div class="supbox" id="supBox" hidden>
+        <div class="supt" id="supTxt"></div>
+        <div class="supd" id="supSum"></div>
+        <button class="save" id="supLoad" type="button">⬇ سپروائزر ڈیٹا</button>
+        <div class="legend">دبانے سے سپروائزر کے نمبر نیچے خانوں میں آ جائیں گے، دیکھ کر "محفوظ کریں" دبائیں۔ ورنہ خود لکھ لیں۔</div>
+      </div>
+
+      <div class="sec feed">
+        <h3><span class="dot"></span>فیڈ سیکشن (بیگ)</h3>
+        <div class="auto"><div><span>سٹور فیڈ</span><b class="num" id="aFStore"></b></div><div><span class="tag">کل کی باقی سے خود</span></div></div>
+        <div class="grid">
+          <label for="iIn">ان فیڈ (نئی آئی)<input id="iIn" inputmode="decimal" value="0"></label>
+          <label for="iOut">آؤٹ فیڈ (باہر گئی)<input id="iOut" inputmode="decimal" value="0"></label>
+          <label for="iFDay">دن کی فیڈ<input id="iFDay" inputmode="decimal" placeholder="0"></label>
+          <label for="iFNight">رات کی فیڈ<input id="iFNight" inputmode="decimal" placeholder="0"></label>
+        </div>
+        <div id="fdrEd" hidden></div>
+        <div class="auto">
+          <div><span>24 گھنٹے</span><b class="num" id="aF24"></b></div>
+          <div><span>ٹوٹل</span><b class="num" id="aFTot"></b></div>
+          <div id="aFRemBox"><span>باقی فیڈ</span><b class="num" id="aFRem"></b></div>
+        </div>
+      </div>
+
+      <div class="sec bird">
+        <h3><span class="dot"></span>برڈ سیکشن</h3>
+        <div class="auto"><div><span>سٹور برڈ</span><b class="num" id="aBStore"></b></div><div><span class="tag">کل کے بقایا سے خود</span></div></div>
+        <div class="grid">
+          <label for="iMDay">دن موٹیلٹی<input id="iMDay" inputmode="tel" placeholder="0"></label>
+          <label for="iMNight">رات موٹیلٹی<input id="iMNight" inputmode="tel" placeholder="0"></label>
+        </div>
+        <div class="zibtip">ذبح ہو تو + لگا کر لکھیں، مثلاً 13+23 (ایپ میں 36 جمع ہوں گے)</div>
+        <button type="button" class="addsale" id="addSale">+ آج برڈ بیچے؟ سیل شامل کریں</button>
+        <div class="salebox" id="saleBox" hidden>
+          <h3 style="margin:0">آج کی سیل</h3>
+          <div class="sline"><span>آج بکا کل وزن (سیل ٹیب سے خود)</span><b class="num" id="aSaleKg">0 kg</b></div>
+          <label for="iAvgW">آج کا ایوریج وزن (گرام فی برڈ)<input id="iAvgW" inputmode="decimal" placeholder="مثلاً 1800"></label>
+          <div class="sres"><span>سیل شدہ برڈ</span> <bdi dir="ltr" id="aSoldCalc"></bdi><b class="num" id="aSold">0</b></div>
+          <div class="tag" id="aSoldNote">یہ برڈ بقایا برڈ میں سے خود مائنس ہو جائیں گے۔</div>
+          <input id="iSold" type="hidden" value="0">
+        </div>
+        <div class="auto">
+          <div><span>24 گھنٹے موٹیلٹی</span><b class="num" id="aM24"></b></div>
+          <div><span>ٹوٹل موٹیلٹی</span><b class="num" id="aMTot"></b></div>
+          <div id="aBRemBox"><span>بقایا برڈ</span><b class="num" id="aBRem"></b></div>
+        </div>
+      </div>
+
+      <div class="sec med" dir="ltr">
+        <h3 class="en"><span class="dot"></span>Medicine Section</h3>
+        <label for="iMedD" class="en">Day Medicine<textarea id="iMedD" class="txt" rows="1" maxlength="400" placeholder="Medicine name"></textarea></label>
+        <button type="button" class="linkbtn en cpone" data-cp="medD" style="align-self:flex-start">Copy yesterday's Day medicine</button>
+        <label for="iMedN" class="en">Night Medicine<textarea id="iMedN" class="txt" rows="1" maxlength="400" placeholder="Medicine name"></textarea></label>
+        <button type="button" class="linkbtn en cpone" data-cp="medN" style="align-self:flex-start">Copy yesterday's Night medicine</button>
+        <button type="button" class="addsale en" id="copyMed">Copy yesterday's Day + Night medicine</button>
+        <label for="iWater" class="en">Water (24 hours, litres)<input id="iWater" class="txt" inputmode="decimal" placeholder="e.g. 4200"></label>
+      </div>
+
+      <div class="row">
+        <button class="save" id="save" type="button">محفوظ کریں</button>
+        <button class="ghost" id="cancelEdit" type="button" hidden>ترمیم چھوڑیں</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+      <div class="msgbtns">
+        <button class="save msgb" id="msgCopy" type="button">📋 دن کا میسج کاپی کریں</button>
+        <button class="save msgb" id="msgWa" type="button">📋 آج کا میسج کاپی کریں</button>
+      </div>
+      <div class="msgpop" id="msgPop" hidden role="dialog" aria-modal="true"><div><h3 id="msgHd">✓ Message copied · paste it in WhatsApp</h3><pre id="msgTxt"></pre><button class="save" id="msgOk" type="button">OK</button></div></div>
+    </section>
+
+    <div class="svbar" id="svBar"><b id="svTitle">سپروائزر ڈیٹا</b><button type="button" class="ghost" id="svBack">‹ واپس</button></div>
+    <section id="histSec" style="display:flex;flex-direction:column;gap:8px" aria-label="پچھلا ریکارڈ">
+      <div class="histhd"><h2 id="histH">پچھلا ریکارڈ</h2><button type="button" class="svbtn" id="svOpen" hidden>سپروائزر ڈیٹا</button></div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tFeed" aria-selected="true">فیڈ</button>
+        <button type="button" role="tab" id="tBird" aria-selected="false">برڈ</button>
+        <button type="button" role="tab" id="tMed" aria-selected="false" class="en">Medicine</button>
+        <button type="button" role="tab" id="tRoom" aria-selected="false" hidden>فیڈ روم</button>
+      </div>
+      <div class="tablewrap"><table id="hist"></table></div>
+      <div id="fdrCard" hidden></div>
+      <button class="save pdfbtn" id="dlyPdf" type="button">⬇ روزانہ رپورٹ کی پی ڈی ایف (فیڈ، برڈ، میڈیسن، FCR)</button>
+      <div class="toast pdftoast" id="dlyPdfToast" role="status"></div>
+      <button class="ghost" id="bsPdf" type="button">⬇ برڈ سیل کی پی ڈی ایف</button>
+      <div class="toast pdftoast" id="bsPdfToast" role="status"></div>
+      <div class="legend hpHelp">موٹے نمبر خود حساب ہوتے ہیں۔ کسی دن کو درست کرنا ہو تو اس لائن پر دو بار ٹیپ کریں۔<br>دن 1 کی ان فیڈ میں شروع کی سٹور فیڈ شامل ہے، حساب میں یہ ایک ہی بار گنی جاتی ہے۔</div>
+    </section>
+
+    <section class="card" id="svFcr" hidden aria-label="سپروائزر کا ویکلی FCR"><h2>سپروائزر کا ویکلی FCR</h2>
+      <div class="legend" id="svFcrN"></div><div class="tablewrap"><table id="svFcrT"></table></div>
+      <div class="legend">"سپروائزر" والا وزن سپروائزر نے لکھا ہے۔ فارم کے FCR میں لانے کیلئے FCR سیکشن میں وہ ہفتہ چن کر "یہ وزن لگائیں" دبائیں۔</div></section>
+    <section class="card" id="svRem" dir="ltr" aria-label="Remind supervisor">
+      <button type="button" id="srOpen" class="srbig">🔔 سپروائزر کو یاد دلائیں</button>
+      <div id="srForm" hidden>
+        <div class="srq">کیا رہ گیا ہے؟</div>
+        <div class="srchips" id="srKinds"><button type="button" data-k="Daily data" class="ur">روزانہ ڈیٹا</button><button type="button" data-k="In Feed">In Feed</button><button type="button" data-k="Out Feed">Out Feed</button><button type="button" data-k="In Medicine">In Medicine</button><button type="button" data-k="Out Medicine">Out Medicine</button></div>
+        <label for="srDate">Date<input id="srDate" type="date" class="txt"></label>
+        <label for="srNote">Note (optional)<input id="srNote" class="txt" maxlength="120" autocomplete="off" placeholder="e.g. Star feed 200 bags aaye thay"></label>
+        <button class="save" id="srSend" type="button">🔔 Send Reminder</button>
+        <button class="srwa" id="srWa" type="button">WhatsApp par bhi bhejein</button>
+        <div class="toast" id="srToast" role="status"></div>
+      </div>
+      <h3 class="en" id="srListH">Reminders</h3>
+      <div class="tablewrap"><table id="srList" class="fdt"></table></div>
+    </section>
+    <div id="srBox" hidden></div>
+    <section class="card" id="svMed" dir="ltr" aria-label="Supervisor medicine"><h2 class="en">Supervisor In / Out Medicine <span class="smro">View only</span></h2>
+      <div class="smnote">یہ صرف دیکھنے کے لیے ہے۔ فارم کے ریکارڈ میں خود سیو نہیں ہوتا، فارم اپنی اینٹری خود لکھے گا۔</div>
+      <h3 class="en">In Medicine</h3><div class="tablewrap"><table id="svMedIn" class="fdt"></table></div>
+      <h3 class="en">Out Medicine</h3><div class="tablewrap"><table id="svMedOut" class="fdt"></table></div></section>
+    <div id="smBox" hidden><b></b><small dir="ltr"></small><button type="button" id="smGo">دیکھیں</button></div>
+    <section class="card fcr" aria-label="FCR سیکشن">
+      <h2 class="hpxh" data-f="fcrForm">FCR سیکشن (ہفتہ وار)</h2>
+      <div id="fcrForm" class="hpxf" hidden>
+      <div class="legend">ہر ہفتے کی ایک لائن۔ ورکر صرف تول کر آیا ایوریج وزن (گرام) بھرتا ہے، باقی سب روز کے ریکارڈ سے خود آتا ہے۔</div>
+      <div class="grid">
+        <label for="wWeek">ہفتہ<select id="wWeek"></select></label>
+        <label for="wWeight">ایوریج وزن (گرام)<input id="wWeight" inputmode="decimal" placeholder="مثلاً 180"></label>
+      </div>
+      <div class="supbox" id="wSup" hidden><div class="supt" id="wSupT"></div><div class="row"><button class="save" id="wSupUse" type="button">یہ وزن لگائیں</button></div></div>
+      <label for="wFeed">Total Feed خود لکھیں (بیگ، اختیاری)<input id="wFeed" inputmode="decimal" placeholder="خالی چھوڑیں تو خود حساب ہوگا"></label>
+      <label for="wMort">Weekly Mortality خود لکھیں (اختیاری)<input id="wMort" inputmode="numeric" placeholder="خالی چھوڑیں تو خود حساب ہوگا"></label>
+      <div class="row">
+        <button class="save" id="wSave" type="button">ہفتہ محفوظ کریں</button>
+      </div>
+      <div class="toast" id="wToast" role="status"></div>
+      </div>
+      <div class="tablewrap"><table id="fcrTable"></table></div>
+      <div class="legend hpHelp">کل وزن (کلو) = ایوریج وزن × بقایا برڈ ÷ 1000 + بکا ہوا وزن<br>FCR = کل وزن (کلو) ÷ Total Feed (بیگ)<span id="bagShow" hidden></span></div>
+      <div class="chk2"><label class="chk" for="fcrWk"><input type="checkbox" id="fcrWk" checked> ویکلی ایف سی آر</label>
+      <label class="chk" for="fcrFin"><input type="checkbox" id="fcrFin"> فائنل ایف سی آر</label></div>
+      <button class="save pdfbtn" id="fcrPdf" type="button">⬇ FCR PDF</button>
+      <div class="toast pdftoast" id="fcrPdfToast" role="status"></div>
+    </section>
+
+    <section class="card" dir="ltr" aria-label="Final FCR">
+      <h2 class="en">Final FCR (Complete Flock)</h2>
+      <div class="legend en hpHelp">At the end of the flock, when all birds are sold.</div>
+      <label for="ffEnd" class="en">End Date<input id="ffEnd" type="date" class="txt"></label>
+      <div class="legend en hpHelp" id="ffEndNote"></div>
+      <button class="ghost en" id="ffSave" type="button">Save End Date</button>
+      <div class="toast" id="ffToast" role="status"></div>
+      <div id="fcSum" hidden></div>
+      <div id="fcBox" hidden></div>
+      <div class="tablewrap"><table id="ffTable" class="fdt mntab"></table></div>
+      <div class="fcrbig en" id="ffCalc"></div>
+      <div class="legend en hpHelp">Remaining Bird = Placed − Total Mortality · Total Weight = all sold weight (Vehicle Sale + Kanda) · Total Feed = feed eaten (bags) · Average Weight = Total Weight ÷ Remaining Bird</div>
+      <button class="save pdfbtn en" id="ffPdf" type="button">⬇ Download Final FCR PDF</button>
+      <div class="toast pdftoast" id="ffPdfToast" role="status"></div>
+      <button class="save pdfbtn en" id="ffJpg" type="button" style="background:#6b2fa0">🖼 Final FCR Poster (JPG)</button>
+      <div class="legend en">A new design every time you press it.</div>
+      <div class="toast pdftoast" id="ffJpgToast" role="status"></div>
+    </section>
+
+    </div>
+
+    <div id="vSpend" dir="ltr" class="spend" style="display:none">
+      <nav class="tabs tabs3" role="tablist" aria-label="Spendings parts">
+        <button type="button" role="tab" id="spTabGen" aria-selected="true" class="en">General Spendings</button>
+        <button type="button" role="tab" id="spTabSup" aria-selected="false" class="en">Supervisor Advance</button>
+        <button type="button" role="tab" id="spTabSal" aria-selected="false" class="en">Salary</button>
+      </nav>
+      <div id="spGen" style="display:contents">
+      <section class="sumrow" aria-label="Spendings summary">
+        <div><small>Total Spendings</small><b class="num" id="spTotal">Rs 0</b></div>
+        <div><small>This Month</small><b class="num" id="spMonth">Rs 0</b></div>
+        <div><small>Entries</small><b class="num" id="spCount">0</b></div>
+      </section>
+
+      <section class="card" aria-label="Add spending">
+        <div class="dayhead"><h2 class="en" id="spTitle">General Spendings</h2></div>
+        <label for="spDate">Date<input id="spDate" type="date" class="txt"></label>
+        <label for="spDesc">Description<span class="sugw"><textarea id="spDesc" class="txt" rows="1" maxlength="300" autocomplete="off" placeholder="Where was the money spent?"></textarea><span class="sug" id="sgDesc" role="listbox" hidden></span></span></label>
+        <label for="spQty">Quantity<input id="spQty" class="txt" maxlength="40" placeholder="e.g. 3 Bottle"></label>
+        <label for="spCp">Counterpart<span class="sugw"><input id="spCp" class="txt" maxlength="80" autocomplete="off" placeholder="Person or company"><span class="sug" id="sgCp" role="listbox" hidden></span></span></label>
+        <label for="spAmt">Spendings (Rs)<input id="spAmt" class="txt" inputmode="decimal" placeholder="e.g. 25000"></label>
+        <div class="frow" id="spNxRow" hidden><span class="ur">اگلا فلاک</span><button class="ghost" id="spNx" type="button" aria-pressed="false" style="min-width:110px">Off</button></div>
+        <div class="row">
+          <button class="save" id="spSave" type="button">Save</button>
+          <button class="ghost" id="spCancel" type="button" hidden>Cancel edit</button>
+          <button class="ghost" id="spDel" type="button" hidden>Delete</button>
+        </div>
+        <button class="ghost" id="spBreak" type="button">+ Add Page Break</button>
+        <div id="spDelBox" class="row" hidden>
+          <button class="danger" id="spDelYes" type="button">Yes, delete</button>
+          <button class="ghost" id="spDelNo" type="button">No</button>
+        </div>
+        <div class="toast" id="spToast" role="status"></div>
+      </section>
+
+      <section style="display:flex;flex-direction:column;gap:8px" aria-label="Spendings record">
+        <h2 class="en">General Spendings Record</h2>
+        <div class="row spbar" style="gap:6px;align-items:center"><input id="spQ" class="txt" type="search" autocomplete="off" placeholder="Search name (e.g. Petrol, Usman Ele)" style="flex:1"><span id="spDR" hidden><small>From</small><input id="spD1" type="date"><small>To</small><input id="spD2" type="date"></span><button class="spcal" id="spCal" type="button" aria-pressed="false" title="Search by dates" aria-label="Search by dates">📅</button></div>
+        <section id="spNxBox" class="card nxbox" hidden><h2 class="en">Next Flock · <span class="ur">اگلا فلاک</span></h2><div class="tablewrap"><table id="spNxT" class="fdt"></table></div></section>
+        <div class="tablewrap"><table id="spTable"></table></div>
+        <button class="save pdfbtn" id="spQPdf" type="button" hidden>⬇ Download Search PDF</button>
+        <div class="toast pdftoast" id="spQToast" role="status"></div>
+        <div class="legend">Double-tap a row to edit or delete it.</div>
+      </section>
+      </div>
+      <div id="spSup" style="display:none;flex-direction:column;gap:16px">
+      <button class="save pdfbtn" id="suPdf" type="button">⬇ Download Supervisor Advance PDF</button>
+      <div class="toast pdftoast" id="suPdfToast" role="status"></div>
+      <section class="sumrow" aria-label="Supervisor summary">
+        <div><small>Total Given</small><b class="num" id="suTotal">Rs 0</b></div>
+        <div><small>This Month</small><b class="num" id="suMonth">Rs 0</b></div>
+        <div><small>Entries</small><b class="num" id="suCount">0</b></div>
+      </section>
+      <section class="card" aria-label="Add supervisor payment">
+        <div class="dayhead"><h2 class="en" id="suTitle">Supervisor Advance Section</h2></div>
+        <label for="suDate">Date<input id="suDate" type="date" class="txt"></label>
+        <label for="suAmt">Amount Given (Rs)<input id="suAmt" class="txt" inputmode="decimal" placeholder="e.g. 50000"></label>
+        <label for="suCpSel">Counterpart<select id="suCpSel" class="txt"></select></label>
+        <div id="suNc" class="card" hidden style="gap:8px"><b class="en">+ New Counterpart</b><label for="suNcName">Name<input id="suNcName" class="txt" maxlength="80" autocomplete="off"></label><label class="ckl">Advance minus from<span class="ckseg en" id="suNcRole" data-v=""><button type="button" data-v="sup">Supervisor (all salary)</button><button type="button" data-v="person">Salary person</button></span></label><label for="suNcPer" id="suNcPerL" hidden>Salary person<select id="suNcPer" class="txt"></select></label><div class="row"><button class="save" id="suNcSave" type="button">Save Counterpart</button><button class="ghost" id="suNcNo" type="button">Cancel</button></div></div>
+        <label for="suCp" hidden>Counterpart<span class="sugw"><input id="suCp" class="txt" maxlength="80" autocomplete="off" placeholder="Supervisor name"><span class="sug" id="sgSuCp" role="listbox" hidden></span></span></label>
+        <label class="ckl">Via<span class="ckseg en suvia" id="suViaSeg" data-v=""><button type="button" data-v="Cash">Cash</button><button type="button" data-v="EasyPaisa">EasyPaisa</button><button type="button" data-v="Jazz Cash">Jazz Cash</button><button type="button" data-v="Bank">Bank</button></span></label>
+        <label for="suVia" hidden>Via<span class="sugw"><input id="suVia" class="txt" maxlength="60" autocomplete="off" placeholder="e.g. Cash, Bank, JazzCash"><span class="sug" id="sgSuVia" role="listbox" hidden></span></span></label>
+        <div class="row">
+          <button class="save" id="suSave" type="button">Save</button>
+          <button class="ghost" id="suCancel" type="button" hidden>Cancel edit</button>
+          <button class="ghost" id="suDel" type="button" hidden>Delete</button>
+        </div>
+        <button class="ghost" id="suBreak" type="button">+ Add Page Break</button>
+        <div id="suDelBox" class="row" hidden>
+          <button class="danger" id="suDelYes" type="button">Yes, delete</button>
+          <button class="ghost" id="suDelNo" type="button">No</button>
+        </div>
+        <div class="toast" id="suToast" role="status"></div>
+      </section>
+      <section style="display:flex;flex-direction:column;gap:8px" aria-label="Supervisor record">
+        <h2 class="en">Supervisor Advance Record</h2>
+        <div class="row spbar" style="gap:6px;align-items:center"><input id="suQ" class="txt" type="search" autocomplete="off" placeholder="Search name (e.g. Shahid Sp, Naqad)" style="flex:1"><span id="suDR" class="spdr" hidden><small>From</small><input id="suD1" type="date"><small>To</small><input id="suD2" type="date"></span><button class="spcal" id="suCal" type="button" aria-pressed="false" title="Search by dates" aria-label="Search by dates">📅</button></div>
+        <div class="tablewrap"><table id="suTable" class="fdt"></table></div>
+        <button class="save pdfbtn" id="suQPdf" type="button" hidden>⬇ Download Search PDF</button>
+        <div class="toast pdftoast" id="suQToast" role="status"></div>
+        <div class="legend">Double-tap a row to edit or delete it.</div>
+      </section>
+      </div>
+      <div id="spSal" style="display:none;flex-direction:column;gap:16px">
+      <button class="save pdfbtn" id="saPdf" type="button">⬇ Download Salary PDF</button>
+      <div class="toast pdftoast" id="saPdfToast" role="status"></div>
+      <section class="sumrow" aria-label="Salary summary">
+        <div><small>Total Salaries</small><b class="num" id="saTot">Rs 0</b></div>
+        <div><small>Advance</small><b class="num" id="saAdv">Rs 0</b></div>
+        <div><small>Net Salary</small><b class="num" id="saNet">Rs 0</b></div>
+      </section>
+      <section class="card" aria-label="Add salary">
+        <div class="dayhead"><h2 class="en" id="saTitle">Salary Section</h2></div>
+        <label for="saName">Name<span class="sugw"><input id="saName" class="txt" maxlength="80" autocomplete="off" placeholder="e.g. Akram"><span class="sug" id="sgSaName" role="listbox" hidden></span></span></label>
+        <label class="ckl"><span>Post <span class="ur" style="display:inline">(عہدہ)</span></span><span class="ckseg sapost" id="saPostSeg" data-v="wk"><button type="button" data-v="sup" class="p-sup">Supervisor</button><button type="button" data-v="ast" class="p-ast">Assistant</button><button type="button" data-v="cook" class="p-cook">Cook</button><button type="button" data-v="wk" class="p-wk on">Worker</button></span></label>
+        <label for="saJoin">Joining Date<input id="saJoin" type="date" class="txt"></label>
+        <label for="saSal">Salary (Rs per month, 30 days)<input id="saSal" class="txt" inputmode="decimal" placeholder="e.g. 30000"></label>
+        <label class="ckl" id="saSepL"><span class="ur">سیلری</span><span class="ckseg sasep" id="saSepSeg" data-v="lab"><button type="button" data-v="lab" class="on">لیبر میں شامل</button><button type="button" data-v="sep">الگ</button></span></label>
+        <label for="saExtra">Extra (Rs) (optional, e.g. internet package)<input id="saExtra" class="txt" inputmode="decimal" placeholder="e.g. 1800"></label>
+        <label for="saLeave">Leaving Date (if the person left the job)<input id="saLeave" type="date" class="txt"></label>
+        <div class="legend" id="saCalc" hidden>Days = Today (or Salary Date once made) − Joining Date · Total Salary = Salary ÷ 30 × Days</div>
+        <div class="row">
+          <button class="save" id="saSave" type="button">Save</button>
+          <button class="ghost" id="saCancel" type="button" hidden>Cancel edit</button>
+          <button class="ghost" id="saDel" type="button" hidden>Delete</button>
+        </div>
+        <div id="saDelBox" class="row" hidden>
+          <button class="danger" id="saDelYes" type="button">Yes, delete</button>
+          <button class="ghost" id="saDelNo" type="button">No</button>
+        </div>
+        <div class="toast" id="saToast" role="status"></div>
+      </section>
+      <section style="display:flex;flex-direction:column;gap:8px" aria-label="Salary record">
+        <h2 class="en">Salary Record</h2>
+        <div class="row spbar sqbar" id="sqBar"><input id="sqQ" class="txt" type="search" autocomplete="off" placeholder="Worker name"><span class="sqdr"><small>From</small><input id="sqD1" type="date"><small>To</small><input id="sqD2" type="date"></span></div>
+        <div class="tablewrap"><table id="saTable" class="fdt"></table></div>
+        <button class="save" id="sqPdf" type="button" hidden>⬇ Download PDF</button>
+        <div class="toast pdftoast" id="sqToast" role="status"></div>
+        <div class="legend">Double-tap a row to edit or delete it.</div>
+      </section>
+      <section class="card" aria-label="Labour charges">
+        <div class="dayhead"><h2 class="en">Labour Charges (all labour)</h2></div>
+        <label for="saCach">Caching (Rs)<input id="saCach" class="txt" inputmode="decimal" placeholder="Catching fee on sale days"></label>
+        <div class="frow"><span>Feed: write by hand</span><button class="ghost" id="saFMan" type="button" aria-pressed="false" style="min-width:110px">Manual: Off</button></div>
+        <div id="saFAuto"><label for="saFRate">Feed Rate (Rs per bag)<input id="saFRate" class="txt" inputmode="decimal" placeholder="Labour rate for each bag"></label>
+        <div class="frow"><span>Feed (Rs)</span><b class="num" id="saFAmt">0</b></div>
+        <button class="calcbtn" id="saFCalcBtn" type="button">Show Calculation ▼</button>
+        <div class="fcalc" id="saFCalc" hidden></div></div>
+        <label for="saFHand" id="saFHandL" hidden>Feed (Rs) – written by hand<input id="saFHand" class="txt" inputmode="decimal" placeholder="Feed labour amount"></label>
+        <label for="saBird">Bird Fee (Rs)<input id="saBird" class="txt" inputmode="decimal" placeholder="Amount for birds"></label>
+        <button class="save" id="saXSave" type="button">Save Charges</button>
+        <button class="ghost" id="saXClear" type="button">Clear Charges</button>
+        <div class="toast" id="saXToast" role="status"></div>
+      </section>
+      <section class="card" id="sxCard" aria-label="Salary extra" hidden>
+        <div class="dayhead"><h2 class="ur">سیلری</h2><button type="button" class="ghost" id="sxOpen">+ سیلری</button></div>
+        <div id="sxForm" hidden style="display:flex;flex-direction:column;gap:8px">
+          <div class="row" style="gap:8px"><label for="sxDate" style="flex:1">Date<input id="sxDate" type="date" class="txt"></label><label for="sxAmt" style="flex:1">Amount (Rs)<input id="sxAmt" class="txt" inputmode="decimal"></label></div>
+          <label for="sxDesc">Description<input id="sxDesc" class="txt" maxlength="120" autocomplete="off"></label>
+          <div class="row"><button class="save" id="sxSave" type="button">محفوظ کریں</button><button class="ghost" id="sxCancel" type="button">Cancel</button><button class="ghost" id="sxDel" type="button" hidden style="color:#b42318">Delete</button></div>
+          <div class="toast" id="sxToast" role="status"></div>
+        </div>
+        <div class="tablewrap"><table id="sxTable" class="fdt"></table></div>
+      </section>
+      <section style="display:flex;flex-direction:column;gap:8px" aria-label="Final salary">
+        <h2 class="en">Final Salary</h2>
+        <div class="tablewrap"><table id="saFinal" class="fdt"></table></div>
+        <div class="legend hpHelp">Advance comes automatically from the Supervisor Advance Section total.</div>
+      </section>
+      <section class="card" aria-label="Make salary">
+        <div class="legend hpHelp" id="saPayShow">Salary not made yet. At the end of the flock press Salary and enter the date.</div>
+        <button class="save" id="saMake" type="button">Salary</button>
+        <button class="ghost" id="saClear" type="button" hidden>Clear Salary</button>
+        <div id="saOwnBox" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div id="saPayBox" hidden style="display:flex;flex-direction:column;gap:10px">
+          <label for="saPay">Salary Date<input id="saPay" type="date" class="txt"></label>
+          <div class="row">
+            <button class="save" id="saPayOk" type="button">Make Salary</button>
+            <button class="ghost" id="saPayNo" type="button">Cancel</button>
+          </div>
+        </div>
+        <div class="toast" id="saPayToast" role="status"></div>
+      </section>
+      </div>
+    </div>
+
+
+    <div id="vMain" dir="ltr" class="spend" style="display:none">
+      <div class="mnhsTop"><span class="mnhs" data-p="flock"></span></div><section class="mtiles" id="mnTiles" aria-label="Summary"></section>
+      <section class="card" id="supCard" hidden></section>
+      <section class="card" id="rpCard"><div class="dayhead"><h2 class="en">Full Report PDF</h2></div>
+        <div class="legend">Downloads this farm's complete record till today in one PDF.</div>
+        <div class="row"><button class="save" id="rpGo" type="button">Download Full Report PDF</button></div>
+        <div class="toast pdftoast" id="rpToast" role="status"></div></section>
+      <section class="card"><div class="dayhead"><h2 class="en">1. Flock</h2><span class="mnhs" data-p="flock"></span></div><div class="tablewrap"><table class="fdt mntab" id="mnFlock"></table></div></section>
+      <section class="card"><div class="dayhead"><h2 class="en">2. Feed Summary (bags)</h2></div><div class="tablewrap"><table class="fdt mntab" id="mnFeed"></table></div></section>
+      <section class="card" id="mnSaleCard"><div class="dayhead"><h2 class="en">3. Income (Sale)</h2><span class="mnhs" data-p="sale"></span></div><div class="tablewrap"><table class="fdt mntab" id="mnSale"></table></div></section>
+      <section class="card"><div class="dayhead"><h2 class="en" id="mnExpH">4. Expenses</h2><span class="daybadge num" id="mnGrand"></span></div><div class="tablewrap"><table class="fdt mntab" id="mnExp"></table></div><div class="legend">Tap a line to open its section.</div></section>
+      <section class="card" id="mnResCard"><div class="dayhead"><h2 class="en">5. Result</h2></div><div class="ccrow"><button type="button" id="ccBtn" class="save">Check Cost</button><button type="button" id="plBtn" class="save">Calculate Profit</button><button type="button" id="fcBtn" class="save" hidden>📊 Flock Comparison</button></div><label for="mnAvgW">Average Weight (g) · optional<input id="mnAvgW" class="txt" inputmode="decimal" placeholder="Empty = newest weight (Sale or FCR)"></label><div class="row"><button class="ghost" id="mnAvgSave" type="button">Save Weight</button></div><div class="toast" id="mnAvgToast" role="status"></div><div class="tablewrap"><table class="fdt mntab" id="mnRes"></table></div><div id="weAcc" hidden><h3 class="weh">🎯 وزن کے اندازے کا ریکارڈ</h3><div class="tablewrap"><table class="fdt mntab" id="weAccT"></table></div></div></section>
+    </div>
+    <div id="vSale" dir="ltr" class="spend" style="display:none">
+      <nav class="tabs" role="tablist" aria-label="Sale parts">
+        <button type="button" role="tab" id="slTabV" aria-selected="true" class="en">Vehicle Sale</button>
+        <button type="button" role="tab" id="slTabK" aria-selected="false" class="en">Kanda Sale</button>
+        <button type="button" role="tab" id="slTabG" aria-selected="false" class="en">General Sale</button>
+        <button type="button" role="tab" id="slTabB" aria-selected="false" class="en" hidden>Balance</button>
+      </nav>
+      <div class="row spbar sxbar" style="gap:6px;align-items:center;flex-wrap:wrap"><input id="sxQ" class="txt" type="search" autocomplete="off" placeholder="Search sale (dealer, vehicle no, driver, mobile)" style="flex:1"><button class="spcal" id="sxCal" type="button" aria-pressed="false" title="Search by dates" aria-label="Search by dates">📅</button></div>
+      <div class="row spbar sxdr" id="sxDR" hidden style="gap:6px;align-items:center"><small>From</small><input id="sxD1" type="date" style="flex:1;min-width:0"><small>To</small><input id="sxD2" type="date" style="flex:1;min-width:0"></div>
+      <section id="sxRes" style="display:none;flex-direction:column;gap:8px" aria-label="Sale search result">
+        <h2 class="en" id="sxH">Sale</h2>
+        <div class="tablewrap hpwide"><table id="sxSum" class="fdt"></table></div>
+        <h2 class="en" id="sxVH">Vehicles</h2>
+        <div class="tablewrap hpwide"><table id="sxV" class="fdt"></table></div>
+        <button class="save pdfbtn" id="sxPdf" type="button" hidden>⬇ Download Search PDF</button>
+        <div class="toast pdftoast" id="sxToast" role="status"></div>
+      </section>
+      <div id="rtCard" hidden><button type="button" class="rtopen en" id="rtOpen">💲 Set Rates <span class="rtbad" id="rtBad" hidden></span></button>
+      <section class="card rtcard" id="rtBox" hidden aria-label="Sale rates">
+        <div class="rthd"><h2 class="en">💲 Set Rates</h2><button type="button" class="ghost en" id="rtClose">✕ Close</button></div>
+        <p class="en rtnote">Write the rate and press Save. Total price updates by itself.</p>
+        <div id="rtList"></div>
+        <div class="toast" id="rtToast" role="status"></div>
+      </section></div>
+      <div id="slPartV" style="display:contents">
+      <section class="sumrow" aria-label="Sale summary">
+        <div><small>All Sale Total</small><b class="num" id="slAll">Rs 0</b></div>
+        <div><small>Saafi Weight (kg)</small><b class="num" id="slKg">0</b></div>
+        <div><small>Vehicles</small><b class="num" id="slCount">0</b></div>
+      </section>
+      <div class="tlive" id="slLive" hidden><i></i><span>Live Sale</span><span class="num" id="slCountD"></span></div>
+      <section class="card dvcard" id="dvCard" aria-label="Dealer vehicles">
+        <h2 class="en" id="dvH">🚚 Dealer Vehicles <span class="dvcnt" id="dvCnt" hidden></span></h2>
+        <div id="dvForm" class="dvform">
+          <label>Date<input class="txt" type="date" id="dvDate"></label>
+          <label>Dealer<select class="txt" id="dvDl"></select></label>
+          <label>Vehicle No<input class="txt" id="dvVeh" maxlength="40" autocomplete="off" placeholder="Number sent by the dealer"></label>
+          <div class="row"><button class="save" type="button" id="dvSave">Add Vehicle</button><button class="ghost" type="button" id="dvCancel" hidden>Cancel</button><button class="danger" type="button" id="dvDel" hidden>Delete</button></div>
+          <div class="toast" id="dvToast" role="status"></div>
+        </div>
+        <div class="tablewrap"><table class="fdt" id="dvTable"></table></div>
+      </section>
+      <section class="card dvcard" id="wvCard" aria-label="Waiting vehicles">
+        <h2 class="en" id="wvH">⚖ Waiting Vehicles <span class="dvcnt" id="wvCnt" hidden></span></h2>
+        <div id="wvForm" class="dvform">
+          <div class="wvsel" id="wvSel" hidden></div>
+          <label data-wv="e">Date<input class="txt" type="date" id="wvDate"></label>
+          <label data-wv="e" class="vstl">Vehicle No<span class="sugw"><input class="txt" id="wvVeh" maxlength="40" autocomplete="off" placeholder="Vehicle number" data-sk="dvVeh"><span class="sug" role="listbox" hidden></span></span><button type="button" class="stchip" data-st="" id="wvSt">Normal ▾</button></label>
+          <div class="wvchk" id="wvChk" hidden></div>
+          <label data-wv="e">Dealer<select class="txt" id="wvDl"></select></label>
+          <label data-wv="e">Driver Name<span class="sugw"><input class="txt" id="wvDrv" maxlength="40" autocomplete="off" placeholder="Name of the driver" data-sk="slDrv"><span class="sug" role="listbox" hidden></span></span></label>
+          <label data-wv="e">Driver Mobile No<span class="sugw"><input class="txt" id="wvMob" maxlength="20" inputmode="tel" autocomplete="off" placeholder="e.g. 0300-1234567" data-sk="slMob"><span class="sug" role="listbox" hidden></span></span></label>
+          <label data-wv="e">Empty Weight (kg)<input class="txt" id="wvEmpty" inputmode="decimal" placeholder="Empty vehicle weight"></label>
+          <label id="wvCpaL" class="cpwl" hidden>CP Average (g)<input class="txt" id="wvCpa" inputmode="numeric" placeholder="e.g. 1200"></label>
+          <label id="wvCpwL" class="cpwl" hidden>Weight after CP load (kg)<input class="txt" id="wvCpw" inputmode="decimal" placeholder="After CP birds loaded"></label>
+          <label data-wv="l" hidden class="wvload">Load Weight (kg)<input class="txt" id="wvLoad" inputmode="decimal" placeholder="After loading"><button type="button" class="ghost" id="wvCashB">💵 Cash</button></label>
+          <label id="wvRateL" hidden>Rate (Rs / kg) · this date<input class="txt" id="wvRate" inputmode="decimal" placeholder="Rate"></label>
+          <label id="wvCprL" class="cpwl" hidden>CP Rate (Rs / kg) · this date<input class="txt" id="wvCpr" inputmode="decimal" placeholder="CP rate"></label>
+          <label id="wvRecvL" hidden>Received from this vehicle (Rs)<input class="txt" id="wvRecv" inputmode="decimal" placeholder="Cash received"></label>
+          <div class="slcalc" id="wvCalc" hidden></div>
+          <div class="row"><button class="save" type="button" id="wvSave">Save Empty Weight</button><button class="ghost" type="button" id="wvCancel" hidden>Cancel</button><button class="danger" type="button" id="wvDel" hidden>Delete</button></div>
+          <div class="toast" id="wvToast" role="status"></div>
+        </div>
+        <div class="tablewrap"><table class="fdt" id="wvTable"></table></div>
+      </section>
+      <div id="slDealers" style="display:flex;flex-direction:column;gap:10px"></div>
+      <section class="card" id="slFirst" aria-label="Add dealer">
+        <div class="legend" id="slFirstNote">No dealer yet.</div>
+        <button class="save" type="button" data-addsdealer="1">+ Add New Dealer</button>
+      </section>
+      <section class="card" id="slNewBox" aria-label="New dealer" hidden>
+        <div class="dayhead"><h2 class="en">New Dealer</h2></div>
+        <label for="slNewName">Dealer Name<input id="slNewName" class="txt" maxlength="80" autocomplete="off" placeholder="Dealer name"></label>
+        <div class="row">
+          <button class="save" id="slNewSave" type="button">Create Section</button>
+          <button class="ghost" id="slNewNo" type="button">Cancel</button>
+        </div>
+        <div class="toast" id="slNewToast" role="status"></div>
+      </section>
+      </div>
+      <div id="slPartK" style="display:none">
+      <section class="sumrow" aria-label="Kanda sale summary">
+        <div><small>Kanda Sale Total</small><b class="num" id="kdAll">Rs 0</b></div>
+        <div><small>Weight (kg)</small><b class="num" id="kdKg">0</b></div>
+        <div><small>Vehicles</small><b class="num" id="kdCount">0</b></div>
+      </section>
+      <div class="tlive" id="kdLive" hidden><i></i><span>Live Sale</span><span class="num" id="kdCountD"></span></div>
+      <section class="card dvcard" id="kvCard" aria-label="Kanda dealer vehicles">
+        <h2 class="en" id="kvH">🚚 Kanda Dealer Vehicles <span class="dvcnt" id="kvCnt" hidden></span></h2>
+        <div id="kvForm" class="dvform">
+          <label>Date<input class="txt" type="date" id="kvDate"></label>
+          <label>Dealer Name<span class="sugw"><input class="txt" id="kvDl" maxlength="80" autocomplete="off" placeholder="Dealer name" data-sk="kdDl"><span class="sug" role="listbox" hidden></span></span></label>
+          <label>Vehicle No<input class="txt" id="kvVeh" maxlength="40" autocomplete="off" placeholder="Number sent by the dealer"></label>
+          <div class="row"><button class="save" type="button" id="kvSave">Add Vehicle</button><button class="ghost" type="button" id="kvCancel" hidden>Cancel</button><button class="danger" type="button" id="kvDel" hidden>Delete</button></div>
+          <div class="toast" id="kvToast" role="status"></div>
+        </div>
+        <div class="tablewrap"><table class="fdt" id="kvTable"></table></div>
+      </section>
+      <section class="card" id="kdForm" aria-label="Kanda vehicle">
+        <div class="dayhead"><h2 class="en" id="kdTitle">Kanda Sale · New Vehicle</h2></div>
+        <label>Date<input class="txt" type="date" id="kdDate"></label>
+        <label>Dealer Name<span class="sugw"><input id="kdDl" class="txt" maxlength="80" autocomplete="off" placeholder="Dealer name" data-sk="kdDl"><span class="sug" role="listbox" hidden></span></span></label>
+        <label class="vstl">Vehicle No<span class="sugw"><input id="kdV" class="txt" maxlength="40" autocomplete="off" placeholder="Vehicle number" data-sk="slVeh"><span class="sug" role="listbox" hidden></span></span><button type="button" class="stchip" data-st="" id="kdSt">Normal ▾</button></label>
+        <div class="wvchk" id="kdChk" hidden></div>
+        <label>Driver Name<span class="sugw"><input id="kdD" class="txt" maxlength="40" autocomplete="off" placeholder="Name of the driver" data-sk="slDrv"><span class="sug" role="listbox" hidden></span></span></label>
+        <label>Driver Mobile No<span class="sugw"><input id="kdM" class="txt" maxlength="20" autocomplete="off" inputmode="tel" placeholder="e.g. 0300-1234567" data-sk="slMob"><span class="sug" role="listbox" hidden></span></span></label>
+        <label id="kdRateL">Rate (Rs per kg) · for this dealer and date<input id="kdRate" class="txt" inputmode="decimal" placeholder="Rate of this dealer on this date"></label>
+        <label id="kdCprL" class="cpwl" hidden>CP Rate (Rs per kg) · for this dealer and date<input id="kdCpr" class="txt" inputmode="decimal" placeholder="CP rate on this date"></label>
+        <h2 class="en" style="margin-top:6px">Weights of this vehicle (Kanda)</h2>
+        <div class="slcpk" id="kdCpk" data-v="" hidden><button type="button" class="cpbtn" aria-pressed="false">CP</button></div>
+        <label id="kdCpaL" class="cpwl" hidden>CP Average (g)<input class="txt" id="kdCpa" inputmode="numeric" placeholder="e.g. 1200"></label>
+        <div class="tablewrap"><table class="fdt"><thead><tr><th>Weight No</th><th class="amt">Weight (kg)</th></tr></thead><tbody id="kdW"></tbody></table></div>
+        <div class="slcalc" id="kdSum"></div>
+        <div class="row"><button class="ghost" type="button" id="kdAdd">+ Add Weight</button><button class="save" type="button" id="kdCalc">Calculate Weight</button></div>
+        <div class="row" id="kdAfter" hidden><button class="save" type="button" id="kdNext">+ Next Vehicle</button><button class="ghost" type="button" id="kdVBill">⬇ Vehicle Bill</button><button class="ghost" type="button" id="kdVRate" aria-pressed="false">Rate in Bill: Off</button></div>
+        <div class="row" id="kdEditRow" hidden><button class="ghost" type="button" id="kdCancel">Cancel</button><button class="danger" type="button" id="kdDel">Delete</button></div>
+        <div class="row" id="kdDelBox" hidden><button class="danger" type="button" id="kdDelYes">Yes, delete</button><button class="ghost" type="button" id="kdDelNo">No</button></div>
+        <div class="toast" id="kdToast" role="status"></div>
+        <div class="toast" id="kdVToast" role="status"></div>
+        <div class="legend">Write − before a weight (e.g. −12) to take it away from the total. Add Weight opens the next line. Calculate Weight totals the weights and saves this vehicle in the dealer's record.</div>
+      </section>
+      <section class="card" id="kdUndoBar" hidden style="border:2px solid #f5a623"><div class="legend" id="kdUndoTxt"></div><div class="row"><button class="save" type="button" id="kdUndo">↶ Undo (bring it back)</button><button class="ghost" type="button" id="kdUndoX">Close</button></div></section>
+      <h2 class="en" id="kdRecH">Kanda Sale Record</h2>
+      <div id="kdDealers" style="display:flex;flex-direction:column;gap:10px"></div>
+      <div class="legend" id="kdEmpty">No Kanda sale yet.</div>
+      </div>
+      <div id="slPartG" style="display:none">
+      <section class="sumrow" aria-label="General sale summary">
+        <div><small>General Sale Total</small><b class="num" id="gsAll">Rs 0</b></div>
+        <div><small>This Month</small><b class="num" id="gsMonth">Rs 0</b></div>
+        <div><small>Entries</small><b class="num" id="gsCount">0</b></div>
+      </section>
+      <section class="card" aria-label="Add general sale">
+        <div class="dayhead"><h2 class="en" id="gsTitle">General Sale</h2></div>
+        <label for="gsDate">Date<input id="gsDate" type="date" class="txt"></label>
+        <label for="gsMat">Material<span class="sugw"><input id="gsMat" class="txt" maxlength="80" autocomplete="off" placeholder="e.g. Khaad, Empty Bags, Old Iron" data-sk="gsMat"><span class="sug" role="listbox" hidden></span></span></label>
+        <label for="gsQty">Quantity<input id="gsQty" class="txt" maxlength="40" placeholder="e.g. 3 Trolley, 200 Bori, 300 kg"></label>
+        <label for="gsRate">Rate (Rs)<input id="gsRate" class="txt" inputmode="decimal" placeholder="Rate for one"></label>
+        <label for="gsPrice">Total Price (Rs)<input id="gsPrice" class="txt" inputmode="decimal" placeholder="Qty × Rate"></label>
+        <div class="row">
+          <button class="save" id="gsSave" type="button">Save</button>
+          <button class="ghost" id="gsCancel" type="button" hidden>Cancel edit</button>
+          <button class="ghost" id="gsDel" type="button" hidden>Delete</button>
+        </div>
+        <div id="gsDelBox" class="row" hidden>
+          <button class="danger" id="gsDelYes" type="button">Yes, delete</button>
+          <button class="ghost" id="gsDelNo" type="button">No</button>
+        </div>
+        <div class="toast" id="gsToast" role="status"></div>
+      </section>
+      <section style="display:flex;flex-direction:column;gap:8px" aria-label="General sale record">
+        <h2 class="en">General Sale Record</h2>
+        <div class="tablewrap"><table id="gsTable" class="fdt"></table></div>
+        <div class="legend hpHelp">Double-tap a row to edit or delete it. This total also goes into Main › Income.</div>
+        <button class="save pdfbtn" id="gsPdf" type="button">⬇ Download General Sale PDF</button>
+        <div class="toast pdftoast" id="gsPdfToast" role="status"></div>
+      </section>
+      </div>
+    </div>
+    <div id="vSupMed" dir="ltr" class="spend" style="display:none">
+      <section class="sumrow" aria-label="Supervisor medicine summary">
+        <div><small>In Medicine</small><b class="num" id="smInN">0 entries</b></div>
+        <div><small>Out Medicine</small><b class="num" id="smOutN">0 entries</b></div>
+        <div><small>Last entry</small><b class="num" id="smLast">...</b></div>
+      </section>
+      <nav class="tabs" role="tablist" aria-label="Medicine parts">
+        <button type="button" role="tab" id="smTabIn" aria-selected="true" class="en">In Medicine</button>
+        <button type="button" role="tab" id="smTabOut" aria-selected="false" class="en">Out Medicine</button>
+      </nav>
+      <section class="card" id="smForm" aria-label="Add supervisor medicine">
+        <div class="dayhead"><h2 class="en" id="smTitle">In Medicine</h2></div>
+        <label for="smDate">Date<input id="smDate" type="date" class="txt"></label>
+        <label for="smName">Medicine Name<span class="sugw"><input id="smName" class="txt" maxlength="100" autocomplete="off" placeholder="Name written on the medicine" data-sk="smName"><span class="sug" role="listbox" hidden></span></span></label>
+        <label for="smTrad">Traditional Name<span class="sugw"><input id="smTrad" class="txt" maxlength="100" autocomplete="off" placeholder="Formula / common name" data-sk="smTrad"><span class="sug" role="listbox" hidden></span></span></label>
+        <label for="smQty">Quantity<span class="sugw"><input id="smQty" class="txt" maxlength="40" autocomplete="off" placeholder="e.g. 5 Ltr" data-sk="smQty"><span class="sug" role="listbox" hidden></span></span></label>
+        <label for="smParty"><span id="smPartyL">From (dealer / farm)</span><span class="sugw"><input id="smParty" class="txt" maxlength="80" autocomplete="off" placeholder="e.g. Dr Umair" data-sk="smParty"><span class="sug" role="listbox" hidden></span></span></label>
+        <div class="row"><button class="save" id="smSave" type="button">Save &amp; Send to Farm</button><button class="ghost" id="smCancel" type="button" hidden>Cancel edit</button><button class="ghost" id="smDel" type="button" hidden>Delete</button></div>
+        <div id="smDelBox" class="row" hidden><button class="danger" id="smDelYes" type="button">Yes, delete</button><button class="ghost" id="smDelNo" type="button">No</button></div>
+        <div class="toast" id="smToast" role="status"></div>
+      </section>
+      <section style="display:flex;flex-direction:column;gap:8px" aria-label="Supervisor medicine record">
+        <h2 class="en">In Medicine Record</h2><div class="tablewrap"><table id="smTabIn2" class="fdt"></table></div>
+        <h2 class="en">Out Medicine Record</h2><div class="tablewrap"><table id="smTabOut2" class="fdt"></table></div>
+        <div class="legend">Double-tap a row to edit or delete it.</div>
+      </section>
+    </div>
+    <div id="vMed" dir="ltr" class="spend" style="display:none">
+      <section class="sumrow" aria-label="Medicine summary">
+        <div><small>All Medicine Total</small><b class="num" id="mbAll">Rs 0</b></div>
+        <div><small>Dealers · Entries</small><b class="num"><span id="mbDCount">0</span> · <span id="mbCount">0</span></b></div>
+        <div id="moTile"><small>Out Medicine</small><b class="num" id="moAllT">Rs 0</b></div>
+      </section>
+      <nav class="tabs" role="tablist" aria-label="Medicine parts">
+        <button type="button" role="tab" id="mbTabIn" aria-selected="true" class="en">In Medicine</button>
+        <button type="button" role="tab" id="mbTabOut" aria-selected="false" class="en">Out Medicine</button>
+        <button type="button" role="tab" id="mbTabAll" aria-selected="false" class="en">All Medicine</button>
+      </nav>
+      <div class="row spbar mqbar" style="gap:6px;align-items:center"><input id="mqQ" class="txt" type="search" autocomplete="off" placeholder="Search medicine (e.g. Amoxy, Vitamin)" style="flex:1"><span id="mqDR" hidden><small>From</small><input id="mqD1" type="date"><small>To</small><input id="mqD2" type="date"></span><button class="spcal" id="mqCal" type="button" aria-pressed="false" title="Search by dates" aria-label="Search by dates">📅</button></div>
+      <section id="mqRes" style="display:none;flex-direction:column;gap:8px" aria-label="Medicine search result">
+        <h2 class="en" id="mqInH">In Medicine</h2>
+        <div class="tablewrap hpwide"><table id="mqIn" class="fdt"></table></div>
+        <h2 class="en" id="mqOutH">Out Medicine</h2>
+        <div class="tablewrap hpwide"><table id="mqOut" class="fdt"></table></div>
+        <div class="legend">Tap an In Medicine row to open its dealer.</div>
+        <button class="save pdfbtn" id="mqPdf" type="button">⬇ Download Search PDF</button>
+        <div class="toast pdftoast" id="mqToast" role="status"></div>
+      </section>
+      <div id="moPart" style="display:none;flex-direction:column;gap:16px">
+      <section class="card" id="moForm" aria-label="Add out medicine">
+        <div class="dayhead"><h2 class="en" id="moTitle">Out Medicine</h2></div>
+        <label for="moDate">Date<input id="moDate" type="date" class="txt"></label>
+        <label for="moName">Medicine Name<span class="sugw"><input id="moName" class="txt" maxlength="100" autocomplete="off" placeholder="Name written on the medicine" data-sk="mbName"><span class="sug" role="listbox" hidden></span></span></label>
+        <label for="moTrad">Traditional Name<span class="sugw"><input id="moTrad" class="txt" maxlength="100" autocomplete="off" placeholder="Formula / common name" data-sk="mbTrad"><span class="sug" role="listbox" hidden></span></span></label>
+        <label for="moQty">Quantity<span class="sugw"><input id="moQty" class="txt" maxlength="40" autocomplete="off" placeholder="e.g. 5 Ltr" data-sk="mbQty"><span class="sug" role="listbox" hidden></span></span></label>
+        <label for="moTo">Given To<span class="sugw"><input id="moTo" class="txt" maxlength="80" autocomplete="off" placeholder="e.g. Kunjah Farm" data-sk="moTo"><span class="sug" role="listbox" hidden></span></span></label>
+        <label for="moRate">Rate (Rs)<input id="moRate" class="txt" inputmode="decimal" placeholder="Rate per unit"></label>
+        <label class="mbmatl" id="moMatL" hidden><input type="checkbox" id="moMat"> Material (not medicine)</label>
+        <label for="moPrice">Total Price (Rs)<input id="moPrice" class="txt" inputmode="decimal" placeholder="Qty × Rate"></label>
+        <div class="row"><button class="save" id="moSave" type="button">Save</button><button class="ghost" id="moCancel" type="button" hidden>Cancel edit</button><button class="ghost" id="moDel" type="button" hidden>Delete</button></div>
+        <div id="moDelBox" class="row" hidden><button class="danger" id="moDelYes" type="button">Yes, delete</button><button class="ghost" id="moDelNo" type="button">No</button></div>
+        <div class="toast" id="moToast" role="status"></div>
+      </section>
+      <section style="display:flex;flex-direction:column;gap:8px" aria-label="Out medicine record">
+        <h2 class="en">Out Medicine Record</h2>
+        <div class="tablewrap"><table id="moTable" class="fdt"></table></div>
+        <div class="legend">Double-tap a row to edit or delete it.</div>
+        <button class="save pdfbtn" id="moPdf" type="button">⬇ Download Out Medicine PDF</button>
+        <div class="toast pdftoast" id="moPdfToast" role="status"></div>
+      </section>
+      </div>
+      <div id="mbDealers" style="display:flex;flex-direction:column;gap:10px"></div>
+      <section class="card" id="mbFirst" aria-label="Add first dealer" hidden>
+        <div class="legend" id="mbFirstNote">No dealer yet.</div>
+        <button class="save" type="button" data-adddealer="1">+ Add New Dealer</button>
+      </section>
+      <section class="card" id="mbNewBox" aria-label="New dealer" hidden>
+        <div class="dayhead"><h2 class="en">New Dealer</h2></div>
+        <label for="mbNewName">Dealer Name<input id="mbNewName" class="txt" maxlength="80" autocomplete="off" placeholder="Dealer name"></label>
+        <label class="mbchk"><input type="checkbox" id="mbNewSrc"> Add "Source" (which farm it came from)</label>
+        <label class="mbchk"><input type="checkbox" id="mbNewNm"> ⚡ Electrician (not medicine; entries come from General Spendings)</label>
+        <div class="row">
+          <button class="save" id="mbNewSave" type="button">Create Section</button>
+          <button class="ghost" id="mbNewNo" type="button">Cancel</button>
+        </div>
+        <div class="toast" id="mbNewToast" role="status"></div>
+      </section>
+    </div>
+
+    <div id="vFeed" dir="ltr" class="spend" style="display:none">
+      <section class="sumrow" aria-label="Feed summary">
+        <div><small>Total In (bags)</small><b class="num" id="fdInT">0</b></div>
+        <div><small>Total Out (bags)</small><b class="num" id="fdOutT">0</b></div>
+        <div><small>Balance (bags)</small><b class="num" id="fdBal">0</b></div>
+        <div><small>In Value (Rs)</small><b class="num" id="fdInV">0</b></div>
+        <div><small>Out Value (Rs)</small><b class="num" id="fdOutV">0</b></div>
+        <div><small>Eaten Feed (bags)</small><b class="num" id="fdCount">0</b></div>
+      </section>
+      <nav class="tabs" role="tablist" aria-label="Feed parts">
+        <button type="button" role="tab" id="fdTabIn" aria-selected="true" class="en">In Feed</button>
+        <button type="button" role="tab" id="fdTabOut" aria-selected="false" class="en">Out Feed</button>
+      </nav>
+      <div class="row spbar fqbar" style="gap:6px;align-items:center"><input id="fqQ" class="txt" type="search" autocomplete="off" placeholder="Search feed (farm / company name, location, type)" style="flex:1"><span id="fqDR" hidden><small>From</small><input id="fqD1" type="date"><small>To</small><input id="fqD2" type="date"></span><button class="spcal" id="fqCal" type="button" aria-pressed="false" title="Search by dates" aria-label="Search by dates">📅</button></div>
+      <section id="fqRes" style="display:none;flex-direction:column;gap:8px" aria-label="Feed search result">
+        <h2 class="en" id="fqInH">In Feed</h2>
+        <div class="tablewrap hpwide"><table id="fqIn" class="fdt"></table></div>
+        <h2 class="en" id="fqOutH">Out Feed</h2>
+        <div class="tablewrap hpwide"><table id="fqOut" class="fdt"></table></div>
+        <div class="tablewrap"><table id="fqBal" class="fdt"></table></div>
+        <button class="save pdfbtn" id="fqPdf" type="button" hidden>⬇ Download Search PDF</button>
+        <div class="toast pdftoast" id="fqToast" role="status"></div>
+      </section>
+      <section class="card" aria-label="Add feed entry">
+        <div class="dayhead"><h2 class="en" id="fdTitle">In Feed</h2></div>
+        <label for="fdDate">Date<input id="fdDate" type="date" class="txt"></label>
+        <label for="fdBags"><span id="lfBags">In Feed (bags)</span><input id="fdBags" class="txt" inputmode="decimal" placeholder="Number of bags"></label>
+        <label for="fdType">Type<span class="sugw"><input id="fdType" class="txt" maxlength="60" autocomplete="off" placeholder="Feed type"><span class="sug" id="sgType" role="listbox" hidden></span></span></label>
+        <label for="fdName"><span id="lfName">Company / Source</span><span class="sugw"><input id="fdName" class="txt" maxlength="80" autocomplete="off" placeholder="Company or source name"><span class="sug" id="sgName" role="listbox" hidden></span></span></label>
+        <label for="fdLoc"><span id="lfLoc">Location</span><span class="sugw"><input id="fdLoc" class="txt" maxlength="80" autocomplete="off" placeholder="Place it came from"><span class="sug" id="sgLoc" role="listbox" hidden></span></span></label>
+        <label for="fdRate">Rate (Rs per bag)<input id="fdRate" class="txt" inputmode="decimal" placeholder="e.g. 3500"></label>
+        <label for="fdTP">Total Price (Rs)<input id="fdTP" class="txt" inputmode="decimal" placeholder="Bags × Rate"></label>
+        <div class="row">
+          <button class="save" id="fdSave" type="button">Save</button>
+          <button class="ghost" id="fdCancel" type="button" hidden>Cancel edit</button>
+          <button class="ghost" id="fdDel" type="button" hidden>Delete</button>
+        </div>
+        <div id="fdDelBox" class="row" hidden>
+          <button class="danger" id="fdDelYes" type="button">Yes, delete</button>
+          <button class="ghost" id="fdDelNo" type="button">No</button>
+        </div>
+        <div class="toast" id="fdToast" role="status"></div>
+      </section>
+      <section style="display:flex;flex-direction:column;gap:8px" aria-label="Feed record">
+        <h2 class="en">In Feed Record</h2>
+        <div class="tablewrap"><table id="fdTable" class="fdt"></table></div>
+        <h2 class="en" style="margin-top:8px">Out Feed Record</h2>
+        <div class="tablewrap"><table id="fdTableOut" class="fdt"></table></div>
+        <div class="legend">Double-tap a row to edit or delete it.</div>
+      </section>
+      <section style="display:flex;flex-direction:column;gap:8px" aria-label="Feed by type">
+        <h2 class="en">Feed by Type</h2>
+        <div class="tablewrap"><table id="fdTypeTable" class="fdt"></table></div>
+      </section>
+    </div>
+    <section class="card" aria-label="فلاک ختم" id="flockEnd">
+      <h2 class="hpxh" data-f="fiForm">فلاک کی معلومات</h2>
+      <div id="fiForm" class="hpxf" hidden>
+      <div class="grid" id="fiBox">
+        <label for="fiNo">فلاک نمبر<input id="fiNo" inputmode="numeric"></label>
+        <label for="fiPl">آئے چوزے<input id="fiPl" inputmode="numeric"></label>
+        <label for="fiFd">شروع کی فیڈ (بیگ)<input id="fiFd" inputmode="decimal"></label>
+        <label for="fiCo">چوزوں کی کمپنی<input id="fiCo" class="txt" maxlength="40"></label>
+        <label for="fiBr">نسل (چوزہ)<select id="fiBr"><option value="">—</option><option value="ross">Ross 308</option><option value="cobb">Cobb 500</option><option value="aa">Arbor Acres Plus</option></select></label>
+        <label for="fiDow">اوسط وزن (گرام)<input id="fiDow" inputmode="decimal"></label>
+        <label class="ckl">قسم<span class="ckseg en" id="fiGr" data-v=""><button type="button" data-v="a">A Grade</button><button type="button" data-v="s">Starter</button></span></label>
+      </div>
+      <div class="row"><button class="ghost" id="fiSave" type="button">فلاک کی معلومات محفوظ کریں</button></div>
+      <div class="toast" id="fiToast" role="status"></div>
+      </div>
+      <div class="legend hpHelp">فلاک مکمل ہو گیا؟ نیا فلاک شروع کرنے سے پرانا ریکارڈ محفوظ رہتا ہے۔</div>
+      <button class="ghost" id="newFlock" type="button">نیا فلاک شروع کریں</button>
+      <div id="fcWarn" hidden></div>
+      <div id="confirmBox" hidden class="row">
+        <button class="danger" id="confirmNew" type="button">ہاں، نیا فلاک</button>
+        <button class="ghost" id="confirmNo" type="button">نہیں</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="farm-feed.js"></script>
+<script src="farm-med.js"></script>
+<script src="farm-sale.js"></script>
+<script src="farm-spend.js"></script>
+<script src="farm-nx.js"></script>
+<script src="farm-house.js"></script>
+<script src="farm-main.js"></script>
+<script src="farm-pdf.js"></script>
+<script src="farm-hooks.js"></script>
+<script src="farm-core.js"></script>
+<div id="hpDay" hidden><div class="sb" data-x="1"></div><div class="sp" role="dialog" aria-label="دن کا خلاصہ"><div class="hd"><button type="button" id="hpDayPrev" aria-label="پچھلا دن">›</button><div class="t"><b id="hpDayT"></b><small id="hpDayD"></small></div><button type="button" id="hpDayNext" aria-label="اگلا دن">‹</button></div><div id="hpDayM" role="group" aria-label="دن یا ہفتہ"><button type="button" data-m="d" aria-pressed="true">دن</button><button type="button" data-m="w" aria-pressed="false">ہفتہ</button></div><div id="hpDayL"></div><button type="button" class="cl" data-x="1">بند کریں</button></div></div>
+<script src="farm-widget.js"></script>
+<script src="farm-widget-data.js"></script>
+<div class="wfnsheet" id="wfnSheet" hidden><div class="wb" data-wclose></div><div class="wp" role="dialog" aria-label="Move medicine to a dealer">
+<div class="wh"><b id="wfnT"></b><small id="wfnS"></small></div>
+<div class="wl" id="wfnList"></div>
+<div class="wn" id="wfnNewRow" hidden><input class="txt" id="wfnNew" maxlength="80" placeholder="New dealer name"></div>
+<div class="wr"><label>Rate (Rs)<input class="txt" id="wfnRate" inputmode="decimal" placeholder="Rate"></label><label>Total Price (Rs)<input class="txt" id="wfnPrice" inputmode="decimal" placeholder="Total"></label></div>
+<div class="toast" id="wfnToast" role="status"></div>
+<button class="save" type="button" id="wfnGo">↪ Move</button><button class="ghost" type="button" data-wclose>Cancel</button></div></div>
+<div id="fcSheet" hidden dir="ltr"><div class="ccp" role="dialog" aria-label="Flock Comparison"><div class="cchd"><h2 class="en">Flock Comparison</h2><button type="button" id="fcX" aria-label="Close">✕</button></div><div id="fcBody"></div></div></div>
+<div id="ccSheet" hidden dir="ltr"><div class="ccp" role="dialog" aria-label="Check Cost"><div class="cchd"><h2 class="en">Check Cost</h2><button type="button" id="ccX" aria-label="Close">✕</button></div>
+<div class="ur" style="color:#555;margin:6px 0">ہر قسم کی بقایا بوریاں لکھیں۔ یہ صرف چیک ہے، ریکارڈ نہیں بدلے گا۔</div><div id="ccBody"></div></div></div>
+
+
+<div id="muPage" hidden role="dialog" aria-label="Medicine Usage TEST">
+  <div class="mubar"><b class="en">💊 Medicine Usage <span class="tag">TEST</span></b><button type="button" id="muBack">‹ واپس</button></div>
+  <div class="muin">
+    <div class="mucard g">
+      <div class="daysel"><button type="button" id="muPrev">◀</button><div class="d" id="muDay"></div><button type="button" id="muNext">▶</button></div>
+      <div class="ro" id="muRo" hidden></div><div id="muSum" hidden></div><div id="muForm">
+      <button type="button" class="mbtn" id="muCopy"></button>
+      <div id="muRows"></div><label class="wat">💧 Water (Ltr)<input id="muWater" inputmode="decimal" enterkeyhint="done" autocomplete="off"></label>
+            <button type="button" class="save" id="muSave"></button>
+      </div>
+      <div class="mumt" id="muMsg" role="status"></div>
+    </div>
+    <div class="mucard">
+      <h3>💊 باقی اسٹاک <span class="tag">TEST</span></h3>
+      <div class="msq"><span>🔍</span><input type="search" id="muSQ" placeholder="Medicine" autocomplete="off"><button type="button" id="muSQx" hidden aria-label="clear">✕</button></div>
+      <div class="tablewrap" id="muStock"></div>
+      <div class="note" id="muNote"></div>
+      <button type="button" class="wipe" id="muWipe">🗑 ٹیسٹ ڈیٹا مٹائیں</button>
+      <div class="mumt" id="muWMsg" role="status"></div>
+    </div>
+  </div>
+</div>
+<script src="farm-x-layout.js"></script>
+<script src="farm-x-daily.js"></script>
+<script src="farm-x-sale.js"></script>
+<script src="farm-x-feed.js"></script>
+<script src="farm-x-flock.js"></script>
+<script src="farm-x-med.js"></script>
+<script src="farm-x-sup.js"></script>
+<script src="farm-x-spend.js"></script>
+<script src="farm-ladv.js"></script>
+<script src="farm-small.js"></script>
+<script src="farm-wait.js"></script>
+<script src="farm-dr2.js"></script>
+<script src="farm-spnew.js"></script>
+<script src="farm-forms.js"></script>
+<script src="farm-errlog.js"></script>
+
+</body>
+</html>
