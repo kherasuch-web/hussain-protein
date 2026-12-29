@@ -1,11 +1,11 @@
 {
- "ver": "1.26.113",
- "note": "Security: tighter rules (server/mainphones read, resetst), Approve needs 2 taps (talked to farm?), code obfuscated + (c) notice; Rates estimate as its own tab.",
- "noteUr": "سکیورٹی بہتر، Approve پر تصدیق، ریٹس میں اندازہ الگ ٹیب",
+ "ver": "1.26.117",
+ "note": "Phone notifications (supervisor -> farm, reminders -> supervisor), Messenger, FCR compare with previous flocks, supervisor own In/Out Feed.",
+ "noteUr": "نوٹیفکیشن، مسینجر، FCR موازنہ، سپروائزر کی اپنی فیڈ",
  "android": {
-  "zip": "android-1.26.113.zip",
+  "zip": "android-1.26.117.zip",
   "minBuild": 27,
-  "sha256": "8e4d9aaca203a631d604b0270920c5a0725d344c0c4de4006a03ce077c6f1be2"
+  "sha256": "ed1048d0a99e03cfc2b748ee15ec83bd53a5a7a2953e1d1f2dae9b4841be36e0"
  },
  "windows": {
   "files": [
@@ -47,7 +47,11 @@
    "farm-x-flock.js",
    "farm-x-med.js",
    "farm-x-sup.js",
-   "farm-x-spend.js"
+   "farm-x-spend.js",
+   "push.js",
+   "msg.js",
+   "farm-fcmp.js",
+   "farm-supfeed.js"
   ],
   "minDesk": "1.26.0"
  },

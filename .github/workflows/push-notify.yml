@@ -1,0 +1,26 @@
+name: push-notify
+# Hussain Protein phone notifications: every ~5 min (GitHub may run it a few minutes late)
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: push-notify
+  cancel-in-progress: false
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: push
+      - run: pip install -q google-auth requests
+      - env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+        run: |
+          [ -n "$FIREBASE_SA" ] || { echo "FIREBASE_SA secret missing"; exit 0; }
+          printf '%s' "$FIREBASE_SA" > /tmp/sa.json
+          SA=/tmp/sa.json python3 push/send.py

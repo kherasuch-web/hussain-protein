@@ -390,7 +390,7 @@ body.supview .svbar{display:flex}
 .flold{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff3cd;border:2px solid #b7791f;border-radius:10px;padding:8px 12px;font-weight:700;color:#7a4b00}
 body.oldview #flockEnd,body.oldview #supCard,body.oldview #entryCard{display:none!important}
 body.supview #flockEnd,body.supview #svOpen,body.supview #histSec>*:not(.histhd):not(.tabs):not(.tablewrap){display:none!important}
-body.supview header,body.supview .topnav,body.supview #status,body.supview #vDaily>*:not(#histSec):not(#svBar):not(#svFcr):not(#svMed):not(#laSvCard):not(#svRem){display:none!important}
+body.supview header,body.supview .topnav,body.supview #status,body.supview #vDaily>*:not(#histSec):not(#svBar):not(#svFcr):not(#svMed):not(#svFeed):not(#laSvCard):not(#svRem){display:none!important}
 .msgb{background:#14532d!important;color:#fff!important;font-weight:700}
 .supbox .legend{color:#3b2a1a}
 .msgbtns{display:flex;flex-direction:column;gap:8px}
@@ -2448,3 +2448,31 @@ html.d2k #spnS .kft.wtot em.adv{color:#ff9a9a}
 #dr2Ms details.nu .nur b{color:#5b6b7c}
 /* v1.26.111 phone: Medicine Stock sheet last rows stay above the phone / app bottom buttons */
 @media(max-width:999px){#dr2Ms .bd{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}#dr2Ms .pn{max-height:calc(86vh - env(safe-area-inset-bottom,0px))}}
+/* v1.26.116 FCR موازنہ */
+html.dr2x .dr2fb{grid-template-columns:1fr 1fr 1fr}
+html:not(.dr2x) .dr2fb .fcmpb{grid-column:1/-1}
+html.dr2.dr2x .dr2fb{width:660px}
+#fA.cmp>.tl{display:none}
+#fA .fcg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(290px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px}
+html:not(.dr2x) #fA .fcg{grid-auto-columns:90%}
+html:not(.dr2x) #fA.cmp .c8 b{font-size:14px}
+#fA .fcol .nb{min-width:0}
+#fA .fcol{min-width:0}
+#fA .fch{display:flex;align-items:baseline;justify-content:space-between;gap:8px;background:#eef2f7;border-radius:10px;padding:6px 12px;margin-bottom:10px;color:var(--ink)}
+#fA .fcol.me .fch{background:var(--nv);color:#fff}
+#fA .fch b{font-size:16px}
+#fA .fch small{font-size:12px;color:var(--mut)}
+#fA .fcol.me .fch small{color:var(--mu)}
+#fA.cmp .c8{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#fA.cmp .c8>div:nth-child(4n+1){border-right:0!important}
+#fA .fcw,#fA .fcnone{padding:18px;text-align:center;color:var(--mut)}
+#fA .dr2fb button.fcmpb.on{background:#17324d!important;color:#fff!important;border-color:#17324d!important}
+
+/* v1.26.116 supervisor In / Out Feed */
+body:not(.supview) #svFeed{display:none}
+#svFeed h3{font-size:15px;margin:10px 0 6px}
+#svFeed .smro{font-size:12px;font-weight:600;background:#e8edf3;color:#3d5266;border-radius:10px;padding:2px 8px;vertical-align:middle}
+#vSupFeed #sfF label{display:flex;flex-direction:column;gap:4px}
+html.d2k #fA .fch{background:#1d2a3a;color:#e6edf5}
+html.d2k #fA .fcol.me .fch{background:#2b4c70}
+html.d2k #fA .fcw,html.d2k #fA .fcnone{color:#9fb1c3}
