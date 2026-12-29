@@ -101,7 +101,12 @@ def run(farm):
         for name, _ in Q: delete(name)
     print(len(Q), "notes,", len(msgs), "messages")
 
-for f in FARMS:
+# farms on the list are found by NAME (a farm's id is not its name)
+try:
+    import re as _re
+    FARMS = FARMS + [n.split("/")[-1] for n, d in docs("farms") if _re.search("گڑیانوال|bagri", str(d.get("name") or ""), _re.I)]
+except Exception as e: print("farms error", type(e).__name__)
+for f in dict.fromkeys(FARMS):
     try: run(f)
     except Exception as e: print("error", type(e).__name__); sys.exit(1)
 

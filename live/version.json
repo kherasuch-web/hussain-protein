@@ -1,11 +1,11 @@
 {
- "ver": "1.26.118",
- "note": "Messenger alerts on phones, server hidden in messenger, own name per phone; supervisor gets this update too.",
- "noteUr": "مسینجر کے نوٹیفکیشن، ہر فون پر اپنا نام",
+ "ver": "1.26.119",
+ "note": "Supervisor/farm notifications fixed for Bagri; messenger button shows at once even on slow internet.",
+ "noteUr": "نوٹیفکیشن کی درستگی، 💬 بٹن فوراً",
  "android": {
-  "zip": "android-1.26.118.zip",
+  "zip": "android-1.26.119.zip",
   "minBuild": 27,
-  "sha256": "05b03a51b9899c282e5628bc2b7ccf6e8b7ce2f8aa1998a34d3bcf304dc026b0"
+  "sha256": "1c8b436d19107a4b76f114ecc37bcb271e2645dbc8d0f0638eea002ad7e8d93e"
  },
  "windows": {
   "files": [
