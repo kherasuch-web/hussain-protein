@@ -1,11 +1,11 @@
 {
- "ver": "1.26.119",
- "note": "Supervisor/farm notifications fixed for Bagri; messenger button shows at once even on slow internet.",
- "noteUr": "نوٹیفکیشن کی درستگی، 💬 بٹن فوراً",
+ "ver": "1.26.120",
+ "note": "Messenger: the Server login only reads, hidden from lists.",
+ "noteUr": "مسینجر: سرور صرف پڑھے گا",
  "android": {
-  "zip": "android-1.26.119.zip",
+  "zip": "android-1.26.120.zip",
   "minBuild": 27,
-  "sha256": "1c8b436d19107a4b76f114ecc37bcb271e2645dbc8d0f0638eea002ad7e8d93e"
+  "sha256": "6cffaaab122f5745935eec73ebc2f7a4ce84f1c2416b4fd3650f390aebe3216b"
  },
  "windows": {
   "files": [
