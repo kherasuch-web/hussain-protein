@@ -1,11 +1,11 @@
 {
- "ver": "1.26.117",
- "note": "Phone notifications (supervisor -> farm, reminders -> supervisor), Messenger, FCR compare with previous flocks, supervisor own In/Out Feed.",
- "noteUr": "نوٹیفکیشن، مسینجر، FCR موازنہ، سپروائزر کی اپنی فیڈ",
+ "ver": "1.26.118",
+ "note": "Messenger alerts on phones, server hidden in messenger, own name per phone; supervisor gets this update too.",
+ "noteUr": "مسینجر کے نوٹیفکیشن، ہر فون پر اپنا نام",
  "android": {
-  "zip": "android-1.26.117.zip",
+  "zip": "android-1.26.118.zip",
   "minBuild": 27,
-  "sha256": "ed1048d0a99e03cfc2b748ee15ec83bd53a5a7a2953e1d1f2dae9b4841be36e0"
+  "sha256": "05b03a51b9899c282e5628bc2b7ccf6e8b7ce2f8aa1998a34d3bcf304dc026b0"
  },
  "windows": {
   "files": [
@@ -57,7 +57,8 @@
  },
  "to": [
   "farm",
-  "main"
+  "main",
+  "sup"
  ],
  "farms": [
   "bagri",

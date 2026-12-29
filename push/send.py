@@ -104,3 +104,11 @@ def run(farm):
 for f in FARMS:
     try: run(f)
     except Exception as e: print("error", type(e).__name__); sys.exit(1)
+
+# v1.26.118: messenger alert notes are sent at once by the Supabase function; any left over (function down) are only cleared here
+try:
+    old = [n for n, d in docs("mpushq") if age(d.get("at") or "") > 3600]
+    if not DRY:
+        for n in old: delete(n)
+    if old: print(len(old), "old chat notes cleared")
+except Exception as e: print("mq error", type(e).__name__)
