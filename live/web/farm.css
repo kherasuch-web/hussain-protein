@@ -2476,3 +2476,7 @@ body:not(.supview) #svFeed{display:none}
 html.d2k #fA .fch{background:#1d2a3a;color:#e6edf5}
 html.d2k #fA .fcol.me .fch{background:#2b4c70}
 html.d2k #fA .fcw,html.d2k #fA .fcnone{color:#9fb1c3}
+/* v1.26.121 (her 2026-12-30): Medicine Usage Qty box wider + bigger number, number keypad on every phone */
+#muPage .row{grid-template-columns:minmax(0,1fr) 92px auto 26px!important}
+#muPage .q input{font-size:19px;font-weight:600;text-align:center;-moz-appearance:textfield}
+#muPage .q input::-webkit-outer-spin-button,#muPage .q input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}

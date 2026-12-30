@@ -1,11 +1,11 @@
 {
- "ver": "1.26.120",
- "note": "Messenger: the Server login only reads, hidden from lists.",
- "noteUr": "مسینجر: سرور صرف پڑھے گا",
+ "ver": "1.26.121",
+ "note": "Medicine Usage: number keypad for quantity, Urdu digits accepted.",
+ "noteUr": "میڈیسن استعمال: مقدار کے لیے نمبر کی بورڈ",
  "android": {
-  "zip": "android-1.26.120.zip",
+  "zip": "android-1.26.121.zip",
   "minBuild": 27,
-  "sha256": "6cffaaab122f5745935eec73ebc2f7a4ce84f1c2416b4fd3650f390aebe3216b"
+  "sha256": "4bd043d504c5de730d33fc019f344420ccad16d73a22acc6501cf696c9af6eed"
  },
  "windows": {
   "files": [
