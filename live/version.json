@@ -56,7 +56,8 @@
   "minDesk": "1.26.0"
  },
  "to": [
-  "farm"
+  "farm",
+  "main"
  ],
  "farms": [
   "bagri",
