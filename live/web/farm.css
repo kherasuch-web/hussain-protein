@@ -2480,3 +2480,39 @@ html.d2k #fA .fcw,html.d2k #fA .fcnone{color:#9fb1c3}
 #muPage .row{grid-template-columns:minmax(0,1fr) 92px auto 26px!important}
 #muPage .q input{font-size:19px;font-weight:600;text-align:center;-moz-appearance:textfield}
 #muPage .q input::-webkit-outer-spin-button,#muPage .q input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* v1.26.122 medicine stock: tiles = filter buttons, 'دوائی کم' chip beside ✕ */
+#dr2Ms .hd .hx{display:flex;align-items:center;gap:8px}
+#dr2Ms .hd button.lw{width:auto;height:30px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;font:15px/1 "Jameel Noori",serif;border:1.5px solid #f0a020;background:#fff3e0;color:#8a4b00}
+#dr2Ms .hd button.lw b{font:700 13px Inter,system-ui,sans-serif}
+#dr2Ms .hd button.lw i{font-style:normal;font:700 13px Inter,sans-serif}
+#dr2Ms .hd button.lw.r{background:#fde8e6;color:#b42318;border-color:#e0605a}
+#dr2Ms .hd button.lw.on{background:#b42318;color:#fff;border-color:#b42318}
+#dr2Ms .hd button.lw.ok{background:#1f4a3a;color:#9fe0b8;border-color:#2f7a58;cursor:default}
+#dr2Ms .sm.sf>div{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#dr2Ms .sm.sf>div:first-child{background:#fff;border-color:#e3e8ee!important}
+#dr2Ms .sm.sf>div:first-child b{color:#17324d}
+#dr2Ms .sm.sf>div:first-child span{color:#5b6b7d}
+#dr2Ms .sm.sf>div.on{background:#17324d!important;border-color:#17324d!important}
+#dr2Ms .sm.sf>div.on b{color:#fff!important}
+#dr2Ms .sm.sf>div.on span{color:#c9d6e5!important}
+#dr2Ms .sm.sf>div.dim{opacity:.4}
+#dr2Ms .lwc{border-color:#e0605a!important}
+#dr2Ms .lwh{padding:6px 12px;background:#fff6f5;font:15px/1.7 "Jameel Noori",serif;color:#b42318;border-bottom:1px solid #f6e3e1}
+#dr2Ms .lwh i{font:700 11px Inter,sans-serif;font-style:normal;background:#f6dcd9;color:#b42318;border-radius:8px;padding:0 6px}
+#dr2Ms .lwr{display:grid;grid-template-columns:1fr 84px 96px;align-items:center;gap:4px;padding:6px 12px;min-height:44px;border-bottom:1px solid #f6e3e1}
+#dr2Ms .lwr:last-child{border-bottom:0}
+#dr2Ms .lwr.lwhh{min-height:0;padding:3px 12px;background:#fffafa;font:12.5px/1.6 "Jameel Noori",serif;color:#6b7a8b}
+#dr2Ms .lwr .c{text-align:center;white-space:nowrap}
+#dr2Ms .lwr b.c{font:700 13.5px Inter,sans-serif;color:#17324d}
+#dr2Ms .lwr b.c.rd{color:#b42318}
+#dr2Ms .lwr b.c.am{color:#a15c00}
+#dr2Ms .lwr .an b{font:600 14px Inter,sans-serif;color:#17324d;display:block}
+#dr2Ms .lwr .an small{font:12px Inter,sans-serif;color:#6b7a8b}
+html.d2k #dr2Ms .sm.sf>div:first-child{background:#182230;border-color:#2a3d55!important}
+html.d2k #dr2Ms .sm.sf>div:first-child b{color:#e6edf5}
+html.d2k #dr2Ms .lwh,html.d2k #dr2Ms .lwr.lwhh{background:#2a1c1f;color:#f3a29b}
+html.d2k #dr2Ms .lwr{border-color:#3a2a2e}
+html.d2k #dr2Ms .lwr b.c,html.d2k #dr2Ms .lwr .an b{color:#e6edf5}
+html.d2k #dr2Ms .lwr b.c.rd{color:#ff8a80}
+html.d2k #dr2Ms .lwr b.c.am{color:#ffc266}
+#dr2Ms .lwr .an{display:flex;flex-direction:column;align-items:flex-start;min-width:0}

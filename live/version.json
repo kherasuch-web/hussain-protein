@@ -1,11 +1,11 @@
 {
- "ver": "1.26.121",
- "note": "Medicine Usage: number keypad for quantity, Urdu digits accepted.",
- "noteUr": "میڈیسن استعمال: مقدار کے لیے نمبر کی بورڈ",
+ "ver": "1.26.122",
+ "note": "Rates save fix (old-dated / repeated messages no longer overwrite today) + Medicine Stock filter tiles and low-stock warning.",
+ "noteUr": "ریٹ سیو درستی + میڈیسن اسٹاک: فلٹر بٹن اور دوائی کم",
  "android": {
-  "zip": "android-1.26.121.zip",
+  "zip": "android-1.26.122.zip",
   "minBuild": 27,
-  "sha256": "4bd043d504c5de730d33fc019f344420ccad16d73a22acc6501cf696c9af6eed"
+  "sha256": "4db8d4a0ca50795cfc97755e4f3f66824f11ed6638b8d49a7aa8f3af0770ba01"
  },
  "windows": {
   "files": [
@@ -56,9 +56,7 @@
   "minDesk": "1.26.0"
  },
  "to": [
-  "farm",
-  "main",
-  "sup"
+  "farm"
  ],
  "farms": [
   "bagri",
